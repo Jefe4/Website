@@ -1,22 +1,32 @@
 #!/usr/bin/env node
 /**
- * Fails the build on main / production if any square-bracket placeholder
- * remains in the built pages or the source copy.
+ * Lists square-bracket placeholders in the built pages and the source copy.
  *
  * Same counting rule as the portfolio report (the 44 visible placeholders):
  * after stripping <script> and <style>, collect text that matches
  * [A CAPITAL LETTER + the rest of the bracket]. The control-room "[ ok ]"
  * marks are lowercase, so they are not counted.
  *
- * Preview and local builds always pass; they still print the count.
- * Set VERCEL_GIT_COMMIT_REF=main (or VERCEL_ENV=production) to see a failure
- * while placeholders remain.
+ * PLACEHOLDER_GUARD below controls what happens on main / production when
+ * any remain: 'warn' prints a loud warning and the build continues; 'fail'
+ * exits 1 and blocks the build. Preview and local builds always pass.
+ * An env var of the same name overrides the constant (used by the tests).
  */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const PLACEHOLDER_RE = /\[[A-Z][^\]\[]{2,}\]/g;
+
+// Flip this to 'fail' to block main/production builds until placeholders are
+// filled or removed. 'warn' is temporary so the full design can go to
+// production with the placeholders still visible.
+const PLACEHOLDER_GUARD = 'warn';
+
+function guardMode(env) {
+  const raw = (env.PLACEHOLDER_GUARD || PLACEHOLDER_GUARD).toLowerCase();
+  return raw === 'fail' ? 'fail' : 'warn';
+}
 
 const SOURCE_ROOTS = [
   ['components', ['.tsx', '.ts', '.jsx', '.js']],
@@ -105,11 +115,22 @@ export function run(root = process.cwd(), env = process.env) {
   if (!existsSync(join(root, 'out'))) {
     lines.push('Note: out/ is missing, so built pages were not scanned.');
   }
+  const mode = guardMode(env);
   if (protectedBuild && (built.count > 0 || source.count > 0)) {
+    if (mode === 'fail') {
+      lines.push(
+        `FAIL: ${built.count} placeholder(s) in built pages and ${source.count} in the source copy; the build is blocked on main/production until they are filled or removed.`,
+      );
+      return { ok: false, built, source, remaining, lines };
+    }
     lines.push(
-      `FAIL: ${built.count} placeholder(s) in built pages and ${source.count} in the source copy; the build is blocked on main/production until they are filled or removed.`,
+      '********************************************************************************',
+      `WARNING: ${built.count} placeholder(s) remain in built pages and ${source.count} in the source copy.`,
+      "PLACEHOLDER_GUARD is 'warn', so this main/production build is allowed to continue.",
+      "Flip PLACEHOLDER_GUARD to 'fail' in scripts/check-placeholders.mjs (or set the env) to block the build once the values are ready.",
+      '********************************************************************************',
     );
-    return { ok: false, built, source, remaining, lines };
+    return { ok: true, built, source, remaining, lines };
   }
   const scope = protectedBuild ? 'main/production (none found)' : 'preview/local (placeholders allowed)';
   lines.push(`OK: ${scope}.`);
