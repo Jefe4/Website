@@ -168,3 +168,114 @@ test('no résumé, #ask or source-code links ship', async ({ page }) => {
     await expect(page.locator('#ask')).toHaveCount(0);
   }
 });
+
+test('skip link is the first Tab stop and moves focus to the main content', async ({ page }) => {
+  for (const route of ['/', '/control-room/', '/work/novum/', '/es/']) {
+    await page.goto(route);
+    await page.keyboard.press('Tab');
+    const skip = page.locator('a.skip-link');
+    await expect(skip, route).toBeFocused();
+    await expect(skip).toBeVisible();
+    await page.keyboard.press('Enter');
+    const target = (await skip.getAttribute('href'))!.slice(1);
+    await expect(page).toHaveURL(new RegExp(`#${target}$`));
+    await expect(page.locator(`main#${target}`)).toHaveCount(1);
+  }
+});
+
+test('pentesting safe scan: runs to its report and resets', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/work/pentesting/');
+  const tryIt = page.locator('#try');
+  await expect(tryIt).toContainText('Concept simulation · not a real scan');
+  await expect(tryIt).toContainText('Ready.');
+  await tryIt.getByRole('button', { name: 'Run scan' }).click();
+  await expect(tryIt).toContainText('Checking door 1 of 5.');
+  await page.clock.runFor(900);
+  await expect(tryIt).toContainText('Checking door 2 of 5.');
+  await page.clock.runFor(900 * 5);
+  await expect(tryIt).toContainText('Report: 2 findings, 0 exploited.');
+  await expect(tryIt).toContainText('Finding: opens without signing in');
+  await expect(tryIt).toContainText('Finding: two releases behind');
+  await expect(tryIt.getByText('No problem found')).toHaveCount(3);
+  await expect(tryIt.getByRole('button', { name: 'Run again' })).toBeVisible();
+  const reset = tryIt.getByRole('button', { name: 'Reset' });
+  await reset.focus();
+  await page.keyboard.press('Enter');
+  await expect(tryIt).toContainText('Ready.');
+  await expect(tryIt.getByText('Not checked yet')).toHaveCount(5);
+});
+
+test('quantum one qubit: Mix twice returns 0; Measure after Mix gives 0 or 1 and updates the tally', async ({ page }) => {
+  await page.goto('/work/quantum-lab/');
+  const tryIt = page.locator('#try');
+  await expect(tryIt).toContainText('It starts as a definite 0.');
+  const mix = tryIt.getByRole('button', { name: 'Mix' });
+  await mix.click();
+  await expect(tryIt).toContainText('0 and 1 at once');
+  await mix.click();
+  await expect(tryIt).toContainText('Mixing again undoes the mix and returns a definite 0.');
+  await tryIt.getByRole('button', { name: 'Flip' }).click();
+  await expect(tryIt).toContainText('Flip turns 0 into 1 and 1 into 0, like a light switch.');
+  await mix.click();
+  const before = (await tryIt.textContent())!;
+  await tryIt.getByRole('button', { name: 'Measure' }).click();
+  await expect(tryIt).toContainText(/You looked, so it had to choose\. It is now a definite [01]\./);
+  const after = (await tryIt.textContent())!;
+  expect(after).not.toEqual(before);
+  await tryIt.getByRole('button', { name: 'Measure' }).click();
+  await expect(tryIt).toContainText(/It was already definite, so measuring just reads it: [01]\./);
+});
+
+test('one-page prints to exactly one US Letter page', async ({ page }) => {
+  await page.goto('/one-page/');
+  await page.emulateMedia({ media: 'print' });
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  expect(pages).toBe(1);
+  const box = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/);
+  expect(box && [Math.round(+box[1]), Math.round(+box[2])]).toEqual([612, 792]);
+  await expect(page.locator('header nav, .vs, footer')).toHaveCount(0);
+});
+
+test('/es is served as Spanish', async ({ page }) => {
+  await page.goto('/es/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/');
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('link', { name: 'Español' })).toHaveAttribute('href', '/es/');
+});
+
+test('dark mode: follows the system, the Home button overrides it and is remembered; screenshots are not filtered', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  const bg = () => page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor);
+  await page.goto('/');
+  expect(await bg()).toBe('rgb(27, 26, 24)');
+  const button = page.locator('header').getByRole('button', { name: 'Light' });
+  await button.click();
+  expect(await bg()).toBe('rgb(246, 244, 238)');
+  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  await page.goto('/board/');
+  expect(await bg()).toBe('rgb(246, 244, 238)');
+  await page.goto('/');
+  await page.locator('header').getByRole('button', { name: 'Dark' }).click();
+  await page.goto('/work/perspective/');
+  expect(await bg()).toBe('rgb(27, 26, 24)');
+  const filtered = await page.locator('img, .theme-root').evaluateAll((els) => els.filter((e) => getComputedStyle(e).filter !== 'none').length);
+  expect(filtered).toBe(0);
+  // not applied to the control room or the print sheet
+  await page.goto('/control-room/');
+  expect(await page.locator('.room').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(21, 24, 22)');
+  await page.goto('/one-page/');
+  expect(await page.locator('.onepage-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+  await ctx.close();
+});
+
+test('home has the "What I am working on" strip with its date', async ({ page }) => {
+  await page.goto('/');
+  const now = page.getByRole('region', { name: 'What I am working on now' });
+  await expect(now).toContainText('Now · updated 30 November 2026');
+  await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');
+});

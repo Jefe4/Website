@@ -1,10 +1,17 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { ROUTES } from './routes';
+import { ROUTES, THEMED } from './routes';
 
-for (const width of [1440, 390]) {
-  for (const route of ROUTES) {
-    test(`axe ${route} @${width}: no serious or critical issues`, async ({ page }) => {
+const RUNS: { width: number; theme: 'light' | 'dark'; routes: string[] }[] = [
+  { width: 1440, theme: 'light', routes: ROUTES },
+  { width: 390, theme: 'light', routes: ROUTES },
+  { width: 1440, theme: 'dark', routes: THEMED },
+  { width: 390, theme: 'dark', routes: THEMED },
+];
+for (const { width, theme, routes } of RUNS) {
+  for (const route of routes) {
+    test(`axe ${route} @${width} ${theme}: no serious or critical issues`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
       // let entrance animations (e.g. the control room's opening unit) finish before measuring contrast
@@ -13,7 +20,7 @@ for (const width of [1440, 390]) {
       const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       const summary = bad.map((v) => `${v.impact} ${v.id}: ${v.nodes.length} node(s) e.g. ${v.nodes[0]?.target.join(' ')}`);
       const minor = results.violations.filter((v) => !bad.includes(v)).map((v) => `${v.impact} ${v.id} (${v.nodes.length})`);
-      if (minor.length) console.log(`[axe minor] ${route} @${width}: ${minor.join('; ')}`);
+      if (minor.length) console.log(`[axe minor] ${route} @${width} ${theme}: ${minor.join('; ')}`);
       expect(summary).toEqual([]);
     });
   }
