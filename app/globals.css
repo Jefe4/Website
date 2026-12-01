@@ -61,5 +61,5 @@ body:has(.room) { background: var(--room-bg); }
 .vs-room-link:hover { color: var(--room-ink); }
 .vs-room-link.is-on:hover { color: var(--room-bg); }
 /* On screens narrower than the sheet, the sheet scrolls inside its frame instead of the page. */
-@media screen { .onepage-screen { max-width: 100vw; overflow-x: auto; } }
-@media print { .onepage-screen { overflow: visible; } }
+@media screen { .onepage-screen { max-width: 100vw; overflow-x: auto; } .onepage-screen .onepage-root { zoom: var(--onepage-fit, 1); } }
+@media print { .onepage-screen { overflow: visible; } .onepage-screen .onepage-root { zoom: 1; } }

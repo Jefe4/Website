@@ -395,7 +395,7 @@ export default function BoardPage() {
             <h2 className="d2ec1f58">{'Experience'}</h2>
             <p className="d5ad538b">
               {
-                'Datacenter technician on assignment at Google. Systems administrator at DMV Iron Gym. Computer science at Frostburg State University, expected June 2027.'
+                'Datacenter technician on assignment at Google. Team Member and Systems Administrator at DMV Iron Gym. Computer science at Frostburg State University, expected June 2027.'
               }
             </p>
             <a className="d9ef96c8" href="/#experience">

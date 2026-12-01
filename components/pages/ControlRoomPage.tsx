@@ -77,7 +77,9 @@ export default function ControlRoomPage() {
           </div>{' '}
           <div className="d9254131">
             <div className="de0cfcd7">
-              <span className="d24b8140">{'[ ok ]'}</span>
+              <span className="d24b8140" aria-hidden="true">
+                {'[ ok ]'}
+              </span>
               <div className="dbc0172c">
                 <h3 className="d2e7060f">{'A problem first'}</h3>
                 <p className="dad30497">
@@ -88,7 +90,9 @@ export default function ControlRoomPage() {
               </div>
             </div>
             <div className="de0cfcd7">
-              <span className="d24b8140">{'[ ok ]'}</span>
+              <span className="d24b8140" aria-hidden="true">
+                {'[ ok ]'}
+              </span>
               <div className="dbc0172c">
                 <h3 className="d2e7060f">{'One AI helper per project'}</h3>
                 <p className="dad30497">
@@ -99,7 +103,9 @@ export default function ControlRoomPage() {
               </div>
             </div>
             <div className="de0cfcd7">
-              <span className="d24b8140">{'[ ok ]'}</span>
+              <span className="d24b8140" aria-hidden="true">
+                {'[ ok ]'}
+              </span>
               <div className="dbc0172c">
                 <h3 className="d2e7060f">{'Checked before it counts'}</h3>
                 <p className="dad30497">
@@ -108,7 +114,9 @@ export default function ControlRoomPage() {
               </div>
             </div>
             <div className="de0cfcd7">
-              <span className="d24b8140">{'[ ok ]'}</span>
+              <span className="d24b8140" aria-hidden="true">
+                {'[ ok ]'}
+              </span>
               <div className="dbc0172c">
                 <h3 className="d2e7060f">{'Labelled honestly'}</h3>
                 <p className="dad30497">

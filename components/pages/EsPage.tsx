@@ -2,8 +2,8 @@
 export default function EsPage() {
   return (
     <div className="da4e2742 theme-root" lang="es">
-      <a className="skip-link" href="#main-content" lang="en">
-        {'Skip to content'}
+      <a className="skip-link" href="#main-content">
+        {'Saltar al contenido'}
       </a>{' '}
       <header className="d02cdccc">
         {' '}

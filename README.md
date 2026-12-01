@@ -18,6 +18,6 @@ npm run test:e2e           # smoke, interactions, axe, links, no horizontal scro
 - Interactions: `lib/vals/*` (threat demo, control room filter, plain/technical switch, zoom, tours).
 - Shared tokens: `app/tokens.css`; shared classes from the design: `app/design.css`.
 - Contact address: `lib/site.ts` (`CONTACT_EMAIL`).
-- Routes: `/`, `/control-room`, `/board`, `/zoom`, `/projects`, `/how-i-work`, `/story`, `/es` (Spanish, `lang="es"`), `/one-page` (prints as one US Letter page), and `/work/*` case studies.
+- Routes: `/`, `/control-room`, `/board`, `/zoom`, `/projects`, `/how-i-work`, `/story`, `/es` (Spanish, `lang="es"`), `/one-page` (prints as one US Letter page; scaled to fit on phones), `/work/*` case studies, and `/prompt-builder` (Prompt Builder v0.3, a single HTML file in `public/prompt-builder/`, copied unchanged from the handoff).
 - Dark mode: `app/tokens.css` (follows the system setting; the Home Dark/Light button overrides it and is remembered in `localStorage`).
 - Placeholders in square brackets are still visible on purpose for review. Each must be filled or removed before any deploy.
