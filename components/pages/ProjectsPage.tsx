@@ -1,0 +1,21 @@
+import ProjectsPageInteractive from './ProjectsPageInteractive';
+import ViewSwitcher from '@/components/ViewSwitcher';
+
+// Generated from design/Projects.dc.html by the box-side converter. Copy is verbatim from the design.
+export default function ProjectsPage() {
+  return (
+    <div className="da4e2742">
+      {' '}
+      <header className="d02cdccc">
+        {' '}
+        <a className="db676de7" href="/">
+          {'Jeffrey Gomez'}
+        </a>{' '}
+        <a className="dabc4c9b" href="/#contact">
+          {'Get in touch'}
+        </a>{' '}
+      </header>{' '}
+      <ViewSwitcher current="projects" /> <ProjectsPageInteractive />{' '}
+    </div>
+  );
+}
