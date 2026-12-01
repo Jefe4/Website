@@ -11,8 +11,11 @@ a:hover { color: var(--green); }
 :where(a, button, input, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+  /* white halo keeps the ring visible on the dark panels (tours, Board cards, footer CTA) */
+  box-shadow: 0 0 0 5px var(--white);
 }
 .room { --focus: var(--led-prog); }
+.room :where(a, button):focus-visible { box-shadow: none; }
 
 /* Placeholder links stay visible but do not navigate (local review build only). */
 [data-placeholder] { cursor: default; }
