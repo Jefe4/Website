@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-placeholders.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "python3 scripts/serve.py 4317",
     "test:e2e": "playwright test"
