@@ -6,7 +6,7 @@ import { useVals } from '@/lib/vals/Projects';
 export default function ProjectsPageInteractive() {
   const v = useVals();
   return (
-    <main className="d4fa4e2c">
+    <main className="d4fa4e2c" id="main-content">
       {' '}
       <div className="de911df3">
         {' '}

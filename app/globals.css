@@ -6,6 +6,28 @@ body { margin: 0; }
 img { height: auto; max-width: 100%; }
 a { color: var(--ink); }
 a:hover { color: var(--green); }
+/* page background behind short pages follows the page root */
+html[data-theme='dark'] body:has(.theme-root) { background: #1B1A18; }
+@media (prefers-color-scheme: dark) { html:not([data-theme]) body:has(.theme-root) { background: #1B1A18; } }
+body:has(.room) { background: var(--room-bg); }
+
+/* Skip link (review fix 1): first focusable element on every page, visible on focus. */
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 12px 18px; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--paper); font-weight: 500; text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; color: var(--paper); }
+.room .skip-link { background: var(--room-ink); color: var(--room-bg); }
+.theme-root, .room, .onepage-root { position: relative; }
+
+/* One-page summary (Addendum 2): one US Letter sheet, 816 x 1056 CSS px. */
+.onepage-root { page: onepage; }
+@page onepage { size: letter; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  .onepage-root { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+}
 
 /* Visible focus everywhere (the design's Projects/Play rule, applied site-wide). */
 :where(a, button, input, textarea, [tabindex]):focus-visible {
@@ -38,3 +60,6 @@ a:hover { color: var(--green); }
 .vs-room-link.is-on { color: var(--room-bg); background: var(--room-ink); }
 .vs-room-link:hover { color: var(--room-ink); }
 .vs-room-link.is-on:hover { color: var(--room-bg); }
+/* On screens narrower than the sheet, the sheet scrolls inside its frame instead of the page. */
+@media screen { .onepage-screen { max-width: 100vw; overflow-x: auto; } }
+@media print { .onepage-screen { overflow: visible; } }

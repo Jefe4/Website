@@ -19,3 +19,29 @@
   --radius-pill: 999px;
   --focus: var(--green);
 }
+
+/* Dark theme (Addendum 2): graphite background, cream text, the green accent lightened for contrast.
+   Applies inside .theme-root (every page except /control-room, already dark, and /one-page).
+   Screenshots are not filtered. Set by the visitor's system setting unless the Home toggle overrides it. */
+html[data-theme='dark'] .theme-root {
+  color-scheme: dark;
+  --ink: #ECE6D8; --ink-2: #D2CBBB; --ink-3: #B3AC9C; --ink-panel: #D2CCBE; --ink-panel-2: #D6D0C2; --ink-line: #9E988A;
+  --line-strong: #858072; --line-dash: #5E594E; --rule: #47433B; --border: #3B3832; --border-soft: #34312B;
+  --frame: #2B2924; --sand: #2E2B25; --paper: #1B1A18; --paper-2: #201F1C; --white: #26241F;
+  --green: #8CC3AE; --green-tint: #1E2E27; --green-tint-2: #222E28;
+  --blue: #A9C2E3; --blue-tint: #1F2732; --rust: #DDA88F; --plum: #C5BBE4;
+  --amber: #D08A48; --amber-ink: #E8BE92; --amber-tint: #3A2914;
+  --accent: var(--green); --focus: var(--green);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-root {
+    color-scheme: dark;
+    --ink: #ECE6D8; --ink-2: #D2CBBB; --ink-3: #B3AC9C; --ink-panel: #D2CCBE; --ink-panel-2: #D6D0C2; --ink-line: #9E988A;
+    --line-strong: #858072; --line-dash: #5E594E; --rule: #47433B; --border: #3B3832; --border-soft: #34312B;
+    --frame: #2B2924; --sand: #2E2B25; --paper: #1B1A18; --paper-2: #201F1C; --white: #26241F;
+    --green: #8CC3AE; --green-tint: #1E2E27; --green-tint-2: #222E28;
+    --blue: #A9C2E3; --blue-tint: #1F2732; --rust: #DDA88F; --plum: #C5BBE4;
+    --amber: #D08A48; --amber-ink: #E8BE92; --amber-tint: #3A2914;
+    --accent: var(--green); --focus: var(--green);
+  }
+}

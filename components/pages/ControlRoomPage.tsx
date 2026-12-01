@@ -5,7 +5,9 @@ import ViewSwitcher from '@/components/ViewSwitcher';
 export default function ControlRoomPage() {
   return (
     <div className="d290e050 room">
-      {' '}
+      <a className="skip-link" href="#main-content">
+        {'Skip to content'}
+      </a>{' '}
       <header className="d3246e05">
         {' '}
         <a className="db5a8791" href="/">
@@ -13,7 +15,7 @@ export default function ControlRoomPage() {
         </a>{' '}
         <ViewSwitcher current="control-room" variant="room" />{' '}
       </header>{' '}
-      <main className="d191b40f">
+      <main className="d191b40f" id="main-content">
         {' '}
         <section className="dcbf5d5c">
           {' '}

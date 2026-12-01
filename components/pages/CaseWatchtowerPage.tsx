@@ -3,8 +3,10 @@ import CaseWatchtowerPageInteractive from './CaseWatchtowerPageInteractive';
 // Generated from design/CaseWatchtower.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseWatchtowerPage() {
   return (
-    <div className="da4e2742">
-      {' '}
+    <div className="da4e2742 theme-root">
+      <a className="skip-link" href="#main-content">
+        {'Skip to content'}
+      </a>{' '}
       <header className="d02cdccc">
         {' '}
         <a className="d753be35" href="/">
@@ -19,7 +21,7 @@ export default function CaseWatchtowerPage() {
           </a>
         </nav>{' '}
       </header>{' '}
-      <main>
+      <main id="main-content">
         {' '}
         <section className="d2178183">
           {' '}

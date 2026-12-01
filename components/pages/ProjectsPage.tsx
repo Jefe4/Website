@@ -4,8 +4,10 @@ import ViewSwitcher from '@/components/ViewSwitcher';
 // Generated from design/Projects.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function ProjectsPage() {
   return (
-    <div className="da4e2742">
-      {' '}
+    <div className="da4e2742 theme-root">
+      <a className="skip-link" href="#main-content">
+        {'Skip to content'}
+      </a>{' '}
       <header className="d02cdccc">
         {' '}
         <a className="db676de7" href="/">

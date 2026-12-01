@@ -1,8 +1,12 @@
+import CaseQuantumPageInteractive from './CaseQuantumPageInteractive';
+
 // Generated from design/CaseQuantum.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseQuantumPage() {
   return (
-    <div className="da4e2742">
-      {' '}
+    <div className="da4e2742 theme-root">
+      <a className="skip-link" href="#main-content">
+        {'Skip to content'}
+      </a>{' '}
       <header className="d02cdccc">
         {' '}
         <a className="d753be35" href="/">
@@ -17,7 +21,7 @@ export default function CaseQuantumPage() {
           </a>
         </nav>{' '}
       </header>{' '}
-      <main>
+      <main id="main-content">
         {' '}
         <section className="d2178183">
           {' '}
@@ -40,87 +44,129 @@ export default function CaseQuantumPage() {
               role="img"
               aria-label="Illustration of Quantum lab: a circuit with gates"
             >
-              <rect width="320" height="200" fill="#FBFAF7"></rect>
-              <rect x="14" y="18" width="76" height="8" rx="4" fill="#1A1917"></rect>
-              <line x1="24" y1="60" x2="296" y2="60" stroke="#8F897B" strokeWidth="1.5"></line>
-              <line x1="24" y1="100" x2="296" y2="100" stroke="#8F897B" strokeWidth="1.5"></line>
-              <line x1="24" y1="140" x2="296" y2="140" stroke="#8F897B" strokeWidth="1.5"></line>
+              <rect width="320" height="200" style={{ fill: 'var(--paper-2)' }}></rect>
+              <rect x="14" y="18" width="76" height="8" rx="4" style={{ fill: 'var(--ink)' }}></rect>
+              <line x1="24" y1="60" x2="296" y2="60" strokeWidth="1.5" style={{ stroke: 'var(--line-strong)' }}></line>
+              <line
+                x1="24"
+                y1="100"
+                x2="296"
+                y2="100"
+                strokeWidth="1.5"
+                style={{ stroke: 'var(--line-strong)' }}
+              ></line>
+              <line
+                x1="24"
+                y1="140"
+                x2="296"
+                y2="140"
+                strokeWidth="1.5"
+                style={{ stroke: 'var(--line-strong)' }}
+              ></line>
               <rect
                 x="47"
                 y="47"
                 width="26"
                 height="26"
                 rx="5"
-                fill="#FFFFFF"
-                stroke="#1A1917"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
               ></rect>
-              <rect x="54" y="58" width="12" height="4" rx="2" fill="#1A1917"></rect>
+              <rect x="54" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
               <rect
                 x="47"
                 y="127"
                 width="26"
                 height="26"
                 rx="5"
-                fill="#FFFFFF"
-                stroke="#1A1917"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
               ></rect>
-              <rect x="54" y="138" width="12" height="4" rx="2" fill="#1A1917"></rect>
-              <line x1="110" y1="60" x2="110" y2="100" stroke="#1F4D3F" strokeWidth="2"></line>
-              <circle cx="110" cy="60" r="5" fill="#1F4D3F"></circle>
-              <circle cx="110" cy="100" r="10" fill="#FBFAF7" stroke="#1F4D3F" strokeWidth="2"></circle>
-              <line x1="170" y1="100" x2="170" y2="140" stroke="#1F4D3F" strokeWidth="2"></line>
-              <circle cx="170" cy="100" r="5" fill="#1F4D3F"></circle>
-              <circle cx="170" cy="140" r="10" fill="#FBFAF7" stroke="#1F4D3F" strokeWidth="2"></circle>
+              <rect x="54" y="138" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
+              <line x1="110" y1="60" x2="110" y2="100" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
+              <circle cx="110" cy="60" r="5" style={{ fill: 'var(--green)' }}></circle>
+              <circle
+                cx="110"
+                cy="100"
+                r="10"
+                strokeWidth="2"
+                style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
+              ></circle>
+              <line x1="170" y1="100" x2="170" y2="140" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
+              <circle cx="170" cy="100" r="5" style={{ fill: 'var(--green)' }}></circle>
+              <circle
+                cx="170"
+                cy="140"
+                r="10"
+                strokeWidth="2"
+                style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
+              ></circle>
               <rect
                 x="207"
                 y="47"
                 width="26"
                 height="26"
                 rx="5"
-                fill="#FFFFFF"
-                stroke="#1A1917"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
               ></rect>
-              <rect x="214" y="58" width="12" height="4" rx="2" fill="#1A1917"></rect>
+              <rect x="214" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
               <rect
                 x="258"
                 y="47"
                 width="30"
                 height="26"
                 rx="5"
-                fill="#DDEBE4"
-                stroke="#1F4D3F"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
               ></rect>
-              <path d="M264 66 A9 9 0 0 1 282 66" fill="none" stroke="#1F4D3F" strokeWidth="1.5"></path>
-              <line x1="273" y1="66" x2="280" y2="54" stroke="#1F4D3F" strokeWidth="1.5"></line>
+              <path
+                d="M264 66 A9 9 0 0 1 282 66"
+                fill="none"
+                strokeWidth="1.5"
+                style={{ stroke: 'var(--green)' }}
+              ></path>
+              <line x1="273" y1="66" x2="280" y2="54" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
               <rect
                 x="258"
                 y="87"
                 width="30"
                 height="26"
                 rx="5"
-                fill="#DDEBE4"
-                stroke="#1F4D3F"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
               ></rect>
-              <path d="M264 106 A9 9 0 0 1 282 106" fill="none" stroke="#1F4D3F" strokeWidth="1.5"></path>
-              <line x1="273" y1="106" x2="280" y2="94" stroke="#1F4D3F" strokeWidth="1.5"></line>
+              <path
+                d="M264 106 A9 9 0 0 1 282 106"
+                fill="none"
+                strokeWidth="1.5"
+                style={{ stroke: 'var(--green)' }}
+              ></path>
+              <line x1="273" y1="106" x2="280" y2="94" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
               <rect
                 x="258"
                 y="127"
                 width="30"
                 height="26"
                 rx="5"
-                fill="#DDEBE4"
-                stroke="#1F4D3F"
                 strokeWidth="1.5"
+                style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
               ></rect>
-              <path d="M264 146 A9 9 0 0 1 282 146" fill="none" stroke="#1F4D3F" strokeWidth="1.5"></path>
-              <line x1="273" y1="146" x2="280" y2="134" stroke="#1F4D3F" strokeWidth="1.5"></line>
-              <text x="312" y="192" textAnchor="end" fontFamily="var(--font-sans)" fontSize="8" fill="#5E5B54">
+              <path
+                d="M264 146 A9 9 0 0 1 282 146"
+                fill="none"
+                strokeWidth="1.5"
+                style={{ stroke: 'var(--green)' }}
+              ></path>
+              <line x1="273" y1="146" x2="280" y2="134" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
+              <text
+                x="312"
+                y="192"
+                textAnchor="end"
+                fontFamily="var(--font-sans)"
+                fontSize="8"
+                style={{ fill: 'var(--ink-3)' }}
+              >
                 {'Illustration'}
               </text>
             </svg>
@@ -146,6 +192,10 @@ export default function CaseQuantumPage() {
               <span className="d7da4e82">{'Working, not yet public'}</span>
             </div>{' '}
           </div>{' '}
+        </section>{' '}
+        <section className="d4106be3" id="try">
+          {' '}
+          <CaseQuantumPageInteractive />{' '}
         </section>{' '}
         <section className="d767a2c8">
           {' '}
