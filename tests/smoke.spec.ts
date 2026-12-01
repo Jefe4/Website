@@ -1,5 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
-import { ROUTES, TOURS } from './routes';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { ROUTES, TOURS, PROMPT_BUILDER, PROMPT_BUILDER_ALLOWED_REQUESTS, PROMPT_BUILDER_FONT_CSS } from './routes';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -278,4 +280,53 @@ test('home has the "What I am working on" strip with its date', async ({ page })
   const now = page.getByRole('region', { name: 'What I am working on now' });
   await expect(now).toContainText('Now · updated 30 November 2026');
   await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');
+});
+
+// Addendum 1: Prompt Builder, hosted unchanged at /prompt-builder/.
+test('prompt builder: served byte-for-byte unchanged', async ({ request }) => {
+  const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+  const res = await request.get(PROMPT_BUILDER);
+  expect(res.status()).toBe(200);
+  expect(sha(await res.body())).toBe(sha(readFileSync('public/prompt-builder/index.html')));
+  expect(sha(readFileSync('public/prompt-builder/index.html'))).toBe('97ed6afbbf8d00badb8c6a75b47f7baa9b5b1ab2c6a2e8e16de04b5273a5ee72');
+});
+
+test('prompt builder: loads with no console errors; only its Google Fonts request goes outside', async ({ page }) => {
+  const errors = watchErrors(page);
+  const outside: { url: string; type: string }[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push({ url: r.url(), type: r.resourceType() }); });
+  await page.goto(PROMPT_BUILDER);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('h1').first()).toBeVisible();
+  expect(errors).toEqual([]);
+  const notAllowed = outside.filter((r) => !PROMPT_BUILDER_ALLOWED_REQUESTS.some((ok) => ok(r.url, r.type)));
+  expect(notAllowed).toEqual([]);
+  expect(outside.filter((r) => r.url.startsWith('https://fonts.googleapis.com/')).map((r) => r.url)).toEqual([PROMPT_BUILDER_FONT_CSS]);
+  console.log(`[prompt-builder] outside requests: ${outside.length} (1 stylesheet + ${outside.length - 1} font files)`);
+});
+
+test('prompt builder: answer the first question, switch the reader, and the prompt changes', async ({ page }) => {
+  await page.goto(PROMPT_BUILDER);
+  const clear = page.locator('#clear-example');
+  if (await clear.isVisible()) await clear.click();
+  await page.locator('#q-goal').fill('Summarise this week\'s release notes for the support team.');
+  const preview = page.locator('#preview');
+  await expect(preview).toContainText("Summarise this week's release notes for the support team.");
+  await page.locator('#layouts').getByRole('button', { name: /Any chat assistant/ }).click();
+  const asChat = await preview.innerText();
+  const coder = page.locator('#layouts').getByRole('button', { name: /Coding agent/ });
+  await coder.click();
+  await expect(coder).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => preview.innerText()).not.toBe(asChat);
+  await expect(preview).toContainText('Run the tests before you say you are done.');
+  await expect(preview).toContainText("Summarise this week's release notes for the support team.");
+  const saved = await page.evaluate(() => localStorage.getItem('prompt-builder.v2'));
+  expect(JSON.parse(saved!).target).toBe('coder');
+});
+
+test('Google Fonts is requested on no route except /prompt-builder/', async ({ request }) => {
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    expect(html, route).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+  }
 });

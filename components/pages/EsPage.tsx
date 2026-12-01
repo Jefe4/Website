@@ -143,7 +143,7 @@ export default function EsPage() {
                 }
               </p>
               <div className="d9e4ca1d">
-                <a className="db6c5ccd" href="https://claude.ai/artifact/GoHJphWe1PBj7H5B77zqRx">
+                <a className="db6c5ccd" href="/prompt-builder/">
                   {'Probar →'}
                 </a>
               </div>

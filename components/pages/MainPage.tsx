@@ -705,7 +705,7 @@ export default function MainPage() {
                 }
               </p>{' '}
               <div className="d2f45885">
-                <a className="d535d683" href="https://claude.ai/artifact/GoHJphWe1PBj7H5B77zqRx">
+                <a className="d535d683" href="/prompt-builder/">
                   {'Try it →'}
                 </a>
                 <span data-placeholder="true" className="d535d683">

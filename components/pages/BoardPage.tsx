@@ -384,7 +384,7 @@ export default function BoardPage() {
             </div>{' '}
             <p className="d22be336">{'07 · Second version'}</p> <h2 className="db2e16ee">{'Prompt Builder'}</h2>{' '}
             <p className="dc6be730">{'Guided questions that build a prompt fitted to the model or agent'}</p>{' '}
-            <a className="d46bb4e6" href="https://claude.ai/artifact/GoHJphWe1PBj7H5B77zqRx">
+            <a className="d46bb4e6" href="/prompt-builder/">
               {'Open →'}
             </a>{' '}
           </article>{' '}

@@ -401,7 +401,7 @@ export default function ControlRoomPageInteractive() {
                   }
                 </p>{' '}
                 <div className="d192902f">
-                  <a className="df3ae3f2" href="https://claude.ai/artifact/GoHJphWe1PBj7H5B77zqRx">
+                  <a className="df3ae3f2" href="/prompt-builder/">
                     {'Try it →'}
                   </a>
                 </div>

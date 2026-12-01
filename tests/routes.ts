@@ -10,13 +10,25 @@ export const TOURS: Record<string, number> = {
   '/work/perspective/': 5, '/work/watchtower/': 4, '/work/novum/': 3, '/work/mission-control/': 3,
 };
 // External links the brief allows: the two live projects (and the Perspective Mac page),
-// 6starswanted.com, the Prompt Builder link and github.com/jefe4.
+// 6starswanted.com and github.com/jefe4. Prompt Builder is now hosted at /prompt-builder/ (Addendum 1),
+// so no claude.ai address is allowed.
 export const EXTERNAL_ALLOW = [
   /^https:\/\/perspective-web-azure\.vercel\.app\/?$/,
   /^https:\/\/perspective-mac\.vercel\.app\/?$/,
   /^https:\/\/watchtower-web-rust\.vercel\.app\/?$/,
   /^https:\/\/6starswanted\.com\/?$/,
-  /^https:\/\/claude\.ai\/artifact\/GoHJphWe1PBj7H5B77zqRx$/,
   /^https:\/\/github\.com\/jefe4\/?$/,
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
+];
+
+// Addendum 1: Prompt Builder is a copied, unchanged HTML file (not a Next route).
+export const PROMPT_BUILDER = '/prompt-builder/';
+// The one exception Jeffrey approved (2026-12-01 8:18 AM ET): the file's own Google Fonts stylesheet,
+// on /prompt-builder/ only, plus the font files that stylesheet loads. Nothing else, and on no other route.
+export const PROMPT_BUILDER_FONT_CSS =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap';
+export const PROMPT_BUILDER_ALLOWED_REQUESTS = [
+  (u: string, type: string) => u === PROMPT_BUILDER_FONT_CSS && type === 'stylesheet',
+  // Google serves the files as /s/<family>/...woff2 or /l/font?kit=...; either way they must be fonts from fonts.gstatic.com.
+  (u: string, type: string) => type === 'font' && /^https:\/\/fonts\.gstatic\.com\/(s|l)\//.test(u),
 ];
