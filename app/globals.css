@@ -1,0 +1,37 @@
+@import './tokens.css';
+@import './design.css';
+
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { height: auto; max-width: 100%; }
+a { color: var(--ink); }
+a:hover { color: var(--green); }
+
+/* Visible focus everywhere (the design's Projects/Play rule, applied site-wide). */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.room { --focus: var(--led-prog); }
+
+/* Placeholder links stay visible but do not navigate (local review build only). */
+[data-placeholder] { cursor: default; }
+
+@keyframes glow { 0%, 100% { opacity: 1 } 50% { opacity: 0.45 } }
+@keyframes open { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: translateY(0) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* View switcher (shared component) */
+.vs { max-width: 1200px; margin: 0 auto; padding: 0 32px 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.vs-label { font-size: 14px; color: var(--ink-3); padding-right: 4px; }
+.vs-link { text-decoration: none; font-size: 14px; font-weight: 500; padding: 11px 18px; border-radius: var(--radius-pill); color: var(--ink); border: 1px solid var(--line-strong); }
+.vs-link.is-on { color: var(--white); background: var(--ink); border-color: var(--ink); }
+.vs-room { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; }
+.vs-room-label { font-family: var(--font-mono); font-size: 12px; color: var(--room-muted); padding-right: 8px; }
+.vs-room-link { text-decoration: none; font-family: var(--font-mono); font-size: 13px; padding: 9px 12px; border-radius: 8px; color: var(--room-ink); }
+.vs-room-link.is-on { color: var(--room-bg); background: var(--room-ink); }
+.vs-room-link:hover { color: var(--room-ink); }
+.vs-room-link.is-on:hover { color: var(--room-bg); }

@@ -1,0 +1,21 @@
+/* Shared design tokens lifted from the design files (colours, type families, accent). */
+:root {
+  /* ink and paper */
+  --ink: #1A1917; --ink-2: #45423C; --ink-3: #5E5B54; --ink-panel: #2E2C28; --ink-panel-2: #2A2825; --ink-line: #4A4741;
+  --line-strong: #8F897B; --line-dash: #B9B3A5; --rule: #CFC9BB; --border: #DCD7CB; --border-soft: #E3DED2;
+  --frame: #EFECE4; --sand: #ECE8DE; --paper: #F6F4EE; --paper-2: #FBFAF7; --white: #FFFFFF;
+  /* accents */
+  --green: #1F4D3F; --green-tint: #DDEBE4; --green-tint-2: #E4EDE8;
+  --blue: #1F3A5F; --blue-tint: #E3ECF5; --rust: #7A3B1E; --plum: #3A2F5F;
+  --amber: #B8691C; --amber-ink: #6B3A0A; --amber-tint: #FBE9D2;
+  --accent: var(--green);
+  /* control room */
+  --room-bg: #151816; --room-panel: #1D211E; --room-open: #252A26; --room-line: #343A35; --room-ink: #EDEAE0;
+  --room-muted: #A9AEA4; --room-dim: #8A9189; /* design: #7C837B (4.18:1 on the rack panel); lightened for 4.5:1 */ --led-live: #5BD38C; --led-work: #6FB1FF; --led-prog: #F2B544;
+  /* type (families come from next/font in app/layout.tsx) */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  --radius-pill: 999px;
+  --focus: var(--green);
+}

@@ -1,0 +1,443 @@
+{
+ "groups": [
+  {
+   "name": "Featured",
+   "blurb": "The seven I would show first. Each has its own page."
+  },
+  {
+   "name": "AI tools and automation",
+   "blurb": "Smaller tools that keep the bigger projects running."
+  },
+  {
+   "name": "Home and hardware",
+   "blurb": "Projects that touch the physical world."
+  },
+  {
+   "name": "Health and gym",
+   "blurb": "Built around my own training and the gym where I work."
+  },
+  {
+   "name": "Games, sports and media",
+   "blurb": "Things built for fun that still needed real engineering."
+  },
+  {
+   "name": "Money",
+   "blurb": "Practice only. No real money is involved."
+  },
+  {
+   "name": "Foundations",
+   "blurb": "Classic pieces of software rebuilt from scratch to learn how they work."
+  }
+ ],
+ "statusMeaning": {
+  "Live": "Anyone can open it on the web today.",
+  "Working build": "Runs on my machine and does its main job.",
+  "In progress": "Parts work; the main job is not finished.",
+  "Prototype": "A quick first try to test an idea.",
+  "Early stage": "Mostly plans and first pieces.",
+  "Idea": "Not built yet.",
+  "Paused": "Set aside for now.",
+  "Not working yet": "Being rebuilt."
+ },
+ "projects": [
+  {
+   "n": 1,
+   "group": "Featured",
+   "name": "Perspective",
+   "status": "Live",
+   "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
+   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/perspective"
+    },
+    {
+     "label": "Open live",
+     "href": "https://perspective-web-azure.vercel.app"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "group": "Featured",
+   "name": "Watchtower",
+   "status": "Live",
+   "plain": "Tells you quickly whether an online service you rely on is down, and which security news deserves your attention.",
+   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/watchtower"
+    },
+    {
+     "label": "Open live",
+     "href": "https://watchtower-web-rust.vercel.app"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "group": "Featured",
+   "name": "Novum",
+   "status": "Working build",
+   "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
+   "tech": "Electron app, version 0.4.0. A small local model plans and a larger one does the work, through Ollama or MLX. Cloud models are optional.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/novum"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "group": "Featured",
+   "name": "Mission Control",
+   "status": "Working build",
+   "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 tests passing.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/missioncontrol"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "group": "Featured",
+   "name": "PenTesting",
+   "status": "Early stage",
+   "plain": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything.",
+   "tech": "Runtime security testing, limited to software I own or am authorised to test. A safe-probe guard with its own self-tests.",
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/pentesting"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "group": "Featured",
+   "name": "Quantum lab",
+   "status": "Working build",
+   "plain": "Hands-on lessons that teach quantum computing one small step at a time.",
+   "tech": "78 labs with 754 automated tests.",
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/quantum"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "group": "Featured",
+   "name": "Prompt Builder",
+   "status": "Working build",
+   "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
+   "tech": "One HTML file with no dependencies. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "links": [
+    {
+     "label": "Try it",
+     "href": "https://claude.ai/artifact/GoHJphWe1PBj7H5B77zqRx"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "group": "AI tools and automation",
+   "name": "Swarm",
+   "status": "Idea",
+   "plain": "A team of AI helpers that would notice an attack and contain it while a person decides what to do.",
+   "tech": "Concept stage. It appears as a planned step in the threat demo on the home page.",
+   "links": []
+  },
+  {
+   "n": 9,
+   "group": "AI tools and automation",
+   "name": "Local Ops Router",
+   "status": "Working build",
+   "plain": "Chooses which AI model on my computer should handle a job, and switches to a backup when one is unavailable.",
+   "tech": "Python standard library only, version 0.2. Read-only health checks and a fallback chain by role.",
+   "links": []
+  },
+  {
+   "n": 10,
+   "group": "AI tools and automation",
+   "name": "Automation",
+   "status": "In progress",
+   "plain": "Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.",
+   "tech": "Python. Each unit runs a plan, execute, report, review and propose loop. 66 tests passing.",
+   "links": []
+  },
+  {
+   "n": 11,
+   "group": "AI tools and automation",
+   "name": "Decompiler Desk",
+   "status": "Working build",
+   "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
+   "tech": "Mac app, version 2.0.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, and a local model whose every claim must point to an address.",
+   "links": []
+  },
+  {
+   "n": 12,
+   "group": "AI tools and automation",
+   "name": "Radar",
+   "status": "Working build",
+   "plain": "Watches the tools I depend on and tells me when a new version comes out.",
+   "tech": "Zero-dependency Python command-line tool. Read-only, no sign-in tokens.",
+   "links": []
+  },
+  {
+   "n": 13,
+   "group": "AI tools and automation",
+   "name": "Publish Kit",
+   "status": "Working build",
+   "plain": "A checklist and scanner I run before making a project public, so nothing private slips out.",
+   "tech": "Python scanner for secrets, private file paths and large files, plus licence and README templates.",
+   "links": []
+  },
+  {
+   "n": 14,
+   "group": "AI tools and automation",
+   "name": "Strategy Graph",
+   "status": "Working build",
+   "plain": "A clickable map of 42 strategies and how they relate to each other.",
+   "tech": "Single HTML page using vis-network, with JSON data and a Python validator.",
+   "links": []
+  },
+  {
+   "n": 15,
+   "group": "AI tools and automation",
+   "name": "Datasets and Models Watch",
+   "status": "Prototype",
+   "plain": "A regular digest of new AI models and research papers.",
+   "tech": "Python standard library script reading the Hugging Face Hub and arXiv feeds.",
+   "links": []
+  },
+  {
+   "n": 16,
+   "group": "AI tools and automation",
+   "name": "Teaching Factory",
+   "status": "Prototype",
+   "plain": "Turns a page of research notes into a lesson outline with a quiz.",
+   "tech": "Python standard library script.",
+   "links": []
+  },
+  {
+   "n": 17,
+   "group": "Home and hardware",
+   "name": "Grid Down",
+   "status": "In progress",
+   "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
+   "tech": "Node core with a plain HTML and JavaScript screen. A local model answers and each answer is checked against its source. 195 tests.",
+   "links": []
+  },
+  {
+   "n": 18,
+   "group": "Home and hardware",
+   "name": "Supply",
+   "status": "Working build",
+   "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard.",
+   "links": []
+  },
+  {
+   "n": 19,
+   "group": "Home and hardware",
+   "name": "Roku cleanup kit",
+   "status": "Working build",
+   "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
+   "tech": "Python standard library, one HTML launcher page and an optional DNS blocklist.",
+   "links": []
+  },
+  {
+   "n": 20,
+   "group": "Home and hardware",
+   "name": "Dog Watchdog",
+   "status": "In progress",
+   "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
+   "tech": "Python with a MobileNetV3-Small image classifier. Built on the Mac first, with a Raspberry Pi body planned.",
+   "links": []
+  },
+  {
+   "n": 21,
+   "group": "Home and hardware",
+   "name": "Drone",
+   "status": "Early stage",
+   "plain": "Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.",
+   "tech": "Simulation first, with designs, a parts list and training runs kept in one vault.",
+   "links": []
+  },
+  {
+   "n": 22,
+   "group": "Health and gym",
+   "name": "Health",
+   "status": "In progress",
+   "plain": "A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.",
+   "tech": "Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.",
+   "links": []
+  },
+  {
+   "n": 23,
+   "group": "Health and gym",
+   "name": "Hype Check",
+   "status": "Paused",
+   "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
+   "tech": "Searches PubMed, bioRxiv and Europe PMC.",
+   "links": []
+  },
+  {
+   "n": 24,
+   "group": "Health and gym",
+   "name": "Iron Brief",
+   "status": "Paused",
+   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked.",
+   "tech": "Python scripts that remove duplicates and run quality checks. At most eight items a day.",
+   "links": []
+  },
+  {
+   "n": 25,
+   "group": "Health and gym",
+   "name": "DMV Iron Desk",
+   "status": "In progress",
+   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
+   "tech": "2D desk view with floor maps and maintenance work orders.",
+   "links": []
+  },
+  {
+   "n": 26,
+   "group": "Health and gym",
+   "name": "Gym Master Pro",
+   "status": "Early stage",
+   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
+   "tech": "iOS concept with QR lookup, machine cards and a 3D gym scene placeholder.",
+   "links": []
+  },
+  {
+   "n": 27,
+   "group": "Health and gym",
+   "name": "Gym App",
+   "status": "Idea",
+   "plain": "Floor tools for gym staff.",
+   "tech": "No code yet.",
+   "links": []
+  },
+  {
+   "n": 28,
+   "group": "Games, sports and media",
+   "name": "6StarsWanted",
+   "status": "Live",
+   "plain": "An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.",
+   "tech": "Public site on Vercel with its own domain.",
+   "links": [
+    {
+     "label": "Open live",
+     "href": "https://6starswanted.com"
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "group": "Games, sports and media",
+   "name": "ashline",
+   "status": "Paused",
+   "plain": "An original stealth-action game prototype with its own maps and code.",
+   "tech": "Rust with the Bevy engine. 286 tests.",
+   "links": []
+  },
+  {
+   "n": 30,
+   "group": "Games, sports and media",
+   "name": "Gamecast",
+   "status": "In progress",
+   "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
+   "tech": "2D to 3D game view with a sports calendar and calendar-file export.",
+   "links": []
+  },
+  {
+   "n": 31,
+   "group": "Games, sports and media",
+   "name": "Anchor",
+   "status": "In progress",
+   "plain": "A private reflection and learning app made as a gift for one person.",
+   "tech": "Local-first app built with Expo and Electron.",
+   "links": []
+  },
+  {
+   "n": 32,
+   "group": "Games, sports and media",
+   "name": "Human OS",
+   "status": "Paused",
+   "plain": "A private library of reflective lessons from philosophy and psychology that works offline.",
+   "tech": "Offline lesson packs, with a separate review step before any change is merged.",
+   "links": []
+  },
+  {
+   "n": 33,
+   "group": "Money",
+   "name": "Trading Desk",
+   "status": "Not working yet",
+   "plain": "A practice desk for watching public prediction markets and keeping an honest score. Being rebuilt.",
+   "tech": "Electron app. Paper trading only, with live trading locked off. A companion market-making lab has 27 unit tests.",
+   "links": []
+  },
+  {
+   "n": 34,
+   "group": "Money",
+   "name": "Income Plan",
+   "status": "Working build",
+   "plain": "A calculator for a personal budget plan.",
+   "tech": "Plain JavaScript functions with tests, so the sums can be re-checked offline.",
+   "links": []
+  },
+  {
+   "n": 35,
+   "group": "Foundations",
+   "name": "Bitácora",
+   "status": "Working build",
+   "plain": "A small database that does not lose data if the power cuts out.",
+   "tech": "Python LSM key-value store with a CRC-checked write-ahead log and SSTables with sparse indexes.",
+   "links": []
+  },
+  {
+   "n": 36,
+   "group": "Foundations",
+   "name": "Llave",
+   "status": "Working build",
+   "plain": "My own version of a popular fast data store.",
+   "tech": "Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.",
+   "links": []
+  },
+  {
+   "n": 37,
+   "group": "Foundations",
+   "name": "Puerta",
+   "status": "Working build",
+   "plain": "A web server built with no frameworks.",
+   "tech": "HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.",
+   "links": []
+  },
+  {
+   "n": 38,
+   "group": "Foundations",
+   "name": "Ruta",
+   "status": "Working build",
+   "plain": "Finds the cheapest route through a network.",
+   "tech": "Go: weighted directed graphs, DFS, BFS, Dijkstra and a small query language.",
+   "links": []
+  },
+  {
+   "n": 39,
+   "group": "Foundations",
+   "name": "Coursework",
+   "status": "Working build",
+   "plain": "University work in Java, Python, C++ and SQL.",
+   "tech": "Includes graph search, a hash map with linear probing and a SQL database design.",
+   "links": []
+  }
+ ]
+}
