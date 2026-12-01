@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prompt Builder</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root {
   /* layout: questions on the left, a sticky live preview on the right; one column on phones */
   --ground: #F6F4EE; --surface: #FFFFFF; --sunk: #ECE8DE; --ink: #1A1917; --muted: #5E5B54;
   --line: #CFC9BB; --accent: #1F4D3F; --on-accent: #FFFFFF; --mark: #DDEBE4; --warn: #8A4B0F; --warn-bg: #FBE9D2;
-  --display: "Newsreader", Georgia, serif; --body: "Inter", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { color-scheme: dark; --ground: #151716; --surface: #1E2120; --sunk: #272B29; --ink: #ECEAE4; --muted: #A9A69D; --line: #3B403D; --accent: #7FC4A8; --on-accent: #10201A; --mark: #24382F; --warn: #F0B978; --warn-bg: #3A2C18; }
@@ -89,6 +88,7 @@ footer { color: var(--muted); font-size: 14px; }
 </head>
 <body>
 <div class="wrap">
+  <p style="margin: 0 0 12px"><a href="/" style="color: inherit; font: 500 15px/1 var(--body); display: inline-block; padding: 12px 0">← Back to portfolio</a></p>
   <header>
     <div>
       <h1>Prompt Builder</h1>
@@ -99,6 +99,7 @@ footer { color: var(--muted); font-size: 14px; }
       <div class="seg" role="group" aria-labelledby="lvl-h" id="levels"></div>
     </div>
   </header>
+  <main>
 
   <div class="note" id="example-note" hidden>
     <span>An example is loaded so you can see how it works.</span>
@@ -122,7 +123,7 @@ footer { color: var(--muted); font-size: 14px; }
       </div>
       <div class="card">
         <h2>Your prompt</h2>
-        <pre id="preview" aria-live="polite"></pre>
+        <pre id="preview" tabindex="0" role="region" aria-label="Your prompt" aria-live="polite"></pre>
         <div class="actions">
           <button class="btn primary" type="button" id="copy">Copy prompt</button>
           <button class="btn" type="button" id="load-example">Load the example</button>
@@ -140,6 +141,7 @@ footer { color: var(--muted); font-size: 14px; }
       </div>
     </aside>
   </div>
+  </main>
   <footer>Nothing you type leaves this page. Your draft is kept in this browser only.</footer>
 </div>
 

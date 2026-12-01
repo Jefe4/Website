@@ -21,14 +21,10 @@ export const EXTERNAL_ALLOW = [
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
 ];
 
-// Addendum 1: Prompt Builder is a copied, unchanged HTML file (not a Next route).
+// Prompt Builder (Addenda 1 and 3) is a copied, unchanged HTML file (not a Next route).
 export const PROMPT_BUILDER = '/prompt-builder/';
-// The one exception Jeffrey approved (2026-12-01 8:18 AM ET): the file's own Google Fonts stylesheet,
-// on /prompt-builder/ only, plus the font files that stylesheet loads. Nothing else, and on no other route.
-export const PROMPT_BUILDER_FONT_CSS =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap';
-export const PROMPT_BUILDER_ALLOWED_REQUESTS = [
-  (u: string, type: string) => u === PROMPT_BUILDER_FONT_CSS && type === 'stylesheet',
-  // Google serves the files as /s/<family>/...woff2 or /l/font?kit=...; either way they must be fonts from fonts.gstatic.com.
-  (u: string, type: string) => type === 'font' && /^https:\/\/fonts\.gstatic\.com\/(s|l)\//.test(u),
-];
+// Addendum 3 (v0.3): no font exception any more. /prompt-builder/ is under the same zero-outside-requests rule,
+// the Google Fonts scan, the axe gate (light and dark: the file has its own dark scheme) and the no-sideways-scroll check.
+export const ALL_PAGES = [...ROUTES, PROMPT_BUILDER];
+export const ALL_THEMED = [...THEMED, PROMPT_BUILDER];
+export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc043715e4aa31da0c3bb474';

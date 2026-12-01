@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROUTES, TOURS, PROMPT_BUILDER, PROMPT_BUILDER_ALLOWED_REQUESTS, PROMPT_BUILDER_FONT_CSS } from './routes';
+import { ROUTES, ALL_PAGES, TOURS, PROMPT_BUILDER, PROMPT_BUILDER_SHA256 } from './routes';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -12,7 +12,7 @@ function watchErrors(page: Page) {
   return errors;
 }
 
-for (const route of ROUTES) {
+for (const route of ALL_PAGES) {
   test(`loads ${route} with no console errors and no outside requests`, async ({ page }) => {
     const errors = watchErrors(page);
     const outside: string[] = [];
@@ -282,27 +282,30 @@ test('home has the "What I am working on" strip with its date', async ({ page })
   await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');
 });
 
-// Addendum 1: Prompt Builder, hosted unchanged at /prompt-builder/.
+// Addenda 1 and 3: Prompt Builder v0.3, hosted unchanged at /prompt-builder/.
 test('prompt builder: served byte-for-byte unchanged', async ({ request }) => {
   const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
   const res = await request.get(PROMPT_BUILDER);
   expect(res.status()).toBe(200);
   expect(sha(await res.body())).toBe(sha(readFileSync('public/prompt-builder/index.html')));
-  expect(sha(readFileSync('public/prompt-builder/index.html'))).toBe('97ed6afbbf8d00badb8c6a75b47f7baa9b5b1ab2c6a2e8e16de04b5273a5ee72');
+  expect(sha(readFileSync('public/prompt-builder/index.html'))).toBe(PROMPT_BUILDER_SHA256);
 });
 
-test('prompt builder: loads with no console errors; only its Google Fonts request goes outside', async ({ page }) => {
-  const errors = watchErrors(page);
-  const outside: { url: string; type: string }[] = [];
-  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push({ url: r.url(), type: r.resourceType() }); });
+test('prompt builder: "Back to portfolio" link is present and resolves', async ({ page }) => {
   await page.goto(PROMPT_BUILDER);
-  await page.waitForLoadState('networkidle');
+  const back = page.getByRole('link', { name: '← Back to portfolio' });
+  await expect(back).toHaveAttribute('href', '/');
+  await back.click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
   await expect(page.locator('h1').first()).toBeVisible();
-  expect(errors).toEqual([]);
-  const notAllowed = outside.filter((r) => !PROMPT_BUILDER_ALLOWED_REQUESTS.some((ok) => ok(r.url, r.type)));
-  expect(notAllowed).toEqual([]);
-  expect(outside.filter((r) => r.url.startsWith('https://fonts.googleapis.com/')).map((r) => r.url)).toEqual([PROMPT_BUILDER_FONT_CSS]);
-  console.log(`[prompt-builder] outside requests: ${outside.length} (1 stylesheet + ${outside.length - 1} font files)`);
+});
+
+test('prompt builder: "Your prompt" box is keyboard reachable', async ({ page }) => {
+  await page.goto(PROMPT_BUILDER);
+  const box = page.getByRole('region', { name: 'Your prompt' });
+  await expect(box).toHaveAttribute('tabindex', '0');
+  await box.focus();
+  await expect(box).toBeFocused();
 });
 
 test('prompt builder: answer the first question, switch the reader, and the prompt changes', async ({ page }) => {
@@ -324,9 +327,61 @@ test('prompt builder: answer the first question, switch the reader, and the prom
   expect(JSON.parse(saved!).target).toBe('coder');
 });
 
-test('Google Fonts is requested on no route except /prompt-builder/', async ({ request }) => {
-  for (const route of ROUTES) {
+test('no page references Google Fonts, /prompt-builder/ included', async ({ request }) => {
+  for (const route of ALL_PAGES) {
     const html = await (await request.get(route)).text();
     expect(html, route).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
   }
+});
+
+test('one-page shrinks to fit a phone: whole sheet visible, no sideways scroll in its box', async ({ page }) => {
+  for (const [width, scale] of [[390, 390 / 816], [768, 768 / 816], [1440, 1]] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/one-page/');
+    const m = await page.evaluate(() => {
+      const box = document.querySelector('.onepage-screen') as HTMLElement;
+      const r = document.querySelector('.onepage-root')!.getBoundingClientRect();
+      return { sw: box.scrollWidth, cw: box.clientWidth, left: r.left, right: r.right, vw: document.documentElement.clientWidth };
+    });
+    expect(m.sw, `@${width}`).toBeLessThanOrEqual(m.cw);
+    expect(m.left, `@${width}`).toBeGreaterThanOrEqual(0);
+    expect(m.right, `@${width}`).toBeLessThanOrEqual(m.vw + 0.5);
+    expect(m.right - m.left, `@${width}`).toBeCloseTo(816 * Math.min(1, scale), 0);
+  }
+  // printing is unaffected by the screen scale, even from a phone-sized window
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/one-page/');
+  await page.emulateMedia({ media: 'print' });
+  expect(await page.locator('.onepage-root').evaluate((el) => el.getBoundingClientRect().width)).toBe(816);
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  expect((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length).toBe(1);
+});
+
+test('/es skip link reads "Saltar al contenido"', async ({ page }) => {
+  await page.goto('/es/');
+  await page.keyboard.press('Tab');
+  const skip = page.locator('a.skip-link');
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveText('Saltar al contenido');
+  expect(await skip.getAttribute('lang')).toBeNull();
+});
+
+test('DMV Iron title is "Team Member and Systems Administrator" wherever it appears', async ({ page }) => {
+  await page.goto('/board/');
+  await expect(page.locator('body')).toContainText('Team Member and Systems Administrator at DMV Iron Gym.');
+  for (const route of ['/', '/one-page/']) {
+    await page.goto(route);
+    await expect(page.locator('body'), route).toContainText('Team Member and Systems Administrator');
+  }
+  for (const route of ROUTES) {
+    await page.goto(route);
+    expect(await page.locator('body').innerText(), route).not.toMatch(/(?<!and )systems administrator at DMV/i);
+  }
+});
+
+test('control room [ ok ] marks stay visible but are hidden from screen readers', async ({ page }) => {
+  await page.goto('/control-room/');
+  const oks = page.locator('span', { hasText: /^\[ ok \]$/ });
+  await expect(oks).toHaveCount(4);
+  for (const el of await oks.all()) { await expect(el).toBeVisible(); await expect(el).toHaveAttribute('aria-hidden', 'true'); }
 });

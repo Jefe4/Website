@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { ROUTES, THEMED } from './routes';
+import { ALL_PAGES, ALL_THEMED } from './routes';
 
 const RUNS: { width: number; theme: 'light' | 'dark'; routes: string[] }[] = [
-  { width: 1440, theme: 'light', routes: ROUTES },
-  { width: 390, theme: 'light', routes: ROUTES },
-  { width: 1440, theme: 'dark', routes: THEMED },
-  { width: 390, theme: 'dark', routes: THEMED },
+  { width: 1440, theme: 'light', routes: ALL_PAGES },
+  { width: 390, theme: 'light', routes: ALL_PAGES },
+  { width: 1440, theme: 'dark', routes: ALL_THEMED },
+  { width: 390, theme: 'dark', routes: ALL_THEMED },
 ];
 for (const { width, theme, routes } of RUNS) {
   for (const route of routes) {
