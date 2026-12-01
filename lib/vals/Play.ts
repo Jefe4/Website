@@ -1,0 +1,32 @@
+'use client';
+// Control room: status filter (dims non-matching units to 22%) and one-open-at-a-time units.
+import { useState } from 'react';
+
+const KEYS = ['all', 'live', 'work', 'prog', 'early', 'rest'] as const;
+type K = (typeof KEYS)[number];
+const COUNTS: Record<K, number> = { all: 39, live: 3, work: 17, prog: 9, early: 5, rest: 5 };
+export const UNIT_COUNT = 39;
+
+type Chip = { fg: string; bg: string; bd: string; on: boolean };
+
+export function useVals() {
+  const [filter, setFilter] = useState<K>('all');
+  const [open, setOpen] = useState(0);
+  const out: Record<string, unknown> = { showing: `showing ${COUNTS[filter]} of 39 units` };
+  for (const k of KEYS) {
+    const on = filter === k;
+    out['c_' + k] = { fg: on ? 'var(--room-bg)' : 'var(--room-ink)', bg: on ? 'var(--room-ink)' : 'transparent', bd: on ? 'var(--room-ink)' : 'var(--room-line)', on } as Chip;
+    out['g_' + k] = () => setFilter(k);
+    if (k !== 'all') out['f_' + k] = filter === 'all' || on ? 1 : 0.22;
+  }
+  for (let i = 0; i < UNIT_COUNT; i++) {
+    const on = open === i;
+    out['p' + i] = on ? 'flex' : 'none';
+    out['b' + i] = on ? 'var(--room-open)' : 'transparent';
+    out['m' + i] = on ? '−' : '+';
+    out['x' + i] = on;
+    out['o' + i] = () => setOpen((cur) => (cur === i ? -1 : i));
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return out as any;
+}
