@@ -1,10 +1,10 @@
 # Website
 
-My personal/recruiter website. Work in progress: for now the site lives in the `site/` folder of [Personal-Projects](https://github.com/Jefe4/Personal-Projects) (on a work-in-progress branch, not merged to `main` yet), and this repo is reserved for it.
+Jeffrey Gomez's portfolio website: a static Next.js site built from Claude's design handoff. It replaces the earlier recruiter site that lived in the `site/` folder of Personal-Projects. Work happens on local branches; nothing here is deployed yet.
 
 ## Portfolio site (static Next.js)
 
-Built from Claude's design handoff (12 pages, designed at 1440 wide). Static export only: no server code, no API routes, no analytics or third-party scripts.
+Built from Claude's design handoff (15 pages, designed at 1440 wide; the print sheet at 816 x 1056). Static export only: no server code, no API routes, no analytics or third-party scripts.
 
 ```sh
 npm ci                     # install (Next.js, React, TypeScript, Playwright, axe)
@@ -18,4 +18,6 @@ npm run test:e2e           # smoke, interactions, axe, links, no horizontal scro
 - Interactions: `lib/vals/*` (threat demo, control room filter, plain/technical switch, zoom, tours).
 - Shared tokens: `app/tokens.css`; shared classes from the design: `app/design.css`.
 - Contact address: `lib/site.ts` (`CONTACT_EMAIL`).
+- Routes: `/`, `/control-room`, `/board`, `/zoom`, `/projects`, `/how-i-work`, `/story`, `/es` (Spanish, `lang="es"`), `/one-page` (prints as one US Letter page), and `/work/*` case studies.
+- Dark mode: `app/tokens.css` (follows the system setting; the Home Dark/Light button overrides it and is remembered in `localStorage`).
 - Placeholders in square brackets are still visible on purpose for review. Each must be filled or removed before any deploy.
