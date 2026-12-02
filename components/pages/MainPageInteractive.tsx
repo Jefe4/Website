@@ -13,7 +13,7 @@ export default function MainPageInteractive() {
         <h2 className="dd0f0a46">{'Watch four projects handle one threat'}</h2>{' '}
         <p className="d49b1a39">
           {
-            'Watchtower spots a new vulnerability, Swarm contains the attack, PenTesting tests a fix, and Novum adds a check for next time.'
+            'Watchtower spots a new vulnerability, Swarm checks the flagged machines for signs of it, PenTesting tests a fix, and Novum adds a check for next time.'
           }
         </p>{' '}
         <p className="dc7490b1">
@@ -77,7 +77,9 @@ export default function MainPageInteractive() {
               <span className="dee2665d">{v.t3.mark}</span>
             </div>{' '}
             <p className="d9a78a13">
-              {'An attack starts on a flagged system. Swarm isolates it and shields the other one.'}
+              {
+                'Swarm scans the flagged machines, finds a suspicious file on one and raises an alert. With my confirmation it moves the file to quarantine. Nothing is deleted.'
+              }
             </p>{' '}
           </div>{' '}
           <div className="d16965c5" style={{ background: v.t4.bg, border: `1px solid ${v.t4.bd}`, opacity: v.t4.op }}>

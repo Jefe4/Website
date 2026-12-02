@@ -8,8 +8,8 @@ const LOOKS: Record<string, Look> = {
   OK: ['var(--white)', 'var(--border)', 'var(--ink-2)'],
   Checking: ['var(--paper)', 'var(--line-strong)', 'var(--ink-2)'],
   Flagged: ['var(--amber-tint)', 'var(--amber)', 'var(--amber-ink)'],
-  Isolated: ['var(--ink)', 'var(--ink)', 'var(--white)'],
-  Shielded: ['var(--blue-tint)', 'var(--blue)', 'var(--blue)'],
+  Quarantined: ['var(--ink)', 'var(--ink)', 'var(--white)'],
+  Checked: ['var(--blue-tint)', 'var(--blue)', 'var(--blue)'],
   'Fix in test': ['var(--frame)', 'var(--ink)', 'var(--ink)'],
   Patched: ['var(--green-tint)', 'var(--green)', 'var(--green)'],
 };
@@ -17,15 +17,15 @@ const TABLE = [
   ['OK', 'OK', 'OK', 'OK', 'OK'],
   ['Checking', 'Checking', 'Checking', 'Checking', 'Checking'],
   ['OK', 'Flagged', 'Flagged', 'OK', 'OK'],
-  ['OK', 'Isolated', 'Shielded', 'OK', 'OK'],
-  ['OK', 'Fix in test', 'Shielded', 'OK', 'OK'],
+  ['OK', 'Quarantined', 'Checked', 'OK', 'OK'],
+  ['OK', 'Fix in test', 'Checked', 'OK', 'OK'],
   ['OK', 'Patched', 'Patched', 'OK', 'OK'],
 ];
 const LOGS = [
   'All five systems are running normally. Press Play to start.',
   'Watchtower: new vulnerability published. Checking five systems.',
   'Watchtower: Web app and Database use the affected component.',
-  'Swarm: attack detected on Web app. Isolated it and shielded Database.',
+  'Swarm: scanned Web app and Database. One suspicious file on Web app moved to quarantine after confirmation. Nothing deleted.',
   'PenTesting: fix drafted and running against a copy of Web app.',
   'Novum: new check added to the test suite. Fix is waiting for your approval.',
 ];

@@ -195,7 +195,7 @@ export default function StoryPage() {
               <span className="d88d257b">{'Watchtower → Swarm → PenTesting → Novum'}</span>
               <span className="d3fa5f75">
                 {
-                  'spot a new vulnerability, contain it, test a fix, then add a check so it cannot return. This is the chain in the threat demo.'
+                  'spot a new vulnerability, check my own machines for it, test a fix, then add a check so it cannot return. This is the chain in the threat demo.'
                 }
               </span>
             </div>
