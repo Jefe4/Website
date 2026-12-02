@@ -28,14 +28,6 @@ export default function CaseQuantumPage() {
           <p className="d2240b9e">{'Project 06 · Learning · Working build'}</p>{' '}
           <h1 className="d4d47f1b">{'Quantum lab'}</h1>{' '}
           <p className="d66c2335">{'Numbered interactive lessons in quantum computing, each with its own tests.'}</p>{' '}
-          <div className="d15895b3">
-            <span data-placeholder="true" className="d2448b20">
-              {'[LIVE DEMO LINK]'}
-            </span>
-            <span data-placeholder="true" className="d1af1716">
-              {'[CODE LINK]'}
-            </span>
-          </div>{' '}
           <div className="d0470f19">
             <svg
               className="db81cc42"
@@ -180,10 +172,6 @@ export default function CaseQuantumPage() {
               </span>
             </div>
             <div className="d8a10a8f">
-              <span className="d01402e7">{'Built with'}</span>
-              <span className="d7da4e82">{'[STACK]'}</span>
-            </div>
-            <div className="d8a10a8f">
               <span className="d01402e7">{'Size'}</span>
               <span className="d7da4e82">{'78 labs, 754 tests'}</span>
             </div>
@@ -202,7 +190,11 @@ export default function CaseQuantumPage() {
           <h2 className="dc80d679">{'Why I built it'}</h2>{' '}
           <div className="de47b9af">
             {' '}
-            <p className="d2a0ca83">{'[WHY YOU STARTED THIS, in your own words]'}</p>{' '}
+            <p className="d2a0ca83">
+              {
+                'I want to learn the ideas behind quantum computing and how computers will behave in this new era. The interactive labs help me understand quantum properties, and I hope to use that in real-world applications in the future.'
+              }
+            </p>{' '}
           </div>{' '}
         </section>{' '}
         <section className="d767a2c8" id="demo">
@@ -211,8 +203,6 @@ export default function CaseQuantumPage() {
             <h2 className="d6d396ee">{'Evidence'}</h2>
             <ul className="d5d1b84b">
               <li className="d9784fbe">{'All 754 tests passed at the last recorded run, on 30 October 2026.'}</li>
-              <li className="d9784fbe">{'[FIVE BEST LABS, with a screenshot of each]'}</li>
-              <li className="d9784fbe">{'[LIVE DEMO LINK]'}</li>
             </ul>
           </div>{' '}
           <div className="d2d0b1d3">
@@ -229,7 +219,11 @@ export default function CaseQuantumPage() {
           <div className="d2535f62">
             {' '}
             <h2 className="d77c7927">{'How it was built'}</h2>{' '}
-            <p className="daca5bf4">{'[HOW IT WAS BUILT AND YOUR PART IN IT]'}</p>{' '}
+            <p className="daca5bf4">
+              {
+                'AI agents wrote most of the code under my direction, and every install waited for my approval. My part: the choice of topics, the small-step lab format, and the rule that every lab has tests.'
+              }
+            </p>{' '}
           </div>
         </section>{' '}
       </main>{' '}

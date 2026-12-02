@@ -20,4 +20,6 @@ npm run test:e2e           # smoke, interactions, axe, links, no horizontal scro
 - Contact address: `lib/site.ts` (`CONTACT_EMAIL`).
 - Routes: `/`, `/control-room`, `/board`, `/zoom`, `/projects`, `/how-i-work`, `/story`, `/es` (Spanish, `lang="es"`), `/one-page` (prints as one US Letter page; scaled to fit on phones), `/work/*` case studies, and `/prompt-builder` (Prompt Builder v0.3, a single HTML file in `public/prompt-builder/`, copied unchanged from the handoff).
 - Dark mode: `app/tokens.css` (follows the system setting; the Home Dark/Light button overrides it and is remembered in `localStorage`).
-- Placeholders in square brackets are still visible on purpose for review. Each must be filled or removed before any deploy.
+- Ask about Jeffrey (`#ask` on the home page): a fixed keyword matcher, not an AI model, with no network requests. Evidence list in `data/ask-data.json`, matcher in `lib/ask.ts`, state in `lib/vals/Ask.ts`.
+- Résumé: `public/Jeffrey-Gomez-resume.pdf`, served at `/Jeffrey-Gomez-resume.pdf`. The phone number was removed at Jeffrey's request (2026-12-01), and the contact line shows `jefebot0@gmail.com` (2026-12-02). The handoff `assets/` copy was left untouched.
+- Placeholders: there are none now. `scripts/check-placeholders.mjs` runs after `next build` and, with `PLACEHOLDER_GUARD = 'fail'`, fails a `main`/production build if any `[BRACKETED]` text comes back.

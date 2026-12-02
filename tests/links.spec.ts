@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { ROUTES, EXTERNAL_ALLOW, PROMPT_BUILDER } from './routes';
+import askData from '../data/ask-data.json';
 
 test('link check: internal links resolve, external links are on the allow list', async ({ page, request }) => {
   const internal = new Map<string, string>();
@@ -11,6 +12,15 @@ test('link check: internal links resolve, external links are on the allow list',
       if (/^(https?:|mailto:)/.test(h)) external.add(h);
       else internal.set(h.startsWith('#') ? route + h : h, route);
     }
+  }
+  // Addendum 4 check 6: every href in ask-data.json (entries and preset rows) is checked like a page link.
+  const askHrefs = new Set<string>();
+  for (const e of askData.entries) if ((e as { href?: string }).href) askHrefs.add((e as { href: string }).href);
+  for (const pr of Object.values(askData.presets) as { ids_as_rows?: { href?: string }[] }[])
+    for (const r of pr.ids_as_rows ?? []) if (r.href) askHrefs.add(r.href);
+  for (const h of askHrefs) {
+    if (/^https?:/.test(h)) external.add(h);
+    else internal.set(h, 'ask-data.json');
   }
   const problems: string[] = [];
   for (const [href, from] of internal) {

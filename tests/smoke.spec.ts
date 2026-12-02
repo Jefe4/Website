@@ -160,14 +160,15 @@ test('reduced motion turns transitions and animations off', async ({ browser }) 
   await ctx.close();
 });
 
-test('no résumé, #ask or source-code links ship', async ({ page }) => {
+test('no source-code links ship; the only PDF link is the résumé', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(route);
     const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href') || ''));
     for (const h of hrefs) {
-      expect(h, route).not.toMatch(/\.pdf|_blob|#ask$|github\.com\/jefe4\/./i);
+      expect(h, route).not.toMatch(/_blob|github\.com\/jefe4\/./i);
+      if (/\.pdf/i.test(h)) expect(h, route).toBe('/Jeffrey-Gomez-resume.pdf');
     }
-    await expect(page.locator('#ask')).toHaveCount(0);
+    await expect(page.locator('#ask'), route).toHaveCount(route === '/' ? 1 : 0);
   }
 });
 

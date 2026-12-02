@@ -25,3 +25,17 @@ for (const { width, theme, routes } of RUNS) {
     });
   }
 }
+
+// Addendum 4: the Ask answer table (shown, partial and gap badges) must pass axe in both themes and widths.
+for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, theme: 'light' }, { width: 1440, theme: 'dark' }, { width: 390, theme: 'dark' }] as const) {
+  test(`axe /#ask with an answer showing @${width} ${theme}: no serious or critical issues`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Try a sample job: AI engineer' }).click();
+    await expect(page.locator('#ask tbody tr')).toHaveCount(10);
+    const results = await new AxeBuilder({ page }).include('#ask').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+    const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    expect(bad.map((v) => `${v.impact} ${v.id}: ${v.nodes.length} node(s) e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+  });
+}

@@ -36,9 +36,6 @@ export default function CasePerspectivePage() {
             <a className="d2448b20" href="https://perspective-web-azure.vercel.app">
               {'Open the live app →'}
             </a>
-            <span data-placeholder="true" className="d1af1716">
-              {'[CODE LINK]'}
-            </span>
           </div>{' '}
           <img
             src="/assets/perspective-1600.webp"
@@ -86,10 +83,9 @@ export default function CasePerspectivePage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'News feeds reward whatever is loudest. I wanted one place that shows a day of world events without the scroll: fewer stories, more sources behind each one, and a map that puts them in context.'
+                'I built Perspective so that I, and anyone else, can know what is going on around the world. Everyone comes from a different background and culture, so the news a person sees should reflect that. I wanted a more refined and less biased way to follow the news and learn about events around the world.'
               }
             </p>{' '}
-            <p className="dcc901d2">{'[DRAFT: replace with your own reason in your own words]'}</p>{' '}
           </div>{' '}
         </section>{' '}
         <section className="d53bbd2b">
@@ -274,7 +270,6 @@ export default function CasePerspectivePage() {
                 {'One release command runs every check and prints pass or fail for each step.'}
               </li>
               <li className="d9784fbe">{'Accessibility is checked with an automated audit.'}</li>
-              <li className="d9784fbe">{'[UNIT TEST COUNT, once the data-layer tests are added]'}</li>
               <li className="d9784fbe">
                 {"The web version is live: anyone can open today's news on a globe without signing up."}
               </li>{' '}

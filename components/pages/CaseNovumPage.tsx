@@ -32,14 +32,6 @@ export default function CaseNovumPage() {
               'A local-first Mac desk for working with AI models. A small model plans and a larger one does the work, both on my own machine, and cloud models are optional. Its coding harness works inside one folder you choose, runs your checks, and stops at a turn limit instead of looping.'
             }
           </p>{' '}
-          <div className="d15895b3">
-            <span data-placeholder="true" className="d2448b20">
-              {'[LIVE DEMO LINK]'}
-            </span>
-            <span data-placeholder="true" className="d1af1716">
-              {'[CODE LINK]'}
-            </span>
-          </div>{' '}
           <img
             src="/assets/novum-1400.webp"
             srcSet="/assets/novum-640.webp 640w, /assets/novum-1024.webp 1024w, /assets/novum-1400.webp 1400w"
@@ -86,10 +78,9 @@ export default function CaseNovumPage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'I wanted to understand how AI coding tools work by building one, and to stop spending cloud credits on work my own computer can do. Where it is heading: a more refined way to tell an AI what you want, used alongside tools like Claude Code and Cursor.'
+                'Novum is a personal harness for working with and training local AI models. I built it to break AI down into parts I could understand, and to learn from it as I use it.'
               }
             </p>{' '}
-            <p className="dcc901d2">{'[DRAFT: replace with your own reason in your own words]'}</p>{' '}
           </div>{' '}
         </section>{' '}
         <section className="d53bbd2b">
@@ -106,7 +97,11 @@ export default function CaseNovumPage() {
               </p>
             </div>
             <div className="df76cc97">
-              <div className="d3086a55">{'[SCREENSHOT: the route trace showing Brain and Body]'}</div>
+              <div className="d3086a55">
+                {
+                  'No screenshot yet. This screen shows data from my own machine, so a version with sample data is being prepared.'
+                }
+              </div>
             </div>
           </div>{' '}
           <div className="da44ecf0">
@@ -232,7 +227,6 @@ export default function CaseNovumPage() {
                 {'Eight verification suites with more than 700 checks pass on the 0.12 branch.'}
               </li>
               <li className="d9784fbe">{'A nightly run has the app test itself.'}</li>
-              <li className="d9784fbe">{'[BENCHMARK: the same ten tasks on a local model and a cloud model]'}</li>
               <li className="d9784fbe">
                 {"A day's lesson and practice run entirely on my Mac, with no cloud credits."}
               </li>

@@ -32,14 +32,6 @@ export default function CaseMissionControlPage() {
               'A Mac app that shows my fleet of AI agents as a pixel-art studio office. Each agent sits at a desk and acts out its real status, and I can click one to ask or tell it something.'
             }
           </p>{' '}
-          <div className="d15895b3">
-            <span data-placeholder="true" className="d2448b20">
-              {'[LIVE DEMO LINK]'}
-            </span>
-            <span data-placeholder="true" className="d1af1716">
-              {'[CODE LINK]'}
-            </span>
-          </div>{' '}
           <img
             src="/assets/mission-control-cropped-1440.webp"
             srcSet="/assets/mission-control-cropped-640.webp 640w, /assets/mission-control-cropped-1024.webp 1024w, /assets/mission-control-cropped-1440.webp 1440w"
@@ -84,10 +76,9 @@ export default function CaseMissionControlPage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'With dozens of agents running, a status table stopped telling me anything. I wanted to see at a glance who is working, who is stuck and who is waiting on me, the way you would by walking through an office.'
+                'I wanted an interactive way to see my bots and what each one is working on. With so many of them running, it is easy to get lost and lose sight of the end goal, so I built a way to see the work as it happens.'
               }
             </p>{' '}
-            <p className="dcc901d2">{'[DRAFT: replace with your own reason in your own words]'}</p>{' '}
           </div>{' '}
         </section>{' '}
         <section className="d53bbd2b">
@@ -152,7 +143,11 @@ export default function CaseMissionControlPage() {
               </p>
             </div>
             <div className="df76cc97">
-              <div className="d3086a55">{'[SCREENSHOT WITH SAMPLE DATA: the whiteboard filtered to "needs me"]'}</div>
+              <div className="d3086a55">
+                {
+                  'No screenshot yet. This screen shows data from my own machine, so a version with sample data is being prepared.'
+                }
+              </div>
             </div>
           </div>{' '}
         </section>{' '}

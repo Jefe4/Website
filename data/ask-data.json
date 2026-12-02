@@ -1,0 +1,487 @@
+{
+ "note": "Evidence list for the 'Ask about Jeffrey' section. Each entry is one thing a visitor might ask for. status: shown = demonstrated on this site; partial = some evidence, stated honestly; gap = no evidence on this site. keywords are matched as whole words or phrases, case-insensitive.",
+ "entries": [
+  {
+   "id": "agents",
+   "label": "AI agent systems",
+   "status": "shown",
+   "evidence": "Mission Control, and how I run a fleet of AI helpers",
+   "href": "/work/mission-control/",
+   "keywords": [
+    "agent",
+    "agents",
+    "agentic",
+    "multi-agent",
+    "orchestration",
+    "orchestrate",
+    "ai fleet",
+    "autonomous"
+   ]
+  },
+  {
+   "id": "ai-review",
+   "label": "Reviewing and directing AI-written code",
+   "status": "shown",
+   "evidence": "How I work with AI: rules, approvals and a review that caught a bug",
+   "href": "/how-i-work/",
+   "keywords": [
+    "code review",
+    "review",
+    "ai-assisted",
+    "ai assisted",
+    "copilot",
+    "cursor",
+    "claude",
+    "governance",
+    "approval",
+    "human in the loop",
+    "oversight"
+   ]
+  },
+  {
+   "id": "llm",
+   "label": "Working with language models",
+   "status": "shown",
+   "evidence": "Novum (local models) and Prompt Builder",
+   "href": "/work/novum/",
+   "keywords": [
+    "llm",
+    "llms",
+    "language model",
+    "language models",
+    "generative ai",
+    "genai",
+    "gpt",
+    "local model",
+    "local models",
+    "ollama",
+    "mlx",
+    "prompt",
+    "prompts",
+    "prompt engineering",
+    "inference"
+   ]
+  },
+  {
+   "id": "security",
+   "label": "Security monitoring",
+   "status": "shown",
+   "evidence": "Watchtower, live on the web",
+   "href": "/work/watchtower/",
+   "keywords": [
+    "security",
+    "cybersecurity",
+    "vulnerability",
+    "vulnerabilities",
+    "cve",
+    "threat",
+    "incident",
+    "monitoring",
+    "outage",
+    "soc",
+    "siem"
+   ]
+  },
+  {
+   "id": "pentest",
+   "label": "Security testing",
+   "status": "partial",
+   "evidence": "PenTesting: early stage, run only against a practice target so far",
+   "href": "/work/pentesting/",
+   "keywords": [
+    "penetration",
+    "pentest",
+    "pentesting",
+    "pen testing",
+    "red team",
+    "offensive security",
+    "ethical hacking",
+    "exploit"
+   ]
+  },
+  {
+   "id": "frontend",
+   "label": "Web and desktop interfaces",
+   "status": "shown",
+   "evidence": "Perspective and Watchtower: React, TypeScript, Next.js, Electron",
+   "href": "/work/perspective/",
+   "keywords": [
+    "frontend",
+    "front-end",
+    "front end",
+    "react",
+    "typescript",
+    "javascript",
+    "next.js",
+    "nextjs",
+    "electron",
+    "ui",
+    "user interface",
+    "web app",
+    "web application",
+    "html",
+    "css"
+   ]
+  },
+  {
+   "id": "dataviz",
+   "label": "Data visualisation",
+   "status": "shown",
+   "evidence": "Perspective: a 3D news globe with regional maps",
+   "href": "/work/perspective/",
+   "keywords": [
+    "visualization",
+    "visualisation",
+    "data visualization",
+    "dashboard",
+    "dashboards",
+    "d3",
+    "maps",
+    "mapping",
+    "globe",
+    "charts",
+    "geospatial"
+   ]
+  },
+  {
+   "id": "shipping",
+   "label": "Shipping to production",
+   "status": "shown",
+   "evidence": "Two public sites live on the web: Perspective and Watchtower",
+   "href": "/projects/",
+   "keywords": [
+    "ship",
+    "shipped",
+    "shipping",
+    "production",
+    "deploy",
+    "deployed",
+    "deployment",
+    "launch",
+    "launched",
+    "live",
+    "vercel",
+    "release"
+   ]
+  },
+  {
+   "id": "testing",
+   "label": "Automated testing",
+   "status": "shown",
+   "evidence": "Mission Control: 161 tests; Quantum lab: 754 tests",
+   "href": "/work/mission-control/",
+   "keywords": [
+    "testing",
+    "tests",
+    "unit test",
+    "unit tests",
+    "qa",
+    "quality",
+    "playwright",
+    "test automation",
+    "tdd",
+    "accessibility",
+    "a11y"
+   ]
+  },
+  {
+   "id": "python",
+   "label": "Python",
+   "status": "shown",
+   "evidence": "Supply, Radar, Local Ops Router and other tools, standard library only",
+   "href": "/projects/",
+   "keywords": [
+    "python"
+   ]
+  },
+  {
+   "id": "systems",
+   "label": "Systems programming basics",
+   "status": "shown",
+   "evidence": "Foundations: a database, a Redis-compatible server, an HTTP server and a graph engine built from scratch",
+   "href": "/projects/",
+   "keywords": [
+    "java",
+    "go",
+    "golang",
+    "rust",
+    "database",
+    "databases",
+    "storage",
+    "networking",
+    "sockets",
+    "http",
+    "redis",
+    "data structures",
+    "algorithms",
+    "backend",
+    "back-end",
+    "back end",
+    "api",
+    "apis"
+   ]
+  },
+  {
+   "id": "hardware",
+   "label": "Datacenter and hardware work",
+   "status": "shown",
+   "evidence": "Datacenter Technician on assignment at Google: rack builds, fiber and ethernet cabling",
+   "href": "/#experience",
+   "keywords": [
+    "datacenter",
+    "data center",
+    "hardware",
+    "rack",
+    "racks",
+    "cabling",
+    "fiber",
+    "infrastructure",
+    "technician",
+    "operations",
+    "on-site",
+    "onsite",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "docs",
+   "label": "Clear documentation",
+   "status": "shown",
+   "evidence": "Every project here has a plain-words line, a technical line and an honest status",
+   "href": "/projects/",
+   "keywords": [
+    "documentation",
+    "document",
+    "communication",
+    "communicate",
+    "writing",
+    "written",
+    "technical writing"
+   ]
+  },
+  {
+   "id": "spanish",
+   "label": "Spanish",
+   "status": "shown",
+   "evidence": "This site has a Spanish home page",
+   "href": "/es/",
+   "keywords": [
+    "spanish",
+    "bilingual",
+    "español"
+   ]
+  },
+  {
+   "id": "quantum",
+   "label": "Quantum computing basics",
+   "status": "shown",
+   "evidence": "Quantum lab: 78 hands-on labs",
+   "href": "/work/quantum-lab/",
+   "keywords": [
+    "quantum",
+    "qubit",
+    "qubits"
+   ]
+  },
+  {
+   "id": "ml-training",
+   "label": "Training machine-learning models",
+   "status": "partial",
+   "evidence": "Dog Watchdog (an image classifier) and Drone (simulation training), both in progress",
+   "href": "/projects/",
+   "keywords": [
+    "machine learning",
+    "ml",
+    "model training",
+    "training",
+    "pytorch",
+    "tensorflow",
+    "deep learning",
+    "computer vision",
+    "neural network",
+    "neural networks",
+    "reinforcement learning",
+    "fine-tuning",
+    "fine tuning"
+   ]
+  },
+  {
+   "id": "mobile",
+   "label": "Mobile apps",
+   "status": "partial",
+   "evidence": "Gym Master Pro is an iOS concept; nothing is in an app store",
+   "href": "/projects/",
+   "keywords": [
+    "ios",
+    "swift",
+    "android",
+    "mobile",
+    "react native",
+    "app store"
+   ]
+  },
+  {
+   "id": "cpp",
+   "label": "C++ and embedded",
+   "status": "partial",
+   "evidence": "C++ in coursework and custom circuit boards as a listed skill; no project page yet",
+   "href": "/#experience",
+   "keywords": [
+    "c++",
+    "embedded",
+    "firmware",
+    "microcontroller",
+    "circuit",
+    "pcb",
+    "esp32",
+    "raspberry pi"
+   ]
+  },
+  {
+   "id": "degree",
+   "label": "Computer science degree",
+   "status": "partial",
+   "evidence": "In progress at Frostburg State University, expected June 2027",
+   "href": "/#experience",
+   "keywords": [
+    "degree",
+    "bachelor",
+    "bachelor's",
+    "bachelors",
+    "bs",
+    "b.s.",
+    "computer science",
+    "university",
+    "college",
+    "graduate"
+   ]
+  },
+  {
+   "id": "ml-prod",
+   "label": "Machine learning in production",
+   "status": "gap",
+   "evidence": "No evidence on this site",
+   "href": "",
+   "keywords": [
+    "production machine learning",
+    "production ml",
+    "mlops",
+    "model deployment",
+    "model serving",
+    "ml pipeline",
+    "ml pipelines",
+    "recommendation",
+    "recommender"
+   ]
+  },
+  {
+   "id": "cloud",
+   "label": "Cloud platforms at scale",
+   "status": "gap",
+   "evidence": "No evidence on this site",
+   "href": "",
+   "keywords": [
+    "aws",
+    "azure",
+    "gcp",
+    "google cloud",
+    "kubernetes",
+    "k8s",
+    "docker",
+    "terraform",
+    "cloud infrastructure",
+    "devops",
+    "sre",
+    "microservices"
+   ]
+  },
+  {
+   "id": "swe-job",
+   "label": "Paid software engineering experience",
+   "status": "gap",
+   "evidence": "No software engineering job yet. Paid experience is datacenter operations and systems administration.",
+   "href": "",
+   "keywords": [
+    "years of experience",
+    "years experience",
+    "years of professional",
+    "senior",
+    "staff",
+    "lead",
+    "professional experience",
+    "industry experience"
+   ]
+  },
+  {
+   "id": "team",
+   "label": "Building software on a human team",
+   "status": "gap",
+   "evidence": "No evidence on this site. The projects here were built solo with AI helpers.",
+   "href": "",
+   "keywords": [
+    "team",
+    "cross-functional",
+    "collaborate",
+    "collaboration",
+    "stakeholders",
+    "agile",
+    "scrum",
+    "pair programming",
+    "mentoring",
+    "mentor"
+   ]
+  }
+ ],
+ "presets": {
+  "shipped": {
+   "question": "What has he shipped?",
+   "intro": "Five things you can open or that run today.",
+   "ids_as_rows": [
+    {
+     "label": "Perspective",
+     "evidence": "World-news globe, live on the web",
+     "href": "/work/perspective/",
+     "status": "shown"
+    },
+    {
+     "label": "Watchtower",
+     "evidence": "Outage and security dashboard, live on the web",
+     "href": "/work/watchtower/",
+     "status": "shown"
+    },
+    {
+     "label": "6StarsWanted",
+     "evidence": "Fan site, live on its own domain",
+     "href": "https://6starswanted.com",
+     "status": "shown"
+    },
+    {
+     "label": "Prompt Builder",
+     "evidence": "Working tool, hosted on this site",
+     "href": "/prompt-builder/",
+     "status": "shown"
+    },
+    {
+     "label": "Mission Control",
+     "evidence": "Working build with 161 tests, installed on my own machine",
+     "href": "/work/mission-control/",
+     "status": "shown"
+    }
+   ]
+  },
+  "weakest": {
+   "question": "What is he weakest at?",
+   "intro": "Four gaps and four partial areas. None of these is hidden elsewhere on the site.",
+   "ids": [
+    "ml-prod",
+    "cloud",
+    "swe-job",
+    "team",
+    "ml-training",
+    "mobile",
+    "degree",
+    "pentest"
+   ]
+  }
+ }
+}

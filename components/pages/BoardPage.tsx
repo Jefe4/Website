@@ -58,6 +58,13 @@ export default function BoardPage() {
                 {'Play the demo →'}
               </a>
             </article>{' '}
+            <article className="de1c789e">
+              <h2 className="d2ec1f58">{'Ask about Jeffrey'}</h2>
+              <p className="d5ad538b">{'An assistant that only says what it can back with a source.'}</p>
+              <a className="d9ef96c8" href="/#ask">
+                {'Ask a question →'}
+              </a>
+            </article>{' '}
           </div>{' '}
         </div>{' '}
         <div className="de6382b9">
@@ -405,6 +412,9 @@ export default function BoardPage() {
           <article className="d1a542ce">
             <h2 className="d2ec1f58">{'Hiring?'}</h2>
             <p className="d5ad538b">{'Send a note or download the résumé.'}</p>
+            <a className="d7ee48d2" href="/Jeffrey-Gomez-resume.pdf">
+              {'Download résumé (PDF) →'}
+            </a>
             <a className="dba69abd" href="/#contact">
               {'Get in touch →'}
             </a>

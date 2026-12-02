@@ -13,7 +13,8 @@ export default function OnePagePage() {
           <div>{'Arlington, Virginia'}</div>
           <div>{'jefebot0@gmail.com'}</div>
           <div>{'github.com/jefe4'}</div>
-          <div>{'[PORTFOLIO DOMAIN]'}</div>
+          <div>{'linkedin.com/in/jeffrey-gomez-961520169'}</div>
+          <div>{'mynameisjeff.info'}</div>
         </div>{' '}
       </header>{' '}
       <section className="dd08feb7">

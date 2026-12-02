@@ -1,3 +1,4 @@
+import MainAsk from './MainAsk';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
 import ViewSwitcher from '@/components/ViewSwitcher';
@@ -22,6 +23,9 @@ export default function MainPage() {
           </a>{' '}
           <a className="d7db103e" href="#demo">
             {'Live demo'}
+          </a>{' '}
+          <a className="d7db103e" href="#ask">
+            {'Ask'}
           </a>{' '}
           <a className="d7db103e" href="#experience">
             {'Experience'}
@@ -57,13 +61,16 @@ export default function MainPage() {
             </p>{' '}
             <p className="dc5c578a">
               {
-                'Open to roles in AI and software engineering, infrastructure and hardware · Arlington, Virginia · [REMOTE: YES / NO] · from [START DATE]'
+                'Open to roles in AI and software engineering, infrastructure and hardware · Arlington, Virginia · Hybrid preferred · can start within a few weeks'
               }
             </p>{' '}
             <div className="d15895b3">
               {' '}
               <a className="d2448b20" href="#work">
                 {'See the work →'}
+              </a>{' '}
+              <a className="d1af1716" href="/Jeffrey-Gomez-resume.pdf">
+                {'Download résumé'}
               </a>{' '}
             </div>{' '}
           </div>{' '}
@@ -107,6 +114,9 @@ export default function MainPage() {
               <div className="decfe91a">
                 <a className="d6787293" href="#experience">
                   {'Experience →'}
+                </a>
+                <a className="d6787293" href="/Jeffrey-Gomez-resume.pdf">
+                  {'Résumé (PDF) →'}
                 </a>
               </div>
             </div>{' '}
@@ -247,9 +257,6 @@ export default function MainPage() {
                 <a className="d535d683" href="https://perspective-mac.vercel.app">
                   {'Mac app page →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </div>{' '}
           </article>{' '}
@@ -294,9 +301,6 @@ export default function MainPage() {
                 <a className="d535d683" href="https://watchtower-web-rust.vercel.app">
                   {'Open the live site →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
             <article className="dc8222b6" id="p3">
@@ -324,7 +328,6 @@ export default function MainPage() {
                   'A local-first Mac desk for working with AI models. A small model plans and a larger one does the work, both on the device, with cloud models optional. The goal is a more refined way to tell an AI what you want.'
                 }
               </p>{' '}
-              <p className="db20dc21">{'[BENCHMARK: local model vs cloud on the same tasks]'}</p>{' '}
               <p className="dd5526a4">
                 <strong className="d21a1be8">{'How it was built:'}</strong>
                 {
@@ -335,12 +338,6 @@ export default function MainPage() {
                 <a className="d535d683" href="/work/novum/">
                   {'Case study →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[DEMO LINK]'}
-                </span>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
             <article className="dc8222b6" id="p4">
@@ -379,12 +376,6 @@ export default function MainPage() {
                 <a className="d535d683" href="/work/mission-control/">
                   {'Case study →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[DEMO LINK]'}
-                </span>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
             <article className="dc8222b6" id="p5">
@@ -493,12 +484,6 @@ export default function MainPage() {
                 <a className="d535d683" href="/work/pentesting/">
                   {'Case study →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[DEMO LINK]'}
-                </span>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
             <article className="dc8222b6" id="p6">
@@ -664,12 +649,6 @@ export default function MainPage() {
                 <a className="d535d683" href="/work/quantum-lab/">
                   {'Case study →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[DEMO LINK]'}
-                </span>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
             <article className="dc8222b6" id="p7">
@@ -697,7 +676,7 @@ export default function MainPage() {
                   'A guided helper for writing clear prompts. You pick a layout for the answer and edit its parts, answer questions from easy to hard, and the prompt rewrites itself for where it is going: a chat assistant, a coding agent or an automated workflow. It also lists what the AI would have to guess.'
                 }
               </p>{' '}
-              <p className="db20dc21">{'One file, no dependencies · runs in any browser · [FINAL NAME]'}</p>{' '}
+              <p className="db20dc21">{'One file, no dependencies · runs in any browser'}</p>{' '}
               <p className="dd5526a4">
                 <strong className="d21a1be8">{'How it was built:'}</strong>
                 {
@@ -708,9 +687,6 @@ export default function MainPage() {
                 <a className="d535d683" href="/prompt-builder/">
                   {'Try it →'}
                 </a>
-                <span data-placeholder="true" className="d535d683">
-                  {'[CODE LINK]'}
-                </span>
               </div>{' '}
             </article>{' '}
           </div>{' '}
@@ -719,6 +695,7 @@ export default function MainPage() {
           {' '}
           <MainPageInteractive />{' '}
         </section>{' '}
+        <MainAsk />{' '}
         <section className="d8fbb231" id="more">
           {' '}
           <div className="d8999716">
@@ -844,9 +821,6 @@ export default function MainPage() {
                   'I also run the systems at DMV Iron Gym in Falls Church, where I am building an iOS app for real-time gym management.'
                 }
               </p>{' '}
-              <blockquote className="d1c70769">
-                {'[ONE SENTENCE FROM THE DMV IRON OWNER ABOUT THE TOOLS YOU BUILT, WITH PERMISSION]'}
-              </blockquote>{' '}
               <a className="d4bc5054" href="/how-i-work/">
                 {'Read: how I work with AI →'}
               </a>{' '}
@@ -881,18 +855,24 @@ export default function MainPage() {
           <div className="d01bef50">
             {' '}
             <h2 className="dfbfe816">{'Hiring, or want to see a demo live?'}</h2>{' '}
-            <p className="dee00c02">{'Send a note and I will reply within [REPLY TIME].'}</p>{' '}
+            <p className="dee00c02">{'Send a note and I will reply within 24 to 48 hours.'}</p>{' '}
             <div className="d5edc67a">
               {' '}
+              <a className="db1ef2e0" href="/Jeffrey-Gomez-resume.pdf">
+                {'Download résumé (PDF)'}
+              </a>
               <a className="db1ef2e0" href="/one-page/">
                 {'One-page summary to print'}
               </a>
               <a className="db1ef2e0" href="https://github.com/jefe4">
                 {'GitHub: jefe4'}
               </a>{' '}
-              <span data-placeholder="true" className="db1ef2e0">
-                {'[LINKEDIN LINK]'}
-              </span>{' '}
+              <a className="db1ef2e0" href="https://www.linkedin.com/in/jeffrey-gomez-961520169/">
+                {'LinkedIn'}
+              </a>{' '}
+              <a className="db1ef2e0" href="/Jeffrey-Gomez-resume.pdf">
+                {'Résumé (PDF)'}
+              </a>{' '}
             </div>{' '}
           </div>{' '}
           <ContactForm className="d2401389">

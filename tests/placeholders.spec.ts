@@ -1,40 +1,55 @@
 import { test, expect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-function check(extra: Record<string, string | undefined>) {
+const SCRIPT = join(process.cwd(), 'scripts/check-placeholders.mjs');
+
+function check(extra: Record<string, string | undefined>, cwd = process.cwd()) {
   const env = { ...process.env };
   for (const [k, v] of Object.entries(extra)) {
     if (v === undefined) delete env[k];
     else env[k] = v;
   }
-  const r = spawnSync(process.execPath, ['scripts/check-placeholders.mjs'], {
-    encoding: 'utf8',
-    env,
-  });
+  const r = spawnSync(process.execPath, [SCRIPT], { encoding: 'utf8', env, cwd });
   return { status: r.status, out: `${r.stdout}${r.stderr}` };
 }
 
-test('placeholder guard: preview and local pass; main/production warn (default) and fail when PLACEHOLDER_GUARD=fail', () => {
-  const preview = check({ VERCEL_GIT_COMMIT_REF: 'feat/portfolio-static-2026-11-30', VERCEL_ENV: 'preview' });
+const MAIN_PROD = { VERCEL_GIT_COMMIT_REF: 'main', VERCEL_ENV: 'production' };
+
+test('zero placeholders in the real build, and the production gate passes on main with the default (fail) mode', () => {
+  const preview = check({ VERCEL_GIT_COMMIT_REF: 'feat/portfolio-static-2026-11-30', VERCEL_ENV: 'preview', PLACEHOLDER_GUARD: undefined });
   expect(preview.status, preview.out).toBe(0);
-  expect(preview.out).toMatch(/Built pages \(out\/\): 44 occurrence/);
-  expect(preview.out).toMatch(/Source copy: 44 occurrence/);
-  expect(preview.out).toMatch(/OK: preview\/local/);
+  expect(preview.out).toMatch(/Built pages \(out\/\): 0 occurrence/);
+  expect(preview.out).toMatch(/Source copy: 0 occurrence/);
 
-  const local = check({ VERCEL_GIT_COMMIT_REF: undefined, VERCEL_ENV: undefined });
-  expect(local.status, local.out).toBe(0);
-
-  const main = check({ VERCEL_GIT_COMMIT_REF: 'main', VERCEL_ENV: 'preview' });
+  const main = check({ ...MAIN_PROD, PLACEHOLDER_GUARD: undefined });
   expect(main.status, main.out).toBe(0);
-  expect(main.out).toMatch(/WARNING: 44 placeholder/);
-  expect(main.out).toMatch(/PLACEHOLDER_GUARD is 'warn'/);
-  expect(main.out).not.toMatch(/\bFAIL:/);
+  expect(main.out).toMatch(/OK: main\/production \(none found\)/);
+  expect(main.out).not.toMatch(/WARNING|FAIL/);
+});
 
-  const prod = check({ VERCEL_GIT_COMMIT_REF: 'feat/portfolio-static-2026-11-30', VERCEL_ENV: 'production' });
-  expect(prod.status, prod.out).toBe(0);
-  expect(prod.out).toMatch(/WARNING: 44 placeholder/);
+test('the guard blocks main/production by default when a placeholder is injected, warns in warn mode, and ignores preview', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ph-'));
+  try {
+    mkdirSync(join(dir, 'out'));
+    writeFileSync(join(dir, 'out/index.html'), '<html><body><p>Hello [WHY YOU STARTED THIS, in your own words]</p><span>[ ok ]</span><script>var a=["X Y Z"]</script></body></html>');
+    const blocked = check({ ...MAIN_PROD, PLACEHOLDER_GUARD: undefined }, dir);
+    expect(blocked.status, blocked.out).toBe(1);
+    expect(blocked.out).toMatch(/FAIL: 1 placeholder/);
 
-  const blocked = check({ VERCEL_GIT_COMMIT_REF: 'main', VERCEL_ENV: 'production', PLACEHOLDER_GUARD: 'fail' });
-  expect(blocked.status, blocked.out).toBe(1);
-  expect(blocked.out).toMatch(/FAIL: 44 placeholder/);
+    const branch = check({ VERCEL_GIT_COMMIT_REF: 'main', VERCEL_ENV: 'preview', PLACEHOLDER_GUARD: undefined }, dir);
+    expect(branch.status, branch.out).toBe(1);
+
+    const warn = check({ ...MAIN_PROD, PLACEHOLDER_GUARD: 'warn' }, dir);
+    expect(warn.status, warn.out).toBe(0);
+    expect(warn.out).toMatch(/WARNING: 1 placeholder/);
+
+    const preview = check({ VERCEL_GIT_COMMIT_REF: 'feat/x', VERCEL_ENV: 'preview', PLACEHOLDER_GUARD: undefined }, dir);
+    expect(preview.status, preview.out).toBe(0);
+    expect(preview.out).toMatch(/OK: preview\/local/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

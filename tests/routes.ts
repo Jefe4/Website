@@ -10,7 +10,7 @@ export const TOURS: Record<string, number> = {
   '/work/perspective/': 5, '/work/watchtower/': 4, '/work/novum/': 3, '/work/mission-control/': 3,
 };
 // External links the brief allows: the two live projects (and the Perspective Mac page),
-// 6starswanted.com and github.com/jefe4. Prompt Builder is now hosted at /prompt-builder/ (Addendum 1),
+// 6starswanted.com, github.com/jefe4 and Jeffrey's LinkedIn profile (Addendum 4). Prompt Builder is now hosted at /prompt-builder/ (Addendum 1),
 // so no claude.ai address is allowed.
 export const EXTERNAL_ALLOW = [
   /^https:\/\/perspective-web-azure\.vercel\.app\/?$/,
@@ -18,6 +18,7 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/watchtower-web-rust\.vercel\.app\/?$/,
   /^https:\/\/6starswanted\.com\/?$/,
   /^https:\/\/github\.com\/jefe4\/?$/,
+  /^https:\/\/www\.linkedin\.com\/in\/jeffrey-gomez-961520169\/?$/, // Addendum 4
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
 ];
 
@@ -28,3 +29,8 @@ export const PROMPT_BUILDER = '/prompt-builder/';
 export const ALL_PAGES = [...ROUTES, PROMPT_BUILDER];
 export const ALL_THEMED = [...THEMED, PROMPT_BUILDER];
 export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc043715e4aa31da0c3bb474';
+
+// Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; otherwise unchanged.
+export const RESUME_PATH = '/Jeffrey-Gomez-resume.pdf';
+export const RESUME_SHA256 = '7dc4a43ee84551a1ae74da95821e756813b9fb6df85aa19e0cff2083e5d62529';
+export const RESUME_BYTES = 91357;

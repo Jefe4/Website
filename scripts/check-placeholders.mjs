@@ -2,7 +2,7 @@
 /**
  * Lists square-bracket placeholders in the built pages and the source copy.
  *
- * Same counting rule as the portfolio report (the 44 visible placeholders):
+ * Same counting rule as the portfolio report (44 placeholders in round 4, 0 since round 5):
  * after stripping <script> and <style>, collect text that matches
  * [A CAPITAL LETTER + the rest of the bracket]. The control-room "[ ok ]"
  * marks are lowercase, so they are not counted.
@@ -18,10 +18,10 @@ import { pathToFileURL } from 'node:url';
 
 export const PLACEHOLDER_RE = /\[[A-Z][^\]\[]{2,}\]/g;
 
-// Flip this to 'fail' to block main/production builds until placeholders are
-// filled or removed. 'warn' is temporary so the full design can go to
-// production with the placeholders still visible.
-const PLACEHOLDER_GUARD = 'warn';
+// 'fail' blocks main/production builds while any bracketed placeholder remains.
+// Round 5 (Addenda 4 and 5) brought the count to zero, so the guard is back to 'fail'.
+// Set it to 'warn' (or run with PLACEHOLDER_GUARD=warn) to let a build through with a loud warning.
+const PLACEHOLDER_GUARD = 'fail';
 
 function guardMode(env) {
   const raw = (env.PLACEHOLDER_GUARD || PLACEHOLDER_GUARD).toLowerCase();

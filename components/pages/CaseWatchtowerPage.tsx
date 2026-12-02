@@ -36,9 +36,6 @@ export default function CaseWatchtowerPage() {
             <a className="d2448b20" href="https://watchtower-web-rust.vercel.app">
               {'Open the live site →'}
             </a>
-            <span data-placeholder="true" className="d1af1716">
-              {'[CODE LINK]'}
-            </span>
           </div>{' '}
           <img
             src="/assets/watchtower-status-1280.webp"
@@ -86,10 +83,9 @@ export default function CaseWatchtowerPage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'When a tool I rely on breaks, I want to know within a minute whether the problem is theirs or mine. When a new vulnerability is announced, I want to know whether it touches anything I actually run, not read a feed of a thousand that do not.'
+                'I wanted one dashboard that watches the security side of the internet and shows me whether there is a vulnerability I should know about. I think of it as a more refined take on tools like McAfee, built for the world of AI.'
               }
             </p>{' '}
-            <p className="dcc901d2">{'[DRAFT: replace with your own reason in your own words]'}</p>{' '}
           </div>{' '}
         </section>{' '}
         <section className="d53bbd2b">
@@ -155,7 +151,9 @@ export default function CaseWatchtowerPage() {
             </div>
             <div className="df76cc97">
               <div className="d3086a55">
-                {'[SCREENSHOT WITH SAMPLE DATA: a vulnerability marked "affected" on this machine]'}
+                {
+                  'No screenshot yet. This screen shows data from my own machine, so a version with sample data is being prepared.'
+                }
               </div>
             </div>
           </div>{' '}
