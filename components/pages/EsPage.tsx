@@ -111,11 +111,11 @@ export default function EsPage() {
               </div>
             </article>
             <article className="d1c14708">
-              <span className="df603855">{'Etapa inicial'}</span>
+              <span className="df603855">{'En progreso'}</span>
               <h3 className="d8ff625c">{'PenTesting'}</h3>
               <p className="d2a0ca83">
                 {
-                  'Revisa mis propias aplicaciones en busca de puntos débiles y escribe lo que encuentra. Informa los problemas y nunca ataca nada.'
+                  'Revisa mis propias aplicaciones en busca de puntos débiles y escribe lo que encuentra. Informa los problemas y nunca ataca nada. Hasta ahora solo se ha probado contra servidores de prueba en mi computadora.'
                 }
               </p>
               <div className="d9e4ca1d">
@@ -162,7 +162,9 @@ export default function EsPage() {
                 <p className="d2a0ca83">
                   <strong className="d21a1be8">{'Swarm.'}</strong>{' '}
                   <span className="d291b3e9">
-                    {'Un equipo de asistentes de IA que detectaría un ataque y lo contendría. Todavía es una idea.'}
+                    {
+                      'Un verificador personal para Mac que busca señales de malware y ajustes riesgosos, y muestra alertas para que una persona decida qué hacer. No borra nada. Es un prototipo probado en Linux y todavía no está instalado en mi Mac.'
+                    }
                   </span>
                 </p>
                 <p className="d2a0ca83">

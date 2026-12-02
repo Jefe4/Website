@@ -463,7 +463,7 @@ export default function MainPage() {
               </div>{' '}
               <p className="d2240b9e">
                 {'05 · Security testing '}
-                <span className="d291b3e9">{'· Early stage'}</span>
+                <span className="d291b3e9">{'· In progress'}</span>
               </p>{' '}
               <h3 className="d2ec1f58">{'PenTesting'}</h3>{' '}
               <p className="d3f1bf2f">
@@ -472,7 +472,7 @@ export default function MainPage() {
                 }
               </p>{' '}
               <p className="db20dc21">
-                {'Early stage · first run on a practice target on my own machine: safety guard passed 6 of 6 checks'}
+                {'In progress · 105 tests, all against test servers on my own computer · no real target tested yet'}
               </p>{' '}
               <p className="dd5526a4">
                 <strong className="d21a1be8">{'How it was built:'}</strong>

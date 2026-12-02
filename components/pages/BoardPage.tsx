@@ -218,7 +218,7 @@ export default function BoardPage() {
                 </text>
               </svg>
             </div>{' '}
-            <p className="d22be336">{'05 · Early stage'}</p> <h2 className="db2e16ee">{'PenTesting'}</h2>{' '}
+            <p className="d22be336">{'05 · In progress'}</p> <h2 className="db2e16ee">{'PenTesting'}</h2>{' '}
             <p className="dc6be730">{'Find and report, never exploit'}</p>{' '}
             <a className="d46bb4e6" href="/work/pentesting/">
               {'Open →'}

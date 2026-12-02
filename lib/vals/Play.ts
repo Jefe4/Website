@@ -4,7 +4,8 @@ import { useState } from 'react';
 
 const KEYS = ['all', 'live', 'work', 'prog', 'early', 'rest'] as const;
 type K = (typeof KEYS)[number];
-const COUNTS: Record<K, number> = { all: 39, live: 3, work: 17, prog: 9, early: 5, rest: 5 };
+// From the design (2026-12-02 projects update); tests check these against data/projects.json.
+export const COUNTS: Record<K, number> = { all: 39, live: 3, work: 20, prog: 9, early: 3, rest: 4 };
 export const UNIT_COUNT = 39;
 
 type Chip = { fg: string; bg: string; bd: string; on: boolean };

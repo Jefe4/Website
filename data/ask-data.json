@@ -86,7 +86,7 @@
    "id": "pentest",
    "label": "Security testing",
    "status": "partial",
-   "evidence": "PenTesting: early stage, run only against a practice target so far",
+   "evidence": "PenTesting: in progress, with 105 tests against test servers on my own computer and no real target yet",
    "href": "/work/pentesting/",
    "keywords": [
     "penetration",

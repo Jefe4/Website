@@ -164,7 +164,7 @@ export default function ProjectsPageInteractive() {
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
               {
-                'Electron app, version 0.4.0. A small local model plans and a larger one does the work, through Ollama or MLX. Cloud models are optional.'
+                'Electron app. Latest local version 0.12.5; the installed copy is 0.11.0. A small local model plans and a larger one does the work, through Ollama or MLX. Paid cloud models, including an Amazon Ergo preset, are optional, off by default, and store no key.'
               }
             </p>{' '}
             <div className="d9e4ca1d">
@@ -199,18 +199,18 @@ export default function ProjectsPageInteractive() {
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'05'}</span>
-              <span className="da42bad8">{'Early stage'}</span>
+              <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'PenTesting'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
               {
-                'Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything.'
+                'Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything. It has so far only been run against test servers on my computer.'
               }
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
               {
-                'Runtime security testing, limited to software I own or am authorised to test. A safe-probe guard with its own self-tests.'
+                'Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers. A written charter is still a draft, and no real target has been tested.'
               }
             </p>{' '}
             <div className="d9e4ca1d">
@@ -254,7 +254,7 @@ export default function ProjectsPageInteractive() {
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
               {
-                'One HTML file with no dependencies. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.'
+                'One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.'
               }
             </p>{' '}
             <div className="d9e4ca1d">
@@ -276,15 +276,19 @@ export default function ProjectsPageInteractive() {
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'08'}</span>
-              <span className="da42bad8">{'Idea'}</span>
+              <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Swarm'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A team of AI helpers that would notice an attack and contain it while a person decides what to do.'}
+              {
+                'A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.'
+              }
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'Concept stage. It appears as a planned step in the threat demo on the home page.'}
+              {
+                'Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file after a typed confirmation (and Touch ID on a Mac) into ~/trashclute, with Restore. The app is blocked from making network connections. 202 automated checks passing on the box prototype.'
+              }
             </p>{' '}
           </article>
           <article className="d1c14708">
@@ -334,7 +338,7 @@ export default function ProjectsPageInteractive() {
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
               {
-                'Mac app, version 2.0.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, and a local model whose every claim must point to an address.'
+                'Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references, a case-file export, and a local model whose every claim must point to an address. 139 tests plus 63 end-to-end checks.'
               }
             </p>{' '}
           </article>
@@ -658,7 +662,7 @@ export default function ProjectsPageInteractive() {
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'30'}</span>
-              <span className="d9b3f61d">{'In progress'}</span>
+              <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Gamecast'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
@@ -666,37 +670,47 @@ export default function ProjectsPageInteractive() {
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'2D to 3D game view with a sports calendar and calendar-file export.'}
+              {
+                'Electron app, 2D-to-3D game view, sports calendar and calendar-file export, field-journal interface. About 810 automated checks.'
+              }
             </p>{' '}
           </article>
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'31'}</span>
-              <span className="d9b3f61d">{'In progress'}</span>
+              <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Anchor'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A private reflection and learning app made as a gift for one person.'}
+              {
+                'A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.'
+              }
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'Local-first app built with Expo and Electron.'}
+              {
+                'Local-first app built with Expo and Electron. TypeScript clean; lens tests and a 46-route gate passing, including crisis-check coverage. Educational only, not therapy.'
+              }
             </p>{' '}
           </article>
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'32'}</span>
-              <span className="d0cf506b">{'Paused'}</span>
+              <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Human OS'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A private library of reflective lessons from philosophy and psychology that works offline.'}
+              {
+                'A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.'
+              }
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'Offline lesson packs, with a separate review step before any change is merged.'}
+              {
+                'Offline lesson packs and a Field Journal screen. 57 tests passing on the current portfolio branch, with a separate review step before any change is merged.'
+              }
             </p>{' '}
           </article>
         </div>{' '}

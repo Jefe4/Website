@@ -82,7 +82,7 @@
    "name": "Novum",
    "status": "Working build",
    "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
-   "tech": "Electron app, version 0.4.0. A small local model plans and a larger one does the work, through Ollama or MLX. Cloud models are optional.",
+   "tech": "Electron app. Latest local version 0.12.5; the installed copy is 0.11.0. A small local model plans and a larger one does the work, through Ollama or MLX. Paid cloud models, including an Amazon Ergo preset, are optional, off by default, and store no key.",
    "links": [
     {
      "label": "Case study",
@@ -108,9 +108,9 @@
    "n": 5,
    "group": "Featured",
    "name": "PenTesting",
-   "status": "Early stage",
-   "plain": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything.",
-   "tech": "Runtime security testing, limited to software I own or am authorised to test. A safe-probe guard with its own self-tests.",
+   "status": "In progress",
+   "plain": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything. It has so far only been run against test servers on my computer.",
+   "tech": "Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers. A written charter is still a draft, and no real target has been tested.",
    "links": [
     {
      "label": "Project page",
@@ -138,7 +138,7 @@
    "name": "Prompt Builder",
    "status": "Working build",
    "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
-   "tech": "One HTML file with no dependencies. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "tech": "One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
    "links": [
     {
      "label": "Try it",
@@ -150,9 +150,9 @@
    "n": 8,
    "group": "AI tools and automation",
    "name": "Swarm",
-   "status": "Idea",
-   "plain": "A team of AI helpers that would notice an attack and contain it while a person decides what to do.",
-   "tech": "Concept stage. It appears as a planned step in the threat demo on the home page.",
+   "status": "Prototype",
+   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.",
+   "tech": "Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file after a typed confirmation (and Touch ID on a Mac) into ~/trashclute, with Restore. The app is blocked from making network connections. 202 automated checks passing on the box prototype.",
    "links": []
   },
   {
@@ -179,7 +179,7 @@
    "name": "Decompiler Desk",
    "status": "Working build",
    "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
-   "tech": "Mac app, version 2.0.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, and a local model whose every claim must point to an address.",
+   "tech": "Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references, a case-file export, and a local model whose every claim must point to an address. 139 tests plus 63 end-to-end checks.",
    "links": []
   },
   {
@@ -353,27 +353,27 @@
    "n": 30,
    "group": "Games, sports and media",
    "name": "Gamecast",
-   "status": "In progress",
+   "status": "Working build",
    "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
-   "tech": "2D to 3D game view with a sports calendar and calendar-file export.",
+   "tech": "Electron app, 2D-to-3D game view, sports calendar and calendar-file export, field-journal interface. About 810 automated checks.",
    "links": []
   },
   {
    "n": 31,
    "group": "Games, sports and media",
    "name": "Anchor",
-   "status": "In progress",
-   "plain": "A private reflection and learning app made as a gift for one person.",
-   "tech": "Local-first app built with Expo and Electron.",
+   "status": "Working build",
+   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
+   "tech": "Local-first app built with Expo and Electron. TypeScript clean; lens tests and a 46-route gate passing, including crisis-check coverage. Educational only, not therapy.",
    "links": []
   },
   {
    "n": 32,
    "group": "Games, sports and media",
    "name": "Human OS",
-   "status": "Paused",
-   "plain": "A private library of reflective lessons from philosophy and psychology that works offline.",
-   "tech": "Offline lesson packs, with a separate review step before any change is merged.",
+   "status": "Working build",
+   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
+   "tech": "Offline lesson packs and a Field Journal screen. 57 tests passing on the current portfolio branch, with a separate review step before any change is merged.",
    "links": []
   },
   {

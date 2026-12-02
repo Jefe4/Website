@@ -38,3 +38,12 @@ test('link check: internal links resolve, external links are on the allow list',
   console.log(`[links] ${internal.size} internal targets checked, external: ${[...external].sort().join(', ')}`);
   expect(problems).toEqual([]);
 });
+
+test('Prompt Builder is linked as /prompt-builder/ from Home, Board, Projects, Control room and /es, and resolves', async ({ page, request }) => {
+  for (const route of ['/', '/board/', '/projects/', '/control-room/', '/es/']) {
+    await page.goto(route);
+    await expect(page.locator('a[href="/prompt-builder/"]').first(), route).toBeAttached();
+    expect(await page.locator('a[href*="claude.ai"]').count(), route).toBe(0);
+  }
+  expect((await request.get('/prompt-builder/')).status()).toBe(200);
+});

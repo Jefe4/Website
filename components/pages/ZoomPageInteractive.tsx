@@ -90,7 +90,7 @@ export default function ZoomPageInteractive() {
           {' '}
           <div className="d5c127d9">
             {' '}
-            <p className="d1c92a65">{'03 of 06 · Early stage'}</p> <h2 className="da8738e9">{'PenTesting'}</h2>{' '}
+            <p className="d1c92a65">{'03 of 06 · In progress'}</p> <h2 className="da8738e9">{'PenTesting'}</h2>{' '}
             <p className="daf6560a">{'Find and report, never exploit'}</p>{' '}
           </div>{' '}
           <div className="d6958d2f">

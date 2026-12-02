@@ -147,7 +147,7 @@ export default function StoryPage() {
               <p className="dc6be730">{'Find weak spots in my own software and report them.'}</p>
               <div className="dd06de5d">
                 <span className="dbbe9206">{'PenTesting'}</span>
-                <span className="dbbe9206">{'Swarm (idea)'}</span>
+                <span className="dbbe9206">{'Swarm (prototype)'}</span>
               </div>
             </div>
             <span className="df738461" aria-hidden="true">

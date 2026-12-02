@@ -16,3 +16,65 @@ for (const route of ['/projects/', '/control-room/']) {
     expect(missing).toEqual([]);
   });
 }
+
+// Projects update (2026-12-02): status groups on the control room follow projects.json.
+const GROUP: Record<string, string> = {
+  Live: 'live', 'Working build': 'work', 'In progress': 'prog', Prototype: 'prog',
+  'Early stage': 'early', Idea: 'early', Paused: 'rest', 'Not working yet': 'rest',
+};
+test('control room: rack counts, filter buttons and "showing N of 39" match projects.json (3 / 20 / 9 / 3 / 4)', async ({ page }) => {
+  const want: Record<string, number> = { live: 0, work: 0, prog: 0, early: 0, rest: 0 };
+  for (const p of data.projects) want[GROUP[p.status]]++;
+  expect(want).toEqual({ live: 3, work: 20, prog: 9, early: 3, rest: 4 });
+  await page.goto('/control-room/');
+  const status = page.getByRole('status');
+  for (const [label, key] of [['Live', 'live'], ['Working', 'work'], ['In progress', 'prog'], ['Early or idea', 'early'], ['Paused', 'rest']] as const) {
+    const btn = page.getByRole('button', { name: new RegExp(`^${label}\\s*${want[key]}$`) });
+    await expect(btn, label).toHaveCount(1);
+    await btn.click();
+    await expect(status).toHaveText(`showing ${want[key]} of 39 units`);
+    // every unit in the group is at full opacity, every other unit is dimmed
+    await expect.poll(() => page.locator('button[aria-expanded]').evaluateAll((bs) =>
+      bs.filter((b) => getComputedStyle(b.parentElement as HTMLElement).opacity === '1').length), { message: label }).toBe(want[key]);
+  }
+});
+
+test('the eight changed rows carry their new status on /projects and /control-room; Swarm is a public Prototype', async ({ page }) => {
+  const changed = ['Novum', 'PenTesting', 'Prompt Builder', 'Swarm', 'Decompiler Desk', 'Gamecast', 'Anchor', 'Human OS'];
+  const rows = data.projects.filter((p) => changed.includes(p.name));
+  expect(rows.map((p) => [p.name, p.status])).toEqual([
+    ['Novum', 'Working build'], ['PenTesting', 'In progress'], ['Prompt Builder', 'Working build'], ['Swarm', 'Prototype'],
+    ['Decompiler Desk', 'Working build'], ['Gamecast', 'Working build'], ['Anchor', 'Working build'], ['Human OS', 'Working build'],
+  ]);
+  await page.goto('/control-room/');
+  for (const p of rows) await expect(page.getByRole('button', { name: `${p.name}, ${p.status}. Open or close details` }).or(page.getByRole('button', { name: new RegExp(`^U\\d+ ${p.name} ${p.status}`) }))).toHaveCount(1);
+  await page.goto('/projects/');
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  expect(body).toContain('08 Prototype Swarm');
+  expect(body).toContain('05 In progress PenTesting');
+  expect(body).toContain('30 Working build Gamecast');
+  expect(body).toContain('31 Working build Anchor');
+  expect(body).toContain('32 Working build Human OS');
+});
+
+test('no page says "Early stage" or "Idea" for PenTesting or Swarm, and /story calls Swarm a prototype', async ({ page }) => {
+  for (const route of ['/', '/board/', '/zoom/', '/work/pentesting/', '/es/']) {
+    await page.goto(route);
+    const t = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+    expect(t, route).not.toMatch(/Early stage|Etapa inicial/);
+  }
+  await page.goto('/story/');
+  await expect(page.getByText('Swarm (prototype)', { exact: true })).toHaveCount(1);
+  await expect(page.getByText('Swarm (idea)')).toHaveCount(0);
+});
+
+test('the gym title is "Team Member and Systems Administrator" wherever a title is given, and never "owner"', async ({ page }) => {
+  for (const route of ['/', '/board/', '/one-page/', '/story/', '/es/']) {
+    await page.goto(route);
+    const t = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+    for (const m of t.matchAll(/systems administrator/gi)) {
+      expect(t.slice(Math.max(0, m.index! - 16), m.index! + m[0].length), route).toBe('Team Member and Systems Administrator');
+    }
+    expect(t, route).not.toMatch(/\bowner\b/i);
+  }
+});
