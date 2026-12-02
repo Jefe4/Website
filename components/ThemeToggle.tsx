@@ -18,8 +18,10 @@ export default function ThemeToggle({ className }: { className?: string }) {
     setTheme(current());
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => { if (!localStorage.getItem(KEY)) { delete document.documentElement.dataset.theme; setTheme(current()); } };
+    const onSwitch = () => setTheme(current()); // the search box's "Switch light or dark" action
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    window.addEventListener('themechange', onSwitch);
+    return () => { mq.removeEventListener('change', onChange); window.removeEventListener('themechange', onSwitch); };
   }, []);
   const toggle = () => {
     const next: Theme = current() === 'dark' ? 'light' : 'dark';

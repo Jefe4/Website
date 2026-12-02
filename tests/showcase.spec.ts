@@ -122,6 +122,8 @@ test('no JavaScript: points as a list, clip posters and captions, the full termi
 
 test('before and after: arrow keys move the split; both pictures are the same size', async ({ page }) => {
   await page.goto('/work/mission-control/');
+  // The header Search button appears once the page has hydrated, so key presses reach React.
+  await expect(page.locator('header').getByRole('button', { name: 'Search' })).toBeVisible();
   const ba = page.locator('#ba');
   await expect(ba.getByText(showcase.missionControl.beforeAfter.caption)).toBeVisible();
   const range = ba.getByRole('slider', { name: 'Slide to compare' });
@@ -134,8 +136,10 @@ test('before and after: arrow keys move the split; both pictures are the same si
   await page.keyboard.press('Home');
   await expect(range).toHaveValue('0');
   await ba.scrollIntoViewIfNeeded();
-  const sizes = await ba.locator('img').evaluateAll(async (imgs) => { await Promise.all((imgs as HTMLImageElement[]).map((i) => i.decode().catch(() => {}))); return (imgs as HTMLImageElement[]).map((i) => `${i.naturalWidth}x${i.naturalHeight}`); });
-  expect(new Set(sizes).size).toBe(1);
+  // Both lazy pictures finish loading, then must have the same natural size.
+  const sizes = () => ba.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => (i.complete && i.naturalWidth ? `${i.naturalWidth}x${i.naturalHeight}` : 'loading')));
+  await expect.poll(async () => (await sizes()).includes('loading')).toBe(false);
+  expect(new Set(await sizes()).size).toBe(1);
 });
 
 test('terminal replay: full text first, Start over, Next line, Play types it out and stops', async ({ page }) => {

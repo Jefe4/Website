@@ -1,6 +1,7 @@
 @import './tokens.css';
 @import './design.css';
 @import './showcase.css';
+@import './search.css';
 
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
