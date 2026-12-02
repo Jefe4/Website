@@ -97,6 +97,7 @@ export default function ProjectsPageInteractive() {
         <div className="d7492db2">
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/perspective-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Perspective globe view with story clusters" />
             <div className="d151ed18">
               <span className="d6c199f8">{'01'}</span>
               <span className="d96e6692">{'Live'}</span>
@@ -124,6 +125,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/wt-status-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Watchtower status board with one service in trouble" />
             <div className="d151ed18">
               <span className="d6c199f8">{'02'}</span>
               <span className="d96e6692">{'Live'}</span>
@@ -151,6 +153,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/novum-640.webp" width={640} height={411} loading="lazy" decoding="async" alt="Novum build screen with a task card and progress notes" />
             <div className="d151ed18">
               <span className="d6c199f8">{'03'}</span>
               <span className="d1bc1787">{'Working build'}</span>
@@ -175,6 +178,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/mc-office-640.webp" width={640} height={372} loading="lazy" decoding="async" alt="Mission Control office with the activity panel" />
             <div className="d151ed18">
               <span className="d6c199f8">{'04'}</span>
               <span className="d1bc1787">{'Working build'}</span>
@@ -197,6 +201,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/pt-terminal-poster-640.webp" width={640} height={370} loading="lazy" decoding="async" alt="Recorded Surveyor run on a practice server" />
             <div className="d151ed18">
               <span className="d6c199f8">{'05'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
@@ -241,6 +246,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/prompt-builder-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Prompt Builder screen" />
             <div className="d151ed18">
               <span className="d6c199f8">{'07'}</span>
               <span className="d1bc1787">{'Working build'}</span>
