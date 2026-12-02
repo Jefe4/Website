@@ -7,7 +7,7 @@ export const ROUTES = [
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.
 export const THEMED = ROUTES.filter((r) => r !== '/control-room/' && r !== '/one-page/');
 export const TOURS: Record<string, number> = {
-  '/work/perspective/': 5, '/work/watchtower/': 4, '/work/novum/': 3, '/work/mission-control/': 3,
+  '/work/perspective/': 5, '/work/novum/': 3,
 };
 // External links the brief allows: the two live projects (and the Perspective Mac page),
 // 6starswanted.com, github.com/jefe4 and Jeffrey's LinkedIn profile (Addendum 4). Prompt Builder is now hosted at /prompt-builder/ (Addendum 1),

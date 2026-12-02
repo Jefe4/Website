@@ -1,4 +1,11 @@
-import CaseWatchtowerPageInteractive from './CaseWatchtowerPageInteractive';
+import EvidenceStrip from '@/components/showcase/EvidenceStrip';
+import ClipPlayer from '@/components/showcase/ClipPlayer';
+import NumberedShot from '@/components/showcase/NumberedShot';
+import HowItWorks from '@/components/showcase/HowItWorks';
+import ContactSheet from '@/components/showcase/ContactSheet';
+import { showcase } from '@/lib/showcase';
+
+const d = showcase.watchtower;
 
 // Generated from design/CaseWatchtower.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseWatchtowerPage() {
@@ -38,11 +45,11 @@ export default function CaseWatchtowerPage() {
             </a>
           </div>{' '}
           <img
-            src="/assets/watchtower-status-1280.webp"
-            srcSet="/assets/watchtower-status-640.webp 640w, /assets/watchtower-status-1024.webp 1024w, /assets/watchtower-status-1280.webp 1280w"
+            src="/assets/wt-status-1440.webp"
+            srcSet="/assets/wt-status-640.webp 640w, /assets/wt-status-1024.webp 1024w, /assets/wt-status-1440.webp 1440w"
             sizes="(max-width: 820px) 100vw, 800px"
-            width={1280}
-            height={832}
+            width={1440}
+            height={900}
             decoding="async"
             fetchPriority="high"
             className="dd0c4f90"
@@ -72,9 +79,20 @@ export default function CaseWatchtowerPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
-        <section className="d4106be3" id="tour">
-          {' '}
-          <CaseWatchtowerPageInteractive />{' '}
+        <EvidenceStrip data={d.evidence} label="Watchtower in numbers" />{' '}
+        <section className="sc-section" id="run" aria-labelledby="run-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="run-h">{d.run.heading}</h2>
+            <p className="sc-sub">{d.run.sub}</p>
+          </div>
+          <ClipPlayer data={d.run} id="clips" />
+          <p className="sc-note">{d.run.note}</p>
+        </section>{' '}
+        <section className="sc-section" id="read" aria-labelledby="read-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="read-h">{d.points.heading}</h2>
+          </div>
+          <NumberedShot data={d.points} id="points" />
         </section>{' '}
         <section className="d767a2c8">
           {' '}
@@ -103,11 +121,11 @@ export default function CaseWatchtowerPage() {
             </div>
             <div className="df76cc97">
               <img
-                src="/assets/wt-downdetector-1280.webp"
-                srcSet="/assets/wt-downdetector-640.webp 640w, /assets/wt-downdetector-1024.webp 1024w, /assets/wt-downdetector-1280.webp 1280w"
+                src="/assets/wt-downdetector-1440.webp"
+                srcSet="/assets/wt-downdetector-640.webp 640w, /assets/wt-downdetector-1024.webp 1024w, /assets/wt-downdetector-1440.webp 1440w"
                 sizes="(max-width: 820px) 100vw, 800px"
-                width={1280}
-                height={832}
+                width={1440}
+                height={900}
                 decoding="async"
                 loading="lazy"
                 className="dd0c4f90"
@@ -118,11 +136,11 @@ export default function CaseWatchtowerPage() {
           <div className="da44ecf0">
             <div className="df76cc97">
               <img
-                src="/assets/wt-security-stats-1280.webp"
-                srcSet="/assets/wt-security-stats-640.webp 640w, /assets/wt-security-stats-1024.webp 1024w, /assets/wt-security-stats-1280.webp 1280w"
+                src="/assets/wt-security-stats-1440.webp"
+                srcSet="/assets/wt-security-stats-640.webp 640w, /assets/wt-security-stats-1024.webp 1024w, /assets/wt-security-stats-1440.webp 1440w"
                 sizes="(max-width: 820px) 100vw, 800px"
-                width={1280}
-                height={832}
+                width={1440}
+                height={900}
                 decoding="async"
                 loading="lazy"
                 className="dd0c4f90"
@@ -150,21 +168,27 @@ export default function CaseWatchtowerPage() {
               </p>
             </div>
             <div className="df76cc97">
-              <div className="d3086a55">
-                {
-                  'No screenshot yet. This screen shows data from my own machine, so a version with sample data is being prepared.'
-                }
-              </div>
+              <img
+                src="/assets/wt-my-setup-1440.webp"
+                srcSet="/assets/wt-my-setup-640.webp 640w, /assets/wt-my-setup-1024.webp 1024w, /assets/wt-my-setup-1440.webp 1440w"
+                sizes="(max-width: 820px) 100vw, 800px"
+                width={1440}
+                height={900}
+                decoding="async"
+                loading="lazy"
+                className="dd0c4f90"
+                alt="My setup screen listing sample projects and their dependencies (sample data)"
+              />
             </div>
           </div>{' '}
           <div className="da44ecf0">
             <div className="df76cc97">
               <img
-                src="/assets/wt-globe-1280.webp"
-                srcSet="/assets/wt-globe-640.webp 640w, /assets/wt-globe-1024.webp 1024w, /assets/wt-globe-1280.webp 1280w"
+                src="/assets/wt-globe-1440.webp"
+                srcSet="/assets/wt-globe-640.webp 640w, /assets/wt-globe-1024.webp 1024w, /assets/wt-globe-1440.webp 1440w"
                 sizes="(max-width: 820px) 100vw, 800px"
-                width={1280}
-                height={832}
+                width={1440}
+                height={900}
                 decoding="async"
                 loading="lazy"
                 className="dd0c4f90"
@@ -186,36 +210,15 @@ export default function CaseWatchtowerPage() {
           <div className="daeece69">
             {' '}
             <h2 className="daa5fbdd">{'How it works'}</h2>{' '}
-            <div className="d350bba4">
-              {' '}
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Sources'}</h3>
-                <p className="d301560c">
-                  {'Official status pages, direct probes, and more than 30 public security sources. No API keys.'}
-                </p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Main process'}</h3>
-                <p className="d301560c">{'All network and disk work happens here, on a five-minute poll.'}</p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Local store'}</h3>
-                <p className="d301560c">{"One file in the app's own data folder. Nothing is sent anywhere."}</p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Sandboxed screens'}</h3>
-                <p className="d301560c">{'The interface cannot reach the network or the disk on its own.'}</p>
-              </div>{' '}
-            </div>{' '}
+            <HowItWorks
+            id="how-wt"
+            boxes={[
+              { title: 'Sources', text: 'Official status pages, direct probes, and more than 30 public security sources. No API keys.', extra: d.how[0] },
+              { title: 'Main process', text: 'All network and disk work happens here, on a five-minute poll.', extra: d.how[1] },
+              { title: 'Local store', text: "One file in the app's own data folder. Nothing is sent anywhere.", extra: d.how[2] },
+              { title: 'Sandboxed screens', text: 'The interface cannot reach the network or the disk on its own.', extra: d.how[3] },
+            ]}
+          />{' '}
           </div>
         </section>{' '}
         <section className="daeece69">
@@ -249,6 +252,13 @@ export default function CaseWatchtowerPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
+        <section className="sc-section" id="screens" aria-labelledby="screens-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="screens-h">{d.sheet.heading}</h2>
+            <p className="sc-sub">{d.sheet.sub}</p>
+          </div>
+          <ContactSheet data={d.sheet} id="sheet" />
+        </section>{' '}
         <section className="d767a2c8" id="demo">
           {' '}
           <div className="d2d0b1d3">
@@ -270,7 +280,6 @@ export default function CaseWatchtowerPage() {
               <li className="d9784fbe">
                 {'The sources still need an audit and an automatic check that each one is live.'}
               </li>
-              <li className="d9784fbe">{'Public screenshots of the "Affects you" screen need sample data.'}</li>
             </ul>
           </div>{' '}
         </section>{' '}

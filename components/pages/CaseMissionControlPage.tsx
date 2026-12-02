@@ -1,4 +1,11 @@
-import CaseMissionControlPageInteractive from './CaseMissionControlPageInteractive';
+import EvidenceStrip from '@/components/showcase/EvidenceStrip';
+import ClipPlayer from '@/components/showcase/ClipPlayer';
+import NumberedShot from '@/components/showcase/NumberedShot';
+import HowItWorks from '@/components/showcase/HowItWorks';
+import BeforeAfter from '@/components/showcase/BeforeAfter';
+import { showcase } from '@/lib/showcase';
+
+const d = showcase.missionControl;
 
 // Generated from design/CaseMissionControl.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseMissionControlPage() {
@@ -57,7 +64,7 @@ export default function CaseMissionControlPage() {
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Size'}</span>
-              <span className="d7da4e82">{'41 agents on the board, 161 automated tests'}</span>
+              <span className="d7da4e82">{'44 agents on the board, 161 automated tests'}</span>
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Status'}</span>
@@ -65,9 +72,20 @@ export default function CaseMissionControlPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
-        <section className="d4106be3" id="tour">
-          {' '}
-          <CaseMissionControlPageInteractive />{' '}
+        <EvidenceStrip data={d.evidence} label="Mission Control in numbers" />{' '}
+        <section className="sc-section" id="run" aria-labelledby="run-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="run-h">{d.run.heading}</h2>
+            <p className="sc-sub">{d.run.sub}</p>
+          </div>
+          <ClipPlayer data={d.run} id="clips" />
+          <p className="sc-note">{d.run.note}</p>
+        </section>{' '}
+        <section className="sc-section" id="read" aria-labelledby="read-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="read-h">{d.points.heading}</h2>
+          </div>
+          <NumberedShot data={d.points} id="points" />
         </section>{' '}
         <section className="d767a2c8">
           {' '}
@@ -100,7 +118,7 @@ export default function CaseMissionControlPage() {
                 srcSet="/assets/mc-2d-640.webp 640w, /assets/mc-2d-1024.webp 1024w, /assets/mc-2d-1440.webp 1440w"
                 sizes="(max-width: 820px) 100vw, 800px"
                 width={1440}
-                height={860}
+                height={836}
                 decoding="async"
                 loading="lazy"
                 className="dd0c4f90"
@@ -115,11 +133,11 @@ export default function CaseMissionControlPage() {
                 srcSet="/assets/mc-chat-640.webp 640w, /assets/mc-chat-1024.webp 1024w, /assets/mc-chat-1440.webp 1440w"
                 sizes="(max-width: 820px) 100vw, 800px"
                 width={1440}
-                height={744}
+                height={836}
                 decoding="async"
                 loading="lazy"
                 className="dd0c4f90"
-                alt="A chat dialogue open over the office, with a sample question and reply"
+                alt="The Ask composer open over the office, with a sample question typed in"
               />
             </div>
             <div className="df4fd9c6">
@@ -155,36 +173,15 @@ export default function CaseMissionControlPage() {
           <div className="daeece69">
             {' '}
             <h2 className="daa5fbdd">{'How it works'}</h2>{' '}
-            <div className="d350bba4">
-              {' '}
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Status cards'}</h3>
-                <p className="d301560c">
-                  {'Each agent keeps a short text card: its task, status, blockers and next step.'}
-                </p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Reader'}</h3>
-                <p className="d301560c">{'Watches the folder of cards, read-only, and never writes to it.'}</p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Office'}</h3>
-                <p className="d301560c">{'Draws every desk, room and animation in code. There are no image files.'}</p>
-              </div>
-              <div className="de25392f" aria-hidden="true">
-                {'→'}
-              </div>
-              <div className="d9d7e806">
-                <h3 className="d77c7927">{'Ask and tell'}</h3>
-                <p className="d301560c">{'Sends your message out through one secured address.'}</p>
-              </div>{' '}
-            </div>{' '}
+            <HowItWorks
+            id="how-mc"
+            boxes={[
+              { title: 'Status cards', text: 'Each agent keeps a short text card: its task, status, blockers and next step.', extra: d.how[0] },
+              { title: 'Reader', text: 'Watches the folder of cards, read-only, and never writes to it.', extra: d.how[1] },
+              { title: 'Office', text: 'Draws every desk, room and animation in code. There are no image files.', extra: d.how[2] },
+              { title: 'Ask and tell', text: 'Sends your message out through one secured address.', extra: d.how[3] },
+            ]}
+          />{' '}
           </div>
         </section>{' '}
         <section className="daeece69">
@@ -217,6 +214,12 @@ export default function CaseMissionControlPage() {
               </p>
             </div>{' '}
           </div>{' '}
+        </section>{' '}
+        <section className="sc-section" id="before-after" aria-labelledby="ba-h">
+          <div className="sc-head">
+            <h2 className="sc-h2" id="ba-h">{d.beforeAfter.heading}</h2>
+          </div>
+          <BeforeAfter data={d.beforeAfter} id="ba" />
         </section>{' '}
         <section className="d767a2c8" id="demo">
           {' '}
