@@ -430,15 +430,6 @@
   {
    "n": 36,
    "group": "Foundations",
-   "name": "Ruta",
-   "status": "Working build",
-   "plain": "Finds the cheapest route through a network.",
-   "tech": "Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.",
-   "links": []
-  },
-  {
-   "n": 37,
-   "group": "Foundations",
    "name": "Coursework",
    "status": "Working build",
    "plain": "University work in Java, Python, C++ and SQL.",

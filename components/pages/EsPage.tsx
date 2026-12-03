@@ -317,10 +317,10 @@ export default function EsPage() {
               <h3 className="d36ee970">{'Fundamentos'}</h3>
               <div className="db1bd43c">
                 <p className="d2a0ca83">
-                  <strong className="d21a1be8">{'Bitácora, Llave, Puerta y Ruta.'}</strong>{' '}
+                  <strong className="d21a1be8">{'Bitácora, Llave y Puerta.'}</strong>{' '}
                   <span className="d291b3e9">
                     {
-                      'Piezas clásicas de software reconstruidas desde cero para aprender cómo funcionan: una base de datos, un almacén de datos, un servidor web y un buscador de rutas.'
+                      'Piezas clásicas de software reconstruidas desde cero para aprender cómo funcionan: una base de datos, un almacén de datos y un servidor web.'
                     }
                   </span>
                 </p>
@@ -328,7 +328,7 @@ export default function EsPage() {
             </div>
           </div>
           <a className="d4bc5054" href="/projects/">
-            {'Ver los 37 proyectos con detalle técnico (en inglés) →'}
+            {'Ver los 36 proyectos con detalle técnico (en inglés) →'}
           </a>
         </section>{' '}
         <section className="dd5f4ca6">

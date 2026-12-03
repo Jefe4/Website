@@ -2105,35 +2105,6 @@
    "stage": null
   },
   {
-   "name": "Ruta",
-   "aliases": [
-    "graph",
-    "dijkstra"
-   ],
-   "field": "Foundations",
-   "status": "Working build",
-   "plain": "Finds the cheapest route through a network.",
-   "tech": "Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.",
-   "skills": [
-    "Go",
-    "Algorithms",
-    "Testing"
-   ],
-   "features": [
-    {
-     "text": "Dijkstra, A* and Bellman-Ford",
-     "state": "done"
-    },
-    {
-     "text": "Differential tests between the three",
-     "state": "done"
-    }
-   ],
-   "page": null,
-   "live": null,
-   "stage": null
-  },
-  {
    "name": "Coursework",
    "aliases": [],
    "field": "Foundations",

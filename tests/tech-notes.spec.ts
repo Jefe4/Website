@@ -12,7 +12,7 @@ const PAGES: Record<string, string> = {
   'Dog Watchdog': '/work/dog-watchdog/', Drone: '/work/drone/',
 };
 const REPOS: Record<string, string> = {
-  'Dog Watchdog': 'Dog-Watchdog', 'Bitácora': 'Starter-Projects/Bitacora', Ruta: 'Starter-Projects/Ruta',
+  'Dog Watchdog': 'Dog-Watchdog', 'Bitácora': 'Starter-Projects/Bitacora',
   'Mission Control': 'Mission-Control', 'Local Ops Router': 'Local-Ops-Router', 'Publish Kit': 'Publish-Kit',
 };
 
@@ -30,8 +30,8 @@ test('every excerpt is exact text from its project file (skipped when the reposi
   expect(checked === 0 || checked === snippets.length).toBe(true);
 });
 
-test('excerpt data: seven short excerpts, each with a title, file, reason and no private paths', () => {
-  expect(snippets.length).toBe(7);
+test('excerpt data: six short excerpts, each with a title, file, reason and no private paths', () => {
+  expect(snippets.length).toBe(6);
   for (const s of snippets) {
     expect(s.title && s.file && s.why).toBeTruthy();
     expect(s.code.split('\n').length).toBeLessThanOrEqual(30);

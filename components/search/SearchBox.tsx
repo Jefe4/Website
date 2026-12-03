@@ -21,7 +21,7 @@ type Item = {
 
 const PAGES: [string, string, string][] = [
   ['Home', '/', 'Start here'],
-  ['All projects', '/projects/', '37 projects in one list'],
+  ['All projects', '/projects/', '36 projects in one list'],
   ['How I work with AI', '/how-i-work/', 'Method'],
   ['The bigger picture', '/story/', 'Story'],
   ['Perspective', '/work/perspective/', 'Case study'],

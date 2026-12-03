@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'37'}</span>
+            <span className="de8abef0">{'36'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'17'}</span>
+            <span className="de8abef0">{'16'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -1315,39 +1315,13 @@ export default function ControlRoomPageInteractive() {
               >
                 {' '}
                 <span className="d5ec0549">{'U36'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Ruta'}</span>{' '}
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Coursework'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m35}
                 </span>{' '}
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p35 }}>
-                {' '}
-                <p className="dd74c77a">{'Finds the cheapest route through a network.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o36}
-                aria-expanded={v.x36}
-                style={{ background: v.b36 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U37'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Coursework'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m36}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p36 }}>
                 {' '}
                 <p className="dd74c77a">{'University work in Java, Python, C++ and SQL.'}</p>{' '}
                 <p className="df2fed54">

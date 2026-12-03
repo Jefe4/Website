@@ -27,15 +27,6 @@
   "code": "while pos + HEADER.size <= len(data):\n    crc, seq, klen, vlen = HEADER.unpack_from(data, pos)\n    if klen > MAX_KEY or vlen < TOMBSTONE or vlen > MAX_VALUE:\n        break  # garbage lengths: corrupt\n    payload = max(vlen, 0)\n    end = pos + HEADER.size + klen + payload\n    if end > len(data):\n        break  # torn write\n    if zlib.crc32(data[pos + 4 : end]) != crc:\n        break  # bit rot or partial overwrite\n    kstart = pos + HEADER.size\n    key = data[kstart : kstart + klen]\n    value = None if vlen == TOMBSTONE else data[kstart + klen : end]\n    yield Record(seq, key, value)\n    pos = good_end = end\nif good_end < len(data):\n    self.truncate(good_end)"
  },
  {
-  "project": "Ruta",
-  "title": "One search loop for Dijkstra and A*",
-  "lang": "go",
-  "file": "graph/paths.go",
-  "lines": "157-176",
-  "why": "The same loop serves both algorithms: with no estimate function it is Dijkstra, with one it is A*. Stale queue entries are skipped instead of being updated in place, and a long search can be cancelled.",
-  "code": "for q.Len() > 0 {\n\tv, k := q.Pop()\n\tif k > key(v, dist[v]) {\n\t\tcontinue // stale entry: v was reached more cheaply since\n\t}\n\texpanded++\n\tif expanded&1023 == 0 && ctx.Err() != nil {\n\t\treturn nil, nil, expanded, ctx.Err()\n\t}\n\tif v == to {\n\t\tbreak\n\t}\n\td := dist[v]\n\tfor _, e := range g.adj[v] {\n\t\tif nd := d + e.Cost; nd < dist[e.To] {\n\t\t\tdist[e.To], prev[e.To] = nd, v\n\t\t\tq.Push(e.To, key(e.To, nd))\n\t\t}\n\t}\n}"
- },
- {
   "project": "Mission Control",
   "title": "One meaning for \"needs me\"",
   "lang": "typescript",

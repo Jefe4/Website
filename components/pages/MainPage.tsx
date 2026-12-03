@@ -545,7 +545,7 @@ export default function MainPage() {
             <h2 className="d3eacecf">{'More projects'}</h2>{' '}
             <p className="d3f1bf2f">{'Five smaller builds that show range.'}</p>{' '}
             <a className="d4bc5054" href="/projects/">
-              {'See all 37 projects →'}
+              {'See all 36 projects →'}
             </a>{' '}
             <a className="d4bc5054" href="/story/">
               {'Timeline and how they connect →'}

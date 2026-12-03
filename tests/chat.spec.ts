@@ -18,12 +18,12 @@ test('the projects part of the chat data is generated from portfolio-data.json',
   const chatAliases = JSON.parse(readFileSync('data/chat-aliases.json', 'utf8')) as Record<string, string[]>;
   const want = portfolio.projects.map((p) => Object.fromEntries(keep.map((k) => [k, k === 'aliases' && chatAliases[p.name] ? chatAliases[p.name] : (p as Record<string, unknown>)[k] ?? null])));
   expect(chatData.projects).toEqual(want);
-  expect(chatData.projects).toHaveLength(37);
+  expect(chatData.projects).toHaveLength(36);
   expect(existsSync('scripts/build-chat-data.mjs')).toBe(true);
 });
 
 test('the chat data names no removed project and nothing about trading', () => {
-  expect(JSON.stringify(chatData).toLowerCase()).not.toMatch(/trading|kalshi|polymarket|alpaca|gym app|income plan|strategy graph|jeffgomez|\/users\//);
+  expect(JSON.stringify(chatData).toLowerCase()).not.toMatch(/trading|kalshi|polymarket|alpaca|gym app|income plan|strategy graph|jeffgomez|\/users\/|ruta/);
 });
 
 test.describe('the 79 engine cases from the design handoff v3', () => {
@@ -169,7 +169,7 @@ test('a floating button opens the same chat in a dialog: focus in, trapped, Esca
   for (let i = 0; i < 14; i++) { await page.keyboard.press('Shift+Tab'); expect(await inside(), `shift-tab ${i}`).toBe(true); }
   await dlg.getByLabel('Your question', { exact: true }).fill('How many projects are there?');
   await dlg.getByLabel('Your question', { exact: true }).press('Enter');
-  await expect(log(dlg)).toContainText('There are 37 projects on this site');
+  await expect(log(dlg)).toContainText('There are 36 projects on this site');
   await page.keyboard.press('Escape');
   await expect(dlg).toBeHidden();
   await expect(fab).toBeFocused();
@@ -279,6 +279,6 @@ test('one-word questions work in the page: "projects" gets the overview, not a d
   const a = page.locator('#ask');
   await a.getByLabel('Your question', { exact: true }).fill('projects');
   await page.keyboard.press('Enter');
-  await expect(log(a)).toContainText('There are 37 projects on this site');
+  await expect(log(a)).toContainText('There are 36 projects on this site');
   await expect(log(a)).not.toContainText('I do not have a written answer');
 });

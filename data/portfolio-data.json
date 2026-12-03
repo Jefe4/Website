@@ -39,13 +39,11 @@
     "Java",
     "C++",
     "Rust",
-    "Go",
     "SQL"
    ],
    "proof": [
     "Bitácora",
     "Mission Control",
-    "Ruta",
     "Llave"
    ]
   },
@@ -1388,42 +1386,6 @@
     "web server"
    ],
    "notes": null
-  },
-  {
-   "name": "Ruta",
-   "field": "Foundations",
-   "status": "Working build",
-   "plain": "Finds the cheapest route through a network.",
-   "tech": "Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.",
-   "skills": [
-    "Go",
-    "Algorithms",
-    "Testing"
-   ],
-   "features": [
-    {
-     "text": "Dijkstra, A* and Bellman-Ford",
-     "state": "done"
-    },
-    {
-     "text": "Differential tests between the three",
-     "state": "done"
-    }
-   ],
-   "page": null,
-   "live": null,
-   "cover": null,
-   "stage": null,
-   "aliases": [
-    "graph",
-    "dijkstra"
-   ],
-   "notes": {
-    "limits": "Non-negative costs for Dijkstra and A*; Bellman-Ford reports a negative cycle.",
-    "parts": "A compact graph, a priority queue, three shortest-path algorithms and a small query language.",
-    "why": "Go, for a small fast binary and built-in benchmarks.",
-    "testing": "The three algorithms are run against each other on generated graphs and must agree."
-   }
   },
   {
    "name": "Coursework",

@@ -32,7 +32,7 @@ test('Perspective: the fourth "What it does" picture loads once scrolled to', as
 // Release 5: real covers. Each is a still of the running product or a recorded terminal run; the hold-list projects and the
 // projects with no clean real picture have none.
 const NEW_COVERS = ['Decompiler Desk', 'Drone', 'Workflow Bench', '6StarsWanted', 'Local Ops Router', 'Bitácora', 'Publish Kit', 'Swarm'];
-const NO_COVER = ['Health', 'DMV Iron Desk', 'Anchor', 'Human OS', 'Gym Master Pro', 'Gamecast', 'Dog Watchdog', 'Radar', 'Supply', 'Ruta'];
+const NO_COVER = ['Health', 'DMV Iron Desk', 'Anchor', 'Human OS', 'Gym Master Pro', 'Gamecast', 'Dog Watchdog', 'Radar', 'Supply'];
 
 test('Release 5 covers: sizes, dimensions, lazy loading, alt text; none on hold-list or gap projects', async ({ page }) => {
   await page.goto('/projects/');

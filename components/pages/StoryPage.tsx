@@ -100,7 +100,7 @@ export default function StoryPage() {
                 <span className="d64e5cfa">{'Gym Master Pro'}</span>
                 <span className="d64e5cfa">{'Mission Control'}</span>
                 <span className="d64e5cfa">{'Publish Kit'}</span>
-                <span className="d64e5cfa">{'Bitácora, Llave, Puerta and Ruta'}</span>
+                <span className="d64e5cfa">{'Bitácora, Llave and Puerta'}</span>
               </div>
             </div>
             <div className="d5f19e91">

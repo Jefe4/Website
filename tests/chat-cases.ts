@@ -1,6 +1,6 @@
 // The 79 questions from the design handoff v3 (v2/chat-test.js): question, expected answer kind, expected fact id.
 // DEFERRED: cases that depend on a later Addendum 9 item. They are skipped until that item ships, then removed from this list.
-export const DEFERRED: Record<string, string> = { ruta: 'item 5 (Ruta removed)', Go: 'item 5 (Ruta removed)' };
+export const DEFERRED: Record<string, string> = {};
 export const CASES: [string, string, string?][] = [
 ["What is he looking for?","fact","roles"],["Where is Jeffrey based?","fact","location"],["When can he start?","fact","start"],
 ["How do I contact him?","fact","contact"],["Can I see his resume?","fact","resume"],["What is his embedded background?","fact","embedded"],
