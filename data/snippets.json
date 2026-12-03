@@ -1,0 +1,65 @@
+[
+ {
+  "project": "Dog Watchdog",
+  "title": "The rule that decides whether a treat may be released",
+  "lang": "python",
+  "file": "src/husky_watchdog/fsm.py",
+  "lines": "54-75",
+  "why": "The classifier can be wrong, so the decision is a small state machine with every gate written out and tested: the sit must be held, the confidence must be high enough, the dispenser must be ready and a person must be present.",
+  "code": "is_sit = class_name == self.target_class and confidence >= self.confidence_threshold\n\nif not is_sit:\n    self._sit_start = None\n    self._armed_after_dispense = True\n    return events\n\nif self._sit_start is None:\n    self._sit_start = timestamp\n\nheld = timestamp - self._sit_start\nif held < self.hold_seconds:\n    return events\n\nif not dispenser_ready:\n    return events\n\nif not self._human_ok(human_present):\n    return events\n\nif not self._armed_after_dispense:\n    return events"
+ },
+ {
+  "project": "Dog Watchdog",
+  "title": "The firmware checks again, on the device",
+  "lang": "cpp",
+  "file": "firmware/esp32_dispense/src/main.cpp",
+  "lines": "104-127",
+  "why": "The ESP32 does not trust the computer. It refuses a request that does not say a person is present, refuses a second request while one is running, and enforces an hourly limit.",
+  "code": "const bool humanPresent = server.hasArg(\"human_present\") &&\n                          truthyArg(server.arg(\"human_present\"));\nif (REQUIRE_HUMAN_PRESENT && !humanPresent) {\n  Serial.println(\"DISPENSE rejected: human_present was not asserted\");\n  server.send(403, \"application/json\",\n              \"{\\\"ok\\\":false,\\\"error\\\":\\\"human_present=true required\\\"}\");\n  return;\n}\n\nif (dispensing) {\n  Serial.println(\"DISPENSE rejected: another dispense is active\");\n  server.send(409, \"application/json\",\n              \"{\\\"ok\\\":false,\\\"error\\\":\\\"dispense already active\\\"}\");\n  return;\n}\n\nconst unsigned long now = millis();\nif (!rateLimitAllows(now)) {\n  Serial.printf(\"DISPENSE rejected: hourly limit reached (%u)\\n\",\n                MAX_DISPENSES_PER_HOUR);\n  server.send(429, \"application/json\",\n              \"{\\\"ok\\\":false,\\\"error\\\":\\\"hourly dispense limit reached\\\"}\");\n  return;\n}"
+ },
+ {
+  "project": "Bitácora",
+  "title": "Recovering after a crash",
+  "lang": "python",
+  "file": "bitacora/wal.py",
+  "lines": "83-99",
+  "why": "On start-up the log is replayed record by record. The first record that is cut short or fails its checksum ends the replay, and everything after it is cut off, so a power loss never leaves half a write behind.",
+  "code": "while pos + HEADER.size <= len(data):\n    crc, seq, klen, vlen = HEADER.unpack_from(data, pos)\n    if klen > MAX_KEY or vlen < TOMBSTONE or vlen > MAX_VALUE:\n        break  # garbage lengths: corrupt\n    payload = max(vlen, 0)\n    end = pos + HEADER.size + klen + payload\n    if end > len(data):\n        break  # torn write\n    if zlib.crc32(data[pos + 4 : end]) != crc:\n        break  # bit rot or partial overwrite\n    kstart = pos + HEADER.size\n    key = data[kstart : kstart + klen]\n    value = None if vlen == TOMBSTONE else data[kstart + klen : end]\n    yield Record(seq, key, value)\n    pos = good_end = end\nif good_end < len(data):\n    self.truncate(good_end)"
+ },
+ {
+  "project": "Ruta",
+  "title": "One search loop for Dijkstra and A*",
+  "lang": "go",
+  "file": "graph/paths.go",
+  "lines": "157-176",
+  "why": "The same loop serves both algorithms: with no estimate function it is Dijkstra, with one it is A*. Stale queue entries are skipped instead of being updated in place, and a long search can be cancelled.",
+  "code": "for q.Len() > 0 {\n\tv, k := q.Pop()\n\tif k > key(v, dist[v]) {\n\t\tcontinue // stale entry: v was reached more cheaply since\n\t}\n\texpanded++\n\tif expanded&1023 == 0 && ctx.Err() != nil {\n\t\treturn nil, nil, expanded, ctx.Err()\n\t}\n\tif v == to {\n\t\tbreak\n\t}\n\td := dist[v]\n\tfor _, e := range g.adj[v] {\n\t\tif nd := d + e.Cost; nd < dist[e.To] {\n\t\t\tdist[e.To], prev[e.To] = nd, v\n\t\t\tq.Push(e.To, key(e.To, nd))\n\t\t}\n\t}\n}"
+ },
+ {
+  "project": "Mission Control",
+  "title": "One meaning for \"needs me\"",
+  "lang": "typescript",
+  "file": "src/shared/needsMe.ts",
+  "lines": "9-22",
+  "why": "The header count, the chat list and the activity list all call the same two functions, so they can never disagree about who is waiting on me.",
+  "code": "/** A reply needs you only until you open that bot's CHAT; webhook test echoes never do. */\nexport function replyNeedsMe(m: Msg, chatSeen: Record<string, string>): boolean {\n  if (m.dir !== \"in\" || m.kind === \"TEST\") return false;\n  const s = chatSeen[seenKey(m.bot)];\n  return !s || Date.parse(m.ts) > Date.parse(s);\n}\n\n/** True when the card itself says Jeffrey is needed (waiting/blocked, a real blocker, or a real ask). */\nexport function cardNeedsMe(b: BotView): boolean {\n  if (b.status === \"waiting\" || b.status === \"blocked\") return true;\n  const c = b.card;\n  if (!c) return false;\n  return noneLead(c.blockers) === null || noneLead(c.escalation) === null;\n}"
+ },
+ {
+  "project": "Local Ops Router",
+  "title": "Pick the first healthy model in the chain",
+  "lang": "python",
+  "file": "localops_router.py",
+  "lines": "208-217",
+  "why": "Every candidate gets a status and a reason, and the first healthy one wins. The reasons are kept so the tool can explain why a model was skipped.",
+  "code": "chain = reg[\"roles\"][role][\"chain\"]\nrows = []\nfor i, cid in enumerate(chain, 1):\n    st, why = candidate_status(reg, cid, probes, lock)\n    c = reg[\"candidates\"][cid]\n    rows.append({\"position\": i, \"candidate\": cid, \"backend\": c[\"backend\"],\n                 \"url\": probes[c[\"backend\"]][\"url\"], \"model\": c[\"model\"],\n                 \"status\": st, \"reason\": why})\nchosen = next((r for r in rows if r[\"status\"] == \"healthy\"), None)\nreturn rows, chosen"
+ },
+ {
+  "project": "Publish Kit",
+  "title": "What the pre-publish scanner looks for",
+  "lang": "python",
+  "file": "prepublish_scan.py",
+  "lines": "18-22",
+  "why": "A short list of patterns for keys and tokens that must never reach a public repository. This site is scanned with it before every release.",
+  "code": "(\"github-token\", re.compile(r\"\\b(ghp|gho|ghs|ghu|github_pat)_[A-Za-z0-9_]{20,}\")),\n(\"openai-style-key\", re.compile(r\"\\bsk-[A-Za-z0-9_-]{20,}\")),\n(\"aws-access-key\", re.compile(r\"\\bAKIA[0-9A-Z]{16}\\b\")),\n(\"private-key\", re.compile(r\"-----BEGIN [A-Z ]*PRIVATE KEY-----\")),\n(\"generic-secret-assign\", re.compile(r\"(?i)\\b(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\\\"][^'\\\"\\s]{12,}['\\\"]\")),"
+ }
+]

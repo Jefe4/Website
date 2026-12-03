@@ -151,3 +151,28 @@
 .pf-skill-plain { cursor: default; }
 .pf-skillgroups-compact { gap: 6px; }
 .pf-skillgroups-compact .pf-sg { flex-direction: row; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+
+/* Release 4: technical notes and code excerpts. Existing tokens only. */
+.tn-section { padding-top: 24px; padding-bottom: 24px; }
+.tn-details { flex: 1 1 100%; min-width: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
+.tn-summary { cursor: pointer; display: flex; align-items: center; gap: 10px; list-style: none; }
+.tn-summary::-webkit-details-marker { display: none; }
+.tn-summary::before { content: '+'; font: 500 22px/1 var(--font-sans); color: var(--ink-3); width: 20px; }
+.tn-details[open] > .tn-summary::before { content: '–'; }
+.tn-summary:focus-visible, .tn-pre:focus-visible, .pf-notes > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tn-summary h2 { flex: none; }
+.tn-list { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+.tn-list dt { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.tn-list dd { margin: 4px 0 0; color: var(--ink-2); }
+.tn-excerpts { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; }
+.tn-fig { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.tn-cap { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.tn-title { font-weight: 600; }
+.tn-file { font: 400 13px/1.4 var(--font-mono); color: var(--ink-3); }
+.tn-pre { margin: 0; padding: 16px 18px; background: #1B1A18; color: #ECE6D8; border-radius: 10px; overflow-x: auto; font: 400 13px/1.55 var(--font-mono); tab-size: 4; }
+.tn-pre code { font: inherit; white-space: pre; }
+.tn-why { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 760px; }
+.pf-notes { border-top: 1px solid var(--border); padding-top: 10px; font-size: 14px; }
+.pf-notes > summary { cursor: pointer; font-weight: 500; color: var(--ink); min-height: 24px; }
+.pf-notes .tn-list { grid-template-columns: 1fr; gap: 12px; font-size: 14px; }
+@media (max-width: 760px) { .tn-list { grid-template-columns: 1fr; } }

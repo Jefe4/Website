@@ -1,3 +1,4 @@
+import TechNotes from '@/components/TechNotes';
 export default function CaseCommutePage() {
   return (
     <div className="da4e2742 theme-root">
@@ -110,6 +111,7 @@ export default function CaseCommutePage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <TechNotes name="Commute" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">
             {' '}

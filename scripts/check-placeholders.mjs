@@ -36,8 +36,14 @@ function walk(dir, acc = []) {
   return acc;
 }
 
+// Release 4: code excerpts are shown exactly as they are in the project's own files (and checked against those
+// files in tests), so square brackets in code, such as the regex class [A-Za-z0-9_], are not placeholders.
+// Only <pre> blocks are skipped on built pages, and only data/snippets.json in the source copy.
+const VERBATIM_CODE_DATA = new Set(['data/snippets.json']);
+
 function visibleText(html) {
   return html
+    .replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, ' ')
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<[^>]+>/g, ' ');
@@ -61,6 +67,7 @@ export function scan(root = process.cwd()) {
 
   for (const [dir, exts] of SOURCE_ROOTS) {
     for (const file of walk(join(root, dir)).filter((f) => exts.includes(extname(f).toLowerCase()))) {
+      if (VERBATIM_CODE_DATA.has(relative(root, file))) continue;
       for (const text of findIn(readFileSync(file, 'utf8'))) {
         found.push({ where: 'source', file: relative(root, file), text });
       }

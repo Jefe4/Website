@@ -46,3 +46,10 @@ export const linkLabel = (href: string, fallback: string) => LABELS.get(slash(hr
 export const skillHref = (s: string) => `/projects/?skill=${encodeURIComponent(s)}`;
 const skillSet = new Set(SKILL_COUNTS.map(([s]) => s));
 export const isFilterableSkill = (s: string) => skillSet.has(s);
+
+// Release 4: code excerpts (data/snippets.json), copied from the projects' own files and checked against them.
+import snippetData from '@/data/snippets.json';
+export type Snippet = { project: string; title: string; lang: string; file: string; lines: string; why: string; code: string };
+export const SNIPPETS = snippetData as Snippet[];
+export const snippetsFor = (name: string) => SNIPPETS.filter((s) => s.project === name);
+export const projectByName = (name: string) => PROJECTS.find((p) => p.name === name)!;

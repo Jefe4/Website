@@ -1,3 +1,4 @@
+import TechNotes from '@/components/TechNotes';
 import CaseNovumPageInteractive from './CaseNovumPageInteractive';
 
 // Generated from design/CaseNovum.dc.html by the box-side converter. Copy is verbatim from the design.
@@ -243,6 +244,7 @@ export default function CaseNovumPage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <TechNotes name="Novum" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">
             {' '}

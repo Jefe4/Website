@@ -1,4 +1,5 @@
 'use client';
+import { NotesBody, Excerpts } from '@/components/TechNotes';
 
 import { useEffect, useState } from 'react';
 import { useVals } from '@/lib/vals/Projects';
@@ -113,6 +114,13 @@ function Card({ p, dPlain, dTech, onSkill }: { p: Project; dPlain: string; dTech
           </a>
         ))}
       </div>
+      {!p.page && p.notes ? (
+        <details className="pf-notes">
+          <summary>{'Technical notes'}<span className="pf-sr">{` for ${p.name}`}</span></summary>
+          <NotesBody name={p.name} />
+          <Excerpts name={p.name} />
+        </details>
+      ) : null}
       {p.page || p.live ? (
         <div className="d9e4ca1d">
           {p.page ? <a className="db6c5ccd" href={slash(p.page)}>{`${linkLabel(p.page, 'Case study')} →`}</a> : null}

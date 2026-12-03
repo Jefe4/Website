@@ -284,7 +284,12 @@
    "status": "In progress",
    "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
    "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.",
-   "links": []
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/dog-watchdog"
+    }
+   ]
   },
   {
    "n": 22,
@@ -293,7 +298,12 @@
    "status": "Early stage",
    "plain": "Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.",
    "tech": "Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed.",
-   "links": []
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/drone"
+    }
+   ]
   },
   {
    "n": 23,

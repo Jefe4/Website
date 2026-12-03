@@ -1,3 +1,4 @@
+import TechNotes from '@/components/TechNotes';
 import CaseQuantumPageInteractive from './CaseQuantumPageInteractive';
 
 // Generated from design/CaseQuantum.dc.html by the box-side converter. Copy is verbatim from the design.
@@ -108,6 +109,7 @@ export default function CaseQuantumPage() {
           </div>{' '}
 
         </section>{' '}
+        <TechNotes name="Quantum lab" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">
             {' '}

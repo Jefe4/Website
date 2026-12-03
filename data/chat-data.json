@@ -761,7 +761,7 @@
    ],
    "features": [
     {
-     "text": "Capture, label and train on the Mac",
+     "text": "Capture, label and train scripts for the Mac (no model trained yet)",
      "state": "done"
     },
     {
@@ -781,7 +781,7 @@
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/dog-watchdog",
    "live": null,
    "stage": {
     "Simulation": "n/a",
@@ -806,7 +806,7 @@
    ],
    "features": [
     {
-     "text": "Design vault: airframe, system and software notes",
+     "text": "Research vault: flight stack, simulators, perception, regulations and parts notes",
      "state": "done"
     },
     {
@@ -814,7 +814,7 @@
      "state": "done"
     },
     {
-     "text": "Follow-me training runs in simulation",
+     "text": "Hover training runs in simulation (follow-me is the next step)",
      "state": "progress"
     },
     {
@@ -826,7 +826,7 @@
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/drone",
    "live": null,
    "stage": {
     "Simulation": "in progress",

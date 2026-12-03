@@ -121,7 +121,7 @@
    ],
    "features": [
     {
-     "text": "Capture, label and train on the Mac",
+     "text": "Capture, label and train scripts for the Mac (no model trained yet)",
      "state": "done"
     },
     {
@@ -141,7 +141,7 @@
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/dog-watchdog",
    "live": null,
    "cover": null,
    "stage": {
@@ -174,7 +174,7 @@
    ],
    "features": [
     {
-     "text": "Design vault: airframe, system and software notes",
+     "text": "Research vault: flight stack, simulators, perception, regulations and parts notes",
      "state": "done"
     },
     {
@@ -182,7 +182,7 @@
      "state": "done"
     },
     {
-     "text": "Follow-me training runs in simulation",
+     "text": "Hover training runs in simulation (follow-me is the next step)",
      "state": "progress"
     },
     {
@@ -194,7 +194,7 @@
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/drone",
    "live": null,
    "cover": null,
    "stage": {
@@ -208,7 +208,7 @@
    ],
    "notes": {
     "limits": "Simulation and local only. No real flights, no purchases and no installs without approval. A note says \"tested\" only when a real run with logs exists.",
-    "parts": "A vault of designs, parts options, sourced reference notes, simulation runs and decision records.",
+    "parts": "A vault of parts options, sourced reference notes, simulation runs and decision records. The folder for my own designs is still empty.",
     "why": "Simulation first so control and perception can be learned before any money is spent on an airframe.",
     "testing": "Only real simulation runs are logged."
    }
@@ -263,7 +263,7 @@
     "limits": "Must work with no internet, for one household. Zero runtime and zero development dependencies.",
     "parts": "Pure logic (no disk or network), a local HTTP service bound to 127.0.0.1 with a per-launch token and a Host check, a plain HTML screen, and adapters for the library, the local model and storage.",
     "why": "No build step and no dependencies, so it still runs years from now on whatever machine is left.",
-    "testing": "195 tests run with Node alone. Every answer from the local model is checked against the passage it cites."
+    "testing": "196 tests run with Node alone (195 pass, 1 skipped). Every answer from the local model is checked against the passage it cites."
    }
   },
   {
@@ -1333,7 +1333,7 @@
     "limits": "A write that was acknowledged must survive a crash.",
     "parts": "A memtable, a write-ahead log with a checksum on every record, SSTables with sparse indexes, bloom filters and compaction.",
     "why": "Written from scratch to learn how a storage engine keeps its promise.",
-    "testing": "Crash tests cut the log at every byte and check that a clean prefix is recovered."
+    "testing": "Crash tests cut the log at sampled byte positions, including the first and last, and a harness kills the process mid-write. Each time a clean prefix of the writes must be recovered."
    }
   },
   {

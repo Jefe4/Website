@@ -57,3 +57,19 @@ test('the guard blocks main and production when a placeholder is injected, has n
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('code excerpts (<pre>) may contain brackets such as [A-Za-z0-9_]; the same text in prose is still a placeholder', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ph-'));
+  try {
+    mkdirSync(join(dir, 'out'));
+    writeFileSync(join(dir, 'out/index.html'), '<html><body><pre><code>re.compile(r"[A-Za-z0-9_]{20,}") [A-Z ]*</code></pre></body></html>');
+    const ok = check({ ...MAIN_PROD }, dir);
+    expect(ok.status, ok.out).toBe(0);
+    writeFileSync(join(dir, 'out/index.html'), '<html><body><pre><code>[A-Za-z0-9_]</code></pre><p>[Add the real text here]</p></body></html>');
+    const blocked = check({ ...MAIN_PROD }, dir);
+    expect(blocked.status, blocked.out).toBe(1);
+    expect(blocked.out).toMatch(/FAIL: 1 placeholder/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
