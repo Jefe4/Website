@@ -168,7 +168,7 @@
    "id": "testing",
    "label": "Automated testing",
    "status": "shown",
-   "evidence": "Mission Control: 161 tests; Quantum lab: 754 tests",
+   "evidence": "Mission Control: 161 tests; Quantum lab: 763 tests",
    "href": "/work/mission-control/",
    "keywords": [
     "testing",
@@ -275,7 +275,7 @@
    "id": "quantum",
    "label": "Quantum computing basics",
    "status": "shown",
-   "evidence": "Quantum lab: 78 hands-on labs",
+   "evidence": "Quantum lab: 82 guided labs",
    "href": "/work/quantum-lab/",
    "keywords": [
     "quantum",

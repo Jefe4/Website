@@ -3,11 +3,11 @@ import data from '../data/projects.json';
 
 // The page copy comes verbatim from the design files; this keeps it in step with projects.json.
 for (const route of ['/projects/', '/control-room/']) {
-  test(`${route} matches projects.json (39 names, plain and technical lines)`, async ({ page }) => {
+  test(`${route} matches projects.json (40 names, plain and technical lines)`, async ({ page }) => {
     await page.goto(route);
     const text = (await page.locator('body').textContent())!.replace(/\s+/g, ' ');
     const missing: string[] = [];
-    expect(data.projects.length).toBe(39);
+    expect(data.projects.length).toBe(40);
     for (const p of data.projects) {
       for (const [k, s] of [['name', p.name], ['plain', p.plain], ['tech', p.tech]] as const) {
         if (!text.includes(s.replace(/\s+/g, ' '))) missing.push(`${p.n} ${p.name} ${k}`);
@@ -22,17 +22,17 @@ const GROUP: Record<string, string> = {
   Live: 'live', 'Working build': 'work', 'In progress': 'prog', Prototype: 'prog',
   'Early stage': 'early', Idea: 'early', Paused: 'rest', 'Not working yet': 'rest',
 };
-test('control room: rack counts, filter buttons and "showing N of 39" match projects.json (3 / 20 / 9 / 3 / 4)', async ({ page }) => {
+test('control room: rack counts, filter buttons and "showing N of 40" match projects.json (5 / 19 / 9 / 3 / 4)', async ({ page }) => {
   const want: Record<string, number> = { live: 0, work: 0, prog: 0, early: 0, rest: 0 };
   for (const p of data.projects) want[GROUP[p.status]]++;
-  expect(want).toEqual({ live: 3, work: 20, prog: 9, early: 3, rest: 4 });
+  expect(want).toEqual({ live: 5, work: 19, prog: 9, early: 3, rest: 4 });
   await page.goto('/control-room/');
   const status = page.getByRole('status');
   for (const [label, key] of [['Live', 'live'], ['Working', 'work'], ['In progress', 'prog'], ['Early or idea', 'early'], ['Paused', 'rest']] as const) {
     const btn = page.getByRole('button', { name: new RegExp(`^${label}\\s*${want[key]}$`) });
     await expect(btn, label).toHaveCount(1);
     await btn.click();
-    await expect(status).toHaveText(`showing ${want[key]} of 39 units`);
+    await expect(status).toHaveText(`showing ${want[key]} of 40 units`);
     // every unit in the group is at full opacity, every other unit is dimmed
     await expect.poll(() => page.locator('button[aria-expanded]').evaluateAll((bs) =>
       bs.filter((b) => getComputedStyle(b.parentElement as HTMLElement).opacity === '1').length), { message: label }).toBe(want[key]);
@@ -50,11 +50,11 @@ test('the eight changed rows carry their new status on /projects and /control-ro
   for (const p of rows) await expect(page.getByRole('button', { name: `${p.name}, ${p.status}. Open or close details` }).or(page.getByRole('button', { name: new RegExp(`^U\\d+ ${p.name} ${p.status}`) }))).toHaveCount(1);
   await page.goto('/projects/');
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('08 Prototype Swarm');
+  expect(body).toContain('09 Prototype Swarm');
   expect(body).toContain('05 In progress PenTesting');
-  expect(body).toContain('30 Working build Gamecast');
-  expect(body).toContain('31 Working build Anchor');
-  expect(body).toContain('32 Working build Human OS');
+  expect(body).toContain('31 Working build Gamecast');
+  expect(body).toContain('32 Working build Anchor');
+  expect(body).toContain('33 Working build Human OS');
 });
 
 test('no page says "Early stage" or "Idea" for PenTesting or Swarm, and /story calls Swarm a prototype', async ({ page }) => {

@@ -125,12 +125,36 @@ export default function EsPage() {
               </div>
             </article>
             <article className="d1c14708">
-              <span className="d73c9b37">{'Funciona'}</span>
+              <span className="dbbc9614">{'En vivo'}</span>
               <h3 className="d8ff625c">{'Quantum lab'}</h3>
-              <p className="d2a0ca83">{'Lecciones prácticas que enseñan computación cuántica paso a paso.'}</p>
+              <p className="d2a0ca83">
+                {
+                  'Un laboratorio de computación cuántica que corre en el navegador, sin conexión: 82 lecciones guiadas, desde estados de Bell y Grover hasta códigos estabilizadores, MBQC, tolerancia a fallos y temas de 2026.'
+                }
+              </p>
               <div className="d9e4ca1d">
                 <a className="db6c5ccd" href="/work/quantum-lab/">
                   {'Página del proyecto (en inglés) →'}
+                </a>
+                <a className="db6c5ccd" href="https://quantum-lab-phi.vercel.app">
+                  {'Abrir en vivo →'}
+                </a>
+              </div>
+            </article>
+            <article className="d1c14708">
+              <span className="dbbc9614">{'En vivo'}</span>
+              <h3 className="d8ff625c">{'Commute'}</h3>
+              <p className="d2a0ca83">
+                {
+                  'Un planificador de la ruta a casa para DC y el norte de Virginia, con un control que equilibra autopistas y calles laterales, estimaciones de peajes y una vista de riesgo según el clima. La demostración en la web usa recorridos grabados y datos en vivo del National Weather Service, sin enviar direcciones ni coordenadas precisas.'
+                }
+              </p>
+              <div className="d9e4ca1d">
+                <a className="db6c5ccd" href="/work/commute/">
+                  {'Página del proyecto (en inglés) →'}
+                </a>
+                <a className="db6c5ccd" href="https://commute-dmv.vercel.app">
+                  {'Abrir la demostración →'}
                 </a>
               </div>
             </article>
@@ -301,7 +325,7 @@ export default function EsPage() {
             </div>
           </div>
           <a className="d4bc5054" href="/projects/">
-            {'Ver los 39 proyectos con detalle técnico (en inglés) →'}
+            {'Ver los 40 proyectos con detalle técnico (en inglés) →'}
           </a>
         </section>{' '}
         <section className="dd5f4ca6">

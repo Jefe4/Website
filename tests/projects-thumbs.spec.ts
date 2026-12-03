@@ -4,11 +4,12 @@ import { ROUTES } from './routes';
 
 // Showcase slice 1, step 4: thumbnails on the featured /projects cards, the two stale links in
 // projects.json, and the Perspective page's lazy fourth picture (it loads when scrolled to).
-test('/projects: six featured cards have a real thumbnail, Quantum lab keeps none', async ({ page }) => {
+test('/projects: all eight featured cards have a real thumbnail', async ({ page }) => {
   await page.goto('/projects/');
   const featured = page.locator('article').filter({ has: page.locator('.sc-thumb') });
-  await expect(featured).toHaveCount(6);
-  await expect(page.locator('article').filter({ hasText: 'Quantum lab' }).locator('img')).toHaveCount(0);
+  await expect(featured).toHaveCount(8);
+  await expect(page.locator('article').filter({ hasText: 'Quantum lab' }).locator('img')).toHaveCount(1);
+  await expect(page.locator('article').filter({ hasText: 'Commute' }).locator('img')).toHaveCount(1);
   for (const img of await page.locator('.sc-thumb').all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true); }
 });
 

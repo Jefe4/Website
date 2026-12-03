@@ -249,7 +249,7 @@ export default function ZoomPageInteractive() {
           <div className="d5c127d9">
             {' '}
             <p className="d1c92a65">{'06 of 06 · Working build'}</p> <h2 className="da8738e9">{'Quantum lab'}</h2>{' '}
-            <p className="daf6560a">{'Interactive quantum computing lessons'}</p>{' '}
+            <p className="daf6560a">{'82 guided labs in the browser, live on the web'}</p>{' '}
           </div>{' '}
           <div className="d6958d2f">
             <svg

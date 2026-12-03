@@ -2,7 +2,7 @@
  "groups": [
   {
    "name": "Featured",
-   "blurb": "The seven I would show first. Each has its own page."
+   "blurb": "The eight I would show first. Each has its own page."
   },
   {
    "name": "AI tools and automation",
@@ -122,13 +122,17 @@
    "n": 6,
    "group": "Featured",
    "name": "Quantum lab",
-   "status": "Working build",
-   "plain": "Hands-on lessons that teach quantum computing one small step at a time.",
-   "tech": "78 labs with 754 automated tests.",
+   "status": "Live",
+   "plain": "An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.",
+   "tech": "vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.",
    "links": [
     {
-     "label": "Project page",
+     "label": "Case study",
      "href": "/work/quantum-lab"
+    },
+    {
+     "label": "Open live",
+     "href": "https://quantum-lab-phi.vercel.app"
     }
    ]
   },
@@ -148,6 +152,24 @@
   },
   {
    "n": 8,
+   "group": "Featured",
+   "name": "Commute",
+   "status": "Live",
+   "plain": "Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.",
+   "tech": "Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/commute"
+    },
+    {
+     "label": "Open demo",
+     "href": "https://commute-dmv.vercel.app"
+    }
+   ]
+  },
+  {
+   "n": 9,
    "group": "AI tools and automation",
    "name": "Swarm",
    "status": "Prototype",
@@ -156,7 +178,7 @@
    "links": []
   },
   {
-   "n": 9,
+   "n": 10,
    "group": "AI tools and automation",
    "name": "Local Ops Router",
    "status": "Working build",
@@ -165,7 +187,7 @@
    "links": []
   },
   {
-   "n": 10,
+   "n": 11,
    "group": "AI tools and automation",
    "name": "Automation",
    "status": "In progress",
@@ -174,7 +196,7 @@
    "links": []
   },
   {
-   "n": 11,
+   "n": 12,
    "group": "AI tools and automation",
    "name": "Decompiler Desk",
    "status": "Working build",
@@ -183,7 +205,7 @@
    "links": []
   },
   {
-   "n": 12,
+   "n": 13,
    "group": "AI tools and automation",
    "name": "Radar",
    "status": "Working build",
@@ -192,7 +214,7 @@
    "links": []
   },
   {
-   "n": 13,
+   "n": 14,
    "group": "AI tools and automation",
    "name": "Publish Kit",
    "status": "Working build",
@@ -201,7 +223,7 @@
    "links": []
   },
   {
-   "n": 14,
+   "n": 15,
    "group": "AI tools and automation",
    "name": "Strategy Graph",
    "status": "Working build",
@@ -210,7 +232,7 @@
    "links": []
   },
   {
-   "n": 15,
+   "n": 16,
    "group": "AI tools and automation",
    "name": "Datasets and Models Watch",
    "status": "Prototype",
@@ -219,7 +241,7 @@
    "links": []
   },
   {
-   "n": 16,
+   "n": 17,
    "group": "AI tools and automation",
    "name": "Teaching Factory",
    "status": "Prototype",
@@ -228,7 +250,7 @@
    "links": []
   },
   {
-   "n": 17,
+   "n": 18,
    "group": "Home and hardware",
    "name": "Grid Down",
    "status": "In progress",
@@ -237,7 +259,7 @@
    "links": []
   },
   {
-   "n": 18,
+   "n": 19,
    "group": "Home and hardware",
    "name": "Supply",
    "status": "Working build",
@@ -246,7 +268,7 @@
    "links": []
   },
   {
-   "n": 19,
+   "n": 20,
    "group": "Home and hardware",
    "name": "Roku cleanup kit",
    "status": "Working build",
@@ -255,7 +277,7 @@
    "links": []
   },
   {
-   "n": 20,
+   "n": 21,
    "group": "Home and hardware",
    "name": "Dog Watchdog",
    "status": "In progress",
@@ -264,7 +286,7 @@
    "links": []
   },
   {
-   "n": 21,
+   "n": 22,
    "group": "Home and hardware",
    "name": "Drone",
    "status": "Early stage",
@@ -273,7 +295,7 @@
    "links": []
   },
   {
-   "n": 22,
+   "n": 23,
    "group": "Health and gym",
    "name": "Health",
    "status": "In progress",
@@ -282,7 +304,7 @@
    "links": []
   },
   {
-   "n": 23,
+   "n": 24,
    "group": "Health and gym",
    "name": "Hype Check",
    "status": "Paused",
@@ -291,7 +313,7 @@
    "links": []
   },
   {
-   "n": 24,
+   "n": 25,
    "group": "Health and gym",
    "name": "Iron Brief",
    "status": "Paused",
@@ -300,7 +322,7 @@
    "links": []
   },
   {
-   "n": 25,
+   "n": 26,
    "group": "Health and gym",
    "name": "DMV Iron Desk",
    "status": "In progress",
@@ -309,7 +331,7 @@
    "links": []
   },
   {
-   "n": 26,
+   "n": 27,
    "group": "Health and gym",
    "name": "Gym Master Pro",
    "status": "Early stage",
@@ -318,7 +340,7 @@
    "links": []
   },
   {
-   "n": 27,
+   "n": 28,
    "group": "Health and gym",
    "name": "Gym App",
    "status": "Idea",
@@ -327,7 +349,7 @@
    "links": []
   },
   {
-   "n": 28,
+   "n": 29,
    "group": "Games, sports and media",
    "name": "6StarsWanted",
    "status": "Live",
@@ -341,7 +363,7 @@
    ]
   },
   {
-   "n": 29,
+   "n": 30,
    "group": "Games, sports and media",
    "name": "ashline",
    "status": "Paused",
@@ -350,7 +372,7 @@
    "links": []
   },
   {
-   "n": 30,
+   "n": 31,
    "group": "Games, sports and media",
    "name": "Gamecast",
    "status": "Working build",
@@ -359,7 +381,7 @@
    "links": []
   },
   {
-   "n": 31,
+   "n": 32,
    "group": "Games, sports and media",
    "name": "Anchor",
    "status": "Working build",
@@ -368,7 +390,7 @@
    "links": []
   },
   {
-   "n": 32,
+   "n": 33,
    "group": "Games, sports and media",
    "name": "Human OS",
    "status": "Working build",
@@ -377,7 +399,7 @@
    "links": []
   },
   {
-   "n": 33,
+   "n": 34,
    "group": "Money",
    "name": "Trading Desk",
    "status": "Not working yet",
@@ -386,7 +408,7 @@
    "links": []
   },
   {
-   "n": 34,
+   "n": 35,
    "group": "Money",
    "name": "Income Plan",
    "status": "Working build",
@@ -395,7 +417,7 @@
    "links": []
   },
   {
-   "n": 35,
+   "n": 36,
    "group": "Foundations",
    "name": "Bitácora",
    "status": "Working build",
@@ -404,7 +426,7 @@
    "links": []
   },
   {
-   "n": 36,
+   "n": 37,
    "group": "Foundations",
    "name": "Llave",
    "status": "Working build",
@@ -413,7 +435,7 @@
    "links": []
   },
   {
-   "n": 37,
+   "n": 38,
    "group": "Foundations",
    "name": "Puerta",
    "status": "Working build",
@@ -422,7 +444,7 @@
    "links": []
   },
   {
-   "n": 38,
+   "n": 39,
    "group": "Foundations",
    "name": "Ruta",
    "status": "Working build",
@@ -431,7 +453,7 @@
    "links": []
   },
   {
-   "n": 39,
+   "n": 40,
    "group": "Foundations",
    "name": "Coursework",
    "status": "Working build",

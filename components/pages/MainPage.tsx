@@ -211,7 +211,7 @@ export default function MainPage() {
           <div className="dddd02f5">
             {' '}
             <h2 className="dd0f0a46">{'Selected work'}</h2>{' '}
-            <p className="dee00c02">{'Seven projects, starting with the most complete.'}</p>{' '}
+            <p className="dee00c02">{'Eight projects, starting with the most complete.'}</p>{' '}
           </div>{' '}
           <article className="dd2838ca" id="p1">
             {' '}
@@ -489,165 +489,37 @@ export default function MainPage() {
             <article className="dc8222b6" id="p6">
               {' '}
               <div className="de0f1b89">
-                <svg
-                  className="db81cc42"
-                  viewBox="0 0 320 200"
-                  preserveAspectRatio="xMidYMid slice"
-                  role="img"
-                  aria-label="Illustration of Quantum lab: a circuit with gates"
-                >
-                  <rect width="320" height="200" style={{ fill: 'var(--paper-2)' }}></rect>
-                  <rect x="14" y="18" width="76" height="8" rx="4" style={{ fill: 'var(--ink)' }}></rect>
-                  <line
-                    x1="24"
-                    y1="60"
-                    x2="296"
-                    y2="60"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--line-strong)' }}
-                  ></line>
-                  <line
-                    x1="24"
-                    y1="100"
-                    x2="296"
-                    y2="100"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--line-strong)' }}
-                  ></line>
-                  <line
-                    x1="24"
-                    y1="140"
-                    x2="296"
-                    y2="140"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--line-strong)' }}
-                  ></line>
-                  <rect
-                    x="47"
-                    y="47"
-                    width="26"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                  ></rect>
-                  <rect x="54" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                  <rect
-                    x="47"
-                    y="127"
-                    width="26"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                  ></rect>
-                  <rect x="54" y="138" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                  <line x1="110" y1="60" x2="110" y2="100" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
-                  <circle cx="110" cy="60" r="5" style={{ fill: 'var(--green)' }}></circle>
-                  <circle
-                    cx="110"
-                    cy="100"
-                    r="10"
-                    strokeWidth="2"
-                    style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
-                  ></circle>
-                  <line x1="170" y1="100" x2="170" y2="140" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
-                  <circle cx="170" cy="100" r="5" style={{ fill: 'var(--green)' }}></circle>
-                  <circle
-                    cx="170"
-                    cy="140"
-                    r="10"
-                    strokeWidth="2"
-                    style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
-                  ></circle>
-                  <rect
-                    x="207"
-                    y="47"
-                    width="26"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                  ></rect>
-                  <rect x="214" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                  <rect
-                    x="258"
-                    y="47"
-                    width="30"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                  ></rect>
-                  <path
-                    d="M264 66 A9 9 0 0 1 282 66"
-                    fill="none"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--green)' }}
-                  ></path>
-                  <line x1="273" y1="66" x2="280" y2="54" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                  <rect
-                    x="258"
-                    y="87"
-                    width="30"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                  ></rect>
-                  <path
-                    d="M264 106 A9 9 0 0 1 282 106"
-                    fill="none"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--green)' }}
-                  ></path>
-                  <line x1="273" y1="106" x2="280" y2="94" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                  <rect
-                    x="258"
-                    y="127"
-                    width="30"
-                    height="26"
-                    rx="5"
-                    strokeWidth="1.5"
-                    style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                  ></rect>
-                  <path
-                    d="M264 146 A9 9 0 0 1 282 146"
-                    fill="none"
-                    strokeWidth="1.5"
-                    style={{ stroke: 'var(--green)' }}
-                  ></path>
-                  <line x1="273" y1="146" x2="280" y2="134" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                  <text
-                    x="312"
-                    y="192"
-                    textAnchor="end"
-                    fontFamily="var(--font-sans)"
-                    fontSize="8"
-                    style={{ fill: 'var(--ink-3)' }}
-                  >
-                    {'Illustration'}
-                  </text>
-                </svg>
+                <img
+                  src="/assets/quantum-lab-tutor-1440.webp"
+                  srcSet="/assets/quantum-lab-tutor-640.webp 640w, /assets/quantum-lab-tutor-1024.webp 1024w, /assets/quantum-lab-tutor-1440.webp 1440w"
+                  sizes="(max-width: 820px) 100vw, 800px"
+                  width={1440}
+                  height={990}
+                  decoding="async"
+                  loading="lazy"
+                  className="dc9943b5"
+                  alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor"
+                />
               </div>{' '}
               <p className="d2240b9e">
                 {'06 · Learning '}
-                <span className="d291b3e9">{'· Working build'}</span>
+                <span className="d291b3e9">{'· Live on the web'}</span>
               </p>{' '}
               <h3 className="d2ec1f58">{'Quantum lab'}</h3>{' '}
               <p className="d3f1bf2f">
-                {'Numbered interactive lessons in quantum computing, each with its own tests.'}
+                {'An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.'}
               </p>{' '}
-              <p className="db20dc21">{'78 labs · 754 tests'}</p>{' '}
+              <p className="db20dc21">{'82 guided labs · 763 Node tests and Playwright'}</p>{' '}
               <p className="dd5526a4">
-                <strong className="d21a1be8">{'How it was built:'}</strong>
-                {
-                  ' AI agents wrote most of the code under my direction. My part: the choice of topics, the small-step lab format, and the rule that every lab has tests.'
-                }
+                <strong className="d21a1be8">{'Built with:'}</strong>
+                {' vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.'}
               </p>{' '}
               <div className="d2f45885">
                 <a className="d535d683" href="/work/quantum-lab/">
                   {'Case study →'}
+                </a>
+                <a className="d535d683" href="https://quantum-lab-phi.vercel.app">
+                  {'Open live →'}
                 </a>
               </div>{' '}
             </article>{' '}
@@ -689,6 +561,39 @@ export default function MainPage() {
                 </a>
               </div>{' '}
             </article>{' '}
+            <article className="dc8222b6" id="p8">
+              {' '}
+              <div className="de0f1b89">
+                <img
+                  src="/assets/commute-compare-1360.webp"
+                  srcSet="/assets/commute-compare-640.webp 640w, /assets/commute-compare-1024.webp 1024w, /assets/commute-compare-1360.webp 1360w"
+                  sizes="(max-width: 820px) 100vw, 800px"
+                  width={1360}
+                  height={860}
+                  decoding="async"
+                  loading="lazy"
+                  className="dc9943b5"
+                  alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses"
+                />
+              </div>{' '}
+              <p className="d2240b9e">
+                {'08 · Way home '}
+                <span className="d291b3e9">{'· Live on the web'}</span>
+              </p>{' '}
+              <h3 className="d2ec1f58">{'Commute'}</h3>{' '}
+              <p className="d3f1bf2f">
+                {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+              </p>{' '}
+              <p className="db20dc21">{'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}</p>{' '}
+              <div className="d2f45885">
+                <a className="d535d683" href="/work/commute/">
+                  {'Case study →'}
+                </a>
+                <a className="d535d683" href="https://commute-dmv.vercel.app">
+                  {'Open demo →'}
+                </a>
+              </div>{' '}
+            </article>{' '}
           </div>{' '}
         </section>{' '}
         <section className="dc6f5614" id="demo">
@@ -703,7 +608,7 @@ export default function MainPage() {
             <h2 className="d3eacecf">{'More projects'}</h2>{' '}
             <p className="d3f1bf2f">{'Five smaller builds that show range.'}</p>{' '}
             <a className="d4bc5054" href="/projects/">
-              {'See all 39 projects →'}
+              {'See all 40 projects →'}
             </a>{' '}
             <a className="d4bc5054" href="/story/">
               {'Timeline and how they connect →'}

@@ -21,7 +21,7 @@ type Item = {
 
 const PAGES: [string, string, string][] = [
   ['Home', '/', 'Start here'],
-  ['All projects', '/projects/', '39 projects in one list'],
+  ['All projects', '/projects/', '40 projects in one list'],
   ['How I work with AI', '/how-i-work/', 'Method'],
   ['The bigger picture', '/story/', 'Story'],
   ['Perspective', '/work/perspective/', 'Case study'],
@@ -30,6 +30,7 @@ const PAGES: [string, string, string][] = [
   ['Mission Control', '/work/mission-control/', 'Case study'],
   ['PenTesting', '/work/pentesting/', 'Case study'],
   ['Quantum lab', '/work/quantum-lab/', 'Case study'],
+  ['Commute', '/work/commute/', 'Case study'],
   ['Prompt Builder', '/prompt-builder/', 'Live tool'],
   ['Control room view', '/control-room/', 'Another way to see the portfolio'],
   ['Board view', '/board/', 'Another way to see the portfolio'],

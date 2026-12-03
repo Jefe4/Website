@@ -21,7 +21,7 @@ export default function OnePagePage() {
         <h2 className="d0507986">{'Summary'}</h2>
         <p className="d2a0ca83">
           {
-            'Datacenter technician on assignment at Google and computer science student who builds AI software on the side. I direct a team of AI helpers, one per project: they write the code, a separate reviewer checks it, and I decide what ships. Two projects are live on the web; 39 are documented with an honest status for each.'
+            'Datacenter technician on assignment at Google and computer science student who builds AI software on the side. I direct a team of AI helpers, one per project: they write the code, a separate reviewer checks it, and I decide what ships. Five projects are live on the web; 40 are documented with an honest status for each.'
           }
         </p>
       </section>{' '}
@@ -76,9 +76,9 @@ export default function OnePagePage() {
         <div className="d94d4ff7">
           <div className="d2d6acbe">
             <strong className="d21a1be8">{'Quantum lab'}</strong>
-            <span className="dade98cf">{'Working build · 78 labs, 754 tests'}</span>
+            <span className="dade98cf">{'Live · 82 guided labs, 763 Node tests'}</span>
           </div>
-          <span className="da6a256d">{'Hands-on lessons that teach quantum computing one small step at a time.'}</span>
+          <span className="da6a256d">{'An offline, in-browser lab: 82 guided lessons, from Bell states to 2026 frontiers.'}</span>
         </div>{' '}
         <div className="d94d4ff7">
           <div className="d2d6acbe">
@@ -90,6 +90,13 @@ export default function OnePagePage() {
               'Guided questions that build a clear prompt and adapt it to a chat assistant, a coding agent or a workflow. One HTML file.'
             }
           </span>
+        </div>{' '}
+        <div className="d94d4ff7">
+          <div className="d2d6acbe">
+            <strong className="d21a1be8">{'Commute'}</strong>
+            <span className="dade98cf">{'Live'}</span>
+          </div>
+          <span className="da6a256d">{'A way-home router for DC / Northern Virginia, with a highway-against-side-streets slider. The demo uses recorded routes and live weather; addresses stay off the page.'}</span>
         </div>{' '}
       </section>{' '}
       <section className="deb2c5f1">

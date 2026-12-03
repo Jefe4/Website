@@ -369,7 +369,7 @@ export default function BoardPage() {
               </svg>
             </div>{' '}
             <p className="d22be336">{'06 · Working build'}</p> <h2 className="db2e16ee">{'Quantum lab'}</h2>{' '}
-            <p className="dc6be730">{'Interactive quantum computing lessons'}</p>{' '}
+            <p className="dc6be730">{'82 guided labs in the browser, live on the web'}</p>{' '}
             <a className="d46bb4e6" href="/work/quantum-lab/">
               {'Open →'}
             </a>{' '}

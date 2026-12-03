@@ -16,7 +16,7 @@ export default function ProjectsPageInteractive() {
         </h1>{' '}
         <p className="d1fe1efe">
           {
-            '39 projects, each with an honest label for how far along it is. Every card says what the project does in plain words, and what it is made of for readers who want the detail.'
+            '40 projects, each with an honest label for how far along it is. Every card says what the project does in plain words, and what it is made of for readers who want the detail.'
           }
         </p>{' '}
         <div className="daa7e40d">
@@ -92,7 +92,7 @@ export default function ProjectsPageInteractive() {
         {' '}
         <div className="dae8cb97">
           <h2 className="d95f82c3">{'Featured'}</h2>
-          <p className="d3f1bf2f">{'The seven I would show first. Most have their own page.'}</p>
+          <p className="d3f1bf2f">{'The eight I would show first. Each has its own page.'}</p>
         </div>{' '}
         <div className="d7492db2">
           <article className="d1c14708">
@@ -226,21 +226,25 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/quantum-lab-tutor-640.webp" width={640} height={440} loading="lazy" decoding="async" alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor" />
             <div className="d151ed18">
               <span className="d6c199f8">{'06'}</span>
-              <span className="d1bc1787">{'Working build'}</span>
+              <span className="d96e6692">{'Live'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Quantum lab'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'Hands-on lessons that teach quantum computing one small step at a time.'}
+              {'An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.'}
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'78 labs with 754 automated tests.'}
+              {'vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.'}
             </p>{' '}
             <div className="d9e4ca1d">
               <a className="db6c5ccd" href="/work/quantum-lab/">
-                {'Project page →'}
+                {'Case study →'}
+              </a>
+              <a className="db6c5ccd" href="https://quantum-lab-phi.vercel.app">
+                {'Open live →'}
               </a>
             </div>
           </article>
@@ -278,10 +282,34 @@ export default function ProjectsPageInteractive() {
           <p className="d3f1bf2f">{'Smaller tools that keep the bigger projects running.'}</p>
         </div>{' '}
         <div className="d7492db2">
-          <article className="d1c14708">
+                    <article className="d1c14708">
             {' '}
+            <img className="sc-thumb" src="/assets/commute-compare-640.webp" width={640} height={405} loading="lazy" decoding="async" alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses" />
             <div className="d151ed18">
               <span className="d6c199f8">{'08'}</span>
+              <span className="d96e6692">{'Live'}</span>
+            </div>{' '}
+            <h3 className="d8ff625c">{'Commute'}</h3>{' '}
+            <p className="dd9d5489" style={{ display: v.dPlain }}>
+              {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+            </p>{' '}
+            <p className="dd5526a4" style={{ display: v.dTech }}>
+              <span className="d49274d6">{'Under the hood: '}</span>
+              {'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}
+            </p>{' '}
+            <div className="d9e4ca1d">
+              <a className="db6c5ccd" href="/work/commute/">
+                {'Case study →'}
+              </a>
+              <a className="db6c5ccd" href="https://commute-dmv.vercel.app">
+                {'Open demo →'}
+              </a>
+            </div>
+          </article>
+<article className="d1c14708">
+            {' '}
+            <div className="d151ed18">
+              <span className="d6c199f8">{'09'}</span>
               <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Swarm'}</h3>{' '}
@@ -300,7 +328,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'09'}</span>
+              <span className="d6c199f8">{'10'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Local Ops Router'}</h3>{' '}
@@ -317,7 +345,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'10'}</span>
+              <span className="d6c199f8">{'11'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Automation'}</h3>{' '}
@@ -334,7 +362,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'11'}</span>
+              <span className="d6c199f8">{'12'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Decompiler Desk'}</h3>{' '}
@@ -351,7 +379,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'12'}</span>
+              <span className="d6c199f8">{'13'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Radar'}</h3>{' '}
@@ -366,7 +394,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'13'}</span>
+              <span className="d6c199f8">{'14'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Publish Kit'}</h3>{' '}
@@ -381,7 +409,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'14'}</span>
+              <span className="d6c199f8">{'15'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Strategy Graph'}</h3>{' '}
@@ -396,7 +424,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'15'}</span>
+              <span className="d6c199f8">{'16'}</span>
               <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Datasets and Models Watch'}</h3>{' '}
@@ -411,7 +439,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'16'}</span>
+              <span className="d6c199f8">{'17'}</span>
               <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Teaching Factory'}</h3>{' '}
@@ -435,7 +463,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'17'}</span>
+              <span className="d6c199f8">{'18'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Grid Down'}</h3>{' '}
@@ -454,7 +482,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'18'}</span>
+              <span className="d6c199f8">{'19'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Supply'}</h3>{' '}
@@ -469,7 +497,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'19'}</span>
+              <span className="d6c199f8">{'20'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Roku cleanup kit'}</h3>{' '}
@@ -484,7 +512,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'20'}</span>
+              <span className="d6c199f8">{'21'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Dog Watchdog'}</h3>{' '}
@@ -503,7 +531,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'21'}</span>
+              <span className="d6c199f8">{'22'}</span>
               <span className="da42bad8">{'Early stage'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Drone'}</h3>{' '}
@@ -529,7 +557,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'22'}</span>
+              <span className="d6c199f8">{'23'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Health'}</h3>{' '}
@@ -546,7 +574,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'23'}</span>
+              <span className="d6c199f8">{'24'}</span>
               <span className="d0cf506b">{'Paused'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Hype Check'}</h3>{' '}
@@ -561,7 +589,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'24'}</span>
+              <span className="d6c199f8">{'25'}</span>
               <span className="d0cf506b">{'Paused'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Iron Brief'}</h3>{' '}
@@ -576,7 +604,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'25'}</span>
+              <span className="d6c199f8">{'26'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'DMV Iron Desk'}</h3>{' '}
@@ -591,7 +619,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'26'}</span>
+              <span className="d6c199f8">{'27'}</span>
               <span className="da42bad8">{'Early stage'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Gym Master Pro'}</h3>{' '}
@@ -606,7 +634,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'27'}</span>
+              <span className="d6c199f8">{'28'}</span>
               <span className="da42bad8">{'Idea'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Gym App'}</h3>{' '}
@@ -630,7 +658,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'28'}</span>
+              <span className="d6c199f8">{'29'}</span>
               <span className="d96e6692">{'Live'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'6StarsWanted'}</h3>{' '}
@@ -652,7 +680,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'29'}</span>
+              <span className="d6c199f8">{'30'}</span>
               <span className="d0cf506b">{'Paused'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'ashline'}</h3>{' '}
@@ -667,7 +695,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'30'}</span>
+              <span className="d6c199f8">{'31'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Gamecast'}</h3>{' '}
@@ -684,7 +712,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'31'}</span>
+              <span className="d6c199f8">{'32'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Anchor'}</h3>{' '}
@@ -703,7 +731,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'32'}</span>
+              <span className="d6c199f8">{'33'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Human OS'}</h3>{' '}
@@ -731,7 +759,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'33'}</span>
+              <span className="d6c199f8">{'34'}</span>
               <span className="d0cf506b">{'Not working yet'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Trading Desk'}</h3>{' '}
@@ -748,7 +776,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'34'}</span>
+              <span className="d6c199f8">{'35'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Income Plan'}</h3>{' '}
@@ -772,7 +800,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'35'}</span>
+              <span className="d6c199f8">{'36'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Bitácora'}</h3>{' '}
@@ -787,7 +815,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'36'}</span>
+              <span className="d6c199f8">{'37'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Llave'}</h3>{' '}
@@ -802,7 +830,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'37'}</span>
+              <span className="d6c199f8">{'38'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Puerta'}</h3>{' '}
@@ -817,7 +845,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'38'}</span>
+              <span className="d6c199f8">{'39'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Ruta'}</h3>{' '}
@@ -832,7 +860,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'39'}</span>
+              <span className="d6c199f8">{'40'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Coursework'}</h3>{' '}

@@ -1,7 +1,7 @@
 export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
   '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/',
-  '/work/pentesting/', '/work/quantum-lab/',
+  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/',
   '/story/', '/es/', '/one-page/',
 ];
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.
@@ -16,6 +16,8 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/perspective-web-azure\.vercel\.app\/?$/,
   /^https:\/\/perspective-mac\.vercel\.app\/?$/,
   /^https:\/\/watchtower-web-rust\.vercel\.app\/?$/,
+  /^https:\/\/commute-dmv\.vercel\.app\/?$/,
+  /^https:\/\/quantum-lab-phi\.vercel\.app\/?$/,
   /^https:\/\/6starswanted\.com\/?$/,
   /^https:\/\/github\.com\/jefe4\/?$/,
   /^https:\/\/www\.linkedin\.com\/in\/jeffrey-gomez-961520169\/?$/, // Addendum 4
