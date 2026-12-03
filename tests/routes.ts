@@ -1,7 +1,7 @@
 export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
   '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/',
-  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/',
+  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/',
   '/story/', '/es/', '/one-page/',
 ];
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.
@@ -21,6 +21,16 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/6starswanted\.com\/?$/,
   /^https:\/\/github\.com\/jefe4\/?$/,
   /^https:\/\/www\.linkedin\.com\/in\/jeffrey-gomez-961520169\/?$/, // Addendum 4
+  // Addendum 9 item 6: Radar page. Sources of three real findings, and credit for the open-source projects behind the planned ideas (exact URLs only).
+  /^https:\/\/releases\.electronjs\.org\/releases\.json$/,
+  /^https:\/\/osv\.dev\/vulnerability\/GHSA-7hp6-4w63-5g45$/,
+  /^https:\/\/github\.com\/mrdoob\/three\.js\/releases\/tag\/r187$/,
+  /^https:\/\/github\.com\/google\/osv-scanner$/,
+  /^https:\/\/github\.com\/JakeWharton\/dependency-watch$/,
+  /^https:\/\/github\.com\/electron\/release-status$/,
+  /^https:\/\/github\.com\/corrancho\/npm-security-mcp$/,
+  /^https:\/\/releasealert\.dev\/$/,
+  /^https:\/\/github\.com\/mvanhorn\/last30days-skill$/,
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
 ];
 

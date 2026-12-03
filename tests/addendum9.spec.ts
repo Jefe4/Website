@@ -88,3 +88,38 @@ test.describe('/work/drone', () => {
     expect(out).toEqual([]);
   });
 });
+
+// Item 6: Radar page.
+test.describe('/work/radar', () => {
+  test('flow of five boxes with state, what it caught (with sources), real run, six planned ideas', async ({ page }) => {
+    await page.goto('/work/radar/');
+    await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible();
+    const boxes = page.locator('#how .sc-how-box');
+    await expect(boxes).toHaveCount(5);
+    for (const [i, t] of ['Sources', 'Snapshot', 'What changed', 'Tip', 'Route'].entries()) await expect(boxes.nth(i)).toContainText(t);
+    await expect(boxes.nth(0)).toContainText('done');
+    await expect(boxes.nth(3)).toContainText('in progress');
+    await boxes.nth(3).click();
+    await expect(boxes.nth(3)).toHaveAttribute('aria-expanded', 'true');
+    const caught = page.locator('#caught .rd-item');
+    await expect(caught).toHaveCount(3);
+    for (let i = 0; i < 3; i++) await expect(caught.nth(i).locator('a[href^="https://"]')).toHaveCount(1);
+    await expect(page.locator('#caught')).toContainText('27 October 2026');
+    await expect(page.locator('#replay')).toContainText('python3 watch.py --diff');
+    const ideas = page.locator('#next .rd-item');
+    await expect(ideas).toHaveCount(6);
+    await expect(page.locator('#next .rd-tag')).toHaveCount(6);
+    for (const n of ['OSV-Scanner', 'dependency-watch', 'Electron release-status', 'npm-security-mcp', 'Release Alert', 'last30days-skill']) await expect(page.locator('#next').getByRole('link', { name: n })).toBeVisible();
+  });
+  test('/projects card has the terminal cover; no outside requests on load', async ({ page }) => {
+    await page.goto('/projects/');
+    const card = page.locator('article[data-project="Radar"]');
+    await expect(card.locator('img.sc-thumb')).toHaveAttribute('src', /radar-delta-640/);
+    await expect(card.getByRole('link', { name: /Project page/ })).toHaveAttribute('href', /\/work\/radar\/?$/);
+    const out: string[] = [];
+    page.on('request', (r) => { if (!/^(http:\/\/(127\.0\.0\.1|localhost)|data:)/.test(r.url())) out.push(r.url()); });
+    await page.goto('/work/radar/');
+    await page.waitForLoadState('networkidle');
+    expect(out).toEqual([]);
+  });
+});

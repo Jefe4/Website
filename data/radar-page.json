@@ -1,0 +1,187 @@
+{
+ "terminal": {
+  "heading": "Watch a real run",
+  "sub": "This is Radar's own output from a run on 3 December 2026, compared with its saved snapshot from 24 October. It only reads public pages.",
+  "title": "Recorded run · delta mode · 3 December 2026",
+  "lines": [
+   "$ python3 watch.py --diff --against out/snapshot-20261024T201640Z.json",
+   "# Radar watch delta",
+   "- Previous: `out/snapshot-20261024T201640Z.json` (2026-10-24T20:16:40Z)",
+   "- Current: 2026-12-03T19:03:11Z",
+   "## Bundled-Node / Electron Node changes",
+   "- **electron.43.node**: 24.22.0 → 24.23.0 (changed)",
+   "- **electron.44.node**: 24.22.0 → 24.23.0 (changed)",
+   "- **electron.45.node**: 24.22.0 → 24.23.0 (changed)",
+   "- **electron.DEPS.43-x-y**: v24.22.1 → v24.23.0 (changed)",
+   "- **electron.DEPS.44-x-y**: v24.22.1 → v24.23.0 (changed)",
+   "- **electron.DEPS.45-x-y**: v24.22.1 → v24.23.0 (changed)",
+   "## Other changes",
+   "- electron.43.version: 43.8.3 → 43.9.0 (changed)",
+   "- electron.44.chrome: 152.0.7977.167 → 152.0.7977.169 (changed)",
+   "- electron.44.version: 44.9.3 → 44.12.1 (changed)",
+   "- electron.45.chrome: 156.0.8078.48 → 156.0.8078.129 (changed)",
+   "- electron.45.version: 45.0.0 → 45.6.1 (changed)",
+   "- electron.npm_43: 43.8.3 → 43.9.0 (changed)",
+   "- electron.npm_44: 44.9.3 → 44.12.1 (changed)",
+   "- electron.npm_45: 45.0.0 → 45.6.1 (changed)",
+   "- electron.npm_latest: 45.0.0 → 45.6.1 (changed)",
+   "- node.v22.version: v22.23.4 → v22.23.5 (changed)",
+   "- node.v24.version: v24.22.1 → v24.23.0 (changed)",
+   "- node.v26.lts: False → Lithium (changed)",
+   "- node.v26.version: v26.12.1 → v26.14.0 (changed)",
+   "- ollama.latest: v0.40.11 → v0.40.20 (changed)",
+   "- pkg.npm:@apexacc/cli.deprecated: True → False (changed)",
+   "- pkg.npm:@apexacc/cli.latest: 1.6.2 → 0.0.1-security (changed)",
+   "- pkg.npm:@apexfdn/copilot-mcp.latest: 0.11.6 → 0.0.1-security (changed)",
+   "- pkg.npm:@apexscore/cli.latest: 1.1.1 → 0.0.1-security (changed)",
+   "- pkg.npm:electron.latest: 45.0.0 → 45.6.1 (changed)",
+   "- pkg.npm:three.latest: 0.186.1 → 0.187.0 (changed)",
+   "- pkg.pypi:litellm.latest: 1.106.3 → 1.112.1 (changed)",
+   "- three.milestone.r187.state: open → None (removed)",
+   "- three.npm_latest: 0.186.1 → 0.187.0 (changed)"
+  ],
+  "steps": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "side": [
+   "The command: compare right now with the saved snapshot from 24 October.",
+   "Changes to the Node version inside Electron are listed first, because they matter most to my apps.",
+   "Every other change follows. Anything that did not change is not printed."
+  ]
+ },
+ "how": [
+  {
+   "title": "Sources",
+   "text": "Public package registries, release feeds and project repositories. Read-only, no sign-in.",
+   "extra": "npm, PyPI, Electron's and Node.js's release lists, and GitHub release feeds.",
+   "state": "done"
+  },
+  {
+   "title": "Snapshot",
+   "text": "Every run saves the versions it saw, with the date.",
+   "extra": "Each snapshot is one dated file, so any change can be checked again later.",
+   "state": "done"
+  },
+  {
+   "title": "What changed",
+   "text": "The next run prints only the differences, so a quiet week is one line.",
+   "extra": "If nothing changed it prints \"No changes in watched fields.\"",
+   "state": "done"
+  },
+  {
+   "title": "Tip",
+   "text": "A change that matters becomes a short note with its source link.",
+   "extra": "Radar only reports. It never changes or installs anything.",
+   "state": "progress"
+  },
+  {
+   "title": "Route",
+   "text": "The note goes to the helper that owns the affected project, and into a daily digest.",
+   "extra": "This is the part still being built.",
+   "state": "progress"
+  }
+ ],
+ "caught": {
+  "heading": "What it has caught",
+  "sub": "From Radar's sweep on 30 October 2026. The dates below are the dates on the public sources, which I opened again before publishing.",
+  "items": [
+   {
+    "title": "Electron put Node 24.22.1 into all three supported lines",
+    "date": "27 October 2026",
+    "text": "Electron 43.8.4, 44.10.0 and 45.1.0 all bundle Node 24.22.1, so moving to any of them brings in that Node version.",
+    "source": "Electron's release list",
+    "href": "https://releases.electronjs.org/releases.json"
+   },
+   {
+    "title": "A LiteLLM security advisory covered a version I had pinned",
+    "date": "27 October 2026",
+    "text": "GHSA-7hp6-4w63-5g45, \"Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key\", affects LiteLLM from 1.91.0 up to 1.100.4. The public database lists it for 1.95.1.",
+    "source": "OSV advisory",
+    "href": "https://osv.dev/vulnerability/GHSA-7hp6-4w63-5g45"
+   },
+   {
+    "title": "three.js r187 was released",
+    "date": "30 October 2026",
+    "text": "Version 0.187.0 reached npm that morning, 30 October, and showed up in Radar's next comparison.",
+    "source": "three.js release r187",
+    "href": "https://github.com/mrdoob/three.js/releases/tag/r187"
+   }
+  ]
+ },
+ "next": {
+  "heading": "Where it is going",
+  "sub": "Six ideas, none built yet. Where I borrowed an idea from an open-source project, it is named and linked.",
+  "items": [
+   {
+    "title": "Advisory lookup for pinned versions",
+    "text": "Ask the public OSV database whether any version I pin has a new advisory, and write a one-paragraph tip.",
+    "credit": "OSV-Scanner",
+    "href": "https://github.com/google/osv-scanner"
+   },
+   {
+    "title": "Delta mode on a schedule",
+    "text": "Run it on a timer and print only what changed, remembering which versions it has already seen.",
+    "credit": "dependency-watch",
+    "href": "https://github.com/JakeWharton/dependency-watch"
+   },
+   {
+    "title": "Node version check for Electron",
+    "text": "Report an error when the Node inside the Electron version I use is older than the version I want.",
+    "credit": "Electron release-status",
+    "href": "https://github.com/electron/release-status"
+   },
+   {
+    "title": "Deprecation and maintainer alerts",
+    "text": "Flag packages I watch when they are deprecated or when their maintainers go quiet.",
+    "credit": "npm-security-mcp",
+    "href": "https://github.com/corrancho/npm-security-mcp",
+    "credit2": "Release Alert",
+    "href2": "https://releasealert.dev/"
+   },
+   {
+    "title": "Ranked community chatter",
+    "text": "Collect what people are reporting about a tool this week from public forums, rank it, and label each item unverified until I have opened its source.",
+    "credit": "last30days-skill",
+    "href": "https://github.com/mvanhorn/last30days-skill"
+   },
+   {
+    "title": "Milestone signals",
+    "text": "Watch the release notes of the AI tools I use for big changes, such as self-improving loops, and report them as context."
+   }
+  ]
+ }
+}

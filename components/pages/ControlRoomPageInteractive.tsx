@@ -783,11 +783,11 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p12 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'Watches the tools I depend on and tells me when a new version comes out.'}
+                  {'An outward watch on the tools and models my projects depend on. It notices a new release or a security advisory and tells the helper that owns the affected project.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Zero-dependency Python command-line tool. Read-only, no sign-in tokens. A delta mode prints only what changed since the last snapshot. A delta mode prints only what changed since the last snapshot.'}
+                  {'Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A delta mode prints only what changed since the last snapshot.'}
                 </p>{' '}
               </div>{' '}
             </div>

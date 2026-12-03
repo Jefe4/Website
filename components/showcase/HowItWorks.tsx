@@ -4,7 +4,9 @@
 // sentence (PenTesting) stays a plain box with its heading.
 import { useState } from 'react';
 
-export type HowBox = { title: string; text?: string; extra?: string };
+export type HowBox = { title: string; text?: string; extra?: string; state?: 'done' | 'progress' | 'planned' };
+const STATE_WORD = { done: 'done', progress: 'in progress', planned: 'planned' } as const;
+const Dot = ({ s }: { s?: HowBox['state'] }) => s ? (<span className="sc-how-state"><span className={`pf-dot pf-dot-${s}`} aria-hidden="true" />{STATE_WORD[s]}</span>) : null;
 
 export default function HowItWorks({ boxes, id }: { boxes: HowBox[]; id: string }) {
   const [cur, setCur] = useState<number | null>(null);
@@ -17,6 +19,7 @@ export default function HowItWorks({ boxes, id }: { boxes: HowBox[]; id: string 
             {!b.extra ? (
               <div className="d9d7e806 sc-how-box sc-how-static">
                 <h3 className="d77c7927">{b.title}</h3>
+                <Dot s={b.state} />
                 {b.text && <p className="d301560c">{b.text}</p>}
               </div>
             ) : (
@@ -28,6 +31,7 @@ export default function HowItWorks({ boxes, id }: { boxes: HowBox[]; id: string 
               onClick={() => setCur(cur === i ? null : i)}
             >
               <span className="d77c7927">{b.title}</span>
+              <Dot s={b.state} />
               {b.text && <span className="d301560c">{b.text}</span>}
               <span className="sc-how-extra" id={`${id}-${i}`} hidden={cur !== i}>{b.extra}</span>
               <span className="sc-how-hint" aria-hidden="true">{cur === i ? 'Less' : 'More'}</span>

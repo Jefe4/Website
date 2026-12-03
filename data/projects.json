@@ -205,9 +205,14 @@
    "group": "AI tools and automation",
    "name": "Radar",
    "status": "Working build",
-   "plain": "Watches the tools I depend on and tells me when a new version comes out.",
-   "tech": "Zero-dependency Python command-line tool. Read-only, no sign-in tokens. A delta mode prints only what changed since the last snapshot.",
-   "links": []
+   "plain": "An outward watch on the tools and models my projects depend on. It notices a new release or a security advisory and tells the helper that owns the affected project.",
+   "tech": "Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one.",
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/radar"
+    }
+   ]
   },
   {
    "n": 14,

@@ -33,6 +33,7 @@ const PAGES: [string, string, string][] = [
   ['Commute', '/work/commute/', 'Case study'],
   ['Dog Watchdog', '/work/dog-watchdog/', 'Project page'],
   ['Drone', '/work/drone/', 'Project page'],
+  ['Radar', '/work/radar/', 'Project page'],
   ['Prompt Builder', '/prompt-builder/', 'Live tool'],
   ['Control room view', '/control-room/', 'Another way to see the portfolio'],
   ['Board view', '/board/', 'Another way to see the portfolio'],
