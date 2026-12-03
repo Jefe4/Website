@@ -1,5 +1,8 @@
 /* ⌘K search box (components/search/SearchBox.tsx). Existing tokens only. */
-.sb-slot { display: inline-flex; align-items: center; }
+.sb-slot { display: inline-flex; align-items: center; min-height: 40px; min-width: 71px; }
+@media (min-width: 561px) {
+  .sb-slot { min-width: 117px; }
+}
 .sb-slot.sb-push { margin-left: auto; }
 .sb-button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 8px 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--paper-2); color: var(--ink-2); font: 500 14px/1 var(--font-sans); cursor: pointer; }
 .sb-button:hover { border-color: var(--line-strong); color: var(--ink); }

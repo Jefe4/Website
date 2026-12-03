@@ -13,6 +13,7 @@ export default function ZoomPage() {
         <a className="d753be35" href="/">
           {'Jeffrey Gomez'}
         </a>{' '}
+        <span className="sb-slot sb-push" />
         <a className="dabc4c9b" href="/#contact">
           {'Get in touch'}
         </a>{' '}

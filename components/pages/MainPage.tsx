@@ -40,6 +40,7 @@ export default function MainPage() {
           <a className="dabc4c9b" href="#contact">
             {'Get in touch'}
           </a>{' '}
+          <span className="sb-slot" />
         </nav>{' '}
       </header>{' '}
       <ViewSwitcher current="editorial" />{' '}

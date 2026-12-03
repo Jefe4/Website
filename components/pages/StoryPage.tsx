@@ -20,6 +20,7 @@ export default function StoryPage() {
           <a className="dabc4c9b" href="/#contact">
             {'Get in touch'}
           </a>
+          <span className="sb-slot" />
         </div>{' '}
       </header>{' '}
       <main className="d304032c" id="main-content">

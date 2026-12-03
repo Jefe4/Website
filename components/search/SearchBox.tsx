@@ -1,6 +1,6 @@
 'use client';
-// ⌘K search box (showcase slice 1). Our own code, no dependencies. A visible "Search" button is
-// added to the page header after hydration; ⌘K / Ctrl+K also opens it. It is a modal <dialog>
+// ⌘K search box (showcase slice 1). Our own code, no dependencies. A visible "Search" button fills a reserved slot already in the page header;
+// ⌘K / Ctrl+K also opens it. It is a modal <dialog>
 // (focus stays inside, Escape closes, focus goes back to the button) with a combobox input and a
 // listbox of results: the site's pages, every project in data/projects.json, and three actions.
 // The project list is loaded only when the box first opens, so pages do not carry it.
@@ -143,26 +143,33 @@ export default function SearchBox() {
   const list = useRef<HTMLUListElement>(null);
   const uid = useId().replace(/:/g, '');
 
-  // Put the button at the end of the page header (every page has one).
+  // Prefer the reserved .sb-slot already in the header HTML so the Search
+  // button does not appear after hydration and wrap the bar (that was a 0.24
+  // layout shift on /projects at a phone width). Fall back to inserting one.
   useEffect(() => {
     if (location.pathname.startsWith('/one-page')) return; // the print sheet keeps its own header
     const header = document.querySelector('body header');
     if (!header) return;
-    const span = document.createElement('span');
-    span.className = 'sb-slot';
-    // Join the header's link group when it ends with one; otherwise sit just before the last link.
-    const last = header.lastElementChild;
-    if (last && (last.tagName === 'NAV' || last.classList.contains('d4624ff5'))) last.appendChild(span);
-    else if (last) {
-      span.classList.add('sb-push');
-      header.insertBefore(span, last);
-    } else header.appendChild(span);
+    let span = header.querySelector('.sb-slot') as HTMLElement | null;
+    let created = false;
+    if (!span) {
+      span = document.createElement('span');
+      span.className = 'sb-slot';
+      // Join the header's link group when it ends with one; otherwise sit just before the last link.
+      const last = header.lastElementChild;
+      if (last && (last.tagName === 'NAV' || last.classList.contains('d4624ff5'))) last.appendChild(span);
+      else if (last) {
+        span.classList.add('sb-push');
+        header.insertBefore(span, last);
+      } else header.appendChild(span);
+      created = true;
+    }
     setSlot(span);
     // Inside .theme-root the dark-theme tokens apply; the control room has none and stays as it is.
     setHost((header.closest('.theme-root') as HTMLElement | null) ?? document.body);
     setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
     return () => {
-      span.remove();
+      if (created) span.remove();
     };
   }, []);
 

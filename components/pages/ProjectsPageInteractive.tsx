@@ -2,6 +2,24 @@
 
 import { useVals } from '@/lib/vals/Projects';
 
+function FeaturedThumb({ file, alt }: { file: string; alt: string }) {
+  return (
+    <div className="sc-thumb-box">
+      <img
+        className="sc-thumb"
+        src={`/assets/${file}-640.webp`}
+        srcSet={`/assets/${file}-640.webp 640w, /assets/${file}-1024.webp 1024w`}
+        sizes="(max-width: 721px) calc(100vw - 108px), (max-width: 1059px) calc((100vw - 170px) / 2), 344px"
+        width={640}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        alt={alt}
+      />
+    </div>
+  );
+}
+
 // Generated from design/Projects.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function ProjectsPageInteractive() {
   const v = useVals();
@@ -97,7 +115,7 @@ export default function ProjectsPageInteractive() {
         <div className="d7492db2">
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/perspective-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Perspective globe view with story clusters" />
+            <FeaturedThumb file="perspective" alt="Perspective globe view with story clusters" />
             <div className="d151ed18">
               <span className="d6c199f8">{'01'}</span>
               <span className="d96e6692">{'Live'}</span>
@@ -125,7 +143,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/wt-status-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Watchtower status board with one service in trouble" />
+            <FeaturedThumb file="wt-status" alt="Watchtower status board with one service in trouble" />
             <div className="d151ed18">
               <span className="d6c199f8">{'02'}</span>
               <span className="d96e6692">{'Live'}</span>
@@ -153,7 +171,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/novum-640.webp" width={640} height={411} loading="lazy" decoding="async" alt="Novum build screen with a task card and progress notes" />
+            <FeaturedThumb file="novum" alt="Novum build screen with a task card and progress notes" />
             <div className="d151ed18">
               <span className="d6c199f8">{'03'}</span>
               <span className="d1bc1787">{'Working build'}</span>
@@ -178,7 +196,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/mc-office-640.webp" width={640} height={372} loading="lazy" decoding="async" alt="Mission Control office with the activity panel" />
+            <FeaturedThumb file="mc-office" alt="Mission Control office with the activity panel" />
             <div className="d151ed18">
               <span className="d6c199f8">{'04'}</span>
               <span className="d1bc1787">{'Working build'}</span>
@@ -201,7 +219,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/pt-terminal-poster-640.webp" width={640} height={370} loading="lazy" decoding="async" alt="Recorded Surveyor run on a practice server" />
+            <FeaturedThumb file="pt-terminal-poster" alt="Recorded Surveyor run on a practice server" />
             <div className="d151ed18">
               <span className="d6c199f8">{'05'}</span>
               <span className="d9b3f61d">{'In progress'}</span>
@@ -226,7 +244,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/quantum-lab-tutor-640.webp" width={640} height={440} loading="lazy" decoding="async" alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor" />
+            <FeaturedThumb file="quantum-lab-tutor" alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor" />
             <div className="d151ed18">
               <span className="d6c199f8">{'06'}</span>
               <span className="d96e6692">{'Live'}</span>
@@ -250,7 +268,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/prompt-builder-640.webp" width={640} height={400} loading="lazy" decoding="async" alt="Prompt Builder screen" />
+            <FeaturedThumb file="prompt-builder" alt="Prompt Builder screen" />
             <div className="d151ed18">
               <span className="d6c199f8">{'07'}</span>
               <span className="d1bc1787">{'Working build'}</span>
@@ -284,7 +302,7 @@ export default function ProjectsPageInteractive() {
         <div className="d7492db2">
                     <article className="d1c14708">
             {' '}
-            <img className="sc-thumb" src="/assets/commute-compare-640.webp" width={640} height={405} loading="lazy" decoding="async" alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses" />
+            <FeaturedThumb file="commute-compare" alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses" />
             <div className="d151ed18">
               <span className="d6c199f8">{'08'}</span>
               <span className="d96e6692">{'Live'}</span>

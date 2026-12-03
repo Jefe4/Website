@@ -26,6 +26,7 @@ export default function CaseMissionControlPage() {
           <a className="dabc4c9b" href="/#contact">
             {'Get in touch'}
           </a>
+          <span className="sb-slot" />
         </nav>{' '}
       </header>{' '}
       <main id="main-content">

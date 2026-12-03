@@ -17,6 +17,7 @@ export default function EsPage() {
           <a className="dabc4c9b" href="/#contact">
             {'Get in touch'}
           </a>
+          <span className="sb-slot" />
         </div>{' '}
       </header>{' '}
       <main className="dd76f369" id="main-content">

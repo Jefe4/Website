@@ -13,6 +13,7 @@ export default function ControlRoomPage() {
         <a className="db5a8791" href="/">
           {'Jeffrey Gomez'}
         </a>{' '}
+        <span className="sb-slot sb-push" />
         <ViewSwitcher current="control-room" variant="room" />{' '}
       </header>{' '}
       <main className="d191b40f" id="main-content">
