@@ -1,0 +1,1930 @@
+{
+ "version": 2,
+ "updated": "2026-12-03",
+ "note": "Answers come from this fact sheet only. No AI model, no network.",
+ "email": "jefebot0@gmail.com",
+ "facts": [
+  {
+   "id": "who",
+   "keys": [
+    "who is jeffrey",
+    "who is he",
+    "who is this",
+    "about jeffrey",
+    "about him",
+    "introduce",
+    "tell me about jeffrey",
+    "tell me about him",
+    "tell me about yourself",
+    "bio",
+    "in short"
+   ],
+   "answer": "Jeffrey Gomez is a datacenter technician on assignment at Google and a computer science student at Frostburg State University, graduating June 2027. On the side he builds software and is returning to hardware: a live world-news globe, security tools, a desk for running AI models on his own computer, and the fleet of AI helpers behind them. He is based in Arlington, Virginia.",
+   "links": [
+    {
+     "label": "Résumé (PDF)",
+     "href": "/Jeffrey-Gomez-resume.pdf"
+    },
+    {
+     "label": "The bigger picture",
+     "href": "/story"
+    }
+   ],
+   "follow": [
+    "What is he looking for?",
+    "Which projects are live?",
+    "What is his embedded background?"
+   ]
+  },
+  {
+   "id": "roles",
+   "keys": [
+    "looking for",
+    "what roles",
+    "what kind of job",
+    "job",
+    "position",
+    "open to",
+    "seeking",
+    "want to do",
+    "career goal",
+    "interested in",
+    "hire for",
+    "what role"
+   ],
+   "answer": "He is open to roles in embedded and hardware, AI and software engineering, security and infrastructure, where the work is building real systems and measuring whether they hold up. Hybrid is preferred, and he can start within a few weeks.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    },
+    {
+     "label": "Résumé (PDF)",
+     "href": "/Jeffrey-Gomez-resume.pdf"
+    }
+   ],
+   "follow": [
+    "Where is he based?",
+    "What is his embedded background?"
+   ]
+  },
+  {
+   "id": "location",
+   "keys": [
+    "where",
+    "location",
+    "based",
+    "live",
+    "city",
+    "arlington",
+    "virginia",
+    "dc",
+    "relocate",
+    "relocation",
+    "onsite",
+    "on-site",
+    "remote",
+    "hybrid",
+    "commute to"
+   ],
+   "answer": "He is based in Arlington, Virginia, in the Washington DC area. Hybrid work is preferred. Relocation is not something this fact sheet covers, so ask him directly.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "start",
+   "keys": [
+    "start",
+    "available",
+    "availability",
+    "notice",
+    "when can",
+    "how soon",
+    "begin"
+   ],
+   "answer": "He can start within a few weeks.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "contact",
+   "keys": [
+    "contact",
+    "email",
+    "reach",
+    "get in touch",
+    "phone",
+    "call",
+    "talk",
+    "message",
+    "linkedin",
+    "interview",
+    "schedule",
+    "meeting"
+   ],
+   "answer": "Email is best: jefebot0@gmail.com. He replies within 24 to 48 hours. There is no phone number on this site.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    },
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/jeffrey-gomez-961520169/"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "resume",
+   "keys": [
+    "resume",
+    "résumé",
+    "cv",
+    "pdf",
+    "download",
+    "one page",
+    "print"
+   ],
+   "answer": "There is a résumé to download and a one-page summary made for printing.",
+   "links": [
+    {
+     "label": "Résumé (PDF)",
+     "href": "/Jeffrey-Gomez-resume.pdf"
+    },
+    {
+     "label": "One-page summary",
+     "href": "/one-page"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "job-now",
+   "keys": [
+    "current job",
+    "work now",
+    "currently work",
+    "employer",
+    "google",
+    "akkodis",
+    "datacenter",
+    "data center",
+    "technician",
+    "day job",
+    "work experience",
+    "work history",
+    "previous jobs",
+    "westat"
+   ],
+   "answer": "Paid experience: Datacenter Technician with Akkodis, on assignment at Google in Leesburg, Virginia, since September 2025 (rack builds, fiber and ethernet cabling). Team Member and Systems Administrator at DMV Iron Gym in Falls Church since July 2024. Technical Data Entry Clerk at Westat in Rockville, June to October 2023.",
+   "links": [
+    {
+     "label": "Résumé (PDF)",
+     "href": "/Jeffrey-Gomez-resume.pdf"
+    }
+   ],
+   "follow": [
+    "Has he had a software engineering job?"
+   ]
+  },
+  {
+   "id": "gym",
+   "keys": [
+    "gym",
+    "dmv iron",
+    "iron gym",
+    "systems administrator",
+    "sysadmin"
+   ],
+   "answer": "He is a Team Member and Systems Administrator at DMV Iron Gym in Falls Church, Virginia, where he runs the systems and works with the technology on the floor. For the gym he built DMV Iron Desk (floor maps and work orders, in progress) and is sketching Gym Master Pro, a phone app idea.",
+   "links": [
+    {
+     "label": "All projects",
+     "href": "/projects"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "education",
+   "keys": [
+    "education",
+    "degree",
+    "school",
+    "university",
+    "college",
+    "frostburg",
+    "graduate",
+    "graduation",
+    "student",
+    "gpa",
+    "major",
+    "study",
+    "studying"
+   ],
+   "answer": "He is finishing a computer science degree at Frostburg State University in Maryland, expected June 2027. Grades are not on this fact sheet.",
+   "links": [
+    {
+     "label": "Résumé (PDF)",
+     "href": "/Jeffrey-Gomez-resume.pdf"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "embedded",
+   "keys": [
+    "embedded",
+    "hardware",
+    "firmware",
+    "robotics",
+    "underwater",
+    "rov",
+    "microcontroller",
+    "esp32",
+    "raspberry",
+    "electronics",
+    "circuit",
+    "pcb",
+    "sensor",
+    "servo",
+    "iot",
+    "c++ experience"
+   ],
+   "answer": "Embedded is the work he is returning to. He built underwater robots and took engineering courses through middle school and high school, chose software for college, and is now working with hardware again. Today that shows up as ESP32 dispenser firmware in C++ and a tested safety state machine for Dog Watchdog, a simulation-first drone project, and a control kit for a Roku TV. All of it is in progress: no board he designed is shown on this site yet, and nothing flies or dispenses unsupervised. His day job is hands-on hardware too: rack builds and fiber and ethernet cabling in a datacenter.",
+   "links": [
+    {
+     "label": "Embedded projects",
+     "href": "/projects?field=embedded"
+    }
+   ],
+   "follow": [
+    "Tell me about Dog Watchdog",
+    "Tell me about Drone"
+   ]
+  },
+  {
+   "id": "languages",
+   "keys": [
+    "programming languages",
+    "what languages",
+    "which languages",
+    "tech stack",
+    "stack",
+    "technologies",
+    "tools",
+    "frameworks",
+    "skills",
+    "know how to",
+    "proficient"
+   ],
+   "answer": "Languages he has shipped code in on this site: Python, TypeScript and JavaScript, Java, Go, Rust, C++, Swift and SQL. Tools: Electron, React, Next.js, MapLibre, PixiJS, and local AI models through Ollama and MLX. Every skill on the site links to the projects that use it.",
+   "links": [
+    {
+     "label": "Projects by skill",
+     "href": "/projects"
+    }
+   ],
+   "follow": [
+    "Where has he used Python?",
+    "Where has he used C++?"
+   ]
+  },
+  {
+   "id": "spoken",
+   "keys": [
+    "spanish",
+    "english",
+    "bilingual",
+    "speak",
+    "spoken",
+    "español"
+   ],
+   "answer": "He speaks English and Spanish. This site has a Spanish home page.",
+   "links": [
+    {
+     "label": "Español",
+     "href": "/es"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "ai-use",
+   "keys": [
+    "use ai",
+    "ai write",
+    "wrote the code",
+    "did ai",
+    "written by ai",
+    "vibe",
+    "copilot",
+    "cursor",
+    "claude",
+    "grok",
+    "agents write",
+    "how much of",
+    "himself",
+    "really build",
+    "actually build",
+    "who wrote"
+   ],
+   "answer": "AI agents wrote most of the code, under his direction, and the site says so on every case study. His part is deciding what gets built, writing the rules the agents follow, reviewing what they produce and approving anything that ships. Every agent shows a written plan and waits for approval before it moves, merges or installs anything, and a separate reviewer checks the work. He can walk through any project's design and trade-offs himself.",
+   "links": [
+    {
+     "label": "How I work with AI",
+     "href": "/how-i-work"
+    }
+   ],
+   "follow": [
+    "How does he test his work?"
+   ]
+  },
+  {
+   "id": "process",
+   "keys": [
+    "how does he work",
+    "process",
+    "workflow",
+    "approach",
+    "method",
+    "how do you build",
+    "plan first",
+    "review",
+    "approval",
+    "quality"
+   ],
+   "answer": "Three rules run through every project. Plan first, then act: nothing is built, merged or installed without a written plan and his approval. Local first: apps run on his own machines and keep their data there. Measure it: each project ships with tests and a number that says whether it works.",
+   "links": [
+    {
+     "label": "How I work with AI",
+     "href": "/how-i-work"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "testing",
+   "keys": [
+    "test",
+    "tests",
+    "testing",
+    "qa",
+    "quality assurance",
+    "coverage",
+    "verify",
+    "how do you know it works"
+   ],
+   "answer": "Projects carry their test counts on the page: Quantum lab has 763 tests, Gamecast about 810 automated checks, ashline 286, Grid Down 195, Mission Control 161, PenTesting 105. This site itself is checked on every change with automated browser tests, an accessibility check and a privacy scan.",
+   "links": [
+    {
+     "label": "All projects",
+     "href": "/projects"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "security-approach",
+   "keys": [
+    "security",
+    "secure",
+    "privacy",
+    "safe",
+    "data",
+    "tracking",
+    "analytics",
+    "cookies"
+   ],
+   "answer": "Security work on this site: Watchtower (outage and security monitoring, live), PenTesting (a scanner that reports and never exploits, tested only on practice servers so far), Swarm (a malware and risky-settings checker, prototype) and Publish Kit (a scanner run before anything goes public). The site itself has no analytics, no tracking and no third-party scripts.",
+   "links": [
+    {
+     "label": "Watchtower",
+     "href": "/work/watchtower"
+    },
+    {
+     "label": "PenTesting",
+     "href": "/work/pentesting"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "code",
+   "keys": [
+    "code",
+    "github",
+    "repository",
+    "repo",
+    "source",
+    "open source",
+    "see the code",
+    "sample",
+    "snippet"
+   ],
+   "answer": "The repositories are private for now. Case studies show short excerpts of the real code with a note on why each matters, and he is glad to walk through any project on a call.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "team",
+   "keys": [
+    "team",
+    "collaborat",
+    "work with others",
+    "teamwork",
+    "pair",
+    "group project",
+    "leadership",
+    "lead",
+    "manage",
+    "mentor"
+   ],
+   "answer": "The projects on this site were built solo with AI helpers, so there is no team software project shown here yet. Day to day he works on a datacenter team and with gym staff. Ask him about collaboration directly.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "swe-job",
+   "keys": [
+    "software engineering job",
+    "software job",
+    "professional software",
+    "industry experience",
+    "years of experience",
+    "senior",
+    "junior",
+    "internship",
+    "intern"
+   ],
+   "answer": "He has not held a software engineering job yet. Paid experience is datacenter operations and systems administration. The software evidence is the projects here, two of which are live for anyone to open.",
+   "links": [
+    {
+     "label": "Perspective, live",
+     "href": "https://perspective-web-azure.vercel.app"
+    },
+    {
+     "label": "Watchtower, live",
+     "href": "https://watchtower-web-rust.vercel.app"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "gaps",
+   "keys": [
+    "weakness",
+    "weaknesses",
+    "gaps",
+    "missing",
+    "lacking",
+    "not good at",
+    "limitations",
+    "what cant",
+    "cannot do",
+    "improve"
+   ],
+   "answer": "Honest gaps: no software engineering job yet; no machine-learning system running in production; little cloud infrastructure work shown; no team software project shown; embedded work is in progress and no board he designed is on the site. Each project page also has a section called What is not done.",
+   "links": [
+    {
+     "label": "Ask about evidence",
+     "href": "/#ask"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "strengths",
+   "keys": [
+    "strength",
+    "strengths",
+    "good at",
+    "best at",
+    "why hire",
+    "why should",
+    "stand out",
+    "unique",
+    "different",
+    "superpower"
+   ],
+   "answer": "Three things stand out. He finishes: two projects are live on the web and most have tests. He is honest about status: every project says what is not done. And he can direct AI agents to build real software while keeping a person in charge of every decision that ships.",
+   "links": [
+    {
+     "label": "Selected work",
+     "href": "/#work"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "cloud",
+   "keys": [
+    "cloud",
+    "aws",
+    "azure",
+    "gcp",
+    "kubernetes",
+    "docker",
+    "devops",
+    "ci cd",
+    "terraform"
+   ],
+   "answer": "There is little cloud infrastructure work on this site. Public sites are deployed on Vercel, and his day job is physical datacenter work. This is a gap he names himself.",
+   "links": [],
+   "follow": []
+  },
+  {
+   "id": "ml",
+   "keys": [
+    "machine learning",
+    "ml",
+    "deep learning",
+    "model training",
+    "neural",
+    "pytorch",
+    "tensorflow",
+    "llm",
+    "large language",
+    "fine tune",
+    "fine-tune",
+    "rag"
+   ],
+   "answer": "Machine-learning work here is applied and local: Novum runs local language models through Ollama and MLX; Dog Watchdog trains a small image classifier (MobileNetV3-Small); Drone trains in simulation; Local Ops Router picks a healthy local model for each job. He has not run a machine-learning system in production.",
+   "links": [
+    {
+     "label": "Novum",
+     "href": "/work/novum"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "salary",
+   "keys": [
+    "salary",
+    "pay",
+    "compensation",
+    "rate",
+    "money",
+    "wage",
+    "benefits",
+    "equity"
+   ],
+   "answer": "Pay is not something this fact sheet covers. Please ask him directly.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "auth",
+   "keys": [
+    "visa",
+    "sponsorship",
+    "work authorization",
+    "authorized",
+    "citizen",
+    "citizenship",
+    "clearance",
+    "security clearance",
+    "green card"
+   ],
+   "answer": "Work authorization and clearance are not covered on this fact sheet. Please ask him directly.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "personal",
+   "keys": [
+    "age",
+    "old",
+    "married",
+    "family",
+    "religion",
+    "address",
+    "home",
+    "birthday",
+    "born",
+    "politic"
+   ],
+   "answer": "That is personal and not covered here. This fact sheet is about his work.",
+   "links": [],
+   "follow": []
+  },
+  {
+   "id": "site",
+   "keys": [
+    "this site",
+    "this website",
+    "portfolio built",
+    "how was this",
+    "built this site",
+    "website made"
+   ],
+   "answer": "This site is a static Next.js export with self-hosted fonts and no analytics or third-party scripts. It is designed and reviewed by one AI, built by another, and nothing is published without his approval. It is tested in a browser, checked for accessibility and scanned for private data before each release.",
+   "links": [
+    {
+     "label": "How I work with AI",
+     "href": "/how-i-work"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "bot",
+   "keys": [
+    "an ai",
+    "ai model",
+    "a bot",
+    "chatbot",
+    "robot",
+    "chatgpt",
+    "what are you",
+    "how do you work",
+    "real person",
+    "human",
+    "language model"
+   ],
+   "answer": "This is not an AI model. It is a written fact sheet about Jeffrey with a matcher on top, so it cannot make things up, and nothing you type leaves your browser. If it does not have an answer it says so.",
+   "links": [
+    {
+     "label": "Email Jeffrey",
+     "href": "mailto:jefebot0@gmail.com"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "hardest",
+   "keys": [
+    "hardest",
+    "challenge",
+    "difficult",
+    "proud of",
+    "favorite project",
+    "favourite project",
+    "best project",
+    "most complex",
+    "impressive",
+    "interesting problem"
+   ],
+   "answer": "Two problems he likes to talk about. In Watchtower: telling apart 'the service is down' from 'my own network is slow', solved by checking each service next to three neutral sites. In Mission Control: making the header, the chat list and the activity list agree on who is waiting on him, solved by giving all three one shared rule.",
+   "links": [
+    {
+     "label": "Watchtower",
+     "href": "/work/watchtower"
+    },
+    {
+     "label": "Mission Control",
+     "href": "/work/mission-control"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "hello",
+   "keys": [
+    "hello",
+    "hi",
+    "hey",
+    "good morning",
+    "good afternoon",
+    "thanks",
+    "thank you"
+   ],
+   "answer": "Hello. Ask me about Jeffrey's projects, skills, experience or availability. For example: Which projects are live? What is his embedded background? Where has he used Python?",
+   "links": [],
+   "follow": [
+    "Which projects are live?",
+    "What is he looking for?",
+    "What is his embedded background?"
+   ]
+  }
+ ],
+ "fallback": "I do not have a written answer for that. Jeffrey can answer it himself: jefebot0@gmail.com. He replies within 24 to 48 hours.",
+ "starters": [
+  "What is he looking for?",
+  "Which projects are live?",
+  "What is his embedded background?",
+  "Did AI write the code?",
+  "Where has he used Python?",
+  "What are his gaps?"
+ ],
+ "projects": [
+  {
+   "name": "Dog Watchdog",
+   "aliases": [
+    "husky",
+    "dog",
+    "watchdog"
+   ],
+   "field": "Embedded engineering",
+   "status": "In progress",
+   "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
+   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.",
+   "skills": [
+    "Python",
+    "C++",
+    "ESP32 firmware",
+    "Computer vision",
+    "PyTorch",
+    "State machines"
+   ],
+   "features": [
+    {
+     "text": "Capture, label and train on the Mac",
+     "state": "done"
+    },
+    {
+     "text": "Safety state machine with tests: sit held 3 seconds, confidence 0.6, a person present",
+     "state": "done"
+    },
+    {
+     "text": "ESP32 dispenser firmware: refuses without a person present, one at a time, hourly limit",
+     "state": "done"
+    },
+    {
+     "text": "Dispenser hardware on the bench",
+     "state": "planned"
+    },
+    {
+     "text": "Raspberry Pi body",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": {
+    "Simulation": "n/a",
+    "Firmware": "written, not yet run on a built dispenser",
+    "Hardware": "not built yet"
+   }
+  },
+  {
+   "name": "Drone",
+   "aliases": [
+    "uav",
+    "quadcopter"
+   ],
+   "field": "Embedded engineering",
+   "status": "Early stage",
+   "plain": "Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.",
+   "tech": "Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed.",
+   "skills": [
+    "Simulation",
+    "Reinforcement learning",
+    "Systems design"
+   ],
+   "features": [
+    {
+     "text": "Design vault: airframe, system and software notes",
+     "state": "done"
+    },
+    {
+     "text": "Parts list with build options, nothing bought",
+     "state": "done"
+    },
+    {
+     "text": "Follow-me training runs in simulation",
+     "state": "progress"
+    },
+    {
+     "text": "Flight controller toolchain",
+     "state": "planned"
+    },
+    {
+     "text": "Real flight",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": {
+    "Simulation": "in progress",
+    "Firmware": "not started",
+    "Hardware": "nothing bought or built"
+   }
+  },
+  {
+   "name": "Grid Down",
+   "aliases": [
+    "griddown",
+    "emergency"
+   ],
+   "field": "Embedded engineering",
+   "status": "In progress",
+   "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.",
+   "skills": [
+    "JavaScript",
+    "Node.js",
+    "Local models",
+    "Offline-first"
+   ],
+   "features": [
+    {
+     "text": "Offline library and supplies plan",
+     "state": "done"
+    },
+    {
+     "text": "Ask: local model answers with a citation check",
+     "state": "done"
+    },
+    {
+     "text": "Local-only service with a per-launch token",
+     "state": "done"
+    },
+    {
+     "text": "Offline maps for one county",
+     "state": "progress"
+    },
+    {
+     "text": "Portable device build",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": {
+    "Simulation": "n/a",
+    "Firmware": "n/a",
+    "Hardware": "paper design only"
+   }
+  },
+  {
+   "name": "Roku cleanup kit",
+   "aliases": [
+    "roku",
+    "tv"
+   ],
+   "field": "Embedded engineering",
+   "status": "Working build",
+   "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
+   "tech": "Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.",
+   "skills": [
+    "Python",
+    "Networking",
+    "Device control"
+   ],
+   "features": [
+    {
+     "text": "Dry-run by default, with read-only and live modes",
+     "state": "done"
+    },
+    {
+     "text": "Phone launcher page that opens apps on the TV",
+     "state": "done"
+    },
+    {
+     "text": "Optional DNS blocklist",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Novum",
+   "aliases": [
+    "novium",
+    "harness"
+   ],
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "Local models",
+    "Ollama",
+    "MLX",
+    "Agent design"
+   ],
+   "features": [
+    {
+     "text": "Plan-and-act loop with a turn cap",
+     "state": "done"
+    },
+    {
+     "text": "Rewind any step",
+     "state": "done"
+    },
+    {
+     "text": "Progress notes the model keeps for itself",
+     "state": "done"
+    },
+    {
+     "text": "Measured benchmark against a cloud model",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/novum",
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Mission Control",
+   "aliases": [
+    "missioncontrol",
+    "fleet",
+    "agents",
+    "office"
+   ],
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office.",
+   "skills": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "PixiJS",
+    "Agent design",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Office drawn in code, no image files",
+     "state": "done"
+    },
+    {
+     "text": "One shared rule for who needs me",
+     "state": "done"
+    },
+    {
+     "text": "Ask and tell a helper, with the key kept in the Mac keychain",
+     "state": "done"
+    },
+    {
+     "text": "Demo mode with sample data for public use",
+     "state": "progress"
+    }
+   ],
+   "page": "/work/mission-control",
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Quantum lab",
+   "aliases": [
+    "quantum",
+    "qubit"
+   ],
+   "field": "AI and machine learning",
+   "status": "Live",
+   "plain": "An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.",
+   "tech": "Vanilla JavaScript, HTML and CSS. A hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-file build, 763 Node tests and Playwright, an optional local tutor.",
+   "skills": [
+    "JavaScript",
+    "Simulation",
+    "Testing",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "82 guided labs",
+     "state": "done"
+    },
+    {
+     "text": "Hand-written statevector and stabilizer simulators",
+     "state": "done"
+    },
+    {
+     "text": "Circuit editor",
+     "state": "done"
+    },
+    {
+     "text": "Optional local tutor through Ollama",
+     "state": "done"
+    }
+   ],
+   "page": "/work/quantum-lab",
+   "live": "https://quantum-lab-phi.vercel.app",
+   "stage": null
+  },
+  {
+   "name": "Prompt Builder",
+   "aliases": [
+    "prompt"
+   ],
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
+   "tech": "One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "skills": [
+    "JavaScript",
+    "HTML and CSS",
+    "Prompt design",
+    "Accessibility"
+   ],
+   "features": [
+    {
+     "text": "Seven guided questions",
+     "state": "done"
+    },
+    {
+     "text": "Four output layouts",
+     "state": "done"
+    },
+    {
+     "text": "Three experience levels",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": "/prompt-builder/",
+   "stage": null
+  },
+  {
+   "name": "Workflow Bench",
+   "aliases": [
+    "workflow",
+    "bench"
+   ],
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
+   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run.",
+   "skills": [
+    "JavaScript",
+    "HTML and CSS",
+    "Workflow design",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "Tool shelf of my own projects",
+     "state": "done"
+    },
+    {
+     "text": "Fit check between steps, with a suggested fix",
+     "state": "done"
+    },
+    {
+     "text": "Plain and technical explanation of each step",
+     "state": "done"
+    },
+    {
+     "text": "Running real tools",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": "/workflow-bench/",
+   "stage": null
+  },
+  {
+   "name": "Local Ops Router",
+   "aliases": [
+    "router",
+    "localops"
+   ],
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "Chooses which AI model on my computer should handle a job, and switches to a backup when one is unavailable.",
+   "tech": "Python standard library only, version 0.2. Read-only health checks and a fallback chain by role.",
+   "skills": [
+    "Python",
+    "Local models",
+    "Ollama",
+    "MLX",
+    "Reliability"
+   ],
+   "features": [
+    {
+     "text": "Read-only health checks",
+     "state": "done"
+    },
+    {
+     "text": "Fallback chain per role",
+     "state": "done"
+    },
+    {
+     "text": "One-shot status report",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Automation",
+   "aliases": [],
+   "field": "AI and machine learning",
+   "status": "In progress",
+   "plain": "Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.",
+   "tech": "Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.",
+   "skills": [
+    "Python",
+    "Agent design",
+    "Scheduling",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Plan, execute, report, review, propose loop",
+     "state": "done"
+    },
+    {
+     "text": "Daily report",
+     "state": "done"
+    },
+    {
+     "text": "Improvements wait for my approval",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Datasets and Models Watch",
+   "aliases": [
+    "models watch",
+    "datasets"
+   ],
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "A regular digest of new AI models and research papers.",
+   "tech": "Python standard library script reading the Hugging Face Hub and arXiv feeds.",
+   "skills": [
+    "Python",
+    "Data feeds"
+   ],
+   "features": [
+    {
+     "text": "Model and paper digest",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Teaching Factory",
+   "aliases": [],
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "Turns a page of research notes into a lesson outline with a quiz.",
+   "tech": "Python standard library script.",
+   "skills": [
+    "Python",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "Outline and quiz from notes",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Watchtower",
+   "aliases": [
+    "watch tower",
+    "outage",
+    "status"
+   ],
+   "field": "Security",
+   "status": "Live",
+   "plain": "Tells you quickly whether an online service you rely on is down, and which security news deserves your attention.",
+   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.",
+   "skills": [
+    "Electron",
+    "Next.js",
+    "JavaScript",
+    "Security feeds",
+    "Networking"
+   ],
+   "features": [
+    {
+     "text": "Status board with honest unknowns",
+     "state": "done"
+    },
+    {
+     "text": "Down Detector: is it them or me",
+     "state": "done"
+    },
+    {
+     "text": "Security feed matched to software you run",
+     "state": "done"
+    },
+    {
+     "text": "Globe of outages and incidents",
+     "state": "done"
+    },
+    {
+     "text": "Version 1.0 release",
+     "state": "progress"
+    }
+   ],
+   "page": "/work/watchtower",
+   "live": "https://watchtower-web-rust.vercel.app",
+   "stage": null
+  },
+  {
+   "name": "PenTesting",
+   "aliases": [
+    "surveyor",
+    "pen testing",
+    "pentest",
+    "penetration"
+   ],
+   "field": "Security",
+   "status": "In progress",
+   "plain": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything. It has so far only been run against test servers on my computer.",
+   "tech": "Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers.",
+   "skills": [
+    "Python",
+    "Security testing",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Scope check before any request",
+     "state": "done"
+    },
+    {
+     "text": "Passive probes with rate limits and a stop file",
+     "state": "done"
+    },
+    {
+     "text": "Evidence saved with secrets redacted",
+     "state": "done"
+    },
+    {
+     "text": "Written charter",
+     "state": "progress"
+    },
+    {
+     "text": "First run on a real target I own",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/pentesting",
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Swarm",
+   "aliases": [],
+   "field": "Security",
+   "status": "Prototype",
+   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.",
+   "tech": "Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.",
+   "skills": [
+    "Python",
+    "Electron",
+    "Security monitoring",
+    "YARA"
+   ],
+   "features": [
+    {
+     "text": "Collectors and 34 behaviour rules",
+     "state": "done"
+    },
+    {
+     "text": "Menu-bar app with a health score",
+     "state": "done"
+    },
+    {
+     "text": "Quarantine that moves and never deletes",
+     "state": "done"
+    },
+    {
+     "text": "Installed and running on my Mac",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Publish Kit",
+   "aliases": [
+    "publish",
+    "prepublish"
+   ],
+   "field": "Security",
+   "status": "Working build",
+   "plain": "A checklist and scanner I run before making a project public, so nothing private slips out.",
+   "tech": "Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release.",
+   "skills": [
+    "Python",
+    "Security testing",
+    "Release process"
+   ],
+   "features": [
+    {
+     "text": "Secret, private-path and large-file scanner",
+     "state": "done"
+    },
+    {
+     "text": "Publish checklist and templates",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Decompiler Desk",
+   "aliases": [
+    "decompiler"
+   ],
+   "field": "Security",
+   "status": "Working build",
+   "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
+   "tech": "Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.",
+   "skills": [
+    "JavaScript",
+    "Electron",
+    "Binary formats",
+    "Reverse engineering"
+   ],
+   "features": [
+    {
+     "text": "Section map with an entropy strip",
+     "state": "done"
+    },
+    {
+     "text": "Disassembly for arm64, x86-64, x86 and ARM",
+     "state": "done"
+    },
+    {
+     "text": "Search and cross-references",
+     "state": "done"
+    },
+    {
+     "text": "Compare two builds",
+     "state": "done"
+    },
+    {
+     "text": "Local-model case file",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Perspective",
+   "aliases": [
+    "globe",
+    "news"
+   ],
+   "field": "Apps and tools",
+   "status": "Live",
+   "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
+   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.",
+   "skills": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "Data visualization",
+    "Maps"
+   ],
+   "features": [
+    {
+     "text": "3D globe of world news",
+     "state": "done"
+    },
+    {
+     "text": "Daily briefing",
+     "state": "done"
+    },
+    {
+     "text": "Regional maps",
+     "state": "done"
+    },
+    {
+     "text": "Tests for the data layer",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/perspective",
+   "live": "https://perspective-web-azure.vercel.app",
+   "stage": null
+  },
+  {
+   "name": "Commute",
+   "aliases": [
+    "route",
+    "way home"
+   ],
+   "field": "Apps and tools",
+   "status": "Live",
+   "plain": "Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.",
+   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.",
+   "skills": [
+    "Electron",
+    "TypeScript",
+    "MapLibre",
+    "Routing",
+    "Privacy engineering"
+   ],
+   "features": [
+    {
+     "text": "Highways against side streets slider",
+     "state": "done"
+    },
+    {
+     "text": "Toll estimates",
+     "state": "done"
+    },
+    {
+     "text": "Weather-aware risk view",
+     "state": "done"
+    },
+    {
+     "text": "Learning from past trips",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/commute",
+   "live": "https://commute-dmv.vercel.app",
+   "stage": null
+  },
+  {
+   "name": "Health",
+   "aliases": [
+    "health bot"
+   ],
+   "field": "Apps and tools",
+   "status": "In progress",
+   "plain": "A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.",
+   "tech": "Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.",
+   "skills": [
+    "Python",
+    "JavaScript",
+    "Rust",
+    "React"
+   ],
+   "features": [
+    {
+     "text": "Body map linked to a research inbox",
+     "state": "done"
+    },
+    {
+     "text": "Claim checks against published studies",
+     "state": "done"
+    },
+    {
+     "text": "Weekly digest",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "DMV Iron Desk",
+   "aliases": [
+    "iron desk",
+    "gym desk",
+    "dmv iron"
+   ],
+   "field": "Apps and tools",
+   "status": "In progress",
+   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
+   "tech": "2D desk view with floor maps and maintenance work orders.",
+   "skills": [
+    "JavaScript",
+    "Operations tooling"
+   ],
+   "features": [
+    {
+     "text": "Floor maps",
+     "state": "done"
+    },
+    {
+     "text": "Maintenance work orders",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Gym Master Pro",
+   "aliases": [
+    "gym master"
+   ],
+   "field": "Apps and tools",
+   "status": "Early stage",
+   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
+   "tech": "iOS concept with QR lookup and machine cards.",
+   "skills": [
+    "Swift",
+    "iOS"
+   ],
+   "features": [
+    {
+     "text": "QR lookup concept",
+     "state": "progress"
+    },
+    {
+     "text": "Machine cards",
+     "state": "progress"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Hype Check",
+   "aliases": [],
+   "field": "Apps and tools",
+   "status": "Paused",
+   "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
+   "tech": "Searches PubMed, bioRxiv and Europe PMC.",
+   "skills": [
+    "Python",
+    "Research tooling"
+   ],
+   "features": [
+    {
+     "text": "Claim to studies lookup",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Iron Brief",
+   "aliases": [],
+   "field": "Apps and tools",
+   "status": "Paused",
+   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked.",
+   "tech": "Python scripts that remove duplicates and run quality checks. At most eight items a day.",
+   "skills": [
+    "Python",
+    "Data feeds"
+   ],
+   "features": [
+    {
+     "text": "Weekday digest with quality checks",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Radar",
+   "aliases": [],
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "Watches the tools I depend on and tells me when a new version comes out.",
+   "tech": "Zero-dependency Python command-line tool. Read-only, no sign-in tokens. A delta mode prints only what changed since the last snapshot.",
+   "skills": [
+    "Python",
+    "Command-line tools"
+   ],
+   "features": [
+    {
+     "text": "Version snapshot of the tools I use",
+     "state": "done"
+    },
+    {
+     "text": "Delta mode: only what changed",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Supply",
+   "aliases": [],
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown.",
+   "skills": [
+    "Python",
+    "Systems monitoring"
+   ],
+   "features": [
+    {
+     "text": "Disk, snapshot and backup tracking",
+     "state": "done"
+    },
+    {
+     "text": "Growth attribution by folder",
+     "state": "done"
+    },
+    {
+     "text": "Offline dashboard",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "6StarsWanted",
+   "aliases": [
+    "6 stars",
+    "six stars"
+   ],
+   "field": "Games, sports and media",
+   "status": "Live",
+   "plain": "An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.",
+   "tech": "Public site on Vercel with its own domain.",
+   "skills": [
+    "Next.js",
+    "Web"
+   ],
+   "features": [
+    {
+     "text": "News, map and timeline with sources",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": "https://6starswanted.com",
+   "stage": null
+  },
+  {
+   "name": "ashline",
+   "aliases": [],
+   "field": "Games, sports and media",
+   "status": "Paused",
+   "plain": "An original stealth-action game prototype with its own maps and code.",
+   "tech": "Rust with the Bevy engine. 286 tests.",
+   "skills": [
+    "Rust",
+    "Game development",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Stealth prototype with original maps",
+     "state": "progress"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Gamecast",
+   "aliases": [],
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
+   "tech": "Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "3D graphics",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "2D and 3D field view",
+     "state": "done"
+    },
+    {
+     "text": "Sports calendar with export",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Anchor",
+   "aliases": [],
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
+   "tech": "Local-first app built with Expo and Electron. Educational only, not therapy.",
+   "skills": [
+    "TypeScript",
+    "Expo",
+    "Electron"
+   ],
+   "features": [
+    {
+     "text": "Journal-style lessons with sources",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Human OS",
+   "aliases": [],
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
+   "tech": "Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.",
+   "skills": [
+    "JavaScript",
+    "Offline-first"
+   ],
+   "features": [
+    {
+     "text": "Offline lesson packs",
+     "state": "done"
+    },
+    {
+     "text": "Field Journal comparison",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Bitácora",
+   "aliases": [
+    "bitacora",
+    "database",
+    "lsm"
+   ],
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "A small database that does not lose data if the power cuts out.",
+   "tech": "Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.",
+   "skills": [
+    "Python",
+    "Databases",
+    "Systems programming",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Write-ahead log with checksums",
+     "state": "done"
+    },
+    {
+     "text": "SSTables, bloom filters, compaction",
+     "state": "done"
+    },
+    {
+     "text": "Crash-recovery tests",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Llave",
+   "aliases": [
+    "redis"
+   ],
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "My own version of a popular fast data store.",
+   "tech": "Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.",
+   "skills": [
+    "Java",
+    "Networking",
+    "Systems programming"
+   ],
+   "features": [
+    {
+     "text": "RESP2 protocol over raw TCP",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Puerta",
+   "aliases": [
+    "http server",
+    "web server"
+   ],
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "A web server built with no frameworks.",
+   "tech": "HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.",
+   "skills": [
+    "Java",
+    "Networking",
+    "Systems programming"
+   ],
+   "features": [
+    {
+     "text": "HTTP/1.1 from raw sockets",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Ruta",
+   "aliases": [
+    "graph",
+    "dijkstra"
+   ],
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "Finds the cheapest route through a network.",
+   "tech": "Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.",
+   "skills": [
+    "Go",
+    "Algorithms",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Dijkstra, A* and Bellman-Ford",
+     "state": "done"
+    },
+    {
+     "text": "Differential tests between the three",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Coursework",
+   "aliases": [],
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "University work in Java, Python, C++ and SQL.",
+   "tech": "Includes graph search, a hash map with linear probing and a SQL database design.",
+   "skills": [
+    "Java",
+    "Python",
+    "C++",
+    "SQL"
+   ],
+   "features": [
+    {
+     "text": "Graph search, hash map, SQL design",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "stage": null
+  }
+ ]
+}

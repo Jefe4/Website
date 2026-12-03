@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-chat-data.mjs",
     "build": "next build && node scripts/check-placeholders.mjs",
     "typecheck": "tsc --noEmit",
     "preview": "python3 scripts/serve.py 4317",

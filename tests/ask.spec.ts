@@ -14,6 +14,8 @@ const EMPTY = 'Type a question or paste a job description first.';
 async function open(page: Page) {
   await page.goto('/');
   await page.locator('#ask').scrollIntoViewIfNeeded();
+  // Release 3: the job-description matcher is the second tab of the Ask section
+  await page.getByRole('tab', { name: 'Match a job description' }).click();
   return page.locator('#ask');
 }
 const rows = (ask$: ReturnType<Page['locator']>) => ask$.locator('tbody tr');

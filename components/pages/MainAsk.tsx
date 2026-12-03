@@ -1,16 +1,57 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import { useAskVals } from '@/lib/vals/Ask';
+import ChatPanel from '@/components/chat/ChatPanel';
 
 // Generated from design/Main.dc.html (#ask) by the box-side converter. Copy is verbatim from the design.
 export default function MainAsk() {
   const v = useAskVals();
+  const [tab, setTab] = useState<'chat' | 'jd'>('chat');
+  const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const pick = (t: 'chat' | 'jd', focus = false) => {
+    setTab(t);
+    if (focus) tabs.current[t]?.focus();
+  };
+  const onTabKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      pick(e.key === 'Home' ? 'chat' : e.key === 'End' ? 'jd' : tab === 'chat' ? 'jd' : 'chat', true);
+    }
+  };
   return (
     <section className="dabf8523" id="ask">
-      {' '}
+      <div className="ch-head">
+        <h2 className="dd0f0a46">{'Ask about Jeffrey'}</h2>
+        <div className="ch-tabs" role="tablist" aria-label="Ask about Jeffrey" onKeyDown={onTabKey}>
+          <button
+            ref={(el) => { tabs.current.chat = el; }}
+            type="button" role="tab" id="ask-tab-chat" aria-controls="ask-panel-chat"
+            aria-selected={tab === 'chat'} tabIndex={tab === 'chat' ? 0 : -1} className="ch-tab"
+            onClick={() => pick('chat')}
+          >
+            {'Ask a question'}
+          </button>
+          <button
+            ref={(el) => { tabs.current.jd = el; }}
+            type="button" role="tab" id="ask-tab-jd" aria-controls="ask-panel-jd"
+            aria-selected={tab === 'jd'} tabIndex={tab === 'jd' ? 0 : -1} className="ch-tab"
+            onClick={() => pick('jd')}
+          >
+            {'Match a job description'}
+          </button>
+        </div>
+      </div>
+      <div className="ch-panel" role="tabpanel" id="ask-panel-chat" aria-labelledby="ask-tab-chat" hidden={tab !== 'chat'}>
+        <p className="ch-lede">
+          {'Ask anything a recruiter would: projects, skills, experience, availability. Answers come from a written fact sheet, so it cannot make things up.'}
+        </p>
+        <ChatPanel />
+      </div>
+      <div className="ch-panel ch-jd" role="tabpanel" id="ask-panel-jd" aria-labelledby="ask-tab-jd" hidden={tab !== 'jd'}>
       <div className="dc1615c3">
         {' '}
-        <h2 className="dd0f0a46">{'Ask about Jeffrey'}</h2>{' '}
+        <h3 className="ch-h3">{'Match a job description'}</h3>{' '}
         <p className="dee00c02">
           {
             'Ask a question or paste a job description. Every line of the answer points to something on this site, and where there is no evidence it says so.'
@@ -102,6 +143,7 @@ export default function MainAsk() {
           </button>{' '}
         </div>{' '}
       </div>{' '}
+      </div>
     </section>
   );
 }

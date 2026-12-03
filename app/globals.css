@@ -2,6 +2,7 @@
 @import './design.css';
 @import './showcase.css';
 @import './search.css';
+@import './chat.css';
 
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }

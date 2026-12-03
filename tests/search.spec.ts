@@ -57,14 +57,14 @@ test('Ctrl+K and ⌘K open it, Escape closes it, focus returns to the Search but
   await expect(btn).toBeFocused();
 });
 
-test('it lists the pages, all 37 projects and the three actions', async ({ page }) => {
+test('it lists the pages, all 37 projects and the four actions', async ({ page }) => {
   await page.goto('/');
   await page.locator('header').getByRole('button', { name: 'Search' }).click();
   const names = projects.projects.map((p) => p.name);
   expect(names).toHaveLength(37);
   await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Project' }) })).toHaveCount(37);
-  await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Action' }) })).toHaveCount(3);
-  for (const a of ['Download résumé (PDF)', 'Email Jeffrey', 'Switch light or dark']) await expect(options(page).filter({ hasText: a })).toHaveCount(1);
+  await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Action' }) })).toHaveCount(4);
+  for (const a of ['Download résumé (PDF)', 'Email Jeffrey', 'Ask a question', 'Switch light or dark']) await expect(options(page).filter({ hasText: a })).toHaveCount(1);
   await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Page' }) }).first()).toBeVisible();
 });
 

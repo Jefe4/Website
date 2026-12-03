@@ -83,6 +83,15 @@ const ACTIONS: Item[] = [
     href: `mailto:${CONTACT_EMAIL}`,
   },
   {
+    id: 'a-ask',
+    kind: 'Action',
+    name: 'Ask a question',
+    meta: 'Ask about Jeffrey',
+    words: 'ask question chat help recruiter',
+    // opens after the search box has closed, so only one dialog is up at a time
+    run: () => { window.setTimeout(() => window.dispatchEvent(new Event('open-chat')), 0); },
+  },
+  {
     id: 'a-theme',
     kind: 'Action',
     name: 'Switch light or dark',

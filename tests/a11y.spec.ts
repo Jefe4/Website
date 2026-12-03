@@ -32,6 +32,7 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
     await page.emulateMedia({ colorScheme: theme });
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
+    await page.getByRole('tab', { name: 'Match a job description' }).click();
     await page.getByRole('button', { name: 'Try a sample job: AI engineer' }).click();
     await expect(page.locator('#ask tbody tr')).toHaveCount(10);
     const results = await new AxeBuilder({ page }).include('#ask').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
