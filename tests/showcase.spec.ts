@@ -135,10 +135,12 @@ test('before and after: arrow keys move the split; both pictures are the same si
   await expect(ba.locator('.sc-ba-before')).toHaveAttribute('style', /inset\(0px 48% 0px 0px\)|inset\(0 48% 0 0\)/);
   await page.keyboard.press('Home');
   await expect(range).toHaveValue('0');
+  // Scroll the section well into view so the browser starts both lazy pictures, then wait for both
+  // (with room for a busy full run) before measuring. Both must have the same natural size.
   await ba.scrollIntoViewIfNeeded();
-  // Both lazy pictures finish loading, then must have the same natural size.
+  await ba.evaluate((el) => el.scrollIntoView({ block: 'center' }));
   const sizes = () => ba.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => (i.complete && i.naturalWidth ? `${i.naturalWidth}x${i.naturalHeight}` : 'loading')));
-  await expect.poll(async () => (await sizes()).includes('loading')).toBe(false);
+  await expect.poll(async () => (await sizes()).includes('loading'), { timeout: 20_000, intervals: [100, 250, 500] }).toBe(false);
   expect(new Set(await sizes()).size).toBe(1);
 });
 

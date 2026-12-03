@@ -280,7 +280,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Electron, React 18, TypeScript and PixiJS 8. 161 tests passing.'}
+                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/mission-control/">
@@ -346,15 +346,15 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p5 }}>
                 {' '}
                 <img
-                  src="/assets/quantum-lab-tutor-1440.webp"
-                  srcSet="/assets/quantum-lab-tutor-640.webp 640w, /assets/quantum-lab-tutor-1024.webp 1024w, /assets/quantum-lab-tutor-1440.webp 1440w"
+                  src="/assets/quantum-lab-circuit-1440.webp"
+                  srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
                   sizes="(max-width: 820px) 100vw, 800px"
                   width={1440}
-                  height={990}
+                  height={1125}
                   decoding="async"
                   loading="lazy"
                   className="d8b719a1"
-                  alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor"
+                  alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
                 />
                 <p className="dd74c77a">
                   {'An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.'}

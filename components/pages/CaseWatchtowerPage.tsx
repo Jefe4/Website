@@ -116,7 +116,7 @@ export default function CaseWatchtowerPage() {
               <h3 className="d9d605b2">{'Down Detector'}</h3>
               <p className="df12c0b9">
                 {
-                  'Probes each service directly every 60 seconds and compares the result with its usual speed and with its official status page. The status board above shows the outcome: one card per service, plus 27 internet backbone providers.'
+                  'Probes each service directly every 60 seconds and compares the result with its usual speed and with its official status page. The status board above shows the outcome: one card per service, plus 28 internet backbone providers.'
                 }
               </p>
             </div>

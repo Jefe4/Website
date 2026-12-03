@@ -217,7 +217,7 @@ export default function HowIWorkPage() {
                 <p className="d7e37956">
                   {'I approved the merge. The new build was installed with the test suite passing.'}
                 </p>
-                <span className="d4166927">{'53599fe · 161 tests'}</span>
+                <span className="d4166927">{'53599fe · 161 automated tests'}</span>
               </div>
             </div>
             <div className="d3df4725">

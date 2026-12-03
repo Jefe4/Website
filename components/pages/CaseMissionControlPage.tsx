@@ -65,7 +65,7 @@ export default function CaseMissionControlPage() {
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Size'}</span>
-              <span className="d7da4e82">{'44 agents on the board, 161 automated tests'}</span>
+              <span className="d7da4e82">{'More than 40 agents on the board, 161 automated tests'}</span>
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Status'}</span>

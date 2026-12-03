@@ -96,7 +96,7 @@
    "name": "Mission Control",
    "status": "Working build",
    "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
-   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 tests passing.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests.",
    "links": [
     {
      "label": "Case study",

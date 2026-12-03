@@ -15,7 +15,7 @@
      "public security sources, no API keys"
     ],
     [
-     "27",
+     "28",
      "internet backbone providers watched"
     ]
    ],
@@ -77,7 +77,7 @@
      "x": 46,
      "y": 11.8,
      "title": "Unknown means unknown",
-     "body": "When a check fails, as it did for Polymarket and Hugging Face during this capture, the card says 'unknown' instead of guessing."
+     "body": "When a status page cannot be read, the card says 'unknown' instead of guessing."
     }
    ]
   },
@@ -164,7 +164,7 @@
      "automated tests"
     ],
     [
-     "44",
+     "More than 40",
      "agents on the board"
     ],
     [

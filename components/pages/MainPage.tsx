@@ -363,10 +363,10 @@ export default function MainPage() {
               <h3 className="d2ec1f58">{'Mission Control'}</h3>{' '}
               <p className="d3f1bf2f">
                 {
-                  'A Mac app that shows my fleet of 41 single-purpose agents as a studio office, run under written approval rules.'
+                  'A Mac app that shows my fleet of more than 40 single-purpose agents as a studio office, run under written approval rules.'
                 }
               </p>{' '}
-              <p className="db20dc21">{'Electron · TypeScript · 161 tests passing'}</p>{' '}
+              <p className="db20dc21">{'Electron · TypeScript · 161 automated tests'}</p>{' '}
               <p className="dd5526a4">
                 <strong className="d21a1be8">{'How it was built:'}</strong>
                 {
@@ -491,15 +491,15 @@ export default function MainPage() {
               {' '}
               <div className="de0f1b89">
                 <img
-                  src="/assets/quantum-lab-tutor-1440.webp"
-                  srcSet="/assets/quantum-lab-tutor-640.webp 640w, /assets/quantum-lab-tutor-1024.webp 1024w, /assets/quantum-lab-tutor-1440.webp 1440w"
+                  src="/assets/quantum-lab-circuit-1440.webp"
+                  srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
                   sizes="(max-width: 820px) 100vw, 800px"
                   width={1440}
-                  height={990}
+                  height={1125}
                   decoding="async"
                   loading="lazy"
                   className="dc9943b5"
-                  alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor"
+                  alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
                 />
               </div>{' '}
               <p className="d2240b9e">

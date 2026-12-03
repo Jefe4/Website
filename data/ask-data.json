@@ -168,7 +168,7 @@
    "id": "testing",
    "label": "Automated testing",
    "status": "shown",
-   "evidence": "Mission Control: 161 tests; Quantum lab: 763 tests",
+   "evidence": "Mission Control: 161 automated tests; Quantum lab: 763 tests",
    "href": "/work/mission-control/",
    "keywords": [
     "testing",
@@ -463,7 +463,7 @@
     },
     {
      "label": "Mission Control",
-     "evidence": "Working build with 161 tests, installed on my own machine",
+     "evidence": "Working build with 161 automated tests, installed on my own machine",
      "href": "/work/mission-control/",
      "status": "shown"
     }

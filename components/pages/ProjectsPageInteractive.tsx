@@ -209,7 +209,7 @@ export default function ProjectsPageInteractive() {
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'Electron, React 18, TypeScript and PixiJS 8. 161 tests passing.'}
+              {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests.'}
             </p>{' '}
             <div className="d9e4ca1d">
               <a className="db6c5ccd" href="/work/mission-control/">
@@ -244,7 +244,7 @@ export default function ProjectsPageInteractive() {
           </article>
           <article className="d1c14708">
             {' '}
-            <FeaturedThumb file="quantum-lab-tutor" alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor" />
+            <FeaturedThumb file="quantum-lab-circuit" alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right" />
             <div className="d151ed18">
               <span className="d6c199f8">{'06'}</span>
               <span className="d96e6692">{'Live'}</span>

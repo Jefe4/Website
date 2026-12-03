@@ -35,15 +35,15 @@ export default function CaseQuantumPage() {
             </a>
           </div>{' '}
           <img
-            src="/assets/quantum-lab-tutor-1440.webp"
-            srcSet="/assets/quantum-lab-tutor-640.webp 640w, /assets/quantum-lab-tutor-1024.webp 1024w, /assets/quantum-lab-tutor-1440.webp 1440w"
+            src="/assets/quantum-lab-circuit-1440.webp"
+            srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
             sizes="(max-width: 820px) 100vw, 800px"
             width={1440}
-            height={990}
+            height={1125}
             decoding="async"
             fetchPriority="high"
             className="dd0c4f90"
-            alt="Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor"
+            alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
           />{' '}
           <div className="df6137ef">
             {' '}
@@ -74,17 +74,6 @@ export default function CaseQuantumPage() {
         <section className="d767a2c8">
           {' '}
           <h2 className="dc80d679">{'What it looks like'}</h2>{' '}
-          <img
-            src="/assets/quantum-lab-circuit-1440.webp"
-            srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
-            sizes="(max-width: 820px) 100vw, 800px"
-            width={1440}
-            height={1125}
-            decoding="async"
-            loading="lazy"
-            className="dd0c4f90"
-            alt="The circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the local tutor panel closed"
-          />{' '}
           <img
             src="/assets/quantum-lab-prompt-1440.webp"
             srcSet="/assets/quantum-lab-prompt-640.webp 640w, /assets/quantum-lab-prompt-1024.webp 1024w, /assets/quantum-lab-prompt-1440.webp 1440w"

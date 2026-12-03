@@ -65,7 +65,7 @@ export default function OnePagePage() {
         <div className="d94d4ff7">
           <div className="d2d6acbe">
             <strong className="d21a1be8">{'Mission Control'}</strong>
-            <span className="dade98cf">{'Working build · 161 tests'}</span>
+            <span className="dade98cf">{'Working build · 161 automated tests'}</span>
           </div>
           <span className="da6a256d">
             {
