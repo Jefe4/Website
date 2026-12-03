@@ -1,5 +1,67 @@
 {
- "version": 2,
+ "version": 3,
+ "menu": [
+  {
+   "group": "About him",
+   "prompts": [
+    "Who is Jeffrey?",
+    "Where does he work now?",
+    "What degree does he have?",
+    "Does he speak Spanish?"
+   ]
+  },
+  {
+   "group": "What he wants",
+   "prompts": [
+    "What is he looking for?",
+    "Where is he based?",
+    "When can he start?",
+    "How do I contact him?"
+   ]
+  },
+  {
+   "group": "Projects",
+   "prompts": [
+    "What has he built?",
+    "Which projects are live?",
+    "Show me the embedded projects",
+    "Show me the security projects",
+    "Tell me about Watchtower",
+    "Tell me about Mission Control",
+    "Tell me about Drone"
+   ]
+  },
+  {
+   "group": "Skills",
+   "prompts": [
+    "What programming languages does he know?",
+    "Where has he used Python?",
+    "Where has he used C++?",
+    "What is his embedded background?",
+    "What is his AI experience?",
+    "Does he have machine learning experience?"
+   ]
+  },
+  {
+   "group": "How he works",
+   "prompts": [
+    "Did AI write the code?",
+    "How does he work?",
+    "How does he test his work?",
+    "Can I see the code?",
+    "What is the hardest problem he solved?"
+   ]
+  },
+  {
+   "group": "Honest answers",
+   "prompts": [
+    "What are his gaps?",
+    "Has he had a software engineering job?",
+    "Does he have team experience?",
+    "Why should we hire him?"
+   ]
+  }
+ ],
  "updated": "2026-12-03",
  "note": "Answers come from this fact sheet only. No AI model, no network.",
  "email": "jefebot0@gmail.com",
@@ -17,7 +79,18 @@
     "tell me about him",
     "tell me about yourself",
     "bio",
-    "in short"
+    "in short",
+    "what does he do",
+    "what do you do",
+    "what does jeffrey do",
+    "for a living",
+    "occupation",
+    "summary",
+    "overview of him",
+    "=background",
+    "describe him",
+    "describe jeffrey",
+    "elevator pitch"
    ],
    "answer": "Jeffrey Gomez is a datacenter technician on assignment at Google and a computer science student at Frostburg State University, graduating June 2027. On the side he builds software and is returning to hardware: a live world-news globe, security tools, a desk for running AI models on his own computer, and the fleet of AI helpers behind them. He is based in Arlington, Virginia.",
    "links": [
@@ -40,6 +113,16 @@
    "id": "roles",
    "keys": [
     "looking for",
+    "look for",
+    "next role",
+    "next job",
+    "dream job",
+    "ideal role",
+    "what does he want",
+    "wants to do",
+    "goals",
+    "goal",
+    "hiring for",
     "what roles",
     "what kind of job",
     "job",
@@ -100,12 +183,14 @@
    "id": "start",
    "keys": [
     "start",
+    "start date",
     "available",
     "availability",
     "notice",
     "when can",
     "how soon",
-    "begin"
+    "begin",
+    "join"
    ],
    "answer": "He can start within a few weeks.",
    "links": [
@@ -184,6 +269,9 @@
     "day job",
     "work experience",
     "work history",
+    "=experience",
+    "=work",
+    "=job",
     "previous jobs",
     "westat"
    ],
@@ -289,7 +377,7 @@
     "know how to",
     "proficient"
    ],
-   "answer": "Languages he has shipped code in on this site: Python, TypeScript and JavaScript, Java, Go, Rust, C++, Swift and SQL. Tools: Electron, React, Next.js, MapLibre, PixiJS, and local AI models through Ollama and MLX. Every skill on the site links to the projects that use it.",
+   "answer": "Languages he has shipped code in on this site: Python, TypeScript and JavaScript, Java, Rust, C++, Swift and SQL. Tools: Electron, React, Next.js, MapLibre, PixiJS, and local AI models through Ollama and MLX. Every skill on the site links to the projects that use it.",
    "links": [
     {
      "label": "Projects by skill",
@@ -559,6 +647,10 @@
    "keys": [
     "machine learning",
     "ml",
+    "reinforcement learning",
+    "computer vision",
+    "models has he trained",
+    "train models",
     "deep learning",
     "model training",
     "neural",
@@ -711,6 +803,155 @@
    "follow": []
   },
   {
+   "id": "ai",
+   "keys": [
+    "ai",
+    "artificial intelligence",
+    "ai experience",
+    "experience with ai",
+    "ai work",
+    "ai projects",
+    "ai skills",
+    "ai engineer",
+    "agents",
+    "agentic",
+    "ai tools",
+    "llms",
+    "prompting",
+    "prompt engineering"
+   ],
+   "answer": "Most of his work is AI work. Novum is a desk for running AI models on his own computer, with a small model that plans and a larger one that does the task. Mission Control shows his fleet of more than 40 AI helpers and what each is doing. Prompt Builder and Workflow Bench teach people to give AI clearer instructions. Local Ops Router picks a healthy local model for each job. He also directs AI agents to build software under written approval rules, which is how every project here was made.",
+   "links": [
+    {
+     "label": "Novum",
+     "href": "/work/novum"
+    },
+    {
+     "label": "Mission Control",
+     "href": "/work/mission-control"
+    },
+    {
+     "label": "How I work with AI",
+     "href": "/how-i-work"
+    }
+   ],
+   "follow": [
+    "Did AI write the code?",
+    "Does he have machine learning experience?",
+    "Tell me about Novum"
+   ]
+  },
+  {
+   "id": "projects",
+   "keys": [
+    "projects",
+    "project",
+    "his work",
+    "portfolio",
+    "what has he built",
+    "what did he build",
+    "built",
+    "what has he made",
+    "show me his work",
+    "best work",
+    "examples of work",
+    "work samples",
+    "apps",
+    "what has he shipped",
+    "shipped"
+   ],
+   "answer": "__PROJECTS__",
+   "links": [
+    {
+     "label": "All projects",
+     "href": "/projects"
+    }
+   ],
+   "follow": [
+    "Which projects are live?",
+    "Show me the embedded projects",
+    "Tell me about Watchtower"
+   ]
+  },
+  {
+   "id": "drone-goal",
+   "keys": [
+    "autonomous",
+    "fly by itself",
+    "self flying",
+    "self-flying",
+    "autonomy",
+    "drone goal",
+    "drone plan"
+   ],
+   "answer": "He wants to work on autonomous drones. He is starting with the brain: a small neural network that learns to hover in a physics simulator on his own computer, so he understands the basics of control before buying an airframe. It can hover in simulation today. Harder conditions, following a person, and real flight are still ahead, and nothing has flown for real.",
+   "links": [
+    {
+     "label": "Drone page",
+     "href": "/work/drone"
+    }
+   ],
+   "follow": [
+    "What is the status of Drone?",
+    "How is Drone built?"
+   ]
+  },
+  {
+   "id": "live",
+   "keys": [
+    "demo",
+    "live demo",
+    "can i try",
+    "try it",
+    "something i can open",
+    "links",
+    "see it running",
+    "working example"
+   ],
+   "answer": "Things you can open right now: Perspective (world news on a globe), Watchtower (outages and security news), Quantum lab (82 guided labs), Commute (a route planner demo), 6StarsWanted (a fan site), and on this site Prompt Builder and Workflow Bench.",
+   "links": [
+    {
+     "label": "Perspective",
+     "href": "https://perspective-web-azure.vercel.app"
+    },
+    {
+     "label": "Watchtower",
+     "href": "https://watchtower-web-rust.vercel.app"
+    },
+    {
+     "label": "Quantum lab",
+     "href": "https://quantum-lab-phi.vercel.app"
+    },
+    {
+     "label": "Commute",
+     "href": "https://commute-dmv.vercel.app"
+    }
+   ],
+   "follow": [
+    "Tell me about Perspective",
+    "Tell me about Commute"
+   ]
+  },
+  {
+   "id": "help",
+   "keys": [
+    "help",
+    "what can i ask",
+    "what can you answer",
+    "what do you know",
+    "menu",
+    "topics",
+    "options",
+    "examples",
+    "how do i use this",
+    "what should i ask",
+    "questions"
+   ],
+   "answer": "__HELP__",
+   "links": [],
+   "follow": []
+  },
+  {
    "id": "hello",
    "keys": [
     "hello",
@@ -730,21 +971,19 @@
    ]
   }
  ],
- "fallback": "I do not have a written answer for that. Jeffrey can answer it himself: jefebot0@gmail.com. He replies within 24 to 48 hours.",
+ "fallback": "I do not have a written answer for that yet. Try one of the questions below, or ask Jeffrey himself: jefebot0@gmail.com. He replies within 24 to 48 hours.",
  "starters": [
+  "What has he built?",
   "What is he looking for?",
-  "Which projects are live?",
   "What is his embedded background?",
   "Did AI write the code?",
-  "Where has he used Python?",
-  "What are his gaps?"
+  "What can I ask?"
  ],
  "projects": [
   {
    "name": "Dog Watchdog",
    "aliases": [
     "husky",
-    "dog",
     "watchdog"
    ],
    "field": "Embedded engineering",
@@ -793,7 +1032,8 @@
    "name": "Drone",
    "aliases": [
     "uav",
-    "quadcopter"
+    "quadcopter",
+    "autonomous drone"
    ],
    "field": "Embedded engineering",
    "status": "Early stage",
@@ -883,8 +1123,7 @@
   {
    "name": "Roku cleanup kit",
    "aliases": [
-    "roku",
-    "tv"
+    "roku"
    ],
    "field": "Embedded engineering",
    "status": "Working build",
@@ -956,10 +1195,7 @@
   {
    "name": "Mission Control",
    "aliases": [
-    "missioncontrol",
-    "fleet",
-    "agents",
-    "office"
+    "missioncontrol"
    ],
    "field": "AI and machine learning",
    "status": "Working build",
@@ -1035,9 +1271,7 @@
   },
   {
    "name": "Prompt Builder",
-   "aliases": [
-    "prompt"
-   ],
+   "aliases": [],
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
@@ -1068,10 +1302,7 @@
   },
   {
    "name": "Workflow Bench",
-   "aliases": [
-    "workflow",
-    "bench"
-   ],
+   "aliases": [],
    "field": "AI and machine learning",
    "status": "Prototype",
    "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
@@ -1218,9 +1449,7 @@
   {
    "name": "Watchtower",
    "aliases": [
-    "watch tower",
-    "outage",
-    "status"
+    "watch tower"
    ],
    "field": "Security",
    "status": "Live",
@@ -1340,7 +1569,6 @@
   {
    "name": "Publish Kit",
    "aliases": [
-    "publish",
     "prepublish"
    ],
    "field": "Security",
@@ -1409,10 +1637,7 @@
   },
   {
    "name": "Perspective",
-   "aliases": [
-    "globe",
-    "news"
-   ],
+   "aliases": [],
    "field": "Apps and tools",
    "status": "Live",
    "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
@@ -1449,7 +1674,6 @@
   {
    "name": "Commute",
    "aliases": [
-    "route",
     "way home"
    ],
    "field": "Apps and tools",
@@ -1618,7 +1842,9 @@
   },
   {
    "name": "Radar",
-   "aliases": [],
+   "aliases": [
+    "radar watch"
+   ],
    "field": "Apps and tools",
    "status": "Working build",
    "plain": "Watches the tools I depend on and tells me when a new version comes out.",
@@ -1718,7 +1944,12 @@
   },
   {
    "name": "Gamecast",
-   "aliases": [],
+   "aliases": [
+    "slate",
+    "slatescore",
+    "slate score",
+    "slatescores"
+   ],
    "field": "Games, sports and media",
    "status": "Working build",
    "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
@@ -1794,7 +2025,6 @@
    "name": "Bitácora",
    "aliases": [
     "bitacora",
-    "database",
     "lsm"
    ],
    "field": "Foundations",

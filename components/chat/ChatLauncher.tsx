@@ -62,7 +62,7 @@ export default function ChatLauncher() {
                   {'Close'}
                 </button>
               </div>
-              <ChatPanel />
+              <ChatPanel collapsedMenu />
             </div>
           )}
         </dialog>,

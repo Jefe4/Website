@@ -2,11 +2,11 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
-import { CASES } from './chat-cases';
+import { CASES, DEFERRED } from './chat-cases';
 import portfolio from '../data/portfolio-data.json';
 import chatData from '../data/chat-data.json';
 
-const HANDOFF_ENGINE_SHA = 'ce19be9ec0b9b95a75c4c0bfd4f79c0cb24faf56f14ae4ce4f4d0c38b9a68e77';
+const HANDOFF_ENGINE_SHA = '45f0a476e92e36e15fe3022302a1f53be18e78d5a9cf952455b96da74acdf92b';
 
 // ---- the engine and its data (no browser) ----
 test('the chat engine is the handoff file, unchanged', () => {
@@ -15,7 +15,8 @@ test('the chat engine is the handoff file, unchanged', () => {
 
 test('the projects part of the chat data is generated from portfolio-data.json', () => {
   const keep = ['name', 'aliases', 'field', 'status', 'plain', 'tech', 'skills', 'features', 'page', 'live', 'stage'];
-  const want = portfolio.projects.map((p) => Object.fromEntries(keep.map((k) => [k, (p as Record<string, unknown>)[k] ?? null])));
+  const chatAliases = JSON.parse(readFileSync('data/chat-aliases.json', 'utf8')) as Record<string, string[]>;
+  const want = portfolio.projects.map((p) => Object.fromEntries(keep.map((k) => [k, k === 'aliases' && chatAliases[p.name] ? chatAliases[p.name] : (p as Record<string, unknown>)[k] ?? null])));
   expect(chatData.projects).toEqual(want);
   expect(chatData.projects).toHaveLength(37);
   expect(existsSync('scripts/build-chat-data.mjs')).toBe(true);
@@ -25,18 +26,50 @@ test('the chat data names no removed project and nothing about trading', () => {
   expect(JSON.stringify(chatData).toLowerCase()).not.toMatch(/trading|kalshi|polymarket|alpaca|gym app|income plan|strategy graph|jeffgomez|\/users\//);
 });
 
-test.describe('the 44 engine cases from the design handoff', () => {
-  const E = require('../lib/chat-engine.js') as { ask: (d: unknown, q: string) => { kind: string; id?: string; text: string } };
-  test('there are 44 and every one passes', () => {
-    expect(CASES).toHaveLength(44);
+test.describe('the 79 engine cases from the design handoff v3', () => {
+  type Ans = { kind: string; id?: string; text: string; follow?: string[]; ctx?: Record<string, string> };
+  const E = require('../lib/chat-engine.js') as { ask: (d: unknown, q: string, ctx?: unknown) => Ans };
+  test('there are 79 and every one passes (deferred ones wait for their item)', () => {
+    expect(CASES).toHaveLength(79);
     const bad: string[] = [];
     for (const [q, kind, id] of CASES) {
+      if (q in DEFERRED) continue;
       const r = E.ask(chatData, q);
       if (r.kind !== kind || (id && r.id !== id)) bad.push(`${q} -> ${r.kind} ${r.id ?? ''} (want ${kind} ${id ?? ''})`);
     }
     expect(bad).toEqual([]);
   });
+  test('all 30 menu prompts and every starter give a real answer; no suggested follow-up dead-ends', () => {
+    const menu = (chatData as unknown as { menu: { group: string; prompts: string[] }[]; starters: string[] }).menu;
+    expect(menu).toHaveLength(6);
+    expect(menu.reduce((n, m) => n + m.prompts.length, 0)).toBe(30);
+    const bad: string[] = [];
+    for (const m of menu) for (const p of m.prompts) { const r = E.ask(chatData, p); if (r.kind === 'none' || r.kind === 'empty') bad.push('menu: ' + p); }
+    for (const p of (chatData as unknown as { starters: string[] }).starters) if (E.ask(chatData, p).kind === 'none') bad.push('starter: ' + p);
+    const seen = new Set<string>();
+    for (const [q] of CASES) {
+      if (q in DEFERRED) continue;
+      for (const f of E.ask(chatData, q).follow ?? []) {
+        if (seen.has(f)) continue;
+        seen.add(f);
+        if (E.ask(chatData, f).kind === 'none') bad.push(`follow-up: ${f} (from ${q})`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  test('follow-ups keep context: tell me more, what is its status, more; nothing without context', () => {
+    const r = E.ask(chatData, 'Tell me about Dog Watchdog');
+    const r2 = E.ask(chatData, 'tell me more', r.ctx);
+    expect(r2.kind).toBe('project');
+    expect(r2.text).toMatch(/under the hood/);
+    const r3 = E.ask(chatData, 'what is its status?', r2.ctx);
+    expect(r3.kind).toBe('project');
+    expect(r3.text).toMatch(/marked In progress/);
+    expect(E.ask(chatData, 'more', r3.ctx).kind).toBe('project');
+    expect(E.ask(chatData, 'tell me more', {}).kind).toBe('none');
+  });
 });
+
 
 // ---- the page ----
 const section = (page: Page) => page.locator('#ask');
@@ -66,7 +99,7 @@ test('chat: asking shows the answer with its links, suggestions change, the fiel
   const field = a.getByLabel('Your question', { exact: true });
   await expect(field).toHaveAttribute('maxlength', '200');
   await expect(a.getByRole('group', { name: 'Suggested questions' }).getByRole('button')).toHaveCount(4);
-  await expect(a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first()).toHaveText('What is he looking for?');
+  await expect(a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first()).toHaveText('What has he built?');
   await field.fill('x'.repeat(260));
   expect((await field.inputValue()).length).toBe(200);
   await field.fill('When can he start?');
@@ -79,13 +112,13 @@ test('chat: asking shows the answer with its links, suggestions change, the fiel
   await field.press('Enter');
   await expect(log(a).getByRole('link', { name: 'Watchtower page →' })).toHaveAttribute('href', '/work/watchtower/');
   // suggestions follow the answer
-  await expect(a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first()).toHaveText('What is the status of Watchtower?');
+  await expect(a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first()).toHaveText('How is Watchtower built?');
   await a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first().click();
-  await expect(log(a)).toContainText('Watchtower is marked');
+  await expect(log(a)).toContainText('Watchtower, under the hood');
   // no written answer: it says so and points to Jeffrey
   await field.fill('What is his favorite pizza?');
   await field.press('Enter');
-  await expect(log(a)).toContainText('I do not have a written answer for that.');
+  await expect(log(a)).toContainText('I do not have a written answer for that yet.');
   await expect(log(a).getByRole('link', { name: 'Email Jeffrey →' }).last()).toBeVisible();
   expect(await log(a).evaluate((el) => el.getAttribute('aria-live'))).toBe('polite');
 });
@@ -168,6 +201,7 @@ test('the floating button is hidden under 360 px wide', async ({ page }) => {
 
 test('the ⌘K box has an "Ask a question" action that opens the chat dialog', async ({ page }) => {
   await page.goto('/story/');
+  await page.waitForLoadState('networkidle');
   await page.keyboard.press('Control+k');
   await page.getByRole('combobox', { name: 'Search projects, pages and actions' }).fill('ask a question');
   await page.keyboard.press('Enter');
@@ -198,3 +232,53 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
     expect(bad(await new AxeBuilder({ page }).include('dialog.ch-dialog').withTags(tags).analyze())).toEqual([]);
   });
 }
+
+test('"Things you can ask": beside the chat at 1440, under it at 390; six topics, aria-pressed, clicking asks', async ({ browser }) => {
+  for (const [w, beside] of [[1440, true], [390, false]] as const) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    await page.goto('/');
+    const a = page.locator('#ask');
+    const menu = a.getByRole('complementary');
+    await expect(menu.getByRole('heading', { name: 'Things you can ask' })).toBeVisible();
+    const topics = menu.getByRole('group', { name: 'Topics' }).getByRole('button');
+    await expect(topics).toHaveCount(6);
+    await expect(topics.first()).toHaveAttribute('aria-pressed', 'true');
+    await topics.nth(2).click();
+    await expect(topics.nth(2)).toHaveAttribute('aria-pressed', 'true');
+    await expect(topics.first()).toHaveAttribute('aria-pressed', 'false');
+    const cb = (await a.locator('.ch-chat').boundingBox())!;
+    const mb = (await menu.boundingBox())!;
+    if (beside) expect(mb.x).toBeGreaterThan(cb.x + cb.width - 2); else expect(mb.y).toBeGreaterThan(cb.y + cb.height - 2);
+    await menu.getByRole('button', { name: 'Which projects are live?' }).click();
+    await expect(log(a)).toContainText('are marked Live');
+    await a.getByLabel('Your question', { exact: true }).fill('tell me about the drone');
+    await page.keyboard.press('Enter');
+    await a.getByLabel('Your question', { exact: true }).fill('tell me more');
+    await page.keyboard.press('Enter');
+    await expect(log(a)).toContainText('under the hood');
+    await expect(a.getByPlaceholder('Try: projects, skills, embedded, or a project name')).toBeVisible();
+    await page.close();
+  }
+});
+
+test('the floating button: the dialog keeps the panel collapsed behind "Things you can ask"', async ({ page }) => {
+  await page.goto('/story/');
+  await page.getByRole('button', { name: 'Ask about Jeffrey' }).click();
+  const d = page.getByRole('dialog');
+  const toggle = d.getByRole('button', { name: 'Things you can ask' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(d.getByRole('button', { name: 'Who is Jeffrey?' })).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await d.getByRole('button', { name: 'Who is Jeffrey?' }).click();
+  await expect(d.getByRole('log')).toContainText('Jeffrey');
+});
+
+test('one-word questions work in the page: "projects" gets the overview, not a dead end', async ({ page }) => {
+  await page.goto('/');
+  const a = page.locator('#ask');
+  await a.getByLabel('Your question', { exact: true }).fill('projects');
+  await page.keyboard.press('Enter');
+  await expect(log(a)).toContainText('There are 37 projects on this site');
+  await expect(log(a)).not.toContainText('I do not have a written answer');
+});

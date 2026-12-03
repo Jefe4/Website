@@ -12,10 +12,13 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(root, 'data/chat-facts.json'), 'utf8'));
 const portfolio = JSON.parse(readFileSync(join(root, 'data/portfolio-data.json'), 'utf8'));
+// The chat uses a shorter alias list (handoff v3): words such as "status", "dog" or "office" are fine as search words on /projects
+// but would hijack questions like "what is its status?" in the chat. A project not listed here keeps its portfolio aliases.
+const chatAliases = JSON.parse(readFileSync(join(root, 'data/chat-aliases.json'), 'utf8'));
 
 // The engine reads these fields of a project, nothing else.
 const KEEP = ['name', 'aliases', 'field', 'status', 'plain', 'tech', 'skills', 'features', 'page', 'live', 'stage'];
-const projects = portfolio.projects.map((p) => Object.fromEntries(KEEP.map((k) => [k, p[k] ?? null])));
+const projects = portfolio.projects.map((p) => Object.fromEntries(KEEP.map((k) => [k, k === 'aliases' && chatAliases[p.name] ? chatAliases[p.name] : p[k] ?? null])));
 
 const out = { ...facts, projects };
 const next = JSON.stringify(out, null, 1) + '\n';

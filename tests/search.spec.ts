@@ -15,6 +15,7 @@ const options = (page: Page) => box(page).getByRole('option');
 const go = async (page: Page, route: string) => {
   await page.goto(route);
   await expect(page.locator('header').getByRole('button', { name: 'Search' })).toBeVisible();
+  await page.waitForLoadState('networkidle'); // the shortcut is bound after hydration
 };
 
 const WITH_SEARCH = ROUTES.filter((r) => r !== '/one-page/' && r !== '/es/');

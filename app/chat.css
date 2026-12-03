@@ -10,6 +10,20 @@
 .ch-jd { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .ch-h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; }
 .ch-lede { margin: 0 0 16px; font-size: 18px; color: var(--ink-2); max-width: 760px; }
+.ch-cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; max-width: 1100px; }
+.ch-cols-stack { grid-template-columns: minmax(0, 1fr); }
+.ch-col { min-width: 0; }
+@media (max-width: 819px) { .ch-cols { grid-template-columns: minmax(0, 1fr); } }
+.ch-menu { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; }
+.ch-menu-h { margin: 0 0 4px; font-family: var(--font-serif); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.ch-menu-p { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.ch-menu-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ch-topic { font: inherit; font-size: 13px; padding: 6px 11px; min-height: 36px; border-radius: var(--radius-pill); border: 1px solid var(--rule); background: var(--white); color: var(--ink); cursor: pointer; }
+.ch-topic[aria-pressed='true'] { background: var(--green-tint); border-color: var(--green); }
+.ch-menu-list { display: flex; flex-direction: column; gap: 6px; }
+.ch-menu-list .ch-chip { border-radius: 10px; }
+.ch-menu-toggle { font: 500 16px/1.2 var(--font-sans); width: 100%; text-align: left; padding: 10px 12px; min-height: 44px; border: 1px solid var(--rule); border-radius: 10px; background: var(--white); color: var(--ink); cursor: pointer; }
+.ch-menu-toggle:focus-visible, .ch-topic:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ch-chat { display: flex; flex-direction: column; max-width: 760px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
 .ch-log { padding: 18px; min-height: 240px; max-height: 420px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
 .ch-m { max-width: 88%; padding: 12px 14px; border-radius: 14px; }

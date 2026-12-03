@@ -1,0 +1,103 @@
+{
+ "Dog Watchdog": [
+  "husky",
+  "watchdog"
+ ],
+ "Drone": [
+  "uav",
+  "quadcopter",
+  "autonomous drone"
+ ],
+ "Grid Down": [
+  "griddown",
+  "emergency"
+ ],
+ "Roku cleanup kit": [
+  "roku"
+ ],
+ "Novum": [
+  "novium",
+  "harness"
+ ],
+ "Mission Control": [
+  "missioncontrol"
+ ],
+ "Quantum lab": [
+  "quantum",
+  "qubit"
+ ],
+ "Prompt Builder": [],
+ "Workflow Bench": [],
+ "Local Ops Router": [
+  "router",
+  "localops"
+ ],
+ "Automation": [],
+ "Datasets and Models Watch": [
+  "models watch",
+  "datasets"
+ ],
+ "Teaching Factory": [],
+ "Watchtower": [
+  "watch tower"
+ ],
+ "PenTesting": [
+  "surveyor",
+  "pen testing",
+  "pentest",
+  "penetration"
+ ],
+ "Swarm": [],
+ "Publish Kit": [
+  "prepublish"
+ ],
+ "Decompiler Desk": [
+  "decompiler"
+ ],
+ "Perspective": [],
+ "Commute": [
+  "way home"
+ ],
+ "Health": [
+  "health bot"
+ ],
+ "DMV Iron Desk": [
+  "iron desk",
+  "gym desk",
+  "dmv iron"
+ ],
+ "Gym Master Pro": [
+  "gym master"
+ ],
+ "Hype Check": [],
+ "Iron Brief": [],
+ "Radar": [
+  "radar watch"
+ ],
+ "Supply": [],
+ "6StarsWanted": [
+  "6 stars",
+  "six stars"
+ ],
+ "ashline": [],
+ "Gamecast": [
+  "slate",
+  "slatescore",
+  "slate score",
+  "slatescores"
+ ],
+ "Anchor": [],
+ "Human OS": [],
+ "Bitácora": [
+  "bitacora",
+  "lsm"
+ ],
+ "Llave": [
+  "redis"
+ ],
+ "Puerta": [
+  "http server",
+  "web server"
+ ],
+ "Coursework": []
+}
