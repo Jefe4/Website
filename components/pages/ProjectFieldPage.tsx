@@ -2,13 +2,15 @@
 // what is not done, technical notes and code excerpts. All text comes from data/portfolio-data.json.
 import TechNotes from '@/components/TechNotes';
 import { projectByName } from '@/lib/portfolio';
+import type { ReactNode } from 'react';
 
 const MARK: Record<string, string> = { done: 'Works', progress: 'In progress', planned: 'Not started' };
 
-export default function ProjectFieldPage({ name }: { name: string }) {
+export default function ProjectFieldPage({ name, afterHero, beforeNotes }: { name: string; afterHero?: ReactNode; beforeNotes?: ReactNode }) {
   const p = projectByName(name);
   const works = p.features.filter((f) => f.state !== 'planned');
-  const notDone = p.features.filter((f) => f.state === 'planned' || f.state === 'progress');
+  // An item appears once: under "What works so far" if done or in progress, under "What is not done" only if planned.
+  const notDone = p.features.filter((f) => f.state === 'planned');
   return (
     <div className="da4e2742 theme-root">
       <a className="skip-link" href="#main-content">{'Skip to content'}</a>
@@ -30,6 +32,7 @@ export default function ProjectFieldPage({ name }: { name: string }) {
             <div className="d8a10a8f"><span className="d01402e7">{'Status'}</span><span className="d7da4e82">{p.status}</span></div>
           </div>
         </section>
+        {afterHero}
         {p.stage ? (
           <section className="d767a2c8" aria-label="Where it stands">
             <h2 className="dc80d679">{'Where it stands'}</h2>
@@ -58,6 +61,7 @@ export default function ProjectFieldPage({ name }: { name: string }) {
             </ul>
           </section>
         ) : null}
+        {beforeNotes}
         <TechNotes name={name} />
         <section className="d2432df0">
           <div className="d2535f62">

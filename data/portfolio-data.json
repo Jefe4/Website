@@ -163,25 +163,31 @@
    "name": "Drone",
    "field": "Embedded engineering",
    "status": "Early stage",
-   "plain": "Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.",
-   "tech": "Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed.",
+   "plain": "A drone that will fly by itself. I am building its brain first: a small neural network learns to hover in a physics simulator on my own computer. Nothing flies for real yet.",
+   "tech": "Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level.",
    "skills": [
-    "Simulation",
+    "Python",
     "Reinforcement learning",
+    "Simulation",
+    "PyTorch",
     "Systems design"
    ],
    "features": [
     {
-     "text": "Research vault: flight stack, simulators, perception, regulations and parts notes",
+     "text": "Hover policy trained in simulation",
      "state": "done"
     },
     {
-     "text": "Parts list with build options, nothing bought",
+     "text": "Replay viewer: flights, network activity, crash reasons",
      "state": "done"
     },
     {
-     "text": "Hover training runs in simulation (follow-me is the next step)",
+     "text": "Robustness tests over randomized starts and harder conditions",
      "state": "progress"
+    },
+    {
+     "text": "Follow a person",
+     "state": "planned"
     },
     {
      "text": "Flight controller toolchain",
@@ -196,19 +202,20 @@
    "live": null,
    "cover": "drone-viewer",
    "stage": {
-    "Simulation": "in progress",
+    "Simulation": "hover learned; harder conditions in progress",
     "Firmware": "not started",
     "Hardware": "nothing bought or built"
    },
    "aliases": [
     "uav",
-    "quadcopter"
+    "quadcopter",
+    "autonomous drone"
    ],
    "notes": {
-    "limits": "Simulation and local only. No real flights, no purchases and no installs without approval. A note says \"tested\" only when a real run with logs exists.",
-    "parts": "A vault of parts options, sourced reference notes, simulation runs and decision records. The folder for my own designs is still empty.",
-    "why": "Simulation first so control and perception can be learned before any money is spent on an airframe.",
-    "testing": "Only real simulation runs are logged."
+    "limits": "Simulation and local only. No real flights, no purchases and no installs without approval. A result counts only when a real run with logs exists.",
+    "parts": "A physics simulator, a small neural network policy trained with PPO, an evaluation script that scores 50 randomized starts per difficulty level, and a replay viewer for every recorded flight.",
+    "why": "The brain comes first. Learning to hover in simulation teaches the basics of control before any money is spent on an airframe, and everything runs on my own computer.",
+    "testing": "Each policy is replayed from fixed seeds and scored on crash rate and success rate at four difficulty levels."
    }
   },
   {

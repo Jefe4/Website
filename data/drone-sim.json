@@ -1,0 +1,82 @@
+{
+ "why": "I want to work on autonomous drones. I am starting with the brain: teaching a small neural network to hover in a simulator on my own computer, so I understand the basics of control before I buy an airframe.",
+ "evidence": {
+  "items": [
+   [
+    "100%",
+    "success with disturbances off"
+   ],
+   [
+    "82%",
+    "success with mild disturbances"
+   ],
+   [
+    "32%",
+    "success with hard disturbances"
+   ],
+   [
+    "4%",
+    "success with extreme disturbances"
+   ]
+  ],
+  "asOf": "Simulation results, one policy, 50 starts per level"
+ },
+ "run": {
+  "heading": "Watch it hover",
+  "sub": "One short clip. No sound.",
+  "note": "Recorded from the simulator on my own computer. Simulation, not a real flight.",
+  "width": 480,
+  "height": 360,
+  "chapters": [
+   {
+    "chip": "Holding a hover",
+    "caption": "A trained policy holding a hover in the simulator. Simulation, not a real flight.",
+    "clip": "drone-clip-1",
+    "alt": "Simulation: a small quadcopter in the simulator, the first frame of the clip"
+   }
+  ]
+ },
+ "sheet": {
+  "heading": "From the simulator",
+  "sub": "Every picture here is from the simulator or its replay viewer. Select one to enlarge it.",
+  "width": 1440,
+  "height": 900,
+  "items": [
+   {
+    "image": "drone-sim-1",
+    "caption": "Simulation · Side by side: a policy that crashed and the trained one, from the same start.",
+    "alt": "Simulation: the replay viewer comparing a crashed policy with the trained policy, with a 3D flight view and network activity for each"
+   },
+   {
+    "image": "drone-sim-2",
+    "caption": "Simulation · One recorded crash, replayed: the flight path, what the network sensed and commanded, and the moment it drifted out of bounds.",
+    "alt": "Simulation: the replay viewer showing one recorded crash with the flight path, the network's inputs and outputs, and the point it left the bounds"
+   },
+   {
+    "image": "drone-sim-3",
+    "caption": "Simulation · Reward over training for four runs. Each diamond is a saved checkpoint that can be replayed.",
+    "alt": "Simulation: the training tab of the replay viewer, with reward curves for four runs and diamonds marking saved checkpoints"
+   },
+   {
+    "image": "drone-sim-4",
+    "caption": "Simulation · How the network's weights changed between an early and a late checkpoint.",
+    "alt": "Simulation: the replay viewer comparing the network's weights at an early and a late checkpoint"
+   },
+   {
+    "image": "drone-sim-5",
+    "caption": "Simulation · Evaluation reward and survival time over up to 5 million simulated steps, four runs.",
+    "alt": "Simulation: two charts, evaluation reward and survival time over environment steps for four training runs"
+   },
+   {
+    "image": "drone-sim-6",
+    "caption": "Simulation · 50 randomized starts: one typical run's position over time, the distance from the target for all 50, and the paths seen from above.",
+    "alt": "Simulation: three charts for 50 randomized starts, position over time for one run, error over time for all runs, and top-down paths around the target"
+   },
+   {
+    "image": "drone-sim-7",
+    "caption": "Simulation · The same policy under harder conditions: 100% success with disturbances off, 82% mild, 32% hard, 4% extreme.",
+    "alt": "Simulation: four charts of position error over 50 randomized episodes at four difficulty levels, with success rates of 100, 82, 32 and 4 percent"
+   }
+  ]
+ }
+}

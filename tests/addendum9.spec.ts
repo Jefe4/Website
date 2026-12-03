@@ -42,3 +42,49 @@ test('Ruta is gone from the data, the pages, the search list and the chat; Go is
   await page.goto('/story/');
   await expect(page.getByText('Bitácora, Llave and Puerta')).toBeVisible();
 });
+
+// Item 3: Drone page.
+test.describe('/work/drone', () => {
+  test('page: reason, evidence strip, clip, simulator sheet; every picture is labelled Simulation', async ({ page }) => {
+    await page.goto('/work/drone/');
+    await expect(page.getByRole('heading', { name: 'Why I am building it' })).toBeVisible();
+    await expect(page.getByText('I want to work on autonomous drones.')).toBeVisible();
+    const strip = page.getByRole('region', { name: /Drone simulation results/ }).or(page.locator('[aria-label*="Drone simulation results"]'));
+    for (const t of ['100%', '82%', '32%', '4%']) await expect(strip.first()).toContainText(t);
+    await expect(page.getByRole('heading', { name: 'From the simulator' })).toBeVisible();
+    const items = page.locator('#sheet button, #sheet a').filter({ has: page.locator('img') });
+    await expect(items).toHaveCount(7);
+    const imgs = page.locator('#sheet img');
+    for (let i = 0; i < 7; i++) await expect(imgs.nth(i)).toHaveAttribute('alt', /^Simulation:/);
+    await expect(page.locator('#sheet')).toContainText('Simulation ·');
+    await expect(page.locator('#clips video')).toHaveCount(0); // nothing loads or plays until Play
+    await expect(page.locator('#clips img').first()).toBeVisible();
+    await page.locator('#clips').getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.locator('#clips video')).toHaveCount(1);
+  });
+  test('features appear once: planned items only under "What is not done"', async ({ page }) => {
+    const d = (require('../data/portfolio-data.json') as { projects: { name: string; features: { text?: string; name?: string; state: string }[] }[] }).projects.find((p) => p.name === 'Drone')!;
+    expect(d.features.length).toBeGreaterThan(0);
+    await page.goto('/work/drone/');
+    const body = await page.locator('main').innerText();
+    const [works, rest] = body.split('What is not done');
+    expect(works).toContain('What works so far');
+    expect(rest).toBeTruthy();
+    for (const f of d.features.filter((x) => x.state === 'planned')) {
+      const label = (f.text || f.name) as string;
+      expect(works.includes(label), label).toBe(false);
+      expect(rest.includes(label), label).toBe(true);
+    }
+    for (const f of d.features.filter((x) => x.state !== 'planned')) {
+      const label = (f.text || f.name) as string;
+      expect(rest.includes(label), label).toBe(false);
+    }
+  });
+  test('no outside requests on load', async ({ page }) => {
+    const out: string[] = [];
+    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1') && !r.url().startsWith('http://localhost') && !r.url().startsWith('data:')) out.push(r.url()); });
+    await page.goto('/work/drone/');
+    await page.waitForLoadState('networkidle');
+    expect(out).toEqual([]);
+  });
+});
