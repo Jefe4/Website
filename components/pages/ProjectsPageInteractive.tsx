@@ -10,6 +10,14 @@ import {
 
 // Generated from data/portfolio-data.json: the cards, counts, chips and notes below are all read from it.
 const COVER_ALT: Record<string, string> = {
+  "decompiler-desk": "Decompiler Desk compare view: a section-by-section comparison of two sample builds, with sizes, offsets and which sections changed",
+  "drone-viewer": "Simulation: the drone replay viewer comparing a failed hover policy with a trained one, with a 3D flight view and the neural network's activity for each",
+  "workflow-bench": "Workflow Bench with the \u201cIs this safe to publish?\u201d recipe loaded and run to step 4, each step explained in plain words and technically",
+  "6starswanted": "6StarsWanted home page: a Grand Theft Auto VI fan site with a live headline strip, a search box and a phone mock-up of the news feed",
+  "local-ops-router": "Terminal output of the Local Ops Router test run: 49 tests, all passed",
+  "bitacora": "Terminal output of the Bit\u00e1cora test run: 82 tests passed, one Linux-only test left out",
+  "publish-kit": "Terminal output of Publish Kit scanning a sample folder and reporting two findings in one file, without printing the secret",
+  "swarm": "Swarm Defense Mac health tab, listing the firewall, update and signature checks from a test scan, with a note that nothing leaves the computer",
   "perspective": "Perspective globe view with story clusters",
   "wt-status": "Watchtower status board with one service in trouble",
   "novum": "Novum build screen with a task card and progress notes",

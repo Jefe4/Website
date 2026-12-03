@@ -117,7 +117,8 @@ test('a project without its own page opens the project list; nothing found says 
   await input(page).fill('grid down');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/projects\/$/);
-  // Release 4: Drone has its own page now.
+  // Release 4: Drone has its own page now. Start from a settled page so the shortcut is bound.
+  await go(page, '/story/');
   await page.keyboard.press('Control+k');
   await input(page).fill('drone');
   await expect(options(page).first()).toContainText('Drone');

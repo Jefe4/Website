@@ -196,7 +196,7 @@
    ],
    "page": "/work/drone",
    "live": null,
-   "cover": null,
+   "cover": "drone-viewer",
    "stage": {
     "Simulation": "in progress",
     "Firmware": "not started",
@@ -514,7 +514,7 @@
    ],
    "page": null,
    "live": "/workflow-bench/",
-   "cover": null,
+   "cover": "workflow-bench",
    "stage": null,
    "aliases": [
     "workflow",
@@ -551,7 +551,7 @@
    ],
    "page": null,
    "live": null,
-   "cover": null,
+   "cover": "local-ops-router",
    "stage": null,
    "aliases": [
     "router",
@@ -779,7 +779,7 @@
    ],
    "page": null,
    "live": null,
-   "cover": null,
+   "cover": "swarm",
    "stage": null,
    "aliases": [],
    "notes": null
@@ -807,7 +807,7 @@
    ],
    "page": null,
    "live": null,
-   "cover": null,
+   "cover": "publish-kit",
    "stage": null,
    "aliases": [
     "publish",
@@ -1182,7 +1182,7 @@
    ],
    "page": null,
    "live": "https://6starswanted.com",
-   "cover": null,
+   "cover": "6starswanted",
    "stage": null,
    "aliases": [
     "6 stars",
@@ -1322,7 +1322,7 @@
    ],
    "page": null,
    "live": null,
-   "cover": null,
+   "cover": "bitacora",
    "stage": null,
    "aliases": [
     "bitacora",

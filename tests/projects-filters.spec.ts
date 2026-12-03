@@ -100,7 +100,7 @@ test('card: dots with text states, stage box, skill links, legend once, covers o
   expect(await dog.locator('.pf-skill').count()).toBeLessThanOrEqual(5);
   expect(await dog.locator('img').count()).toBe(0);
   await expect(page.locator('article[data-project="Perspective"] img')).toHaveCount(1);
-  await expect(page.locator('article[data-project="Decompiler Desk"] img')).toHaveCount(0);
+  await expect(page.locator('article[data-project="Decompiler Desk"] img')).toHaveCount(1);
   // a skill chip on a card sets the skill filter
   await dog.getByRole('link', { name: 'Python projects' }).click();
   await expect(page.getByRole('group', { name: 'Skill' }).getByRole('button', { name: /^Python/ })).toHaveAttribute('aria-pressed', 'true');
