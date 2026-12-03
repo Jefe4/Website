@@ -21,7 +21,7 @@ export default function OnePagePage() {
         <h2 className="d0507986">{'Summary'}</h2>
         <p className="d2a0ca83">
           {
-            'Datacenter technician on assignment at Google and computer science student who builds AI software on the side. I direct a team of AI helpers, one per project: they write the code, a separate reviewer checks it, and I decide what ships. Five projects are live on the web; 40 are documented with an honest status for each.'
+            'Datacenter technician on assignment at Google and computer science student who builds AI software on the side. I direct a team of AI helpers, one per project: they write the code, a separate reviewer checks it, and I decide what ships. Five projects are live on the web; 37 are documented with an honest status for each.'
           }
         </p>
       </section>{' '}

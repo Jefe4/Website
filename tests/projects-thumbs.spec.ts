@@ -17,7 +17,7 @@ test('projects.json: every internal link is a real route', async () => {
   for (const p of projects.projects) for (const l of p.links) {
     if (!l.href.startsWith('/')) continue;
     const route = l.href.endsWith('/') ? l.href : `${l.href}/`;
-    expect([...ROUTES, '/prompt-builder/'], `${p.name}: ${l.href}`).toContain(route);
+    expect([...ROUTES, '/prompt-builder/', '/workflow-bench/'], `${p.name}: ${l.href}`).toContain(route);
   }
 });
 

@@ -26,7 +26,7 @@ export default function CaseCommutePage() {
           <p className="d2240b9e">{'Project 08 · Way home · Live on the web'}</p>{' '}
           <h1 className="d4d47f1b">{'Commute'}</h1>{' '}
           <p className="d66c2335">
-            {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+            {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
           </p>{' '}
           <div className="d15895b3">
             <a className="d2448b20" href="https://commute-dmv.vercel.app">

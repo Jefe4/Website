@@ -34,7 +34,7 @@ export default function ProjectsPageInteractive() {
         </h1>{' '}
         <p className="d1fe1efe">
           {
-            '40 projects, each with an honest label for how far along it is. Every card says what the project does in plain words, and what it is made of for readers who want the detail.'
+            '37 projects, each with an honest label for how far along it is. Every card says what the project does in plain words, and what it is made of for readers who want the detail.'
           }
         </p>{' '}
         <div className="daa7e40d">
@@ -309,11 +309,13 @@ export default function ProjectsPageInteractive() {
             </div>{' '}
             <h3 className="d8ff625c">{'Commute'}</h3>{' '}
             <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+              {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
             </p>{' '}
             <p className="dd5526a4" style={{ display: v.dTech }}>
               <span className="d49274d6">{'Under the hood: '}</span>
-              {'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}
+              {
+                'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.'
+              }
             </p>{' '}
             <div className="d9e4ca1d">
               <a className="db6c5ccd" href="/work/commute/">
@@ -428,21 +430,6 @@ export default function ProjectsPageInteractive() {
             {' '}
             <div className="d151ed18">
               <span className="d6c199f8">{'15'}</span>
-              <span className="d1bc1787">{'Working build'}</span>
-            </div>{' '}
-            <h3 className="d8ff625c">{'Strategy Graph'}</h3>{' '}
-            <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A clickable map of 42 strategies and how they relate to each other.'}
-            </p>{' '}
-            <p className="dd5526a4" style={{ display: v.dTech }}>
-              <span className="d49274d6">{'Under the hood: '}</span>
-              {'Single HTML page using vis-network, with JSON data and a Python validator.'}
-            </p>{' '}
-          </article>
-          <article className="d1c14708">
-            {' '}
-            <div className="d151ed18">
-              <span className="d6c199f8">{'16'}</span>
               <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Datasets and Models Watch'}</h3>{' '}
@@ -457,7 +444,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'17'}</span>
+              <span className="d6c199f8">{'16'}</span>
               <span className="d9b3f61d">{'Prototype'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Teaching Factory'}</h3>{' '}
@@ -468,6 +455,28 @@ export default function ProjectsPageInteractive() {
               <span className="d49274d6">{'Under the hood: '}</span>
               {'Python standard library script.'}
             </p>{' '}
+          </article>
+          <article className="d1c14708">
+            {' '}
+            <div className="d151ed18">
+              <span className="d6c199f8">{'17'}</span>
+              <span className="d9b3f61d">{'Prototype'}</span>
+            </div>{' '}
+            <h3 className="d8ff625c">{'Workflow Bench'}</h3>{' '}
+            <p className="dd9d5489" style={{ display: v.dPlain }}>
+              {'Chain my tools into a workflow and see every step explained in plain words and in technical terms.'}
+            </p>{' '}
+            <p className="dd5526a4" style={{ display: v.dTech }}>
+              <span className="d49274d6">{'Under the hood: '}</span>
+              {
+                "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run."
+              }
+            </p>{' '}
+            <div className="d9e4ca1d">
+              <a className="db6c5ccd" href="/workflow-bench/">
+                {'Try it →'}
+              </a>
+            </div>
           </article>
         </div>{' '}
       </section>{' '}
@@ -649,21 +658,6 @@ export default function ProjectsPageInteractive() {
               {'iOS concept with QR lookup, machine cards and a 3D gym scene placeholder.'}
             </p>{' '}
           </article>
-          <article className="d1c14708">
-            {' '}
-            <div className="d151ed18">
-              <span className="d6c199f8">{'28'}</span>
-              <span className="da42bad8">{'Idea'}</span>
-            </div>{' '}
-            <h3 className="d8ff625c">{'Gym App'}</h3>{' '}
-            <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'Floor tools for gym staff.'}
-            </p>{' '}
-            <p className="dd5526a4" style={{ display: v.dTech }}>
-              <span className="d49274d6">{'Under the hood: '}</span>
-              {'No code yet.'}
-            </p>{' '}
-          </article>
         </div>{' '}
       </section>{' '}
       <section className="de911df3">
@@ -676,7 +670,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'29'}</span>
+              <span className="d6c199f8">{'28'}</span>
               <span className="d96e6692">{'Live'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'6StarsWanted'}</h3>{' '}
@@ -698,7 +692,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'30'}</span>
+              <span className="d6c199f8">{'29'}</span>
               <span className="d0cf506b">{'Paused'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'ashline'}</h3>{' '}
@@ -713,7 +707,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'31'}</span>
+              <span className="d6c199f8">{'30'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Gamecast'}</h3>{' '}
@@ -730,7 +724,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'32'}</span>
+              <span className="d6c199f8">{'31'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Anchor'}</h3>{' '}
@@ -749,7 +743,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'33'}</span>
+              <span className="d6c199f8">{'32'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Human OS'}</h3>{' '}
@@ -770,47 +764,6 @@ export default function ProjectsPageInteractive() {
       <section className="de911df3">
         {' '}
         <div className="dae8cb97">
-          <h2 className="d95f82c3">{'Money'}</h2>
-          <p className="d3f1bf2f">{'Practice only. No real money is involved.'}</p>
-        </div>{' '}
-        <div className="d7492db2">
-          <article className="d1c14708">
-            {' '}
-            <div className="d151ed18">
-              <span className="d6c199f8">{'34'}</span>
-              <span className="d0cf506b">{'Not working yet'}</span>
-            </div>{' '}
-            <h3 className="d8ff625c">{'Trading Desk'}</h3>{' '}
-            <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A practice desk for watching public prediction markets and keeping an honest score. Being rebuilt.'}
-            </p>{' '}
-            <p className="dd5526a4" style={{ display: v.dTech }}>
-              <span className="d49274d6">{'Under the hood: '}</span>
-              {
-                'Electron app. Paper trading only, with live trading locked off. A companion market-making lab has 27 unit tests.'
-              }
-            </p>{' '}
-          </article>
-          <article className="d1c14708">
-            {' '}
-            <div className="d151ed18">
-              <span className="d6c199f8">{'35'}</span>
-              <span className="d1bc1787">{'Working build'}</span>
-            </div>{' '}
-            <h3 className="d8ff625c">{'Income Plan'}</h3>{' '}
-            <p className="dd9d5489" style={{ display: v.dPlain }}>
-              {'A calculator for a personal budget plan.'}
-            </p>{' '}
-            <p className="dd5526a4" style={{ display: v.dTech }}>
-              <span className="d49274d6">{'Under the hood: '}</span>
-              {'Plain JavaScript functions with tests, so the sums can be re-checked offline.'}
-            </p>{' '}
-          </article>
-        </div>{' '}
-      </section>{' '}
-      <section className="de911df3">
-        {' '}
-        <div className="dae8cb97">
           <h2 className="d95f82c3">{'Foundations'}</h2>
           <p className="d3f1bf2f">{'Classic pieces of software rebuilt from scratch to learn how they work.'}</p>
         </div>{' '}
@@ -818,7 +771,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'36'}</span>
+              <span className="d6c199f8">{'33'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Bitácora'}</h3>{' '}
@@ -833,7 +786,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'37'}</span>
+              <span className="d6c199f8">{'34'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Llave'}</h3>{' '}
@@ -848,7 +801,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'38'}</span>
+              <span className="d6c199f8">{'35'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Puerta'}</h3>{' '}
@@ -863,7 +816,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'39'}</span>
+              <span className="d6c199f8">{'36'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Ruta'}</h3>{' '}
@@ -878,7 +831,7 @@ export default function ProjectsPageInteractive() {
           <article className="d1c14708">
             {' '}
             <div className="d151ed18">
-              <span className="d6c199f8">{'40'}</span>
+              <span className="d6c199f8">{'37'}</span>
               <span className="d1bc1787">{'Working build'}</span>
             </div>{' '}
             <h3 className="d8ff625c">{'Coursework'}</h3>{' '}

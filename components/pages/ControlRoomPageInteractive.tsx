@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'40'}</span>
+            <span className="de8abef0">{'37'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'19'}</span>
+            <span className="de8abef0">{'17'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'9'}</span>
+            <span className="de8abef0">{'10'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -64,7 +64,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="db6e5fd6" aria-hidden="true"></span>
             {'Early or idea '}
-            <span className="de8abef0">{'3'}</span>
+            <span className="de8abef0">{'2'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -75,7 +75,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="dead369a" aria-hidden="true"></span>
             {'Paused '}
-            <span className="de8abef0">{'4'}</span>
+            <span className="de8abef0">{'3'}</span>
           </button>
         </div>{' '}
         <p className="d147cb80" role="status">
@@ -452,11 +452,13 @@ export default function ControlRoomPageInteractive() {
                   alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses"
                 />
                 <p className="dd74c77a">
-                  {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+                  {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}
+                  {
+                    'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.'
+                  }
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/commute/">
@@ -624,70 +626,6 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {'Simulation first, with designs, a parts list and training runs kept in one vault.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-          </section>
-          <section className="dd3a44d5">
-            {' '}
-            <div className="d839b133">
-              <p className="d1c7971f">{'BAY 06 · 2 UNITS'}</p>
-              <h2 className="dc177ba4">{'Money'}</h2>
-              <p className="d68bd2b2">{'Practice only. No real money is involved.'}</p>
-            </div>{' '}
-            <div className="dd9bbbbd" style={{ opacity: v.f_rest }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o33}
-                aria-expanded={v.x33}
-                style={{ background: v.b33 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U34'}</span>
-                <span className="dead369a" aria-hidden="true"></span> <span className="db2e8cdc">{'Trading Desk'}</span>{' '}
-                <span className="deadfbb7">{'Not working yet'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m33}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p33 }}>
-                {' '}
-                <p className="dd74c77a">
-                  {'A practice desk for watching public prediction markets and keeping an honest score. Being rebuilt.'}
-                </p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {
-                    'Electron app. Paper trading only, with live trading locked off. A companion market-making lab has 27 unit tests.'
-                  }
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o34}
-                aria-expanded={v.x34}
-                style={{ background: v.b34 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U35'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Income Plan'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m34}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p34 }}>
-                {' '}
-                <p className="dd74c77a">{'A calculator for a personal budget plan.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'Plain JavaScript functions with tests, so the sums can be re-checked offline.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -881,7 +819,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
               </div>{' '}
             </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
               {' '}
               <button
                 className="dc7bf087"
@@ -892,18 +830,19 @@ export default function ControlRoomPageInteractive() {
               >
                 {' '}
                 <span className="d5ec0549">{'U15'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span>{' '}
-                <span className="db2e8cdc">{'Strategy Graph'}</span> <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d53fd7c2" aria-hidden="true"></span>{' '}
+                <span className="db2e8cdc">{'Datasets and Models Watch'}</span>{' '}
+                <span className="db6e8d27">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m14}
                 </span>{' '}
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p14 }}>
                 {' '}
-                <p className="dd74c77a">{'A clickable map of 42 strategies and how they relate to each other.'}</p>{' '}
+                <p className="dd74c77a">{'A regular digest of new AI models and research papers.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Single HTML page using vis-network, with JSON data and a Python validator.'}
+                  {'Python standard library script reading the Hugging Face Hub and arXiv feeds.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -919,18 +858,17 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <span className="d5ec0549">{'U16'}</span>
                 <span className="d53fd7c2" aria-hidden="true"></span>{' '}
-                <span className="db2e8cdc">{'Datasets and Models Watch'}</span>{' '}
-                <span className="db6e8d27">{'Prototype'}</span>{' '}
+                <span className="db2e8cdc">{'Teaching Factory'}</span> <span className="db6e8d27">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m15}
                 </span>{' '}
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p15 }}>
                 {' '}
-                <p className="dd74c77a">{'A regular digest of new AI models and research papers.'}</p>{' '}
+                <p className="dd74c77a">{'Turns a page of research notes into a lesson outline with a quiz.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script reading the Hugging Face Hub and arXiv feeds.'}
+                  {'Python standard library script.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -946,25 +884,32 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <span className="d5ec0549">{'U17'}</span>
                 <span className="d53fd7c2" aria-hidden="true"></span>{' '}
-                <span className="db2e8cdc">{'Teaching Factory'}</span> <span className="db6e8d27">{'Prototype'}</span>{' '}
+                <span className="db2e8cdc">{'Workflow Bench'}</span> <span className="db6e8d27">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m16}
                 </span>{' '}
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p16 }}>
                 {' '}
-                <p className="dd74c77a">{'Turns a page of research notes into a lesson outline with a quiz.'}</p>{' '}
+                <p className="dd74c77a">{'Chain my tools into a workflow and see every step explained in plain words and in technical terms.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script.'}
+                  {
+                    "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run."
+                  }
                 </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/workflow-bench/">
+                    {'Try it →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
           </section>
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 04 · 6 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 04 · 5 UNITS'}</p>
               <h2 className="dc177ba4">{'Health and gym'}</h2>
               <p className="d68bd2b2">{'Built around my own training and the gym where I work.'}</p>
             </div>{' '}
@@ -1108,32 +1053,6 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
               </div>{' '}
             </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_early }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o27}
-                aria-expanded={v.x27}
-                style={{ background: v.b27 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U28'}</span>
-                <span className="db6e5fd6" aria-hidden="true"></span> <span className="db2e8cdc">{'Gym App'}</span>{' '}
-                <span className="d75b6323">{'Idea'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m27}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p27 }}>
-                {' '}
-                <p className="dd74c77a">{'Floor tools for gym staff.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'No code yet.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
           </section>
           <section className="dd3a44d5">
             {' '}
@@ -1147,19 +1066,19 @@ export default function ControlRoomPageInteractive() {
               <button
                 className="dc7bf087"
                 type="button"
-                onClick={v.o28}
-                aria-expanded={v.x28}
-                style={{ background: v.b28 }}
+                onClick={v.o27}
+                aria-expanded={v.x27}
+                style={{ background: v.b27 }}
               >
                 {' '}
-                <span className="d5ec0549">{'U29'}</span>
+                <span className="d5ec0549">{'U28'}</span>
                 <span className="da02ce09" aria-hidden="true"></span> <span className="db2e8cdc">{'6StarsWanted'}</span>{' '}
                 <span className="d0448c91">{'Live'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
-                  {v.m28}
+                  {v.m27}
                 </span>{' '}
               </button>{' '}
-              <div className="da2019a0" style={{ display: v.p28 }}>
+              <div className="da2019a0" style={{ display: v.p27 }}>
                 {' '}
                 <p className="dd74c77a">
                   {
@@ -1182,19 +1101,19 @@ export default function ControlRoomPageInteractive() {
               <button
                 className="dc7bf087"
                 type="button"
-                onClick={v.o29}
-                aria-expanded={v.x29}
-                style={{ background: v.b29 }}
+                onClick={v.o28}
+                aria-expanded={v.x28}
+                style={{ background: v.b28 }}
               >
                 {' '}
-                <span className="d5ec0549">{'U30'}</span>
+                <span className="d5ec0549">{'U29'}</span>
                 <span className="dead369a" aria-hidden="true"></span> <span className="db2e8cdc">{'ashline'}</span>{' '}
                 <span className="deadfbb7">{'Paused'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
-                  {v.m29}
+                  {v.m28}
                 </span>{' '}
               </button>{' '}
-              <div className="da2019a0" style={{ display: v.p29 }}>
+              <div className="da2019a0" style={{ display: v.p28 }}>
                 {' '}
                 <p className="dd74c77a">
                   {'An original stealth-action game prototype with its own maps and code.'}
@@ -1210,19 +1129,19 @@ export default function ControlRoomPageInteractive() {
               <button
                 className="dc7bf087"
                 type="button"
-                onClick={v.o30}
-                aria-expanded={v.x30}
-                style={{ background: v.b30 }}
+                onClick={v.o29}
+                aria-expanded={v.x29}
+                style={{ background: v.b29 }}
               >
                 {' '}
-                <span className="d5ec0549">{'U31'}</span>
+                <span className="d5ec0549">{'U30'}</span>
                 <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Gamecast'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
-                  {v.m30}
+                  {v.m29}
                 </span>{' '}
               </button>{' '}
-              <div className="da2019a0" style={{ display: v.p30 }}>
+              <div className="da2019a0" style={{ display: v.p29 }}>
                 {' '}
                 <p className="dd74c77a">
                   {'Follow a live game as a 3D field view, with a calendar of every sports event.'}
@@ -1240,19 +1159,19 @@ export default function ControlRoomPageInteractive() {
               <button
                 className="dc7bf087"
                 type="button"
-                onClick={v.o31}
-                aria-expanded={v.x31}
-                style={{ background: v.b31 }}
+                onClick={v.o30}
+                aria-expanded={v.x30}
+                style={{ background: v.b30 }}
               >
                 {' '}
-                <span className="d5ec0549">{'U32'}</span>
+                <span className="d5ec0549">{'U31'}</span>
                 <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Anchor'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
-                  {v.m31}
+                  {v.m30}
                 </span>{' '}
               </button>{' '}
-              <div className="da2019a0" style={{ display: v.p31 }}>
+              <div className="da2019a0" style={{ display: v.p30 }}>
                 {' '}
                 <p className="dd74c77a">
                   {
@@ -1272,19 +1191,19 @@ export default function ControlRoomPageInteractive() {
               <button
                 className="dc7bf087"
                 type="button"
-                onClick={v.o32}
-                aria-expanded={v.x32}
-                style={{ background: v.b32 }}
+                onClick={v.o31}
+                aria-expanded={v.x31}
+                style={{ background: v.b31 }}
               >
                 {' '}
-                <span className="d5ec0549">{'U33'}</span>
+                <span className="d5ec0549">{'U32'}</span>
                 <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Human OS'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
-                  {v.m32}
+                  {v.m31}
                 </span>{' '}
               </button>{' '}
-              <div className="da2019a0" style={{ display: v.p32 }}>
+              <div className="da2019a0" style={{ display: v.p31 }}>
                 {' '}
                 <p className="dd74c77a">
                   {
@@ -1303,10 +1222,88 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 07 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 06 · 5 UNITS'}</p>
               <h2 className="dc177ba4">{'Foundations'}</h2>
               <p className="d68bd2b2">{'Classic pieces of software rebuilt from scratch to learn how they work.'}</p>
             </div>{' '}
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o32}
+                aria-expanded={v.x32}
+                style={{ background: v.b32 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U33'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Bitácora'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m32}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p32 }}>
+                {' '}
+                <p className="dd74c77a">{'A small database that does not lose data if the power cuts out.'}</p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'Python LSM key-value store with a CRC-checked write-ahead log and SSTables with sparse indexes.'}
+                </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o33}
+                aria-expanded={v.x33}
+                style={{ background: v.b33 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U34'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Llave'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m33}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p33 }}>
+                {' '}
+                <p className="dd74c77a">{'My own version of a popular fast data store.'}</p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.'}
+                </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o34}
+                aria-expanded={v.x34}
+                style={{ background: v.b34 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U35'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Puerta'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m34}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p34 }}>
+                {' '}
+                <p className="dd74c77a">{'A web server built with no frameworks.'}</p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.'}
+                </p>{' '}
+              </div>{' '}
+            </div>
             <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
               {' '}
               <button
@@ -1318,7 +1315,7 @@ export default function ControlRoomPageInteractive() {
               >
                 {' '}
                 <span className="d5ec0549">{'U36'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Bitácora'}</span>{' '}
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Ruta'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m35}
@@ -1326,10 +1323,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p35 }}>
                 {' '}
-                <p className="dd74c77a">{'A small database that does not lose data if the power cuts out.'}</p>{' '}
+                <p className="dd74c77a">{'Finds the cheapest route through a network.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python LSM key-value store with a CRC-checked write-ahead log and SSTables with sparse indexes.'}
+                  {'Go: weighted directed graphs, DFS, BFS, Dijkstra and a small query language.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1344,91 +1341,13 @@ export default function ControlRoomPageInteractive() {
               >
                 {' '}
                 <span className="d5ec0549">{'U37'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Llave'}</span>{' '}
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Coursework'}</span>{' '}
                 <span className="d9eb18b0">{'Working build'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m36}
                 </span>{' '}
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p36 }}>
-                {' '}
-                <p className="dd74c77a">{'My own version of a popular fast data store.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o37}
-                aria-expanded={v.x37}
-                style={{ background: v.b37 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U38'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Puerta'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m37}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p37 }}>
-                {' '}
-                <p className="dd74c77a">{'A web server built with no frameworks.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o38}
-                aria-expanded={v.x38}
-                style={{ background: v.b38 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U39'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Ruta'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m38}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p38 }}>
-                {' '}
-                <p className="dd74c77a">{'Finds the cheapest route through a network.'}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'Go: weighted directed graphs, DFS, BFS, Dijkstra and a small query language.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o39}
-                aria-expanded={v.x39}
-                style={{ background: v.b39 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U40'}</span>
-                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Coursework'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m39}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p39 }}>
                 {' '}
                 <p className="dd74c77a">{'University work in Java, Python, C++ and SQL.'}</p>{' '}
                 <p className="df2fed54">

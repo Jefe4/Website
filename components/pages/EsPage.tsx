@@ -147,7 +147,7 @@ export default function EsPage() {
               <h3 className="d8ff625c">{'Commute'}</h3>
               <p className="d2a0ca83">
                 {
-                  'Un planificador de la ruta a casa para DC y el norte de Virginia, con un control que equilibra autopistas y calles laterales, estimaciones de peajes y una vista de riesgo según el clima. La demostración en la web usa recorridos grabados y datos en vivo del National Weather Service, sin enviar direcciones ni coordenadas precisas.'
+                  'Planifica el camino a casa por DC y el norte de Virginia, y te deja elegir entre autopistas y calles laterales.'
                 }
               </p>
               <div className="d9e4ca1d">
@@ -221,8 +221,10 @@ export default function EsPage() {
                   </span>
                 </p>
                 <p className="d2a0ca83">
-                  <strong className="d21a1be8">{'Strategy Graph.'}</strong>{' '}
-                  <span className="d291b3e9">{'Un mapa interactivo de 42 estrategias y cómo se relacionan.'}</span>
+                  <strong className="d21a1be8">{'Workflow Bench.'}</strong>{' '}
+                  <span className="d291b3e9">
+                    {'Encadena mis herramientas en un flujo de trabajo y explica cada paso con palabras sencillas y con términos técnicos. Es una simulación de concepto: no se ejecuta ninguna herramienta.'}
+                  </span>
                 </p>
               </div>
             </div>
@@ -326,7 +328,7 @@ export default function EsPage() {
             </div>
           </div>
           <a className="d4bc5054" href="/projects/">
-            {'Ver los 40 proyectos con detalle técnico (en inglés) →'}
+            {'Ver los 37 proyectos con detalle técnico (en inglés) →'}
           </a>
         </section>{' '}
         <section className="dd5f4ca6">

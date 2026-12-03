@@ -76,7 +76,6 @@ export default function StoryPage() {
               <div className="d2bf69bb">
                 <span className="d64e5cfa">{'Iron Brief'}</span>
                 <span className="d64e5cfa">{'Dog Watchdog'}</span>
-                <span className="d64e5cfa">{'Trading Desk'}</span>
                 <span className="d64e5cfa">{'ashline'}</span>
               </div>
             </div>
@@ -98,7 +97,6 @@ export default function StoryPage() {
                 <span className="d64e5cfa">{'Local Ops Router'}</span>
                 <span className="d64e5cfa">{'PenTesting'}</span>
                 <span className="d64e5cfa">{'Radar'}</span>
-                <span className="d64e5cfa">{'Strategy Graph'}</span>
                 <span className="d64e5cfa">{'Gym Master Pro'}</span>
                 <span className="d64e5cfa">{'Mission Control'}</span>
                 <span className="d64e5cfa">{'Publish Kit'}</span>

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { ROUTES, ALL_PAGES, TOURS, PROMPT_BUILDER, PROMPT_BUILDER_SHA256 } from './routes';
+import { ROUTES, ALL_PAGES, TOURS, PROMPT_BUILDER, PROMPT_BUILDER_SHA256, WORKFLOW_BENCH, WORKFLOW_BENCH_SHA256 } from './routes';
 
 function watchErrors(page: Page) {
   const errors: string[] = [];
@@ -56,14 +56,14 @@ test('threat demo: Play, Next step, Reset, keyboard, stops at 5', async ({ page 
 test('control room: filter dims to 22% and units open one at a time', async ({ page }) => {
   await page.goto('/control-room/');
   const status = page.getByRole('status');
-  await expect(status).toHaveText('showing 40 of 40 units');
+  await expect(status).toHaveText('showing 37 of 37 units');
   const units = page.locator('button[aria-expanded]');
-  await expect(units).toHaveCount(40);
+  await expect(units).toHaveCount(37);
   await expect(units.first()).toHaveAttribute('aria-expanded', 'true');
   const live = page.getByRole('button', { name: /^Live/ });
   await live.click();
   await expect(live).toHaveAttribute('aria-pressed', 'true');
-  await expect(status).toHaveText('showing 5 of 40 units');
+  await expect(status).toHaveText('showing 5 of 37 units');
   const novum = page.getByRole('button', { name: /^U03 Novum Working build/ });
   const dimmed = () => novum.evaluate((el) => {
     let n: HTMLElement | null = el as HTMLElement;
@@ -72,7 +72,7 @@ test('control room: filter dims to 22% and units open one at a time', async ({ p
   });
   await expect.poll(dimmed).toBe('0.22');
   await page.getByRole('button', { name: /^All/ }).click();
-  await expect(status).toHaveText('showing 40 of 40 units');
+  await expect(status).toHaveText('showing 37 of 37 units');
   // keyboard: open Novum, first unit closes
   await novum.focus();
   await page.keyboard.press('Enter');
@@ -326,6 +326,27 @@ test('prompt builder: answer the first question, switch the reader, and the prom
   await expect(preview).toContainText("Summarise this week's release notes for the support team.");
   const saved = await page.evaluate(() => localStorage.getItem('prompt-builder.v2'));
   expect(JSON.parse(saved!).target).toBe('coder');
+});
+
+// Addendum 8: Workflow Bench v0.1, hosted unchanged at /workflow-bench/.
+test('workflow bench: served byte-for-byte unchanged', async ({ request }) => {
+  const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+  const res = await request.get(WORKFLOW_BENCH);
+  expect(res.status()).toBe(200);
+  expect(sha(await res.body())).toBe(sha(readFileSync('public/workflow-bench/index.html')));
+  expect(sha(readFileSync('public/workflow-bench/index.html'))).toBe(WORKFLOW_BENCH_SHA256);
+});
+
+test('workflow bench: "Back to portfolio" resolves, and the publish recipe fills the chain', async ({ page }) => {
+  await page.goto(WORKFLOW_BENCH);
+  await expect(page.locator('h1')).toHaveText('Workflow Bench');
+  await page.getByRole('button', { name: 'Is this safe to publish?' }).click();
+  await expect(page.locator('#chain > li').first()).toBeVisible();
+  expect(await page.locator('#chain > li').count()).toBeGreaterThan(1);
+  const back = page.getByRole('link', { name: '← Back to portfolio' });
+  await expect(back).toHaveAttribute('href', '/');
+  await back.click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });
 
 test('no page references Google Fonts, /prompt-builder/ included', async ({ request }) => {

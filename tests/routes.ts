@@ -28,8 +28,11 @@ export const EXTERNAL_ALLOW = [
 export const PROMPT_BUILDER = '/prompt-builder/';
 // Addendum 3 (v0.3): no font exception any more. /prompt-builder/ is under the same zero-outside-requests rule,
 // the Google Fonts scan, the axe gate (light and dark: the file has its own dark scheme) and the no-sideways-scroll check.
-export const ALL_PAGES = [...ROUTES, PROMPT_BUILDER];
-export const ALL_THEMED = [...THEMED, PROMPT_BUILDER];
+// Workflow Bench (Addendum 8, release 1) is a copied, unchanged HTML file at /workflow-bench/, under the same rules as Prompt Builder.
+export const WORKFLOW_BENCH = '/workflow-bench/';
+export const WORKFLOW_BENCH_SHA256 = 'f2e8a4a77605b8745c3848571bf3c7cb6df1f1336018a75a31b0dcf7f1e04c75';
+export const ALL_PAGES = [...ROUTES, PROMPT_BUILDER, WORKFLOW_BENCH];
+export const ALL_THEMED = [...THEMED, PROMPT_BUILDER, WORKFLOW_BENCH];
 export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc043715e4aa31da0c3bb474';
 
 // Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; otherwise unchanged.

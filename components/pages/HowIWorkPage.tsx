@@ -108,7 +108,7 @@ export default function HowIWorkPage() {
               <span className="d4166927">{'RULE 05'}</span>
               <h3 className="d662ca57">{'No real money, no posting as me'}</h3>
               <p className="d3f1bf2f">
-                {'Trading projects are practice only. No helper spends money or posts anywhere under my name.'}
+                {'No helper spends money or posts anywhere under my name.'}
               </p>
             </div>
             <div className="df4e8da0">

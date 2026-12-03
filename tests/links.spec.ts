@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
-import { ROUTES, EXTERNAL_ALLOW, PROMPT_BUILDER } from './routes';
+import { ROUTES, EXTERNAL_ALLOW, PROMPT_BUILDER, WORKFLOW_BENCH } from './routes';
 import askData from '../data/ask-data.json';
 
 test('link check: internal links resolve, external links are on the allow list', async ({ page, request }) => {
   const internal = new Map<string, string>();
   const external = new Set<string>();
-  for (const route of [...ROUTES, PROMPT_BUILDER]) {
+  for (const route of [...ROUTES, PROMPT_BUILDER, WORKFLOW_BENCH]) {
     await page.goto(route);
     const hrefs = await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href') || ''));
     for (const h of hrefs) {
@@ -37,6 +37,14 @@ test('link check: internal links resolve, external links are on the allow list',
   if (!internal.has(PROMPT_BUILDER)) problems.push('no link to /prompt-builder/ found');
   console.log(`[links] ${internal.size} internal targets checked, external: ${[...external].sort().join(', ')}`);
   expect(problems).toEqual([]);
+});
+
+test('Workflow Bench is linked as /workflow-bench/ from /projects/ and /control-room/, and resolves', async ({ page, request }) => {
+  for (const route of ['/projects/', '/control-room/']) {
+    await page.goto(route);
+    await expect(page.locator('a[href="/workflow-bench/"]').first(), route).toBeAttached();
+  }
+  expect((await request.get('/workflow-bench/')).status()).toBe(200);
 });
 
 test('Prompt Builder is linked as /prompt-builder/ from Home, Board, Projects, Control room and /es, and resolves', async ({ page, request }) => {

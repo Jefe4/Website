@@ -583,7 +583,7 @@ export default function MainPage() {
               </p>{' '}
               <h3 className="d2ec1f58">{'Commute'}</h3>{' '}
               <p className="d3f1bf2f">
-                {'Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.'}
+                {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
               </p>{' '}
               <p className="db20dc21">{'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}</p>{' '}
               <div className="d2f45885">
@@ -609,7 +609,7 @@ export default function MainPage() {
             <h2 className="d3eacecf">{'More projects'}</h2>{' '}
             <p className="d3f1bf2f">{'Five smaller builds that show range.'}</p>{' '}
             <a className="d4bc5054" href="/projects/">
-              {'See all 40 projects →'}
+              {'See all 37 projects →'}
             </a>{' '}
             <a className="d4bc5054" href="/story/">
               {'Timeline and how they connect →'}

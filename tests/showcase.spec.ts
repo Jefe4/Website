@@ -139,6 +139,9 @@ test('before and after: arrow keys move the split; both pictures are the same si
   // (with room for a busy full run) before measuring. Both must have the same natural size.
   await ba.scrollIntoViewIfNeeded();
   await ba.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  // The slider sits at 0, so the "before" picture is fully clipped; a browser under load may defer a clipped lazy
+  // picture indefinitely. Ask for both now (the page keeps loading="lazy"); this test is about their sizes.
+  await ba.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).forEach((i) => { i.loading = 'eager'; }));
   const sizes = () => ba.locator('img').evaluateAll((imgs) => (imgs as HTMLImageElement[]).map((i) => (i.complete && i.naturalWidth ? `${i.naturalWidth}x${i.naturalHeight}` : 'loading')));
   await expect.poll(async () => (await sizes()).includes('loading'), { timeout: 20_000, intervals: [100, 250, 500] }).toBe(false);
   expect(new Set(await sizes()).size).toBe(1);
@@ -234,9 +237,9 @@ for (const [route, key] of [['/work/watchtower/', 'watchtower'], ['/work/mission
   });
 }
 
-test('PenTesting: hero is the replay still, the "Illustration" label is gone, five How it works boxes', async ({ page }) => {
+test('PenTesting: hero is the cropped last five lines of the replay, the "Illustration" label is gone, five How it works boxes', async ({ page }) => {
   await page.goto('/work/pentesting/');
-  await expect(page.locator('main img').first()).toHaveAttribute('src', '/assets/pt-terminal-poster-1440.webp');
+  await expect(page.locator('main img').first()).toHaveAttribute('src', '/assets/pt-terminal-hero-1440.webp');
   await expect(page.getByText('Illustration', { exact: true })).toHaveCount(0);
   await expect(page.locator('.sc-how-static')).toHaveCount(5);
   await expect(page.getByText('Try it: a safe scan')).toBeVisible();

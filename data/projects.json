@@ -21,10 +21,6 @@
    "blurb": "Things built for fun that still needed real engineering."
   },
   {
-   "name": "Money",
-   "blurb": "Practice only. No real money is involved."
-  },
-  {
    "name": "Foundations",
    "blurb": "Classic pieces of software rebuilt from scratch to learn how they work."
   }
@@ -155,8 +151,8 @@
    "group": "Featured",
    "name": "Commute",
    "status": "Live",
-   "plain": "Commute is a way-home router for the DC / Northern Virginia area. I built it as an Electron, TypeScript and MapLibre app on self-hosted Valhalla and OpenStreetMap, with a slider that trades highways against side streets, toll estimates and a weather-aware risk view. The hosted demo is a static site on Vercel running recorded routes plus live National Weather Service data. It is built local-first, with privacy checks that block addresses and precise coordinates from shipping.",
-   "tech": "Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.",
+   "plain": "Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.",
+   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.",
    "links": [
     {
      "label": "Case study",
@@ -225,15 +221,6 @@
   {
    "n": 15,
    "group": "AI tools and automation",
-   "name": "Strategy Graph",
-   "status": "Working build",
-   "plain": "A clickable map of 42 strategies and how they relate to each other.",
-   "tech": "Single HTML page using vis-network, with JSON data and a Python validator.",
-   "links": []
-  },
-  {
-   "n": 16,
-   "group": "AI tools and automation",
    "name": "Datasets and Models Watch",
    "status": "Prototype",
    "plain": "A regular digest of new AI models and research papers.",
@@ -241,13 +228,27 @@
    "links": []
   },
   {
-   "n": 17,
+   "n": 16,
    "group": "AI tools and automation",
    "name": "Teaching Factory",
    "status": "Prototype",
    "plain": "Turns a page of research notes into a lesson outline with a quiz.",
    "tech": "Python standard library script.",
    "links": []
+  },
+  {
+   "n": 17,
+   "group": "AI tools and automation",
+   "name": "Workflow Bench",
+   "status": "Prototype",
+   "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
+   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run.",
+   "links": [
+    {
+     "label": "Try it",
+     "href": "/workflow-bench/"
+    }
+   ]
   },
   {
    "n": 18,
@@ -341,15 +342,6 @@
   },
   {
    "n": 28,
-   "group": "Health and gym",
-   "name": "Gym App",
-   "status": "Idea",
-   "plain": "Floor tools for gym staff.",
-   "tech": "No code yet.",
-   "links": []
-  },
-  {
-   "n": 29,
    "group": "Games, sports and media",
    "name": "6StarsWanted",
    "status": "Live",
@@ -363,7 +355,7 @@
    ]
   },
   {
-   "n": 30,
+   "n": 29,
    "group": "Games, sports and media",
    "name": "ashline",
    "status": "Paused",
@@ -372,7 +364,7 @@
    "links": []
   },
   {
-   "n": 31,
+   "n": 30,
    "group": "Games, sports and media",
    "name": "Gamecast",
    "status": "Working build",
@@ -381,7 +373,7 @@
    "links": []
   },
   {
-   "n": 32,
+   "n": 31,
    "group": "Games, sports and media",
    "name": "Anchor",
    "status": "Working build",
@@ -390,7 +382,7 @@
    "links": []
   },
   {
-   "n": 33,
+   "n": 32,
    "group": "Games, sports and media",
    "name": "Human OS",
    "status": "Working build",
@@ -399,25 +391,7 @@
    "links": []
   },
   {
-   "n": 34,
-   "group": "Money",
-   "name": "Trading Desk",
-   "status": "Not working yet",
-   "plain": "A practice desk for watching public prediction markets and keeping an honest score. Being rebuilt.",
-   "tech": "Electron app. Paper trading only, with live trading locked off. A companion market-making lab has 27 unit tests.",
-   "links": []
-  },
-  {
-   "n": 35,
-   "group": "Money",
-   "name": "Income Plan",
-   "status": "Working build",
-   "plain": "A calculator for a personal budget plan.",
-   "tech": "Plain JavaScript functions with tests, so the sums can be re-checked offline.",
-   "links": []
-  },
-  {
-   "n": 36,
+   "n": 33,
    "group": "Foundations",
    "name": "Bitácora",
    "status": "Working build",
@@ -426,7 +400,7 @@
    "links": []
   },
   {
-   "n": 37,
+   "n": 34,
    "group": "Foundations",
    "name": "Llave",
    "status": "Working build",
@@ -435,7 +409,7 @@
    "links": []
   },
   {
-   "n": 38,
+   "n": 35,
    "group": "Foundations",
    "name": "Puerta",
    "status": "Working build",
@@ -444,7 +418,7 @@
    "links": []
   },
   {
-   "n": 39,
+   "n": 36,
    "group": "Foundations",
    "name": "Ruta",
    "status": "Working build",
@@ -453,7 +427,7 @@
    "links": []
   },
   {
-   "n": 40,
+   "n": 37,
    "group": "Foundations",
    "name": "Coursework",
    "status": "Working build",
