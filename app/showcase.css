@@ -109,7 +109,7 @@
 
 /* Project thumbnails on /projects (featured cards). The box reserves 16/10
    before the image decodes; width/height on the img match that ratio. */
-.sc-thumb-box { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); }
+.sc-thumb-box { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); }
 .sc-thumb { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 .sc-how-static { cursor: default; }
 
@@ -176,3 +176,5 @@
 .pf-notes > summary { cursor: pointer; font-weight: 500; color: var(--ink); min-height: 24px; }
 .pf-notes .tn-list { grid-template-columns: 1fr; gap: 12px; font-size: 14px; }
 @media (max-width: 760px) { .tn-list { grid-template-columns: 1fr; } }
+
+.sc-thumb-cap { position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); font: 600 12px/1.3 var(--font-sans); letter-spacing: 0.02em; }

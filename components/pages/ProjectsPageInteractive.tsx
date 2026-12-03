@@ -17,7 +17,7 @@ const COVER_ALT: Record<string, string> = {
   "local-ops-router": "Terminal output of the Local Ops Router test run: 49 tests, all passed",
   "bitacora": "Terminal output of the Bit\u00e1cora test run: 82 tests passed, one Linux-only test left out",
   "publish-kit": "Terminal output of Publish Kit scanning a sample folder and reporting two findings in one file, without printing the secret",
-  "swarm": "Swarm Defense Mac health tab, listing the firewall, update and signature checks from a test scan, with a note that nothing leaves the computer",
+  "swarm": "Sample scan: the Swarm Defense Mac health tab, listing firewall, update and signature checks from a test scan, with a note that nothing leaves the computer",
   "perspective": "Perspective globe view with story clusters",
   "wt-status": "Watchtower status board with one service in trouble",
   "novum": "Novum build screen with a task card and progress notes",
@@ -35,6 +35,9 @@ const PILL: Record<string, string> = {
 const STATE_TEXT = { done: 'done', progress: 'in progress', planned: 'planned' } as const;
 const TOP_SKILLS = 10;
 
+// A visible label on a cover that is a sample, not the owner's own data.
+const COVER_CAPTION: Record<string, string> = { swarm: 'Sample scan' };
+
 function Cover({ file }: { file: string }) {
   return (
     <div className="sc-thumb-box">
@@ -49,6 +52,7 @@ function Cover({ file }: { file: string }) {
         decoding="async"
         alt={COVER_ALT[file] ?? ''}
       />
+      {COVER_CAPTION[file] ? <span className="sc-thumb-cap">{COVER_CAPTION[file]}</span> : null}
     </div>
   );
 }
