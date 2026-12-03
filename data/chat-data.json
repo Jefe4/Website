@@ -1971,8 +1971,8 @@
    ],
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
-   "tech": "Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.",
+   "plain": "Follow a live game as a 2D and 3D field view, with a calendar of every sports event across leagues.",
+   "tech": "Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -1981,15 +1981,15 @@
    ],
    "features": [
     {
-     "text": "2D and 3D field view",
+     "text": "2D and 3D field view of a live game",
      "state": "done"
     },
     {
-     "text": "Sports calendar with export",
+     "text": "Calendar of every league, with export",
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/gamecast",
    "live": null,
    "stage": null
   },

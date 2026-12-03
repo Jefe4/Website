@@ -123,3 +123,34 @@ test.describe('/work/radar', () => {
     expect(out).toEqual([]);
   });
 });
+
+// Item 4: Gamecast page.
+test.describe('/work/gamecast', () => {
+  test('page: evidence strip, five real screenshots, no odds, no Slate beyond the one allowed line', async ({ page }) => {
+    await page.goto('/work/gamecast/');
+    await expect(page.locator('[aria-label*="Gamecast in numbers"]').first()).toContainText('810');
+    await expect(page.getByRole('heading', { name: 'Gamecast in pictures' })).toBeVisible();
+    await expect(page.locator('#sheet img')).toHaveCount(5);
+    const body = (await page.locator('main').innerText());
+    expect(body).toContain('The hosted version is called Slate');
+    expect(body.match(/slate/gi)?.length).toBe(1);
+    expect(body).not.toMatch(/kalshi|odds|betting|sportsbook|polymarket|wager|market price/i);
+    expect(body).not.toMatch(/slatescore|collaborat/i);
+    for (const a of await page.locator('main a[href^="http"]').all()) throw new Error('unexpected outside link: ' + (await a.getAttribute('href')));
+    const alts = await page.locator('main img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''));
+    for (const a of alts) expect(a).not.toMatch(/kalshi|odds|bet|sportsbook/i);
+  });
+  test('home: "More projects" has Gamecast in place of Decompiler Desk', async ({ page }) => {
+    await page.goto('/');
+    const more = page.locator('#more');
+    await expect(more).toContainText('Gamecast');
+    await expect(more).not.toContainText('Decompiler Desk');
+  });
+  test('/projects: Gamecast card has the 3D cover and a project page link', async ({ page }) => {
+    await page.goto('/projects/');
+    const card = page.locator('article[data-project="Gamecast"]');
+    await expect(card.locator('img.sc-thumb')).toHaveAttribute('src', /gamecast-3d-640/);
+    await expect(card.getByRole('link', { name: /Project page/ })).toHaveAttribute('href', /\/work\/gamecast\/?$/);
+    await expect(card).not.toContainText(/odds|kalshi|betting/i);
+  });
+});

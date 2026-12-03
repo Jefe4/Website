@@ -117,7 +117,7 @@ test('home: hero line, About, More projects, skills groups, Now strip', async ({
   expect(body).not.toMatch(/custom circuit boards|Firestore/);
   const more = page.locator('#more');
   const names = await more.locator('.d4217458').allTextContents();
-  expect(names).toEqual(['Dog Watchdog', 'Drone', 'Grid Down', 'Decompiler Desk', '6StarsWanted']);
+  expect(names).toEqual(['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted']);
   expect(await more.locator('.dbd7b4f0').count()).toBe(0);
   const skills = page.locator('#experience');
   for (const g of portfolio.skills) {

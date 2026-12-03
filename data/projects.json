@@ -383,9 +383,14 @@
    "group": "Games, sports and media",
    "name": "Gamecast",
    "status": "Working build",
-   "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
-   "tech": "Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.",
-   "links": []
+   "plain": "Follow a live game as a 2D and 3D field view, with a calendar of every sports event across leagues.",
+   "tech": "Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.",
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/gamecast"
+    }
+   ]
   },
   {
    "n": 31,

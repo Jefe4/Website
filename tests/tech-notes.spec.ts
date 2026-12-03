@@ -9,7 +9,7 @@ const WITH_NOTES = data.projects.filter((p: any) => p.notes && !p.removed);
 const PAGES: Record<string, string> = {
   Novum: '/work/novum/', 'Mission Control': '/work/mission-control/', 'Quantum lab': '/work/quantum-lab/',
   Watchtower: '/work/watchtower/', PenTesting: '/work/pentesting/', Commute: '/work/commute/',
-  'Dog Watchdog': '/work/dog-watchdog/', Drone: '/work/drone/', Radar: '/work/radar/',
+  'Dog Watchdog': '/work/dog-watchdog/', Drone: '/work/drone/', Radar: '/work/radar/'
 };
 const REPOS: Record<string, string> = {
   'Dog Watchdog': 'Dog-Watchdog', 'Bitácora': 'Starter-Projects/Bitacora',

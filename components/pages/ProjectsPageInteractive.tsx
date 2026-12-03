@@ -15,6 +15,7 @@ const COVER_ALT: Record<string, string> = {
   "workflow-bench": "Workflow Bench with the \u201cIs this safe to publish?\u201d recipe loaded and run to step 4, each step explained in plain words and technically",
   "6starswanted": "6StarsWanted home page: a Grand Theft Auto VI fan site with a live headline strip, a search box and a phone mock-up of the news feed",
   "radar-delta": "Terminal output of Radar in delta mode, comparing now with a saved snapshot from 24 October and listing only the changed versions, Electron's bundled Node first",
+  "gamecast-3d": "Gamecast 3D field view of an American football field from a broadcast camera, with the line of scrimmage, arcs for the ball's path and camera buttons",
   "local-ops-router": "Terminal output of the Local Ops Router test run: 49 tests, all passed",
   "bitacora": "Terminal output of the Bit\u00e1cora test run: 82 tests passed, one Linux-only test left out",
   "publish-kit": "Terminal output of Publish Kit scanning a sample folder and reporting two findings in one file, without printing the secret",

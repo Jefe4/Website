@@ -1144,12 +1144,12 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p29 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'Follow a live game as a 3D field view, with a calendar of every sports event.'}
+                  {'Follow a live game as a 2D and 3D field view, with a calendar of every sports event across leagues.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.'
+                    'Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.'
                   }
                 </p>{' '}
               </div>{' '}

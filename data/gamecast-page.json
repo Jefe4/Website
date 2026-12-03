@@ -1,0 +1,56 @@
+{
+ "evidence": {
+  "items": [
+   [
+    "About 810",
+    "automated checks"
+   ],
+   [
+    "8",
+    "sports in the calendar's filters"
+   ],
+   [
+    "3",
+    "calendar views: month, week and agenda"
+   ],
+   [
+    "2D and 3D",
+    "field views of a game"
+   ]
+  ],
+  "asOf": "From the project's own test list and the screenshots below"
+ },
+ "sheet": {
+  "heading": "Gamecast in pictures",
+  "sub": "Real screenshots of the app, cropped to the field and the calendar. Select one to enlarge it.",
+  "width": 1440,
+  "height": 900,
+  "items": [
+   {
+    "image": "gamecast-1",
+    "caption": "3D field view of a finished game. The ball's path is rebuilt from the play-by-play, so it is illustrative, not tracking.",
+    "alt": "Gamecast 3D field view of an American football field from a broadcast camera, with the line of scrimmage, a gold scoring-play marker, arcs for the ball's path and a play scrubber below"
+   },
+   {
+    "image": "gamecast-2",
+    "caption": "The same game from a high camera, with both end zones, the line of scrimmage and the first-down line.",
+    "alt": "Gamecast 3D field view from a high All-22 camera showing the whole field, both end zones and the line of scrimmage, with a play scrubber below"
+   },
+   {
+    "image": "gamecast-3",
+    "caption": "2D field view. Player dots are estimates, and the picture says so: “Reconstructed · not tracked”.",
+    "alt": "Gamecast 2D field view of a football field with estimated player dots, a drive banner and a stamp reading Reconstructed, not tracked"
+   },
+   {
+    "image": "gamecast-4",
+    "caption": "Calendar, month view: a chip for each league on every day, with its number of events. Captured 30 November 2026.",
+    "alt": "Gamecast calendar in month view for November 2026, with a chip for each league on each day showing how many events it has, and sport filters above"
+   },
+   {
+    "image": "gamecast-5",
+    "caption": "Calendar, “Next 7 days” panel: the coming days, one chip per league.",
+    "alt": "Gamecast Next 7 days panel listing three upcoming days, each with a row of league chips and event counts"
+   }
+  ]
+ }
+}
