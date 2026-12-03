@@ -232,7 +232,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app. Latest local version 0.12.5; the installed copy is 0.11.0. A small local model plans and a larger one does the work, through Ollama or MLX. Paid cloud models, including an Amazon Ergo preset, are optional, off by default, and store no key.'
+                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -280,7 +280,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests.'}
+                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office. A read-only reader turns plain-text status cards into the office.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/mission-control/">
@@ -316,7 +316,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers. A written charter is still a draft, and no real target has been tested.'
+                    'Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -361,7 +361,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.'}
+                  {'Vanilla JavaScript, HTML and CSS. A hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-file build, 763 Node tests and Playwright, an optional local tutor.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/quantum-lab/">
@@ -505,7 +505,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Node core with a plain HTML and JavaScript screen. A local model answers and each answer is checked against its source. 195 tests.'
+                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -534,7 +534,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard.'}
+                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -563,7 +563,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library, one HTML launcher page and an optional DNS blocklist.'}
+                  {'Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -594,7 +594,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python with a MobileNetV3-Small image classifier. Built on the Mac first, with a Raspberry Pi body planned.'
+                    'Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -625,7 +625,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Simulation first, with designs, a parts list and training runs kept in one vault.'}
+                  {'Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed. Decisions are written down as short records before anything is bought or installed.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -666,7 +666,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file after a typed confirmation (and Touch ID on a Mac) into ~/trashclute, with Restore. The app is blocked from making network connections. 202 automated checks passing on the box prototype.'
+                    'Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -728,7 +728,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python. Each unit runs a plan, execute, report, review and propose loop. 66 tests passing.'}
+                  {'Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -758,7 +758,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references, a case-file export, and a local model whose every claim must point to an address. 139 tests plus 63 end-to-end checks.'
+                    'Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -787,7 +787,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Zero-dependency Python command-line tool. Read-only, no sign-in tokens.'}
+                  {'Zero-dependency Python command-line tool. Read-only, no sign-in tokens. A delta mode prints only what changed since the last snapshot. A delta mode prints only what changed since the last snapshot.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -815,7 +815,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python scanner for secrets, private file paths and large files, plus licence and README templates.'}
+                  {'Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release. This site is scanned with it before every release.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1049,7 +1049,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'iOS concept with QR lookup, machine cards and a 3D gym scene placeholder.'}
+                  {'iOS concept with QR lookup and machine cards.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1149,7 +1149,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app, 2D-to-3D game view, sports calendar and calendar-file export, field-journal interface. About 810 automated checks.'
+                    'Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1181,7 +1181,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Local-first app built with Expo and Electron. TypeScript clean; lens tests and a 46-route gate passing, including crisis-check coverage. Educational only, not therapy.'
+                    'Local-first app built with Expo and Electron. Educational only, not therapy.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1213,7 +1213,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Offline lesson packs and a Field Journal screen. 57 tests passing on the current portfolio branch, with a separate review step before any change is merged.'
+                    'Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1248,7 +1248,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'A small database that does not lose data if the power cuts out.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python LSM key-value store with a CRC-checked write-ahead log and SSTables with sparse indexes.'}
+                  {'Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1326,7 +1326,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'Finds the cheapest route through a network.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Go: weighted directed graphs, DFS, BFS, Dijkstra and a small query language.'}
+                  {'Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.'}
                 </p>{' '}
               </div>{' '}
             </div>

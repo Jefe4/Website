@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import data from '../data/projects.json';
+import portfolio from '../data/portfolio-data.json';
 import { ROUTES } from './routes';
 
 // The page copy comes verbatim from the design files; this keeps it in step with projects.json.
@@ -12,6 +13,13 @@ for (const route of ['/projects/', '/control-room/']) {
     for (const p of data.projects) {
       for (const [k, s] of [['name', p.name], ['plain', p.plain], ['tech', p.tech]] as const) {
         if (!text.includes(s.replace(/\s+/g, ' '))) missing.push(`${p.n} ${p.name} ${k}`);
+      }
+    }
+    if (route === '/projects/') {
+      for (const p of portfolio.projects) {
+        for (const [k, s] of [['name', p.name], ['plain', p.plain], ['tech', p.tech], ...p.features.map((f) => ['feature', f.text])] as const) {
+          if (!text.includes(s.replace(/\s+/g, ' '))) missing.push(`${p.name} ${k}`);
+        }
       }
     }
     expect(missing).toEqual([]);
@@ -50,12 +58,18 @@ test('the eight changed rows carry their new status on /projects and /control-ro
   await page.goto('/control-room/');
   for (const p of rows) await expect(page.getByRole('button', { name: `${p.name}, ${p.status}. Open or close details` }).or(page.getByRole('button', { name: new RegExp(`^U\\d+ ${p.name} ${p.status}`) }))).toHaveCount(1);
   await page.goto('/projects/');
-  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('09 Prototype Swarm');
-  expect(body).toContain('05 In progress PenTesting');
-  expect(body).toContain('30 Working build Gamecast');
-  expect(body).toContain('31 Working build Anchor');
-  expect(body).toContain('32 Working build Human OS');
+  for (const p of rows) await expect(page.locator(`article[data-project="${p.name}"]`).first()).toContainText(p.status);
+});
+
+// Release 2: the projects page is generated from data/portfolio-data.json, and projects.json (control room, search) agrees with it.
+test('portfolio-data.json and projects.json agree on names, status, plain and technical lines', async () => {
+  expect(portfolio.projects.length).toBe(37);
+  const by = new Map(data.projects.map((p) => [p.name, p]));
+  for (const p of portfolio.projects) {
+    const q = by.get(p.name)!;
+    expect(q, p.name).toBeTruthy();
+    expect([q.status, q.plain, q.tech], p.name).toEqual([p.status, p.plain, p.tech]);
+  }
 });
 
 // Release 1: Gym App, Trading Desk, Income Plan and Strategy Graph are gone everywhere, and nothing mentions trading or prediction markets.
@@ -73,7 +87,7 @@ test('no page says "Early stage" or "Idea" for PenTesting or Swarm, and /story c
   for (const route of ['/', '/board/', '/zoom/', '/work/pentesting/', '/es/']) {
     await page.goto(route);
     const t = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-    expect(t, route).not.toMatch(/Early stage|Etapa inicial/);
+    expect(t, route).not.toMatch(/(PenTesting|Swarm)\W+(\w+\W+){0,3}(Early stage|Etapa inicial)|(Early stage|Etapa inicial)\W+(\w+\W+){0,3}(PenTesting|Swarm)/);
   }
   await page.goto('/story/');
   await expect(page.getByText('Swarm (prototype)', { exact: true })).toHaveCount(1);

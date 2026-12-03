@@ -279,7 +279,7 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
 test('home has the "What I am working on" strip with its date', async ({ page }) => {
   await page.goto('/');
   const now = page.getByRole('region', { name: 'What I am working on now' });
-  await expect(now).toContainText('Now · updated 30 November 2026');
+  await expect(now).toContainText('Now · updated 3 December 2026');
   await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');
 });
 

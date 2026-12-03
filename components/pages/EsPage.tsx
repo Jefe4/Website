@@ -363,7 +363,7 @@ export default function EsPage() {
           <div className="d2d0b1d3">
             <h2 className="d3eacecf">{'¿Hablamos?'}</h2>
             <p className="d7b33e72">
-              {'Abierto a puestos en IA e ingeniería de software, infraestructura y hardware. Hablo español e inglés.'}
+              {'Abierto a puestos en sistemas embebidos y hardware, IA e ingeniería de software, seguridad e infraestructura. Hablo español e inglés.'}
             </p>
           </div>{' '}
           <a className="d155711b" href="/#contact">

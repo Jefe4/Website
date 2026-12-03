@@ -324,7 +324,7 @@
    "id": "cpp",
    "label": "C++ and embedded",
    "status": "partial",
-   "evidence": "C++ in coursework and custom circuit boards as a listed skill; no project page yet",
+   "evidence": "C++ in coursework and in the Dog Watchdog dispenser firmware (written, not yet run on a built dispenser); no project page yet",
    "href": "/#experience",
    "keywords": [
     "c++",

@@ -1,0 +1,1454 @@
+{
+ "version": 2,
+ "updated": "2026-12-03",
+ "fields": [
+  "Embedded engineering",
+  "AI and machine learning",
+  "Security",
+  "Apps and tools",
+  "Games, sports and media",
+  "Foundations"
+ ],
+ "fieldNotes": {
+  "Embedded engineering": "Embedded is the work I am returning to. I built underwater robots and took engineering courses through middle school and high school, chose software for college, and am now working with hardware again. Everything in this section is in progress, and each project says plainly what is simulated, what is firmware and what is physical."
+ },
+ "skills": [
+  {
+   "group": "Embedded and hardware",
+   "items": [
+    "ESP32 firmware",
+    "C++",
+    "State machines",
+    "Device control",
+    "Rack builds",
+    "Fiber and ethernet cabling"
+   ],
+   "proof": [
+    "Dog Watchdog",
+    "Roku cleanup kit",
+    "Drone"
+   ]
+  },
+  {
+   "group": "Languages",
+   "items": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Swift",
+    "Java",
+    "C++",
+    "Rust",
+    "Go",
+    "SQL"
+   ],
+   "proof": [
+    "Bitácora",
+    "Mission Control",
+    "Ruta",
+    "Llave"
+   ]
+  },
+  {
+   "group": "AI and machine learning",
+   "items": [
+    "Local models",
+    "Ollama",
+    "MLX",
+    "Agent design",
+    "Computer vision",
+    "Prompt design"
+   ],
+   "proof": [
+    "Novum",
+    "Mission Control",
+    "Dog Watchdog"
+   ]
+  },
+  {
+   "group": "Security",
+   "items": [
+    "Security testing",
+    "Security feeds",
+    "Security monitoring",
+    "Release process"
+   ],
+   "proof": [
+    "Watchtower",
+    "PenTesting",
+    "Publish Kit"
+   ]
+  },
+  {
+   "group": "Apps and web",
+   "items": [
+    "Electron",
+    "React",
+    "Next.js",
+    "MapLibre",
+    "PixiJS",
+    "Testing"
+   ],
+   "proof": [
+    "Perspective",
+    "Commute",
+    "Mission Control"
+   ]
+  },
+  {
+   "group": "Spoken",
+   "items": [
+    "English",
+    "Spanish"
+   ],
+   "proof": []
+  }
+ ],
+ "projects": [
+  {
+   "name": "Dog Watchdog",
+   "field": "Embedded engineering",
+   "status": "In progress",
+   "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
+   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.",
+   "skills": [
+    "Python",
+    "C++",
+    "ESP32 firmware",
+    "Computer vision",
+    "PyTorch",
+    "State machines"
+   ],
+   "features": [
+    {
+     "text": "Capture, label and train on the Mac",
+     "state": "done"
+    },
+    {
+     "text": "Safety state machine with tests: sit held 3 seconds, confidence 0.6, a person present",
+     "state": "done"
+    },
+    {
+     "text": "ESP32 dispenser firmware: refuses without a person present, one at a time, hourly limit",
+     "state": "done"
+    },
+    {
+     "text": "Dispenser hardware on the bench",
+     "state": "planned"
+    },
+    {
+     "text": "Raspberry Pi body",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": {
+    "Simulation": "n/a",
+    "Firmware": "written, not yet run on a built dispenser",
+    "Hardware": "not built yet"
+   },
+   "aliases": [
+    "husky",
+    "dog",
+    "watchdog"
+   ],
+   "notes": {
+    "limits": "Reward a held sit and never dispense unsupervised. Data never leaves the machine.",
+    "parts": "Mac: capture, labelling, training, live inference and the decision. ESP32: a local /dispense endpoint that drives the servo. Raspberry Pi body planned.",
+    "why": "Python and PyTorch on the Mac for fast iteration; MobileNetV3-Small because it is small enough to move to a Pi later (ONNX export is in place); C++ through PlatformIO on the ESP32.",
+    "testing": "Unit tests on the state machine. The firmware independently rejects a request with no person present, a second request while one runs, and anything over the hourly limit."
+   }
+  },
+  {
+   "name": "Drone",
+   "field": "Embedded engineering",
+   "status": "Early stage",
+   "plain": "Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.",
+   "tech": "Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed.",
+   "skills": [
+    "Simulation",
+    "Reinforcement learning",
+    "Systems design"
+   ],
+   "features": [
+    {
+     "text": "Design vault: airframe, system and software notes",
+     "state": "done"
+    },
+    {
+     "text": "Parts list with build options, nothing bought",
+     "state": "done"
+    },
+    {
+     "text": "Follow-me training runs in simulation",
+     "state": "progress"
+    },
+    {
+     "text": "Flight controller toolchain",
+     "state": "planned"
+    },
+    {
+     "text": "Real flight",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": {
+    "Simulation": "in progress",
+    "Firmware": "not started",
+    "Hardware": "nothing bought or built"
+   },
+   "aliases": [
+    "uav",
+    "quadcopter"
+   ],
+   "notes": {
+    "limits": "Simulation and local only. No real flights, no purchases and no installs without approval. A note says \"tested\" only when a real run with logs exists.",
+    "parts": "A vault of designs, parts options, sourced reference notes, simulation runs and decision records.",
+    "why": "Simulation first so control and perception can be learned before any money is spent on an airframe.",
+    "testing": "Only real simulation runs are logged."
+   }
+  },
+  {
+   "name": "Grid Down",
+   "field": "Embedded engineering",
+   "status": "In progress",
+   "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.",
+   "skills": [
+    "JavaScript",
+    "Node.js",
+    "Local models",
+    "Offline-first"
+   ],
+   "features": [
+    {
+     "text": "Offline library and supplies plan",
+     "state": "done"
+    },
+    {
+     "text": "Ask: local model answers with a citation check",
+     "state": "done"
+    },
+    {
+     "text": "Local-only service with a per-launch token",
+     "state": "done"
+    },
+    {
+     "text": "Offline maps for one county",
+     "state": "progress"
+    },
+    {
+     "text": "Portable device build",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": {
+    "Simulation": "n/a",
+    "Firmware": "n/a",
+    "Hardware": "paper design only"
+   },
+   "aliases": [
+    "griddown",
+    "emergency"
+   ],
+   "notes": {
+    "limits": "Must work with no internet, for one household. Zero runtime and zero development dependencies.",
+    "parts": "Pure logic (no disk or network), a local HTTP service bound to 127.0.0.1 with a per-launch token and a Host check, a plain HTML screen, and adapters for the library, the local model and storage.",
+    "why": "No build step and no dependencies, so it still runs years from now on whatever machine is left.",
+    "testing": "195 tests run with Node alone. Every answer from the local model is checked against the passage it cites."
+   }
+  },
+  {
+   "name": "Roku cleanup kit",
+   "field": "Embedded engineering",
+   "status": "Working build",
+   "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
+   "tech": "Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.",
+   "skills": [
+    "Python",
+    "Networking",
+    "Device control"
+   ],
+   "features": [
+    {
+     "text": "Dry-run by default, with read-only and live modes",
+     "state": "done"
+    },
+    {
+     "text": "Phone launcher page that opens apps on the TV",
+     "state": "done"
+    },
+    {
+     "text": "Optional DNS blocklist",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "roku",
+    "tv"
+   ],
+   "notes": {
+    "limits": "Roku OS is locked, so nothing is removed from the TV. The kit changes settings, launches apps directly and optionally blocks tracking by DNS.",
+    "parts": "One Python script that speaks the TV's local control protocol, one HTML launcher page, an optional blocklist.",
+    "why": "Standard library only, so there is nothing to install.",
+    "testing": "Dry-run is the default: every request is printed instead of sent until a read-only or live flag is given."
+   }
+  },
+  {
+   "name": "Novum",
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "Local models",
+    "Ollama",
+    "MLX",
+    "Agent design"
+   ],
+   "features": [
+    {
+     "text": "Plan-and-act loop with a turn cap",
+     "state": "done"
+    },
+    {
+     "text": "Rewind any step",
+     "state": "done"
+    },
+    {
+     "text": "Progress notes the model keeps for itself",
+     "state": "done"
+    },
+    {
+     "text": "Measured benchmark against a cloud model",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/novum",
+   "live": null,
+   "cover": "novum",
+   "stage": null,
+   "aliases": [
+    "novium",
+    "harness"
+   ],
+   "notes": {
+    "limits": "Everyday work should not depend on a paid cloud service. Cloud models are optional and off by default.",
+    "parts": "A planner model, a worker model, a turn cap, per-step checkpoints for rewind, and progress notes.",
+    "why": "A small model plans and a larger one executes, which keeps local runs fast enough to use.",
+    "testing": "A measured benchmark against a cloud model is planned and not done."
+   }
+  },
+  {
+   "name": "Mission Control",
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office.",
+   "skills": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "PixiJS",
+    "Agent design",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Office drawn in code, no image files",
+     "state": "done"
+    },
+    {
+     "text": "One shared rule for who needs me",
+     "state": "done"
+    },
+    {
+     "text": "Ask and tell a helper, with the key kept in the Mac keychain",
+     "state": "done"
+    },
+    {
+     "text": "Demo mode with sample data for public use",
+     "state": "progress"
+    }
+   ],
+   "page": "/work/mission-control",
+   "live": null,
+   "cover": "mc-office",
+   "stage": null,
+   "aliases": [
+    "missioncontrol",
+    "fleet",
+    "agents",
+    "office"
+   ],
+   "notes": {
+    "limits": "Read-only over the status cards. Sending a message goes through one secured address and the key never appears on screen.",
+    "parts": "A reader that parses plain-text status cards, a projection into rooms and desks, the PixiJS office, and the ask-and-tell channel.",
+    "why": "PixiJS because the whole office is drawn in code; plain-text cards so any agent can write one.",
+    "testing": "161 automated tests (160 pass, 1 skipped), including the reader run against real status cards."
+   }
+  },
+  {
+   "name": "Quantum lab",
+   "field": "AI and machine learning",
+   "status": "Live",
+   "plain": "An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.",
+   "tech": "Vanilla JavaScript, HTML and CSS. A hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-file build, 763 Node tests and Playwright, an optional local tutor.",
+   "skills": [
+    "JavaScript",
+    "Simulation",
+    "Testing",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "82 guided labs",
+     "state": "done"
+    },
+    {
+     "text": "Hand-written statevector and stabilizer simulators",
+     "state": "done"
+    },
+    {
+     "text": "Circuit editor",
+     "state": "done"
+    },
+    {
+     "text": "Optional local tutor through Ollama",
+     "state": "done"
+    }
+   ],
+   "page": "/work/quantum-lab",
+   "live": "https://quantum-lab-phi.vercel.app",
+   "cover": "quantum-lab-circuit",
+   "stage": null,
+   "aliases": [
+    "quantum",
+    "qubit"
+   ],
+   "notes": {
+    "limits": "Runs offline in a browser from a single file.",
+    "parts": "A hand-written statevector simulator (up to 5 qubits), a CHP stabilizer simulator, 82 guided labs and a circuit editor.",
+    "why": "No framework and no dependency, so each lab can be tested directly.",
+    "testing": "763 Node tests plus browser tests."
+   }
+  },
+  {
+   "name": "Prompt Builder",
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
+   "tech": "One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "skills": [
+    "JavaScript",
+    "HTML and CSS",
+    "Prompt design",
+    "Accessibility"
+   ],
+   "features": [
+    {
+     "text": "Seven guided questions",
+     "state": "done"
+    },
+    {
+     "text": "Four output layouts",
+     "state": "done"
+    },
+    {
+     "text": "Three experience levels",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": "/prompt-builder/",
+   "cover": "prompt-builder",
+   "stage": null,
+   "aliases": [
+    "prompt"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Workflow Bench",
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
+   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run.",
+   "skills": [
+    "JavaScript",
+    "HTML and CSS",
+    "Workflow design",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "Tool shelf of my own projects",
+     "state": "done"
+    },
+    {
+     "text": "Fit check between steps, with a suggested fix",
+     "state": "done"
+    },
+    {
+     "text": "Plain and technical explanation of each step",
+     "state": "done"
+    },
+    {
+     "text": "Running real tools",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": "/workflow-bench/",
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "workflow",
+    "bench"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Local Ops Router",
+   "field": "AI and machine learning",
+   "status": "Working build",
+   "plain": "Chooses which AI model on my computer should handle a job, and switches to a backup when one is unavailable.",
+   "tech": "Python standard library only, version 0.2. Read-only health checks and a fallback chain by role.",
+   "skills": [
+    "Python",
+    "Local models",
+    "Ollama",
+    "MLX",
+    "Reliability"
+   ],
+   "features": [
+    {
+     "text": "Read-only health checks",
+     "state": "done"
+    },
+    {
+     "text": "Fallback chain per role",
+     "state": "done"
+    },
+    {
+     "text": "One-shot status report",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "router",
+    "localops"
+   ],
+   "notes": {
+    "limits": "It never starts, stops, pulls or reconfigures a model. Health checks are read-only.",
+    "parts": "A registry of roles and candidates, health probes for Ollama and MLX, and a fallback chain.",
+    "why": "Standard-library Python, so it runs anywhere Python does.",
+    "testing": "Unit tests on the chain decision. Exit codes say exactly why a route failed."
+   }
+  },
+  {
+   "name": "Automation",
+   "field": "AI and machine learning",
+   "status": "In progress",
+   "plain": "Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.",
+   "tech": "Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.",
+   "skills": [
+    "Python",
+    "Agent design",
+    "Scheduling",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Plan, execute, report, review, propose loop",
+     "state": "done"
+    },
+    {
+     "text": "Daily report",
+     "state": "done"
+    },
+    {
+     "text": "Improvements wait for my approval",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Datasets and Models Watch",
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "A regular digest of new AI models and research papers.",
+   "tech": "Python standard library script reading the Hugging Face Hub and arXiv feeds.",
+   "skills": [
+    "Python",
+    "Data feeds"
+   ],
+   "features": [
+    {
+     "text": "Model and paper digest",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "models watch",
+    "datasets"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Teaching Factory",
+   "field": "AI and machine learning",
+   "status": "Prototype",
+   "plain": "Turns a page of research notes into a lesson outline with a quiz.",
+   "tech": "Python standard library script.",
+   "skills": [
+    "Python",
+    "Teaching"
+   ],
+   "features": [
+    {
+     "text": "Outline and quiz from notes",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Watchtower",
+   "field": "Security",
+   "status": "Live",
+   "plain": "Tells you quickly whether an online service you rely on is down, and which security news deserves your attention.",
+   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.",
+   "skills": [
+    "Electron",
+    "Next.js",
+    "JavaScript",
+    "Security feeds",
+    "Networking"
+   ],
+   "features": [
+    {
+     "text": "Status board with honest unknowns",
+     "state": "done"
+    },
+    {
+     "text": "Down Detector: is it them or me",
+     "state": "done"
+    },
+    {
+     "text": "Security feed matched to software you run",
+     "state": "done"
+    },
+    {
+     "text": "Globe of outages and incidents",
+     "state": "done"
+    },
+    {
+     "text": "Version 1.0 release",
+     "state": "progress"
+    }
+   ],
+   "page": "/work/watchtower",
+   "live": "https://watchtower-web-rust.vercel.app",
+   "cover": "wt-status",
+   "stage": null,
+   "aliases": [
+    "watch tower",
+    "outage",
+    "status"
+   ],
+   "notes": {
+    "limits": "A service counts as down only when its own status page or a direct check says so. No API keys.",
+    "parts": "Sources, a main process that does all network and disk work, one local store, and sandboxed screens that only draw.",
+    "why": "Electron with no runtime dependencies; direct probes next to three neutral sites so a slow home network is not blamed on the service.",
+    "testing": "20 self-tests in one command."
+   }
+  },
+  {
+   "name": "PenTesting",
+   "field": "Security",
+   "status": "In progress",
+   "plain": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything. It has so far only been run against test servers on my computer.",
+   "tech": "Surveyor, a standard-library Python scanner with the scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved. 105 tests, all against local fixture servers.",
+   "skills": [
+    "Python",
+    "Security testing",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Scope check before any request",
+     "state": "done"
+    },
+    {
+     "text": "Passive probes with rate limits and a stop file",
+     "state": "done"
+    },
+    {
+     "text": "Evidence saved with secrets redacted",
+     "state": "done"
+    },
+    {
+     "text": "Written charter",
+     "state": "progress"
+    },
+    {
+     "text": "First run on a real target I own",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/pentesting",
+   "live": null,
+   "cover": "pt-terminal-poster",
+   "stage": null,
+   "aliases": [
+    "surveyor",
+    "pen testing",
+    "pentest",
+    "penetration"
+   ],
+   "notes": {
+    "limits": "Find and report only, never exploit, and only on software I own. So far only local practice servers.",
+    "parts": "A scope record, a scope check, passive probes, redacted evidence, a report and an audit check.",
+    "why": "Standard-library Python so the scanner itself has nothing to audit but its own code.",
+    "testing": "105 tests, all against local fixture servers."
+   }
+  },
+  {
+   "name": "Swarm",
+   "field": "Security",
+   "status": "Prototype",
+   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.",
+   "tech": "Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.",
+   "skills": [
+    "Python",
+    "Electron",
+    "Security monitoring",
+    "YARA"
+   ],
+   "features": [
+    {
+     "text": "Collectors and 34 behaviour rules",
+     "state": "done"
+    },
+    {
+     "text": "Menu-bar app with a health score",
+     "state": "done"
+    },
+    {
+     "text": "Quarantine that moves and never deletes",
+     "state": "done"
+    },
+    {
+     "text": "Installed and running on my Mac",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Publish Kit",
+   "field": "Security",
+   "status": "Working build",
+   "plain": "A checklist and scanner I run before making a project public, so nothing private slips out.",
+   "tech": "Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release.",
+   "skills": [
+    "Python",
+    "Security testing",
+    "Release process"
+   ],
+   "features": [
+    {
+     "text": "Secret, private-path and large-file scanner",
+     "state": "done"
+    },
+    {
+     "text": "Publish checklist and templates",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "publish",
+    "prepublish"
+   ],
+   "notes": {
+    "limits": "It never pushes or publishes. It only reports.",
+    "parts": "A scanner for secrets, private paths and large files, a checklist and templates.",
+    "why": "Exit code 0 means nothing flagged, so it can gate a release.",
+    "testing": "Run on this site before every release."
+   }
+  },
+  {
+   "name": "Decompiler Desk",
+   "field": "Security",
+   "status": "Working build",
+   "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
+   "tech": "Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.",
+   "skills": [
+    "JavaScript",
+    "Electron",
+    "Binary formats",
+    "Reverse engineering"
+   ],
+   "features": [
+    {
+     "text": "Section map with an entropy strip",
+     "state": "done"
+    },
+    {
+     "text": "Disassembly for arm64, x86-64, x86 and ARM",
+     "state": "done"
+    },
+    {
+     "text": "Search and cross-references",
+     "state": "done"
+    },
+    {
+     "text": "Compare two builds",
+     "state": "done"
+    },
+    {
+     "text": "Local-model case file",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": "decompiler-desk",
+   "stage": null,
+   "aliases": [
+    "decompiler"
+   ],
+   "notes": {
+    "limits": "Static analysis only: it never runs, emulates, patches or repacks a file. Only for software I own or that is open source.",
+    "parts": "Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly compiled to WebAssembly, a notebook and a local-model case file.",
+    "why": "Parsers written by hand so every byte shown can be traced to its offset.",
+    "testing": "A bundled sample binary with known sections is used to check the map, the entropy strip and the disassembly."
+   }
+  },
+  {
+   "name": "Perspective",
+   "field": "Apps and tools",
+   "status": "Live",
+   "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
+   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.",
+   "skills": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "Data visualization",
+    "Maps"
+   ],
+   "features": [
+    {
+     "text": "3D globe of world news",
+     "state": "done"
+    },
+    {
+     "text": "Daily briefing",
+     "state": "done"
+    },
+    {
+     "text": "Regional maps",
+     "state": "done"
+    },
+    {
+     "text": "Tests for the data layer",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/perspective",
+   "live": "https://perspective-web-azure.vercel.app",
+   "cover": "perspective",
+   "stage": null,
+   "aliases": [
+    "globe",
+    "news"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Commute",
+   "field": "Apps and tools",
+   "status": "Live",
+   "plain": "Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.",
+   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.",
+   "skills": [
+    "Electron",
+    "TypeScript",
+    "MapLibre",
+    "Routing",
+    "Privacy engineering"
+   ],
+   "features": [
+    {
+     "text": "Highways against side streets slider",
+     "state": "done"
+    },
+    {
+     "text": "Toll estimates",
+     "state": "done"
+    },
+    {
+     "text": "Weather-aware risk view",
+     "state": "done"
+    },
+    {
+     "text": "Learning from past trips",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/commute",
+   "live": "https://commute-dmv.vercel.app",
+   "cover": "commute-compare",
+   "stage": null,
+   "aliases": [
+    "route",
+    "way home"
+   ],
+   "notes": {
+    "limits": "No exact home or work address anywhere. Stand-in points are snapped to a 500-metre grid and a privacy check runs before every commit.",
+    "parts": "A desktop app, self-hosted Valhalla routing on OpenStreetMap data, and a static demo running recorded routes.",
+    "why": "Self-hosted routing so no trip is sent to a third party.",
+    "testing": "Type checks, tests and the privacy guard run as one command."
+   }
+  },
+  {
+   "name": "Health",
+   "field": "Apps and tools",
+   "status": "In progress",
+   "plain": "A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.",
+   "tech": "Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.",
+   "skills": [
+    "Python",
+    "JavaScript",
+    "Rust",
+    "React"
+   ],
+   "features": [
+    {
+     "text": "Body map linked to a research inbox",
+     "state": "done"
+    },
+    {
+     "text": "Claim checks against published studies",
+     "state": "done"
+    },
+    {
+     "text": "Weekly digest",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "health bot"
+   ],
+   "notes": null
+  },
+  {
+   "name": "DMV Iron Desk",
+   "field": "Apps and tools",
+   "status": "In progress",
+   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
+   "tech": "2D desk view with floor maps and maintenance work orders.",
+   "skills": [
+    "JavaScript",
+    "Operations tooling"
+   ],
+   "features": [
+    {
+     "text": "Floor maps",
+     "state": "done"
+    },
+    {
+     "text": "Maintenance work orders",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "iron desk",
+    "gym desk",
+    "dmv iron"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Gym Master Pro",
+   "field": "Apps and tools",
+   "status": "Early stage",
+   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
+   "tech": "iOS concept with QR lookup and machine cards.",
+   "skills": [
+    "Swift",
+    "iOS"
+   ],
+   "features": [
+    {
+     "text": "QR lookup concept",
+     "state": "progress"
+    },
+    {
+     "text": "Machine cards",
+     "state": "progress"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "gym master"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Hype Check",
+   "field": "Apps and tools",
+   "status": "Paused",
+   "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
+   "tech": "Searches PubMed, bioRxiv and Europe PMC.",
+   "skills": [
+    "Python",
+    "Research tooling"
+   ],
+   "features": [
+    {
+     "text": "Claim to studies lookup",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Iron Brief",
+   "field": "Apps and tools",
+   "status": "Paused",
+   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked.",
+   "tech": "Python scripts that remove duplicates and run quality checks. At most eight items a day.",
+   "skills": [
+    "Python",
+    "Data feeds"
+   ],
+   "features": [
+    {
+     "text": "Weekday digest with quality checks",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Radar",
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "Watches the tools I depend on and tells me when a new version comes out.",
+   "tech": "Zero-dependency Python command-line tool. Read-only, no sign-in tokens. A delta mode prints only what changed since the last snapshot.",
+   "skills": [
+    "Python",
+    "Command-line tools"
+   ],
+   "features": [
+    {
+     "text": "Version snapshot of the tools I use",
+     "state": "done"
+    },
+    {
+     "text": "Delta mode: only what changed",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": {
+    "limits": "Read-only, no sign-in tokens.",
+    "parts": "One script that snapshots versions from public registries and a delta mode that prints only what changed.",
+    "why": "Standard library only.",
+    "testing": "Snapshots are saved so any change can be re-derived."
+   }
+  },
+  {
+   "name": "Supply",
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown.",
+   "skills": [
+    "Python",
+    "Systems monitoring"
+   ],
+   "features": [
+    {
+     "text": "Disk, snapshot and backup tracking",
+     "state": "done"
+    },
+    {
+     "text": "Growth attribution by folder",
+     "state": "done"
+    },
+    {
+     "text": "Offline dashboard",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": {
+    "limits": "Read-only. No installs, no network, no deletes.",
+    "parts": "A collector, a metrics log, threshold alerts and an offline dashboard.",
+    "why": "A figure that was not measured is shown as unknown, never estimated.",
+    "testing": "Unit tests on the growth attribution."
+   }
+  },
+  {
+   "name": "6StarsWanted",
+   "field": "Games, sports and media",
+   "status": "Live",
+   "plain": "An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.",
+   "tech": "Public site on Vercel with its own domain.",
+   "skills": [
+    "Next.js",
+    "Web"
+   ],
+   "features": [
+    {
+     "text": "News, map and timeline with sources",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": "https://6starswanted.com",
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "6 stars",
+    "six stars"
+   ],
+   "notes": null
+  },
+  {
+   "name": "ashline",
+   "field": "Games, sports and media",
+   "status": "Paused",
+   "plain": "An original stealth-action game prototype with its own maps and code.",
+   "tech": "Rust with the Bevy engine. 286 tests.",
+   "skills": [
+    "Rust",
+    "Game development",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Stealth prototype with original maps",
+     "state": "progress"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Gamecast",
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "Follow a live game as a 3D field view, with a calendar of every sports event.",
+   "tech": "Electron app, 2D-to-3D game view, sports calendar and calendar-file export. About 810 automated checks.",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "3D graphics",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "2D and 3D field view",
+     "state": "done"
+    },
+    {
+     "text": "Sports calendar with export",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Anchor",
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
+   "tech": "Local-first app built with Expo and Electron. Educational only, not therapy.",
+   "skills": [
+    "TypeScript",
+    "Expo",
+    "Electron"
+   ],
+   "features": [
+    {
+     "text": "Journal-style lessons with sources",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Human OS",
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
+   "tech": "Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.",
+   "skills": [
+    "JavaScript",
+    "Offline-first"
+   ],
+   "features": [
+    {
+     "text": "Offline lesson packs",
+     "state": "done"
+    },
+    {
+     "text": "Field Journal comparison",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Bitácora",
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "A small database that does not lose data if the power cuts out.",
+   "tech": "Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.",
+   "skills": [
+    "Python",
+    "Databases",
+    "Systems programming",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Write-ahead log with checksums",
+     "state": "done"
+    },
+    {
+     "text": "SSTables, bloom filters, compaction",
+     "state": "done"
+    },
+    {
+     "text": "Crash-recovery tests",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "bitacora",
+    "database",
+    "lsm"
+   ],
+   "notes": {
+    "limits": "A write that was acknowledged must survive a crash.",
+    "parts": "A memtable, a write-ahead log with a checksum on every record, SSTables with sparse indexes, bloom filters and compaction.",
+    "why": "Written from scratch to learn how a storage engine keeps its promise.",
+    "testing": "Crash tests cut the log at every byte and check that a clean prefix is recovered."
+   }
+  },
+  {
+   "name": "Llave",
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "My own version of a popular fast data store.",
+   "tech": "Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.",
+   "skills": [
+    "Java",
+    "Networking",
+    "Systems programming"
+   ],
+   "features": [
+    {
+     "text": "RESP2 protocol over raw TCP",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "redis"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Puerta",
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "A web server built with no frameworks.",
+   "tech": "HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.",
+   "skills": [
+    "Java",
+    "Networking",
+    "Systems programming"
+   ],
+   "features": [
+    {
+     "text": "HTTP/1.1 from raw sockets",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "http server",
+    "web server"
+   ],
+   "notes": null
+  },
+  {
+   "name": "Ruta",
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "Finds the cheapest route through a network.",
+   "tech": "Go: weighted directed graphs, Dijkstra, A*, Bellman-Ford, and a small query language. The three algorithms are tested against each other.",
+   "skills": [
+    "Go",
+    "Algorithms",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Dijkstra, A* and Bellman-Ford",
+     "state": "done"
+    },
+    {
+     "text": "Differential tests between the three",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "graph",
+    "dijkstra"
+   ],
+   "notes": {
+    "limits": "Non-negative costs for Dijkstra and A*; Bellman-Ford reports a negative cycle.",
+    "parts": "A compact graph, a priority queue, three shortest-path algorithms and a small query language.",
+    "why": "Go, for a small fast binary and built-in benchmarks.",
+    "testing": "The three algorithms are run against each other on generated graphs and must agree."
+   }
+  },
+  {
+   "name": "Coursework",
+   "field": "Foundations",
+   "status": "Working build",
+   "plain": "University work in Java, Python, C++ and SQL.",
+   "tech": "Includes graph search, a hash map with linear probing and a SQL database design.",
+   "skills": [
+    "Java",
+    "Python",
+    "C++",
+    "SQL"
+   ],
+   "features": [
+    {
+     "text": "Graph search, hash map, SQL design",
+     "state": "done"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  }
+ ]
+}

@@ -59,7 +59,7 @@ export default function CaseQuantumPage() {
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Built with'}</span>
-              <span className="d7da4e82">{'vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.'}</span>
+              <span className="d7da4e82">{'Vanilla JavaScript, HTML and CSS. A hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-file build, 763 Node tests and Playwright, an optional local tutor.'}</span>
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Status'}</span>

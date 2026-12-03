@@ -1,3 +1,8 @@
+import SkillGroups from '@/components/SkillGroups';
+import { PROJECTS } from '@/lib/portfolio';
+
+const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Decompiler Desk', '6StarsWanted'];
+const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -62,7 +67,7 @@ export default function MainPage() {
             </p>{' '}
             <p className="dc5c578a">
               {
-                'Open to roles in AI and software engineering, infrastructure and hardware · Arlington, Virginia · Hybrid preferred · can start within a few weeks'
+                'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'
               }
             </p>{' '}
             <div className="d15895b3">
@@ -147,16 +152,16 @@ export default function MainPage() {
           <div className="d1f4cd19">
             {' '}
             <div className="d4cac97b">
-              <p className="d2240b9e">{'Now · updated 30 November 2026'}</p>
+              <p className="d2240b9e">{'Now · updated 3 December 2026'}</p>
               <h2 className="d8ee136a">{'What I am working on.'}</h2>
               <a className="d6787293" href="/story/">
                 {'The bigger picture →'}
               </a>
             </div>{' '}
             <div className="d905a013">
-              <p className="dc147a45">{'This portfolio, as a real site'}</p>
+              <p className="dc147a45">{'Back to hardware'}</p>
               <p className="d3f1bf2f">
-                {'Being built from this design as a static website, ready for its own domain.'}
+                {'Firmware and a safety state machine for a treat dispenser, and a drone project in simulation.'}
               </p>
             </div>{' '}
             <div className="d905a013">
@@ -202,8 +207,7 @@ export default function MainPage() {
               {' Prompt Builder'}
             </a>{' '}
             <a className="d59433b8" href="#more">
-              <span className="dce25a5e">{'08–12'}</span>
-              {' More projects'}
+              {'More projects'}
             </a>{' '}
           </div>{' '}
         </nav>{' '}
@@ -513,7 +517,7 @@ export default function MainPage() {
               <p className="db20dc21">{'82 guided labs · 763 Node tests and Playwright'}</p>{' '}
               <p className="dd5526a4">
                 <strong className="d21a1be8">{'Built with:'}</strong>
-                {' vanilla JS/HTML/CSS, a hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-HTML Node build, 763 Node tests and Playwright, a local Ollama tutor, Vercel.'}
+                {' Vanilla JavaScript, HTML and CSS. A hand-written statevector simulator (up to 5 qubits) and a CHP stabilizer simulator, a single-file build, 763 Node tests and Playwright, an optional local tutor.'}
               </p>{' '}
               <div className="d2f45885">
                 <a className="d535d683" href="/work/quantum-lab/">
@@ -617,46 +621,19 @@ export default function MainPage() {
           </div>{' '}
           <div className="dcc5ee96">
             {' '}
-            <div className="d3c182b5">
-              <span className="dbd7b4f0">{'08'}</span>
-              <span className="d4217458">{'Grid Down'}</span>
-              <span className="de11e2f1">{'An offline emergency hub for one household'}</span>
-              <span className="d7d27975">{'In progress · 195 tests'}</span>
-            </div>{' '}
-            <div className="d3c182b5">
-              <span className="dbd7b4f0">{'09'}</span>
-              <span className="d4217458">{'ashline'}</span>
-              <span className="de11e2f1">{'An original stealth-action game prototype'}</span>
-              <span className="d7d27975">{'In progress · Rust · Bevy · 286 tests'}</span>
-            </div>{' '}
-            <div className="d3c182b5">
-              <span className="dbd7b4f0">{'10'}</span>
-              <span className="d4217458">{'Decompiler Desk'}</span>
-              <span className="de11e2f1">{'A clean-room workbench for studying open-source software'}</span>
-              <span className="d7d27975">{'Working build · Mac app'}</span>
-            </div>{' '}
-            <div className="d3c182b5">
-              <span className="dbd7b4f0">{'11'}</span>
-              <span className="d4217458">{'Physical AI'}</span>
-              <span className="de11e2f1">
-                {'A follow-me drone trained in simulation, and a camera watchdog for my dog'}
-              </span>
-              <span className="d7d27975">{'In progress'}</span>
-            </div>{' '}
-            <div className="d9798471">
-              <span className="dbd7b4f0">{'12'}</span>
-              <span className="d4217458">{'6StarsWanted'}</span>
-              <span className="de11e2f1">
-                {
-                  'An unofficial fan hub for an upcoming game: map, news, timeline and trackers, with a source on every line'
-                }
-              </span>
-              <span className="dee7071e">
-                <a className="d81595a9" href="https://6starswanted.com">
-                  {'Live · 6starswanted.com →'}
-                </a>
-              </span>
-            </div>{' '}
+            {MORE_PROJECTS.map((p, i) => (
+              <div className={i === MORE_PROJECTS.length - 1 ? 'd9798471' : 'd3c182b5'} key={p.name}>
+                <span className="d4217458">{p.name}</span>
+                <span className="de11e2f1">{p.plain}</span>
+                {p.live ? (
+                  <span className="dee7071e">
+                    <a className="d81595a9" href={p.live}>{`${p.status} · ${p.live.replace('https://', '')} →`}</a>
+                  </span>
+                ) : (
+                  <span className="d7d27975">{p.status}</span>
+                )}
+              </div>
+            ))}
           </div>{' '}
         </section>{' '}
         <section className="d0fc7173" id="experience">
@@ -664,18 +641,7 @@ export default function MainPage() {
           <div className="df4fd9c6">
             {' '}
             <h2 className="d3eacecf">{'Skills'}</h2>{' '}
-            <p className="d3f1bf2f">
-              <strong className="d49274d6">{'Languages:'}</strong>
-              {' Python, TypeScript, Swift, Java, C++, Rust, SQL'}
-            </p>{' '}
-            <p className="d3f1bf2f">
-              <strong className="d49274d6">{'Tools:'}</strong>
-              {' Electron, Next.js, Firestore, Ollama, MLX'}
-            </p>{' '}
-            <p className="d3f1bf2f">
-              <strong className="d49274d6">{'Hardware:'}</strong>
-              {' Rack builds, fiber and ethernet cabling, custom circuit boards'}
-            </p>{' '}
+            <SkillGroups />
           </div>{' '}
           <div className="dc38f297">
             {' '}
@@ -719,12 +685,12 @@ export default function MainPage() {
               <h2 className="dfbfe816">{'About'}</h2>{' '}
               <p className="d49b1a39">
                 {
-                  'I work as a datacenter technician on assignment at Google and I am finishing a computer science degree at Frostburg State University, graduating June 2027. I am open to roles across AI, software, infrastructure and hardware, where the work is building real systems and measuring whether they hold up.'
+                  'I work as a datacenter technician on assignment at Google and I am finishing a computer science degree at Frostburg State University, graduating June 2027. I built underwater robots and took engineering courses through middle school and high school, chose software for college, and am now working with hardware again. I am open to roles across AI, software, infrastructure and hardware, where the work is building real systems and measuring whether they hold up.'
                 }
               </p>{' '}
               <p className="d3f1bf2f">
                 {
-                  'I also run the systems at DMV Iron Gym in Falls Church, where I am building an iOS app for real-time gym management.'
+                  'I also run the systems at DMV Iron Gym in Falls Church, where I built the desk the staff use for floor maps and work orders.'
                 }
               </p>{' '}
               <a className="d4bc5054" href="/how-i-work/">

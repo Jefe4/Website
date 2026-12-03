@@ -1,3 +1,5 @@
+import { SKILL_GROUPS } from '@/lib/portfolio';
+
 // Generated from design/OnePage.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function OnePagePage() {
   return (
@@ -143,22 +145,12 @@ export default function OnePagePage() {
       </section>{' '}
       <section className="dbc0172c">
         <h2 className="d0507986">{'Skills'}</h2>{' '}
-        <div>
-          <strong className="d21a1be8">{'Languages:'}</strong>
-          {' Python, TypeScript, Swift, Java, C++, Rust, SQL'}
-        </div>{' '}
-        <div>
-          <strong className="d21a1be8">{'Tools:'}</strong>
-          {' Electron, Next.js, Firestore, Ollama, MLX'}
-        </div>{' '}
-        <div>
-          <strong className="d21a1be8">{'Hardware:'}</strong>
-          {' Rack builds, fiber and ethernet cabling, custom circuit boards'}
-        </div>{' '}
-        <div>
-          <strong className="d21a1be8">{'Spoken:'}</strong>
-          {' English, Spanish'}
-        </div>{' '}
+        {SKILL_GROUPS.map((g) => (
+          <div key={g.group}>
+            <strong className="d21a1be8">{`${g.group}:`}</strong>
+            {` ${g.items.slice(0, 5).join(', ')}`}
+          </div>
+        ))}
       </section>{' '}
     </div>
   );
