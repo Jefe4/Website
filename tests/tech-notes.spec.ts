@@ -78,8 +78,11 @@ test('/projects: cards with notes but no page get an expandable row; cards with 
 test('new pages show what is not done and never claim a picture', async ({ page }) => {
   await page.goto('/work/drone/');
   await expect(page.getByRole('heading', { name: 'What is not done' })).toBeVisible();
-  await expect(page.locator('main img')).toHaveCount(0);
-  await expect(page.locator('main')).toContainText('The folder for my own designs is still empty');
+  // Drone now shows simulator pictures only (Addendum 9 item 3); each one says so in its alt text.
+  const alts = await page.locator('main img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''));
+  expect(alts.length).toBe(8);
+  for (const a of alts) expect(a).toMatch(/^Simulation:/);
+  await expect(page.locator('main')).toContainText('No real flights, no purchases and no installs without approval');
   await page.goto('/work/dog-watchdog/');
   await expect(page.locator('main')).toContainText('no model trained yet');
   await expect(page.locator('pre.tn-pre')).toHaveCount(2);

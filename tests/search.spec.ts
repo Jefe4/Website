@@ -93,7 +93,7 @@ test('typing filters, arrow keys move the active option, Enter opens it', async 
 test('the active option stays put when the project list arrives', async ({ page }) => {
   await page.route('**/_next/static/chunks/*.js', async (route) => {
     const body = await (await route.fetch()).text();
-    if (body.includes('Plans for a drone that follows a person')) await new Promise((r) => setTimeout(r, 700));
+    if (body.includes('A drone that will fly by itself')) await new Promise((r) => setTimeout(r, 700));
     await route.fulfill({ body, contentType: 'application/javascript' });
   });
   await go(page, '/');

@@ -620,12 +620,12 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'Plans for a drone that follows a person. Everything is tested in simulation and nothing flies for real.'
+                    'A drone that will fly by itself. I am building its brain first: a small neural network learns to hover in a physics simulator on my own computer. Nothing flies for real yet.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Simulation first, with designs, a parts list and training runs kept in one vault. Decisions are written down as short records before anything is bought or installed. Decisions are written down as short records before anything is bought or installed.'}
+                  {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Decisions are written down as short records before anything is bought or installed.'}
                 </p>{' '}
               </div>{' '}
             </div>
