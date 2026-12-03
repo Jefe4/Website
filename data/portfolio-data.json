@@ -421,19 +421,27 @@
    ],
    "features": [
     {
-     "text": "82 guided labs",
+     "text": "82 guided labs in small steps",
      "state": "done"
     },
     {
-     "text": "Hand-written statevector and stabilizer simulators",
+     "text": "Circuit editor with live amplitudes, Bloch spheres, density matrices, and unitary and stabilizer views",
      "state": "done"
     },
     {
-     "text": "Circuit editor",
+     "text": "Gallery, Interference Bench and Compare",
+     "state": "done"
+    },
+    {
+     "text": "Formula sheet and Print",
      "state": "done"
     },
     {
      "text": "Optional local tutor through Ollama",
+     "state": "done"
+    },
+    {
+     "text": "Hand-written statevector and stabilizer simulators",
      "state": "done"
     }
    ],
@@ -447,7 +455,7 @@
    ],
    "notes": {
     "limits": "Runs offline in a browser from a single file.",
-    "parts": "A hand-written statevector simulator (up to 5 qubits), a CHP stabilizer simulator, 82 guided labs and a circuit editor.",
+    "parts": "A hand-written statevector simulator (up to 5 qubits), a CHP stabilizer simulator, 82 guided labs in small steps, a circuit editor with live amplitudes, Bloch spheres, density matrices, and unitary and stabilizer views, a Gallery, an Interference Bench, Compare, a formula sheet, Print, and an optional local tutor.",
     "why": "No framework and no dependency, so each lab can be tested directly.",
     "testing": "763 Node tests plus browser tests."
    }

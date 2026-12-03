@@ -1,5 +1,6 @@
 import TechNotes from '@/components/TechNotes';
 import CaseQuantumPageInteractive from './CaseQuantumPageInteractive';
+import { QuantumWhatItDoes, QuantumPictures } from './QuantumLabSections';
 
 // Generated from design/CaseQuantum.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseQuantumPage() {
@@ -40,11 +41,11 @@ export default function CaseQuantumPage() {
             srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
             sizes="(max-width: 820px) 100vw, 800px"
             width={1440}
-            height={1125}
+            height={900}
             decoding="async"
             fetchPriority="high"
             className="dd0c4f90"
-            alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
+            alt="Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT"
           />{' '}
           <div className="df6137ef">
             {' '}
@@ -72,21 +73,8 @@ export default function CaseQuantumPage() {
           {' '}
           <CaseQuantumPageInteractive />{' '}
         </section>{' '}
-        <section className="d767a2c8">
-          {' '}
-          <h2 className="dc80d679">{'What it looks like'}</h2>{' '}
-          <img
-            src="/assets/quantum-lab-prompt-1440.webp"
-            srcSet="/assets/quantum-lab-prompt-640.webp 640w, /assets/quantum-lab-prompt-1024.webp 1024w, /assets/quantum-lab-prompt-1440.webp 1440w"
-            sizes="(max-width: 820px) 100vw, 800px"
-            width={1440}
-            height={1125}
-            decoding="async"
-            loading="lazy"
-            className="dd0c4f90"
-            alt="The optional local Ollama tutor prompt, which teaches from the lab on screen and never leaves the computer"
-          />{' '}
-        </section>{' '}
+        <QuantumWhatItDoes />{' '}
+        <QuantumPictures />{' '}
         <section className="d767a2c8">
           {' '}
           <h2 className="dc80d679">{'Why I built it'}</h2>{' '}

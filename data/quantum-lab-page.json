@@ -1,0 +1,67 @@
+{
+ "does": {
+  "heading": "What it does",
+  "items": [
+   {
+    "title": "Guided labs",
+    "text": "You work through 82 labs in small steps, from a single qubit up to 2026 research topics."
+   },
+   {
+    "title": "Circuit editor",
+    "text": "You build a circuit and watch live amplitudes, Bloch spheres, density matrices, and unitary and stabilizer views."
+   },
+   {
+    "title": "Gallery",
+    "text": "A map of all 82 labs, grouped by topic, with suggested paths so you can pick where to start."
+   },
+   {
+    "title": "Interference Bench",
+    "text": "One qubit you can turn by angle and phase, then apply a Hadamard to see how phase becomes a difference in probability."
+   },
+   {
+    "title": "Compare",
+    "text": "Two states side by side, with how much they overlap and whether their probabilities match."
+   },
+   {
+    "title": "Σ Sheet",
+    "text": "A searchable cheat sheet of the identities you reach for mid-lab, which works offline."
+   },
+   {
+    "title": "Print",
+    "text": "The Print button gives a clean page of the lab, the circuit and the views, without the tutor or other chrome."
+   },
+   {
+    "title": "Optional local tutor",
+    "text": "An optional panel that can talk to a model running on your own computer, and never leaves it."
+   }
+  ]
+ },
+ "sheet": {
+  "heading": "What it looks like",
+  "sub": "Four views from the live site, captured 3 December 2026. Select one to enlarge it.",
+  "width": 1440,
+  "height": 900,
+  "items": [
+   {
+    "image": "quantum-lab-circuit",
+    "caption": "Lab 2 of 82, at the CNOT step of Bell state entanglement.",
+    "alt": "Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT"
+   },
+   {
+    "image": "quantum-lab-editor",
+    "caption": "The circuit editor, with the gate palette and a two-qubit circuit.",
+    "alt": "Quantum lab circuit editor on the light design: the gate palette, a two-qubit circuit with H and CNOT, and amplitude and state-vector panels starting below"
+   },
+   {
+    "image": "quantum-lab-gallery",
+    "caption": "The Gallery: all 82 labs, grouped by topic, with a suggested starting path.",
+    "alt": "Quantum lab Gallery on the light design: a curriculum map of 82 guided labs, four short how-it-works cards, and a Start here path"
+   },
+   {
+    "image": "quantum-lab-bench",
+    "caption": "The Interference Bench: one qubit you can turn by angle and phase.",
+    "alt": "Quantum lab Interference Bench on the light design: presets, angle and phase sliders, a short challenge, and a one-qubit circuit"
+   }
+  ]
+ }
+}

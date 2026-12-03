@@ -431,11 +431,11 @@ export default function MainPage() {
                   srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
                   sizes="(max-width: 820px) 100vw, 800px"
                   width={1440}
-                  height={1125}
+                  height={900}
                   decoding="async"
                   loading="lazy"
                   className="dc9943b5"
-                  alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
+                  alt="Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT"
                 />
               </div>{' '}
               <p className="d2240b9e">

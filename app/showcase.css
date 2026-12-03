@@ -191,3 +191,10 @@
 .rd-text { margin: 0 0 8px; line-height: 1.55; }
 .rd-src { margin: 0; font-size: 15px; }
 .rd-tag { margin-left: 10px; font-size: 13px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; vertical-align: middle; }
+
+/* Quantum lab "What it does" list */
+.ql-does { display: grid; gap: 22px; }
+@media (min-width: 720px) { .ql-does { grid-template-columns: 1fr 1fr; gap: 28px 36px; } }
+.ql-does-item .d2240b9e { margin: 0 0 4px; }
+.ql-does-item .d9d605b2 { margin: 0 0 6px; }
+.ql-does-item .d2a0ca83 { margin: 0; }

@@ -350,11 +350,11 @@ export default function ControlRoomPageInteractive() {
                   srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
                   sizes="(max-width: 820px) 100vw, 800px"
                   width={1440}
-                  height={1125}
+                  height={900}
                   decoding="async"
                   loading="lazy"
                   className="d8b719a1"
-                  alt="Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right"
+                  alt="Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT"
                 />
                 <p className="dd74c77a">
                   {'An offline, in-browser quantum computing lab with 82 guided labs, from Bell states and Grover through stabilizer codes, MBQC and fault tolerance to 2026 frontiers.'}

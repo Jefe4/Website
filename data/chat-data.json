@@ -1255,19 +1255,27 @@
    ],
    "features": [
     {
-     "text": "82 guided labs",
+     "text": "82 guided labs in small steps",
      "state": "done"
     },
     {
-     "text": "Hand-written statevector and stabilizer simulators",
+     "text": "Circuit editor with live amplitudes, Bloch spheres, density matrices, and unitary and stabilizer views",
      "state": "done"
     },
     {
-     "text": "Circuit editor",
+     "text": "Gallery, Interference Bench and Compare",
+     "state": "done"
+    },
+    {
+     "text": "Formula sheet and Print",
      "state": "done"
     },
     {
      "text": "Optional local tutor through Ollama",
+     "state": "done"
+    },
+    {
+     "text": "Hand-written statevector and stabilizer simulators",
      "state": "done"
     }
    ],

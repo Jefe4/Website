@@ -25,7 +25,7 @@ const COVER_ALT: Record<string, string> = {
   "novum": "Novum build screen with a task card and progress notes",
   "mc-office": "Mission Control office with the activity panel",
   "pt-terminal-poster": "Recorded Surveyor run on a practice server",
-  "quantum-lab-circuit": "Quantum lab circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the guided-lab list on the left and the optional local tutor on the right",
+  "quantum-lab-circuit": "Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT",
   "prompt-builder": "Prompt Builder screen",
   "commute-compare": "Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses"
 };
