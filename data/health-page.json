@@ -1,0 +1,107 @@
+{
+ "disclaimer": {
+  "heading": "Research and education only",
+  "text": "Health Bot is a personal research and education project. It is not a medical device and it does not give medical advice, diagnosis or treatment.",
+  "status": "It is installed on my Mac as Health Bot. There is no public web demo, and it stays a local Mac app."
+ },
+ "heroAlt": "Health Bot home screen on its dark theme: a male body map beside an inbox of published studies, with a banner reading research and education only, not medical advice",
+ "evidence": {
+  "items": [
+   [
+    "300",
+    "papers in the local archive (the ingest cap)"
+   ],
+   [
+    "255",
+    "of those peer-reviewed; 45 preprints, clearly labelled"
+   ],
+   [
+    "8",
+    "Europe PMC watch queries"
+   ],
+   [
+    "237 + 34",
+    "Vitest and Cargo tests on the installed build"
+   ]
+  ],
+  "asOf": "Paper counts are from the 7 December 2026 feed on the build machine. Test counts are from the 12 November 2026 Mac install of commit 0db03d6."
+ },
+ "why": {
+  "heading": "Why I built it",
+  "paras": [
+   "I wanted a research-first way to follow new findings that actually apply to me, without turning that into medical advice. I was tired of viral health claims with no paper behind them, and I did not want a cloud app holding a personal log. The app maps new studies onto a body diagram, keeps a local inbox I can triage, and posts a weekday morning digest when there is something new. Training, sleep, food and hydration logs stay on the machine. It is for learning only. It is not a medical device, and it is not medical advice, diagnosis or treatment.",
+   "My role: the product idea, the research-only rule, and the constraints that personal logs stay on the Mac and the app never needs Full Disk Access."
+  ]
+ },
+ "does": {
+  "heading": "What it does",
+  "items": [
+   {
+    "title": "Body map and research inbox",
+    "text": "A male front and back map (react-muscle-highlighter) filters a local inbox of studies. Click brain, heart, gut or muscle, or use chips for reproductive and systemic, and the list narrows. Each card has a title, journal, date, DOI or PMID link, a peer-reviewed or preprint label, and region tags. Papers are pinned with Europe PMC anatomy annotations where possible, and keyword rules as a fallback. Saves and dismissals live in SQLite in the Mac app."
+   },
+   {
+    "title": "Weekday digest and local notices",
+    "text": "A Python pipeline pulls eight Europe PMC watchlists, merges them into the archive (capped at 300 papers), and writes a digest. On weekday mornings at 8:40 a.m. Eastern, new papers are summarised in plain language, with preprints labelled as not yet peer-reviewed. Days with nothing new are skipped. The Local tab also shows public notices from county and state health departments, not invented alerts."
+   },
+   {
+    "title": "Claims and personal logs",
+    "text": "A Claims tab checks a pasted or filed health claim against published studies and records a verdict. My Health sits beside that: workouts with a muscle heat map, hydration, sleep, food, a daily check-in, and a first pass at an offline product lookup. Those logs stay on the Mac. The app can show synthetic example data, so a screenshot never has to use a real personal record."
+   }
+  ]
+ },
+ "sheet": {
+  "heading": "Health Bot in pictures",
+  "sub": "Screenshots of the app running on its bundled demo feed (137 papers dated 23 October 2026) and its synthetic example data, so no personal record appears. Details from my profile are removed. Select one to enlarge it.",
+  "width": 1440,
+  "height": 900,
+  "items": [
+   {
+    "image": "health-home",
+    "caption": "Home: a male body map beside the research inbox. Preprints are labelled as not yet peer-reviewed.",
+    "alt": "Health Bot home screen on its dark theme: a male body map on the left, a row of focus chips and an inbox of published studies on the right, and a banner reading research and education only, not medical advice"
+   },
+   {
+    "image": "health-discoveries",
+    "caption": "Digest: the morning summary, with the research-only warning at the top and one paper per body area below.",
+    "alt": "Health Bot Digest tab with an amber warning that this is research and education only, a short morning summary, and cards for a brain paper and a heart paper, each with its study type, source and link"
+   },
+   {
+    "image": "health-myhealth",
+    "caption": "My Health in example-data mode. A banner says the numbers are synthetic, not mine, and nothing changed there is saved.",
+    "alt": "Health Bot My Health tab with a banner reading Example data, synthetic numbers for a demo, followed by a seven-day overview of sessions, sleep, food, weight, resting heart rate and a weekly strength brief"
+   },
+   {
+    "image": "health-trackers",
+    "caption": "Events: a personal notes layer for the body map. The two rows shown are test entries.",
+    "alt": "Health Bot Events tab with a notice that these are personal notes and not medical records, an add-note form with date, kind, region and note fields, and two test notes listed below"
+   }
+  ]
+ },
+ "challenges": {
+  "heading": "Engineering challenges",
+  "items": [
+   {
+    "title": "Hydration that survived relaunch",
+    "text": "A QA pass found that drinks logged in My Health disappeared after quit and relaunch. The Rust apply and load path in mh.rs did not insert or select from mh_hydration. The fix wrote those rows, made the hydration table optional so older databases still opened, and added a one-time import. The Mac app was rebuilt from that commit (fix/hydration-rust at 0db03d6) after 237 Vitest tests and 34 Cargo tests passed, and installed on 12 November 2026. A final in-app check (log a drink, quit, relaunch) was still waiting on me at the time this was written."
+   },
+   {
+    "title": "Keeping data off Documents",
+    "text": "macOS treats Documents, Desktop and Downloads as protected. I would not grant Full Disk Access, so the live data root moved to the app's own folder under Application Support in the user Library. The Rust and Python path layers refuse any Documents path. Builds happen in a staging folder, never from Documents. That is platform constraint work: same idea as keeping firmware and user data inside a known, permitted location."
+   },
+   {
+    "title": "Recovering a lost working copy",
+    "text": "On 30 October 2026 the git history on a shared build machine disappeared. The hydration-fix branch was restored from a hashed git bundle and the Mac app was rebuilt from that known commit, rather than from a guessed tree. Backups of the database and the previous app were taken before the 12 November install. Nothing was force-pushed or merged to the origin remote without approval."
+   }
+  ]
+ },
+ "outcomes": {
+  "heading": "Outcomes",
+  "items": [
+   "A working Health Bot.app on my Mac, last rebuilt 12 November 2026 from a QA-gated Rust fix.",
+   "A local research archive of 300 papers as of 7 December 2026 (255 peer-reviewed, 45 preprints), dated 29 October to 7 December 2026, across eight watch queries.",
+   "A weekday digest that only goes out when there is something new.",
+   "Personal logs and the paper inbox stored locally, with no Full Disk Access and no cloud account."
+  ]
+ }
+}

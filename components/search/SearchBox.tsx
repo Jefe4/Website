@@ -35,6 +35,7 @@ const PAGES: [string, string, string][] = [
   ['Drone', '/work/drone/', 'Project page'],
   ['Radar', '/work/radar/', 'Project page'],
   ['Gamecast', '/work/gamecast/', 'Project page'],
+  ['Health', '/work/health/', 'Project page'],
   ['Prompt Builder', '/prompt-builder/', 'Live tool'],
   ['Control room view', '/control-room/', 'Another way to see the portfolio'],
   ['Board view', '/board/', 'Another way to see the portfolio'],

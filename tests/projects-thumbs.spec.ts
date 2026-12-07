@@ -4,10 +4,10 @@ import { ROUTES } from './routes';
 
 // Showcase slice 1, step 4: thumbnails on the featured /projects cards, the two stale links in
 // projects.json, and the Perspective page's lazy fourth picture (it loads when scrolled to).
-test('/projects: all eighteen covered cards have a real thumbnail', async ({ page }) => {
+test('/projects: all nineteen covered cards have a real thumbnail', async ({ page }) => {
   await page.goto('/projects/');
   const featured = page.locator('article').filter({ has: page.locator('.sc-thumb') });
-  await expect(featured).toHaveCount(18);
+  await expect(featured).toHaveCount(19);
   await expect(page.locator('article').filter({ hasText: 'Quantum lab' }).locator('img')).toHaveCount(1);
   await expect(page.locator('article').filter({ hasText: 'Commute' }).locator('img')).toHaveCount(1);
   for (const img of await page.locator('.sc-thumb').all()) { await img.scrollIntoViewIfNeeded(); await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true); }
@@ -31,8 +31,8 @@ test('Perspective: the fourth "What it does" picture loads once scrolled to', as
 
 // Release 5: real covers. Each is a still of the running product or a recorded terminal run; the hold-list projects and the
 // projects with no clean real picture have none.
-const NEW_COVERS = ['Decompiler Desk', 'Drone', 'Workflow Bench', '6StarsWanted', 'Local Ops Router', 'Bitácora', 'Publish Kit', 'Swarm', 'Radar', 'Gamecast'];
-const NO_COVER = ['Health', 'DMV Iron Desk', 'Anchor', 'Human OS', 'Gym Master Pro', 'Dog Watchdog', 'Supply'];
+const NEW_COVERS = ['Decompiler Desk', 'Drone', 'Workflow Bench', '6StarsWanted', 'Local Ops Router', 'Bitácora', 'Publish Kit', 'Swarm', 'Radar', 'Gamecast', 'Health'];
+const NO_COVER = ['DMV Iron Desk', 'Anchor', 'Human OS', 'Gym Master Pro', 'Dog Watchdog', 'Supply'];
 
 test('Release 5 covers: sizes, dimensions, lazy loading, alt text; none on hold-list or gap projects', async ({ page }) => {
   await page.goto('/projects/');

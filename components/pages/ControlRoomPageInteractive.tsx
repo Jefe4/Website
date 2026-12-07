@@ -934,12 +934,12 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.'
+                    "A local-first Mac app: click a part of the body and see related studies, plus personal training logs that stay on the machine. For learning only, not medical advice."
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.'}
+                  {"Tauri 2 with React, TypeScript and Vite, a Rust and SQLite layer, and a Python pipeline that pulls Europe PMC. 237 front-end tests and 34 Rust tests, as of the 12 November 2026 install."}
                 </p>{' '}
               </div>{' '}
             </div>

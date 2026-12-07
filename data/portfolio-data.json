@@ -972,13 +972,21 @@
    "name": "Health",
    "field": "Apps and tools",
    "status": "In progress",
-   "plain": "A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.",
-   "tech": "Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.",
+   "plain": "A local-first Mac app: click a part of the body and see related studies, plus personal training logs that stay on the machine. For learning only, not medical advice.",
+   "tech": "Tauri 2 with React, TypeScript and Vite, a Rust and SQLite layer, and a Python pipeline that pulls Europe PMC. 237 front-end tests and 34 Rust tests, as of the 12 November 2026 install.",
    "skills": [
     "Python",
+    "TypeScript",
     "JavaScript",
     "Rust",
-    "React"
+    "React",
+    "SQL",
+    "Testing",
+    "Offline-first",
+    "Research tooling",
+    "Data feeds",
+    "Databases",
+    "Privacy engineering"
    ],
    "features": [
     {
@@ -990,18 +998,54 @@
      "state": "done"
     },
     {
-     "text": "Weekly digest",
+     "text": "Weekday discovery digest",
      "state": "done"
+    },
+    {
+     "text": "Europe PMC ingest into local SQLite",
+     "state": "done"
+    },
+    {
+     "text": "Local public-health notices from county and state health departments",
+     "state": "done"
+    },
+    {
+     "text": "My Health logs: workouts with a heat map, hydration, sleep and food, kept on the machine",
+     "state": "done"
+    },
+    {
+     "text": "Lab and sleep baselines that suggest next steps from research",
+     "state": "planned"
+    },
+    {
+     "text": "Peptide reference",
+     "state": "planned"
+    },
+    {
+     "text": "3D body viewer",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/health",
    "live": null,
-   "cover": null,
-   "stage": null,
+   "cover": "health-home",
+   "stage": {
+    "Research inbox and body map": "Working in the installed Mac app",
+    "Weekday digest and local notices": "Working",
+    "My Health logs": "Working; a hydration relaunch bug was fixed in Rust and installed 12 November 2026, with a final in-app check still pending",
+    "Baselines, peptide reference and 3D view": "Not started"
+   },
    "aliases": [
-    "health bot"
+    "health bot",
+    "Health Bot",
+    "HealthBot"
    ],
-   "notes": null
+   "notes": {
+    "limits": "Research and education only. Not a medical device, and not medical advice, diagnosis or treatment. Personal logs stay on the machine by default. The app refuses Documents paths and does not need Full Disk Access. Preprints are labelled and not treated as settled evidence. The paper archive is capped at 300.",
+    "parts": "A Tauri 2 shell with a React and TypeScript UI; a Rust layer (rusqlite) for the inbox, live data and My Health; a Python ingest, offline-demo bundle, load and digest pipeline; weekday digest automation; public-health notices from county and state health departments.",
+    "why": "Tauri 2 for a small native Mac binary with a local filesystem. SQLite so the inbox and logs work offline. Europe PMC because it is a free literature API and can carry anatomy tags for the body map. Python for the ingest and digest jobs; Rust for the persistence path that has to be right on relaunch.",
+    "testing": "237 Vitest tests and 34 Cargo tests passed on the 12 November 2026 Mac install of commit 0db03d6. A separate QA pass found the hydration persistence bug, and the fix was reviewed against that report before install."
+   }
   },
   {
    "name": "DMV Iron Desk",

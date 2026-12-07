@@ -1726,17 +1726,26 @@
   {
    "name": "Health",
    "aliases": [
-    "health bot"
+    "health bot",
+    "healthbot"
    ],
    "field": "Apps and tools",
    "status": "In progress",
-   "plain": "A personal research tracker: click a part of the body and see related studies. For learning only, not medical advice.",
-   "tech": "Local-first app in Python and JavaScript with a Rust component, with unit tests on each part.",
+   "plain": "A local-first Mac app: click a part of the body and see related studies, plus personal training logs that stay on the machine. For learning only, not medical advice.",
+   "tech": "Tauri 2 with React, TypeScript and Vite, a Rust and SQLite layer, and a Python pipeline that pulls Europe PMC. 237 front-end tests and 34 Rust tests, as of the 12 November 2026 install.",
    "skills": [
     "Python",
+    "TypeScript",
     "JavaScript",
     "Rust",
-    "React"
+    "React",
+    "SQL",
+    "Testing",
+    "Offline-first",
+    "Research tooling",
+    "Data feeds",
+    "Databases",
+    "Privacy engineering"
    ],
    "features": [
     {
@@ -1748,13 +1757,42 @@
      "state": "done"
     },
     {
-     "text": "Weekly digest",
+     "text": "Weekday discovery digest",
      "state": "done"
+    },
+    {
+     "text": "Europe PMC ingest into local SQLite",
+     "state": "done"
+    },
+    {
+     "text": "Local public-health notices from county and state health departments",
+     "state": "done"
+    },
+    {
+     "text": "My Health logs: workouts with a heat map, hydration, sleep and food, kept on the machine",
+     "state": "done"
+    },
+    {
+     "text": "Lab and sleep baselines that suggest next steps from research",
+     "state": "planned"
+    },
+    {
+     "text": "Peptide reference",
+     "state": "planned"
+    },
+    {
+     "text": "3D body viewer",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/health",
    "live": null,
-   "stage": null
+   "stage": {
+    "Research inbox and body map": "Working in the installed Mac app",
+    "Weekday digest and local notices": "Working",
+    "My Health logs": "Working; a hydration relaunch bug was fixed in Rust and installed 12 November 2026, with a final in-app check still pending",
+    "Baselines, peptide reference and 3D view": "Not started"
+   }
   },
   {
    "name": "DMV Iron Desk",
