@@ -4,6 +4,7 @@ import { PROJECTS } from '@/lib/portfolio';
 const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted'];
 const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
+import SkillMarquee from '@/components/SkillMarquee';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
 import ViewSwitcher from '@/components/ViewSwitcher';
@@ -102,6 +103,7 @@ export default function MainPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
+        <SkillMarquee />{' '}
         <section className="d37e7acc" aria-label="The one-minute version">
           {' '}
           <div className="d7ffaf21">
