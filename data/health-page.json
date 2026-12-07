@@ -8,23 +8,23 @@
  "evidence": {
   "items": [
    [
+    "15",
+    "hand-picked papers in the curated demo shown here"
+   ],
+   [
+    "10 + 5",
+    "significant papers (4 top-tier reviews or meta-analyses and 6 randomized trials) and 5 smaller or lower-evidence ones"
+   ],
+   [
+    "12 + 3",
+    "peer-reviewed papers and preprints in the curated demo"
+   ],
+   [
     "300",
-    "papers in the local archive (the ingest cap)"
-   ],
-   [
-    "255",
-    "of those peer-reviewed; 45 preprints, clearly labelled"
-   ],
-   [
-    "8",
-    "Europe PMC watch queries"
-   ],
-   [
-    "237 + 34",
-    "Vitest and Cargo tests on the installed build"
+    "papers in the full daily archive (255 peer-reviewed, 45 preprints)"
    ]
   ],
-  "asOf": "Paper counts are from the 7 December 2026 feed on the build machine. Test counts are from the 12 November 2026 Mac install of commit 0db03d6."
+  "asOf": "Both counts come from the 7 December 2026 feed."
  },
  "why": {
   "heading": "Why I built it",
@@ -52,18 +52,18 @@
  },
  "sheet": {
   "heading": "Health Bot in pictures",
-  "sub": "Screenshots of the app running on its bundled demo feed (137 papers dated 23 October 2026) and its synthetic example data, so no personal record appears. Details from my profile are removed. Select one to enlarge it.",
+  "sub": "Screenshots of the app running on a curated demo feed of 15 hand-picked papers from the 7 December 2026 feed, and its synthetic example data, so no personal record appears. Details from my profile are removed. Select one to enlarge it.",
   "width": 1440,
   "height": 900,
   "items": [
    {
     "image": "health-home",
-    "caption": "Home: a male body map beside the research inbox. Preprints are labelled as not yet peer-reviewed.",
+    "caption": "Home: a male body map beside the research inbox of 15 curated demo papers. The two cards shown are significant systematic reviews.",
     "alt": "Health Bot home screen on its dark theme: a male body map on the left, a row of focus chips and an inbox of published studies on the right, and a banner reading research and education only, not medical advice"
    },
    {
     "image": "health-discoveries",
-    "caption": "Digest: the morning summary, with the research-only warning at the top and one paper per body area below.",
+    "caption": "Digest: the morning summary built from the curated demo, with the research-only warning at the top and one paper per body area below.",
     "alt": "Health Bot Digest tab with an amber warning that this is research and education only, a short morning summary, and cards for a brain paper and a heart paper, each with its study type, source and link"
    },
    {
