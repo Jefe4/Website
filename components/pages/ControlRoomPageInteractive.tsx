@@ -130,7 +130,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.'
+                    'Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking. A 38-step release check passed in the 30 October 2026 QA run.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -411,7 +411,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.'
+                    'One HTML file with no dependencies (version 0.3), served on this site at /prompt-builder/. Thirteen guided questions in three levels. It writes the prompt for seven kinds of reader, from a chat assistant to a coding agent or a workflow step. Nothing leaves the page.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -895,7 +895,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run."
+                    "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: 13 steps on a shelf in five groups, three starter recipes, and a check that each tool's output fits the next tool's input, with a suggested tool to put between. No tool is actually run."
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -1149,7 +1149,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.'
+                    'Electron app with a 2D-to-3D game view, a globe of today\'s games, a sports calendar with month, week and agenda views, team filters and calendar-file export, a race replay and a field journal for notes on charts. About 810 automated checks. The hosted version is called Slate.'
                   }
                 </p>{' '}
               </div>{' '}

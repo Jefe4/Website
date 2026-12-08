@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -21,7 +21,7 @@ for (const route of PAGES) {
 }
 
 test('rows open on select on the refreshed case studies', async ({ page }) => {
-  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/', '/work/radar/', '/work/drone/', '/work/dog-watchdog/', '/work/supply/', '/work/decompiler-desk/']) {
+  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/', '/work/radar/', '/work/drone/', '/work/dog-watchdog/', '/work/supply/', '/work/decompiler-desk/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/']) {
     await page.goto(route);
     const first = page.locator('details.rf-item').first();
     await first.scrollIntoViewIfNeeded();
@@ -113,4 +113,33 @@ test('batch 3: Radar, Drone, Dog Watchdog, Supply and Decompiler Desk carry thei
   for (let i = 0; i < 3; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
   await page.waitForLoadState('networkidle');
   expect(foreign).toEqual([]);
+});
+
+test('batch 4: Gamecast, PenTesting and Perspective carry their checked facts and nothing off-limits', async ({ page }) => {
+  await page.goto('/work/gamecast/');
+  let m = page.locator('main');
+  await expect(m).toContainText('Real data, honestly labelled');
+  await expect(m).toContainText('About 810 automated checks');
+  await expect(m).toContainText('72 more places on the globe');
+  expect(await m.innerText()).not.toMatch(/betting|odds|wager|kalshi|sportsbook|polymarket|prediction market/i);
+  await page.goto('/work/pentesting/');
+  m = page.locator('main');
+  await expect(m).toContainText('How the guardrails work');
+  await expect(m).toContainText('105');
+  await expect(m).toContainText('reports problems. It does not exploit them');
+  expect(await m.innerText()).not.toMatch(/\b(?:exploit chain|payload|shellcode|metasploit|sqlmap|nmap)\b/i);
+  const rf = (await page.locator('.rf-item').allTextContents()).join(' ');
+  expect(rf.length).toBeGreaterThan(500);
+  expect(rf).not.toMatch(/https?:\/\/|\b\d{1,3}(?:\.\d{1,3}){3}\b|\.(?:com|net|org|io)\b/i);
+  await page.goto('/work/perspective/');
+  m = page.locator('main');
+  await expect(m).toContainText('AI company overviews that show their dates');
+  await expect(m).toContainText('38');
+  const t = await m.innerText();
+  expect(t).not.toMatch(/no unit tests yet|hardening fixes are waiting/i);
+  expect(t).not.toMatch(/kalshi|polymarket|prediction market|betting/i);
+  await page.goto('/prompt-builder/');
+  await expect(page.locator('body')).toContainText('Prompt Builder');
+  await page.goto('/projects/');
+  await expect(page.locator('main')).toContainText('Thirteen guided questions in three levels');
 });

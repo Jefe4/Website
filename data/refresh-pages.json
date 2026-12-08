@@ -1085,5 +1085,198 @@
     "Everything on this page uses the project's own sample programs, never anyone else's software."
    ]
   }
+ },
+ "gamecast": {
+  "note": {
+   "heading": "Real data, honestly labelled",
+   "text": "Scores, schedules and play-by-play come from public sports data. Anything estimated, such as player dots or the ball's path, is labelled on screen. The measuring tool and the win-probability scrubber read the chart's own geometry and the published win probability, never invented tracking.",
+   "status": "The 30 November 2026 build is local only: it runs on my own computer and is not published."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Wall and focused game view",
+     "text": "Football, college football, basketball, baseball, hockey, soccer and more: last play, key-play swings, box scores, lineups and highlight clips."
+    },
+    {
+     "title": "To-scale diagrams",
+     "text": "A football field, basketball court, hockey rink and baseball diamond, with replay at 0.5 to 4 times speed and motion trails, plus shot charts, pitch trackers and spray charts."
+    },
+    {
+     "title": "Tactile tools",
+     "text": "Drag the win-probability playhead to scrub a game. Drag across a chart or field to measure a distance in feet or yards."
+    },
+    {
+     "title": "Globe of today's games",
+     "text": "Team-logo pins with live scores, clustering and filters for sport, league and date. Grab it to spin."
+    },
+    {
+     "title": "Calendar for every league",
+     "text": "Month, week and agenda views, with an export to a calendar file. Times are Eastern."
+    },
+    {
+     "title": "Race replay",
+     "text": "Real car positions from a public racing data project, with a timing tower."
+    },
+    {
+     "title": "Field journal",
+     "text": "Press N, click a chart and pin a note of your own. Notes are labelled \"your note · not data\" and stay in your browser."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since the screenshots",
+   "sub": "Select a row to open it. All of this was built on 30 November 2026.",
+   "items": [
+    {
+     "title": "A field-journal look",
+     "text": "Paper-textured pages with hand-ruled grids, tactile button presses, a page turn, and a FINAL stamp when a game ends. The paper tap sound is off by default."
+    },
+    {
+     "title": "Notes and keys",
+     "text": "Annotation pins on charts (up to 40 per page, 140 characters each), and a two-key shortcut: press g then h, a, g or c to jump to the hub, all sports, the globe or the calendar."
+    },
+    {
+     "title": "72 more places on the globe",
+     "text": "I added 72 city-level venue positions from open map data, each labelled with its source, so more games land on the globe."
+    },
+    {
+     "title": "Racing timing tower",
+     "text": "The tower now shows \"+1 lap\" or \"Retired · L34\" instead of a bare number of laps down."
+    },
+    {
+     "title": "Calendar files that long titles cannot break",
+     "text": "Lines in the exported calendar file are now folded at 75 bytes, as the standard requires, instead of by a different count of 74 characters."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A crawl that finds what I miss",
+     "text": "I wrote a headless crawl that opens every route of a running copy and reports error responses, page errors, console errors and content that spills sideways. It found a crash on a soccer game that had not started and a card that overflowed. I fixed both and added 19 offline regression tests. A separate fix keeps the top bar on one row at common laptop widths."
+    },
+    {
+     "title": "A double stamp",
+     "text": "The FINAL stamp sometimes read \"FINAL FINAL\", and after the banner redrew it could take a moment to come back. Now it stamps only the banner's own label and re-stamps as soon as the banner redraws."
+    },
+    {
+     "title": "Splitting the real from the guessed",
+     "text": "Real position data is only wired up for racing. For other sports, positions are estimated and labelled, and a plan for tracking from video comes later."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "About 810 automated checks across 69 suites, up from about 734 before the 30 November sweep (recorded from that day's run).",
+    "The build stays on my computer: the code is not published and nothing is deployed.",
+    "Still ahead: official live racing data and a video-tracking plan."
+   ]
+  }
+ },
+ "pentesting": {
+  "updates": {
+   "heading": "How the guardrails work",
+   "sub": "Select a row to open it. All of these are enforced in the code, not left to good habits.",
+   "items": [
+    {
+     "title": "Scope check",
+     "text": "Every address is parsed strictly and compared with the exact host and port named in advance. Attempts to sneak in another address, and redirects to another host or port, are refused, and each refusal is written to the log."
+    },
+    {
+     "title": "Written permission with an expiry",
+     "text": "A test needs a permission record saying who allowed it, when, for which host and port, in which mode, and until when. It lasts 30 days at most. Expired or missing records stop the scanner before any request. Real targets are switched off in the code until I approve the charter."
+    },
+    {
+     "title": "Rate limit and a stop file",
+     "text": "A budget caps requests at two a second and limits the total number and time. Creating a stop file halts it, even in the middle of a wait."
+    },
+    {
+     "title": "A fixed list of checks",
+     "text": "The scanner can only run checks from a fixed catalogue of read-only questions. It cannot invent a new one, and a test checks that the catalogue holds nothing harmful."
+    },
+    {
+     "title": "Secrets never reach the disk",
+     "text": "Anything that looks like a key, a token or a password is masked before evidence is saved. Evidence and the log are chained with hashes, so tampering shows."
+    },
+    {
+     "title": "A second look before a finding counts",
+     "text": "A verifier re-runs each check once more before a finding is marked confirmed."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "What a practice run shows",
+   "items": [
+    {
+     "title": "A deliberately weak practice app",
+     "text": "Against a purpose-built weak app on my own computer, the passive mode confirmed 19 findings (1 high, 4 medium, 10 low, 4 informational) with 23 requests, using only read-only methods. The deeper mode found 23 findings with 46 requests, still read-only."
+    },
+    {
+     "title": "A hardened practice app",
+     "text": "Against the hardened version of the same app, the checks stayed quiet. These are practice results and say nothing about any of my real software."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Built and tested on practice servers only; the written charter is still a draft.",
+    "The next step needs my approval: sign off the charter and name a first target I own.",
+    "The tool reports problems. It does not exploit them, extract data or change anything."
+   ]
+  }
+ },
+ "perspective": {
+  "evidence": {
+   "items": [
+    [
+     "38",
+     "steps in the release check, all passed in the 30 October QA run: type checks, data sources, window security, crash recovery and an accessibility audit"
+    ],
+    [
+     "21",
+     "tests that centre the app on a chosen home city, passing on 17 November 2026"
+    ],
+    [
+     "3",
+     "home places tested: Chicago, London and the Washington region"
+    ],
+    [
+     "0",
+     "accounts or trackers"
+    ]
+   ],
+   "asOf": "From the project's QA report of 30 October 2026 and its notes of 17 November 2026."
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "AI company overviews that show their dates",
+     "text": "An AI tab gives each company a news-first overview with figures taken live from public company filings, labelled with the period and the date. Leader names come from a public knowledge base with a dated fallback, with a photo or initials and never the wrong person. In the real app, prices are live only: there are no stand-in demo quotes. This is in the build installed on my Mac."
+    },
+    {
+     "title": "Summaries of paywalled articles that quote",
+     "text": "When an article is behind a paywall, the app builds a short summary from sentences in the article itself, cut at sentence ends and marked with an ellipsis when a quote starts mid-sentence. It still cannot invent anything."
+    },
+    {
+     "title": "Weather on the globe (local branch, not installed)",
+     "text": "Hurricane forecast tracks, rings for official weather alerts and nearby counties on a place brief were built on a local branch on 24 to 28 October and have not been installed."
+    },
+    {
+     "title": "A general edition that follows the place you choose (built 17 November)",
+     "text": "I built a version that is not centred on my home area. The breadcrumb, weather alerts, local news and the daily pass all follow a home city you pick. Local stories use the real publisher's name. It was tested with Chicago, London and the Washington region, and the full release check passed. It is built and tested on my computer and is not installed on my Mac."
+    },
+    {
+     "title": "Keeping the app safe",
+     "text": "The release check also covers the window's security settings, the fuses that turn off risky Electron features, network handling and recovery from a crashed window. A security review cleared the current Electron version (44.10.0)."
+    }
+   ]
+  }
  }
 }

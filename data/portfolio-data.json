@@ -513,7 +513,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
-   "tech": "One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "tech": "One HTML file with no dependencies (version 0.3), served on this site at /prompt-builder/. Thirteen guided questions in three levels. It writes the prompt for seven kinds of reader, from a chat assistant to a coding agent or a workflow step. Nothing leaves the page.",
    "skills": [
     "JavaScript",
     "HTML and CSS",
@@ -522,15 +522,23 @@
    ],
    "features": [
     {
-     "text": "Seven guided questions",
+     "text": "Thirteen guided questions in three levels, from easy to hard",
      "state": "done"
     },
     {
-     "text": "Four output layouts",
+     "text": "Seven kinds of reader, each written differently",
      "state": "done"
     },
     {
-     "text": "Three experience levels",
+     "text": "Six answer templates to design the reply",
+     "state": "done"
+    },
+    {
+     "text": "\"What went wrong\" fixes that add a targeted instruction, with saved versions",
+     "state": "done"
+    },
+    {
+     "text": "A worked example to start from",
      "state": "done"
     }
    ],
@@ -548,7 +556,7 @@
    "field": "AI and machine learning",
    "status": "Prototype",
    "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
-   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run.",
+   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: 13 steps on a shelf in five groups, three starter recipes, and a check that each tool's output fits the next tool's input, with a suggested tool to put between. No tool is actually run.",
    "skills": [
     "JavaScript",
     "HTML and CSS",
@@ -557,7 +565,11 @@
    ],
    "features": [
     {
-     "text": "Tool shelf of my own projects",
+     "text": "Shelf of 12 of my own projects and a step for my approval, in five groups",
+     "state": "done"
+    },
+    {
+     "text": "Three starter recipes",
      "state": "done"
     },
     {
@@ -565,7 +577,11 @@
      "state": "done"
     },
     {
-     "text": "Plain and technical explanation of each step",
+     "text": "Plain, technical or both explanations of each step",
+     "state": "done"
+    },
+    {
+     "text": "Copy the workflow as a written plan",
      "state": "done"
     },
     {
@@ -972,7 +988,7 @@
    "field": "Apps and tools",
    "status": "Live",
    "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
-   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.",
+   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking. A 38-step release check passed in the 30 October 2026 QA run.",
    "skills": [
     "Electron",
     "React",
@@ -994,8 +1010,16 @@
      "state": "done"
     },
     {
-     "text": "Tests for the data layer",
-     "state": "planned"
+     "text": "AI company overviews with dated figures",
+     "state": "done"
+    },
+    {
+     "text": "Release check of 38 steps, all passed on 30 October",
+     "state": "done"
+    },
+    {
+     "text": "General edition that follows a home city (built and tested, not installed)",
+     "state": "progress"
     }
    ],
    "page": "/work/perspective",
@@ -1422,7 +1446,7 @@
    "field": "Games, sports and media",
    "status": "Working build",
    "plain": "Follow a live game as a 2D and 3D field view, with a calendar of every sports event across leagues.",
-   "tech": "Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.",
+   "tech": "Electron app with a 2D-to-3D game view, a globe of today's games, a sports calendar with month, week and agenda views, team filters and calendar-file export, a race replay and a field journal for notes on charts. About 810 automated checks. The hosted version is called Slate.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -1436,6 +1460,18 @@
     },
     {
      "text": "Calendar of every league, with export",
+     "state": "done"
+    },
+    {
+     "text": "Globe of today's games with team pins",
+     "state": "done"
+    },
+    {
+     "text": "Race replay from real car positions",
+     "state": "done"
+    },
+    {
+     "text": "Field journal: pin your own notes on charts",
      "state": "done"
     }
    ],
