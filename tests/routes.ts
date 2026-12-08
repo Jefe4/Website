@@ -47,5 +47,5 @@ export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc
 
 // Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; gym title changed from '&' to 'and' 2026-12-08 (RES-12) to match the site.
 export const RESUME_PATH = '/Jeffrey-Gomez-resume.pdf';
-export const RESUME_SHA256 = '84052e1213ddd26e81e8d4da69155c283761b71cf6e55894227e766a5dbdd560';
-export const RESUME_BYTES = 90763;
+export const RESUME_SHA256 = 'b45e59e88e0e0979546a87969d6add9e0e5d82092682260dba86348d13959c47';
+export const RESUME_BYTES = 90908;
