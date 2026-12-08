@@ -13,7 +13,11 @@ test.describe('Health case study', () => {
     await expect(page.locator('#research-only')).toContainText('There is no public web demo');
     const ev = page.locator('.sc-evidence li');
     await expect(ev).toHaveCount(4);
-    await expect(page.locator('.sc-evidence')).toContainText('Paper counts are from the 7 December 2026 feed on the build machine.');
+    await expect(page.locator('.sc-evidence li').nth(0)).toContainText('15');
+    await expect(page.locator('.sc-evidence li').nth(0)).toContainText('hand-picked papers in the curated demo shown here');
+    await expect(page.locator('.sc-evidence li').nth(1)).toContainText('significant papers');
+    await expect(page.locator('.sc-evidence li').nth(3)).toContainText('300');
+    await expect(page.locator('.sc-evidence')).toContainText('Both counts come from the 7 December 2026 feed.');
     await expect(page.locator('#does h3')).toHaveText(['Body map and research inbox', 'Weekday digest and local notices', 'Claims and personal logs']);
     const imgs = page.locator('#sheet img');
     await expect(imgs).toHaveCount(4);
@@ -79,5 +83,21 @@ test.describe('Health case study', () => {
     expect(E.ask(data, 'is health finished?').text).toMatch(/In progress/);
     const health = (data as { projects: { name: string }[] }).projects.find((p) => p.name === 'Health');
     expect(JSON.stringify(health)).not.toMatch(/Fairfax|Northern Virginia|NOVA\b|\b25M\b/);
+  });
+  test('curated demo: no 137 or 23 October wording, pictures are the curated screens, chat answers about the curated demo', async ({ page }) => {
+    await page.goto(PAGE);
+    const body = await page.locator('body').innerText();
+    expect(body).not.toMatch(/\b137\b|23 October|October 23|installed (Mac )?app bundles|installed build bundles/i);
+    await expect(page.locator('#screens')).toContainText('curated demo feed of 15 hand-picked papers');
+    await expect(page.locator('#sheet')).toContainText('research inbox of 15 curated demo papers');
+    const E = require('../lib/chat-engine.js') as { ask: (d: unknown, q: string) => { kind: string; id?: string; text: string } };
+    const data = require('../data/chat-data.json');
+    for (const q of ['curated demo', 'demo feed', 'hand-picked papers']) {
+      const r = E.ask(data, q);
+      expect(r.id, q).toBe('health-demo');
+      expect(r.text, q).toMatch(/15 hand-picked papers/);
+      expect(r.text, q).toMatch(/full daily archive keeps all 300 papers/);
+      expect(r.text, q).not.toMatch(/installed/i);
+    }
   });
 });

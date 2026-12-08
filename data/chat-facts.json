@@ -969,6 +969,27 @@
     "What is he looking for?",
     "What is his embedded background?"
    ]
+  },
+  {
+   "id": "health-demo",
+   "keys": [
+    "curated demo",
+    "curated feed",
+    "demo feed",
+    "hand-picked papers",
+    "health bot demo papers"
+   ],
+   "answer": "The Health case study screenshots use a curated demo feed of 15 hand-picked papers from the 7 December 2026 feed: 10 significant papers (4 top-tier reviews or meta-analyses and 6 randomized trials) and 5 smaller or lower-evidence ones (2 unclassified, 2 cross-sectional surveys and 1 mouse study), 12 peer-reviewed and 3 preprints. The full daily archive keeps all 300 papers (255 peer-reviewed, 45 preprints). Health Bot is for research and education only, not medical advice.",
+   "links": [
+    {
+     "label": "Health case study",
+     "href": "/work/health"
+    }
+   ],
+   "follow": [
+    "Tell me about Health",
+    "What is the status of Health?"
+   ]
   }
  ],
  "fallback": "I do not have a written answer for that yet. Try one of the questions below, or ask Jeffrey himself: jefebot0@gmail.com. He replies within 24 to 48 hours.",
