@@ -162,3 +162,17 @@ test('batch 5: Publish Kit and Iron Brief pages, and the four entry-only project
   const all = await main.innerText();
   expect(all).not.toMatch(/dmvirongymmaintenance|onrender\.com|Squarespace/i);
 });
+
+test('batch 6: the seven older entries carry their checked facts, text only', async ({ page }) => {
+  await page.goto('/projects/');
+  const main = page.locator('main');
+  await expect(main).toContainText('launched on 19 November 2026');
+  const all = await main.innerText();
+  expect(all).not.toMatch(/upcoming game/i);
+  await expect(main).toContainText('286 tests (from the project\'s fleet card, not re-run)');
+  await expect(main).toContainText('83 tests passed in the recorded 30 October 2026 run');
+  await expect(main).toContainText('90 tests passed in the recorded 30 October 2026 run');
+  await expect(main).toContainText('170 tests in the recorded 30 October 2026 run');
+  await expect(main).toContainText('MySQL game-library schema of 10 tables');
+  await expect(main).toContainText('Offline settings checklist and DNS blocklist check');
+});

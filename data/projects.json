@@ -305,7 +305,7 @@
    "name": "Roku cleanup kit",
    "status": "Working build",
    "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
-   "tech": "Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.",
+   "tech": "Python standard library, 30 tests against a fake TV (counted from the test file). Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.",
    "links": []
   },
   {
@@ -397,8 +397,8 @@
    "group": "Games, sports and media",
    "name": "6StarsWanted",
    "status": "Live",
-   "plain": "An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.",
-   "tech": "Public site on Vercel with its own domain.",
+   "plain": "An unofficial fan site for a video game that launched on 19 November 2026: news, an interactive map of its world and a timeline, with a source on every line.",
+   "tech": "Public site on Vercel with its own domain. It brings together news, an interactive map of the game world, a timeline from the first leak to launch day, character pages, guides and trackers. It says on the page that it is unofficial and not connected to the game's publisher.",
    "links": [
     {
      "label": "Open live",
@@ -412,7 +412,7 @@
    "name": "ashline",
    "status": "Paused",
    "plain": "An original stealth-action game prototype with its own maps and code.",
-   "tech": "Rust with the Bevy engine. 286 tests.",
+   "tech": "Rust with the Bevy engine, 286 tests (from the project's fleet card, not re-run). Original maps and code, with no ripped assets. Guards can be distracted by a whistle, held up from behind or knocked out, and bodies can be hidden; the player then escapes by reaching an exit, and a rating says how quietly it was done. Several original levels can be run one by one, and a headless mode runs the game without a window so that each of these behaviours has a scripted check. Paused.",
    "links": []
   },
   {
@@ -463,7 +463,7 @@
    "name": "Bitácora",
    "status": "Working build",
    "plain": "A small database that does not lose data if the power cuts out.",
-   "tech": "Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.",
+   "tech": "Python LSM key-value store, standard library only (pytest for the tests). CRC-checked write-ahead log, SSTables with sparse indexes, self-built bloom filters, an atomic manifest and size-tiered compaction. Crash tests kill a real writer process and stop at 10 named crash points, and check that every acknowledged write survives. 83 tests passed in the recorded 30 October 2026 run.",
    "links": []
   },
   {
@@ -472,7 +472,7 @@
    "name": "Llave",
    "status": "Working build",
    "plain": "My own version of a popular fast data store.",
-   "tech": "Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.",
+   "tech": "Redis-compatible server in Java (Java 21): RESP2 over raw TCP with one virtual thread per client, a streaming decoder that copes with commands arriving one byte at a time or pipelined. Key expiry, SET options, atomic counters, and append-only-file persistence with three fsync policies, replay on startup and a background rewrite. It has its own open-addressing hash table as an alternative store. 90 tests passed in the recorded 30 October 2026 run.",
    "links": []
   },
   {
@@ -481,7 +481,7 @@
    "name": "Puerta",
    "status": "Working build",
    "plain": "A web server built with no frameworks.",
-   "tech": "HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.",
+   "tech": "HTTP/1.1 from raw Java sockets: request parsing per RFC 9112, keep-alive, pipelined requests, chunked request bodies and streaming responses, and the request-smuggling rules (a request with conflicting length headers gets a 400). Routes with path parameters, query strings, 404 versus 405. Static files with directory traversal blocked. Two server modes: one virtual thread per connection, or a non-blocking event loop. gzip and ETag/304 for GET and HEAD. A parser fuzz test runs with every test run. 170 tests in the recorded 30 October 2026 run.",
    "links": []
   },
   {
@@ -490,7 +490,7 @@
    "name": "Coursework",
    "status": "Working build",
    "plain": "University work in Java, Python, C++ and SQL.",
-   "tech": "Includes graph search, a hash map with linear probing and a SQL database design.",
+   "tech": "University and personal work in Java, Python, C++ and SQL. A Java room-graph labyrinth with a depth-first search that prefers the most expensive door and a cheapest-fuel path; a Java hash map with linear probing, tombstones and collision statistics, used as a movie catalogue; a Java linked list and a file-backed book list; a C++ multi-client TCP chat; a Python knowledge graph where every edge remembers its source; and a MySQL game-library schema of 10 tables with two views and a small Flask viewer.",
    "links": []
   }
  ]
