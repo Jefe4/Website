@@ -2249,6 +2249,55 @@
    "stage": null
   },
   {
+   "name": "Cell Explorer",
+   "aliases": [
+    "cell explorer",
+    "3d cell"
+   ],
+   "field": "Apps and tools",
+   "status": "Prototype",
+   "plain": "An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.",
+   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 7 data checks passed in the recorded run of 8 December 2026. Version 1. Personal project, 2026. Prototype, local only, with no public repository or live site. Research and education only, not medical advice.",
+   "skills": [
+    "TypeScript",
+    "React",
+    "Three.js",
+    "3D graphics",
+    "Accessibility",
+    "Offline-first",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Six cell types built from code, with cutaways and see-through membranes",
+     "state": "done"
+    },
+    {
+     "text": "Click a part for a plain explainer, its real size, a Simplified note and sources",
+     "state": "done"
+    },
+    {
+     "text": "Six short process sequences, from protein synthesis to a nerve signal",
+     "state": "done"
+    },
+    {
+     "text": "Real-sizes chart on a log scale, and an About and sources panel",
+     "state": "done"
+    },
+    {
+     "text": "Keyboard use, screen-reader announcements and a reduced-motion setting",
+     "state": "done"
+    },
+    {
+     "text": "Try it on a real Mac and PC graphics card, and check the red blood cell shape against a source",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/cell-explorer",
+   "live": null,
+   "stage": null
+  },
+  {
    "name": "6StarsWanted",
    "aliases": [
     "6 stars",
