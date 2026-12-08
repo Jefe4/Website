@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'16'}</span>
+            <span className="de8abef0">{'15'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'10'}</span>
+            <span className="de8abef0">{'11'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -534,11 +534,11 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests, counted from the test file. Paused since 30 October 2026. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
+                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests (not re-run since October). Paused since 30 October 2026. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
                 </p>{' '}
               </div>{' '}
             </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
               {' '}
               <button
                 className="dc7bf087"
@@ -551,7 +551,7 @@ export default function ControlRoomPageInteractive() {
                 <span className="d5ec0549">{'U20'}</span>
                 <span className="d3dbd9f1" aria-hidden="true"></span>{' '}
                 <span className="db2e8cdc">{'Roku cleanup kit'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d9eb18b0">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m19}
                 </span>{' '}
@@ -563,7 +563,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library, 30 tests against a fake TV (counted from the test file). Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.'}
+                  {'Python standard library, 30 tests against a fake TV. Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -842,7 +842,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'A script that writes a digest of new AI models, datasets and research papers whenever I run it.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026; I did not run it for this refresh.'}
+                  {'Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -868,7 +868,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note\'s headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October; I did not re-run it. No HTML explainer or quiz grading yet.'}
+                  {'Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note\'s headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October. No HTML explainer or quiz grading yet.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -967,7 +967,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests, and I did not run it for this refresh. Paused.'}
+                  {'Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests. Paused.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -995,7 +995,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests, counted from the test files. Paused since 24 October 2026; the work sits on 13 local branches, none merged.'}
+                  {'Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests (not re-run since October). Paused since 24 October 2026; the work sits on 13 local branches, none merged.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1018,10 +1018,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p25 }}>
                 {' '}
-                <p className="dd74c77a">{"Floor maps, machines and work orders for the gym's day-to-day maintenance, on the Mac and as a phone-friendly site behind sign-in."}</p>{' '}
+                <p className="dd74c77a">{"Floor maps and work orders for the gym's day-to-day operations."}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'A map-and-maintenance desk for a multi-location gym: floor maps with placed machines, work orders and a work log, and roles from staff up to owner. It runs as a local Mac app and, since 12 November 2026, as an online version behind sign-in. A phone-friendly overview site shows one card per gym and a repair flow; staff only see their own gym; changes go through requests. Sign-in has lockout and security headers. 62 tests passed on 12 November (recorded).'}
+                  {'2D desk view with floor maps and maintenance work orders.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1120,7 +1120,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Rust with the Bevy engine, 286 tests (from the project\'s fleet card, not re-run). Original maps and code, with no ripped assets. Guards can be distracted by a whistle, held up from behind or knocked out, and bodies can be hidden; the player then escapes by reaching an exit, and a rating says how quietly it was done. Several original levels can be run one by one, and a headless mode runs the game without a window so that each of these behaviours has a scripted check. Paused.'}
+                  {'Rust with the Bevy engine. 286 tests.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1175,7 +1175,7 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private reflection and learning app made as a gift for one person. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.'
+                    'A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">

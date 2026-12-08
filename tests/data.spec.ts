@@ -31,10 +31,10 @@ const GROUP: Record<string, string> = {
   Live: 'live', 'Working build': 'work', 'In progress': 'prog', Prototype: 'prog',
   'Early stage': 'early', Idea: 'early', Paused: 'rest', 'Not working yet': 'rest',
 };
-test('control room: rack counts, filter buttons and "showing N of 36" match projects.json (5 / 16 / 10 / 2 / 3)', async ({ page }) => {
+test('control room: rack counts, filter buttons and "showing N of 36" match projects.json (5 / 15 / 11 / 2 / 3)', async ({ page }) => {
   const want: Record<string, number> = { live: 0, work: 0, prog: 0, early: 0, rest: 0 };
   for (const p of data.projects) want[GROUP[p.status]]++;
-  expect(want).toEqual({ live: 5, work: 16, prog: 10, early: 2, rest: 3 });
+  expect(want).toEqual({ live: 5, work: 15, prog: 11, early: 2, rest: 3 });
   await page.goto('/control-room/');
   const status = page.getByRole('status');
   for (const [label, key] of [['Live', 'live'], ['Working', 'work'], ['In progress', 'prog'], ['Early or idea', 'early'], ['Paused', 'rest']] as const) {

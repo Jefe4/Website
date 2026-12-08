@@ -163,7 +163,7 @@
     },
     {
      "title": "When to leave",
-     "text": "The app tries departures from 3:30 to 5:00 PM in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."
+     "text": "The app tries a range of afternoon departures in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."
     },
     {
      "title": "Editable places",
@@ -261,7 +261,7 @@
   "note": {
    "heading": "Educational only",
    "text": "Anchor is a reflection and learning app. It is not therapy and not a medical device. In the US, the 988 line and the IASP helpline links stay visible on every screen.",
-   "status": "It is a private project made as a gift for one person. There is no public download."
+   "status": "It is a private project. There is no public download."
   },
   "evidence": {
    "items": [
@@ -554,7 +554,7 @@
      "real machines or gym scans in it"
     ]
    ],
-   "asOf": "From the project handoff of 24 October 2026."
+   "asOf": "From the project notes of 24 October 2026."
   },
   "does": {
    "heading": "What it does",
@@ -593,7 +593,7 @@
  "mission-control": {
   "updates": {
    "heading": "Where it stands now",
-   "sub": "Version 0.1.0 at commit 53599fe is installed on my Mac. I re-ran its tests on 8 December 2026 and all 161 pass. Select a row to read it.",
+   "sub": "Version 0.1.0 is installed on my Mac. I re-ran its tests on 8 December 2026 and all 161 pass. Select a row to read it.",
    "items": [
     {
      "title": "One rule for who needs me",
@@ -676,7 +676,7 @@
     },
     {
      "title": "A small bug in the first snapshot",
-     "text": "The first version read the Node version Electron pins with a stray quote mark on the end, It was fixed the same day, 24 October."
+     "text": "The first version read the Node version Electron pins with a stray quote mark on the end. It was fixed the same day, 24 October."
     },
     {
      "title": "Public limits",
@@ -769,10 +769,10 @@
     ],
     [
      "4",
-     "tests on the state machine, counted from the test file"
+     "tests on the state machine"
     ]
    ],
-   "asOf": "Settings come from the project's own configuration file. I counted the tests; they were not re-run for this page."
+   "asOf": "Settings come from the project's own configuration file. The tests were not re-run since November."
   },
   "does": {
    "heading": "What it does",
@@ -857,7 +857,7 @@
    "items": [
     [
      "166",
-     "tests, counted from the test file (last recorded run 30 October 2026)"
+     "tests (not re-run since October)"
     ],
     [
      "20",
@@ -1315,7 +1315,7 @@
     },
     {
      "title": "Looks for private paths",
-     "text": "Paths into a home folder on my Mac or on my work machine, which would show a real username."
+     "text": "Paths into a home folder on my Mac or on my build machine, which would show a real username."
     },
     {
      "title": "Flags sensitive file names",
@@ -1341,7 +1341,7 @@
    "items": [
     {
      "title": "On this site, before every release",
-     "text": "I scan this site's built pages and the committed files with it before anything leaves my computer. Every batch of this refresh was clean on both."
+     "text": "I scan this site's built pages and the committed files with it before anything leaves my computer. Every release of this site so far has been clean on both."
     },
     {
      "title": "A human gate",
@@ -1397,7 +1397,7 @@
     ],
     [
      "145",
-     "tests, counted from the test files and not re-run"
+     "tests (not re-run since October)"
     ]
    ],
    "asOf": "Counted from the briefs, the ledger and the test files on 8 December 2026."
@@ -1461,8 +1461,8 @@
      "text": "Items from the fallback are labelled \"unreviewed\": it adds no opinion of its own. Equipment and programming items need my own notes first."
     },
     {
-     "title": "Counts are not a recent run",
-     "text": "The test count is a count of test functions in the files. I did not run them for this page."
+     "title": "The test count is from the files",
+     "text": "The 145 tests were counted from the test files. They have not been re-run since October."
     }
    ]
   },

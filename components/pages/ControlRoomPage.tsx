@@ -47,12 +47,12 @@ export default function ControlRoomPage() {
             <div className="df265ed3">
               <span className="d3dbd9f1" aria-hidden="true"></span>
               <span className="d634a28b">{'Working build'}</span>
-              <span className="d67130d4">{'16'}</span>
+              <span className="d67130d4">{'15'}</span>
             </div>{' '}
             <div className="df265ed3">
               <span className="d53fd7c2" aria-hidden="true"></span>
               <span className="d634a28b">{'In progress or prototype'}</span>
-              <span className="d67130d4">{'10'}</span>
+              <span className="d67130d4">{'11'}</span>
             </div>{' '}
             <div className="df265ed3">
               <span className="db6e5fd6" aria-hidden="true"></span>

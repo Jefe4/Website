@@ -302,9 +302,9 @@
   {
    "name": "Roku cleanup kit",
    "field": "Embedded engineering",
-   "status": "Working build",
+   "status": "Prototype",
    "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
-   "tech": "Python standard library, 30 tests against a fake TV (counted from the test file). Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.",
+   "tech": "Python standard library, 30 tests against a fake TV. Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.",
    "skills": [
     "Python",
     "Networking",
@@ -704,7 +704,7 @@
    "field": "AI and machine learning",
    "status": "Prototype",
    "plain": "A script that writes a digest of new AI models, datasets and research papers whenever I run it.",
-   "tech": "Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026; I did not run it for this refresh.",
+   "tech": "Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026.",
    "skills": [
     "Python",
     "Data feeds"
@@ -742,7 +742,7 @@
    "field": "AI and machine learning",
    "status": "Prototype",
    "plain": "Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.",
-   "tech": "Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note's headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October; I did not re-run it. No HTML explainer or quiz grading yet.",
+   "tech": "Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note's headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October. No HTML explainer or quiz grading yet.",
    "skills": [
     "Python",
     "Teaching"
@@ -1217,36 +1217,20 @@
    "name": "DMV Iron Desk",
    "field": "Apps and tools",
    "status": "In progress",
-   "plain": "Floor maps, machines and work orders for the gym's day-to-day maintenance, on the Mac and as a phone-friendly site behind sign-in.",
-   "tech": "A map-and-maintenance desk for a multi-location gym: floor maps with placed machines, work orders and a work log, and roles from staff up to owner. It runs as a local Mac app and, since 12 November 2026, as an online version behind sign-in. A phone-friendly overview site shows one card per gym and a repair flow; staff only see their own gym; changes go through requests. Sign-in has lockout and security headers. 62 tests passed on 12 November (recorded).",
+   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
+   "tech": "2D desk view with floor maps and maintenance work orders.",
    "skills": [
     "JavaScript",
     "Operations tooling"
    ],
    "features": [
     {
-     "text": "Floor maps with machines placed and rotated",
+     "text": "Floor maps",
      "state": "done"
     },
     {
-     "text": "Work orders and a work log",
+     "text": "Maintenance work orders",
      "state": "done"
-    },
-    {
-     "text": "Roles from staff to owner, with per-gym access",
-     "state": "done"
-    },
-    {
-     "text": "Phone-friendly overview with a repair flow",
-     "state": "done"
-    },
-    {
-     "text": "Online version behind sign-in (12 November 2026)",
-     "state": "done"
-    },
-    {
-     "text": "Merging the working branch and the Mac and online sync",
-     "state": "planned"
     }
    ],
    "page": null,
@@ -1303,7 +1287,7 @@
    "field": "Apps and tools",
    "status": "Paused",
    "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
-   "tech": "Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests, and I did not run it for this refresh. Paused.",
+   "tech": "Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests. Paused.",
    "skills": [
     "Python",
     "Research tooling"
@@ -1338,7 +1322,7 @@
    "field": "Apps and tools",
    "status": "Paused",
    "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked. Paused since 24 October.",
-   "tech": "Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests, counted from the test files. Paused since 24 October 2026; the work sits on 13 local branches, none merged.",
+   "tech": "Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests (not re-run since October). Paused since 24 October 2026; the work sits on 13 local branches, none merged.",
    "skills": [
     "Python",
     "Data feeds"
@@ -1378,7 +1362,7 @@
     "limits": "Python only, with no installs. Every branch is local and none is merged.",
     "parts": "A ledger and archive, a claim desk, a weekly roll-up, a brief check and an offline fallback.",
     "why": "Each item keeps its source and a verdict, so I can see what was claimed and what was checked.",
-    "testing": "145 tests, counted from the test files and not re-run."
+    "testing": "145 tests (not re-run since October)."
    }
   },
   {
@@ -1403,7 +1387,7 @@
     },
     {
      "text": "Reference list of 10 outside sources (not read by the tool yet)",
-     "state": "done"
+     "state": "planned"
     },
     {
      "text": "Tips routed to the helper that owns the project",
@@ -1441,7 +1425,7 @@
    "field": "Apps and tools",
    "status": "Working build",
    "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
-   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests, counted from the test file. Paused since 30 October 2026.",
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests (not re-run since October). Paused since 30 October 2026.",
    "skills": [
     "Python",
     "Systems monitoring"
@@ -1523,7 +1507,7 @@
    "field": "Games, sports and media",
    "status": "Paused",
    "plain": "An original stealth-action game prototype with its own maps and code.",
-   "tech": "Rust with the Bevy engine, 286 tests (from the project's fleet card, not re-run). Original maps and code, with no ripped assets. Guards can be distracted by a whistle, held up from behind or knocked out, and bodies can be hidden; the player then escapes by reaching an exit, and a rating says how quietly it was done. Several original levels can be run one by one, and a headless mode runs the game without a window so that each of these behaviours has a scripted check. Paused.",
+   "tech": "Rust with the Bevy engine. 286 tests.",
    "skills": [
     "Rust",
     "Game development",
@@ -1531,16 +1515,8 @@
    ],
    "features": [
     {
-     "text": "Stealth prototype with original maps and levels",
+     "text": "Stealth prototype with original maps",
      "state": "progress"
-    },
-    {
-     "text": "Guard awareness: whistle lures, hold-ups from behind and knockouts",
-     "state": "done"
-    },
-    {
-     "text": "Headless runs that check each behaviour without a window",
-     "state": "done"
     }
    ],
    "page": null,
@@ -1599,7 +1575,7 @@
    "name": "Anchor",
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private reflection and learning app made as a gift for one person. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "plain": "A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
    "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
    "skills": [
     "TypeScript",

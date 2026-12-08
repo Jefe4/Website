@@ -169,7 +169,9 @@ test('batch 6: the seven older entries carry their checked facts, text only', as
   await expect(main).toContainText('launched on 19 November 2026');
   const all = await main.innerText();
   expect(all).not.toMatch(/upcoming game/i);
-  await expect(main).toContainText('286 tests (from the project\'s fleet card, not re-run)');
+  // ashline was put back to its pre-batch-6 text (Jeffrey, 8 December 2026)
+  await expect(main).toContainText('Rust with the Bevy engine. 286 tests.');
+  expect(all).not.toMatch(/fleet card/i);
   await expect(main).toContainText('83 tests passed in the recorded 30 October 2026 run');
   await expect(main).toContainText('90 tests passed in the recorded 30 October 2026 run');
   await expect(main).toContainText('170 tests in the recorded 30 October 2026 run');
