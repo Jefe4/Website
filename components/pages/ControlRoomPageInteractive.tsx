@@ -653,7 +653,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Ten boards modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Personal project, 2026. Working, local only, with no public repository or live site.'}
+                  {'JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Nine boards and a breadboard, modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Version 1.1. Personal project, 2026. Working, local only, with no public repository or live site.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/board-lab/">

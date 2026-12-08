@@ -1478,48 +1478,87 @@
  "board-lab": {
   "note": {
    "heading": "A workbench for learning hardware",
-   "text": "Board Lab is an offline desktop and web app for learning embedded hardware. It shows boards in 3D, lets you practise soldering on screen, and walks you through guided wiring lessons.",
-   "status": "Personal project, 2026. Working, local only: there is no public repository and no live site."
+   "text": "Board Lab is an offline app for learning embedded hardware before touching the real thing. It shows boards in 3D, lets me practise soldering on screen, and walks through wiring lessons that refuse an unsafe circuit. I built it for my own return to hardware: the lessons are the ones my dispenser and drone projects need.",
+   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed or run. Version 1.1 is installed on my Mac; there is no public repository and no live site."
   },
   "evidence": {
    "items": [
     [
-     "10",
-     "boards modelled in code, each with a clickable pin map"
+     "9",
+     "boards and a breadboard, modelled in code, each board with a clickable pin map"
     ],
     [
      "12",
-     "guided wiring lessons with simplified circuit simulation"
+     "guided wiring lessons, each with rules that reject a wrong or unsafe circuit"
     ],
     [
      "34",
-     "Vitest unit tests, plus Playwright browser tests and a headless Electron launch test"
+     "unit tests on the circuit rules, plus browser checks that drive every lesson"
     ],
     [
      "0",
-     "public repositories or live sites"
+     "network requests, console errors or downloaded 3D models in the offline check"
     ]
    ],
-   "asOf": "Counts come from the project itself."
+   "asOf": "From the project's verification record of 8 December 2026."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Safety rules gate the simulation. A servo is always powered from a separate regulated 5 V supply with a shared ground, never from USB. The e-stop cuts servo power, and releasing it does not restart anything: I have to press Run again on purpose.",
+    "Every number is honest. A figure on screen is basic physics, a datasheet value, or labelled as simulated. A GPS fix, a compass heading and a firmware upload all say \"simulated\". Where modules differ, the lesson says \"check your module\".",
+    "Everything is made in code. There are no downloaded models, photos or textures: boards, parts and silkscreen are generated when the app starts. Pin names come from each maker's official documentation.",
+    "It is one offline file. No account, no server, no analytics. The desktop app wraps the same file in a locked-down window."
+   ]
   },
   "does": {
    "heading": "What it does",
    "items": [
     {
-     "title": "Boards in 3D",
-     "text": "Ten boards are modelled in code, including the ESP32, the ESP32-CAM, the Raspberry Pi Pico 2 and Arduino boards. Each has a clickable pin map."
+     "title": "Explore",
+     "text": "Nine boards in 3D, from the Arduino Uno and Nano to the ESP32, ESP32-CAM, Raspberry Pi Pico 2 and Pi 4. Hover or select a pin to see its name, what it can do and its voltage cautions."
     },
     {
-     "title": "Virtual soldering",
-     "text": "A step-by-step virtual soldering exercise."
+     "title": "Build",
+     "text": "Place each group of parts on a bare board, then hold the iron on every joint until it turns into a shiny fillet. An ESP32 DevKitC has 44 joints. Real soldering-safety tips sit beside the exercise."
     },
     {
-     "title": "Guided wiring lessons",
-     "text": "Twelve lessons with simplified circuit simulation. They cover a normally-closed e-stop, finding faults with a multimeter, flashing the ESP32-CAM, wiring sensors, and drone GPS and optical-flow modules."
+     "title": "Wire: the basics",
+     "text": "Four lessons: blink an LED through a resistor, read a potentiometer on an analog pin, move a servo, and a supervised treat-dispenser gate. A missing resistor, a pin that cannot read analog, a missing ground or a servo on USB power is rejected with the reason."
+    },
+    {
+     "title": "Wire: tools and safety",
+     "text": "A latching e-stop in series with the servo supply, a multimeter used to find a missing ground, and flashing an ESP32-CAM with a programmer board or a serial adapter, including the pin that must be held low."
+    },
+    {
+     "title": "Wire: sensors and a drone track",
+     "text": "An ultrasonic distance sensor with the voltage divider its echo pin needs, a motion sensor and a temperature sensor. The drone track covers a GPS and compass module and an optical-flow sensor."
+    },
+    {
+     "title": "Kit",
+     "text": "A parts checklist saved only on the computer, a short list of free learning resources, and a calculator for how long it takes to read back servo positions."
     },
     {
      "title": "Desktop and web",
-     "text": "The same app runs in the browser and as a desktop app built with Electron, packaged for Apple Silicon macOS."
+     "text": "The same single file runs in a browser or as a Mac app. In the app, the page cannot reach the system, every permission request is denied and outside links open in the normal browser."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew",
+   "sub": "Two working sessions, four weeks apart. Select a row to read it.",
+   "items": [
+    {
+     "title": "Version 1.0, 11 November 2026",
+     "text": "Seven boards and a breadboard, the pin explorer, the soldering exercise and the first four wiring lessons, packed into one offline file. Twelve unit tests on the circuit rules, and a browser check that ran the real file with the network off."
+    },
+    {
+     "title": "Version 1.1, 8 December 2026",
+     "text": "Two more boards (ESP32-CAM and Pico 2), eight more lessons, the Kit tab and the desktop app. The test count went from 12 to 34, and a second browser check drives every new lesson, including the mistakes each one should refuse."
+    },
+    {
+     "title": "On my Mac, 8 December 2026",
+     "text": "The Mac app was built for Apple Silicon and installed the same day. It opened, stayed up and quit cleanly. It is unsigned, so it is for my own use, not for distribution."
     }
    ]
   },
@@ -1548,15 +1587,47 @@
      "image": "board-lab-esp32cam",
      "caption": "Wire: an ESP32-CAM with a programmer board and a laptop, in a simulated upload",
      "alt": "Board Lab ESP32-CAM lesson: an ESP32-CAM on a programmer board connected by cable to a laptop showing a serial monitor, with a side panel for the programmer and a simulated firmware upload"
+    },
+    {
+     "image": "board-lab-meter",
+     "caption": "Wire: a multimeter on an LED that will not light, with the meter reading open",
+     "alt": "Board Lab multimeter lesson: an ESP32, an LED on a breadboard and a yellow multimeter with its probes placed, beside a panel showing continuity mode, three completed checks and a reading of OL"
+    },
+    {
+     "image": "board-lab-gps",
+     "caption": "Wire: an ESP32 and a GPS and compass module, with the fix and heading marked as simulated",
+     "alt": "Board Lab drone-track lesson: an ESP32 wired with six coloured jumpers to a GPS and compass module, beside a panel listing the six connections and a simulated fix and heading"
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A servo that kept moving with the power cut",
+     "text": "In the first version the servo horn still moved after the e-stop removed its supply, which taught the wrong thing. Now an unpowered horn freezes, and the lesson notes that a real gate needs a mechanical fail-safe because cutting power does not close it."
+    },
+    {
+     "title": "A board with no analog input",
+     "text": "A Raspberry Pi has no analog-to-digital converter. Rather than invent one, choosing the sensor lesson on a Pi switches to the ESP32 and explains why."
+    },
+    {
+     "title": "Looking right, not just running",
+     "text": "Reviewing the screenshots caught washed-out lighting, board lettering sitting below the board surface, a resistor that missed its breadboard holes and a GPS module too small to see. Each was fixed, and the last one got its own camera."
+    },
+    {
+     "title": "Progress that vanished",
+     "text": "Finished solder joints were lost when switching between tabs. They now survive a tab change, and a check solders all 20 joints of one board and confirms they are still there."
     }
    ]
   },
   "outcomes": {
    "heading": "Where it stands",
    "items": [
-    "Working, local only. It is a personal project from 2026.",
-    "Runs as a desktop app for Apple Silicon macOS and as a web app.",
-    "No public repository and no live site, so there is nothing to link to."
+    "Working and installed on my Mac as version 1.1. Local only: no public repository and no live site.",
+    "It is a teaching simulation, not a circuit solver: it checks a guided set of connections, and lesson code is reference text that is never run.",
+    "The models are recognisable studies, not engineering drawings, and progress is not saved between sessions.",
+    "Next is the real bench: the same lessons with a real ESP32, a real servo and a real e-stop, each step only with my go-ahead."
    ]
   }
  }

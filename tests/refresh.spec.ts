@@ -179,33 +179,65 @@ test('batch 6: the seven older entries carry their checked facts, text only', as
   await expect(main).toContainText('Offline settings checklist and DNS blocklist check');
 });
 
-test('Board Lab: new project page and entry carry only the checked facts, four pictures, no links out', async ({ page }) => {
+test('Board Lab: case study page has the Addendum 11 sections, six pictures, the board-count fix and no links out', async ({ page }) => {
   const foreign: string[] = [];
   page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) foreign.push(r.url()); });
   const res = await page.goto('/work/board-lab/');
   expect(res?.status()).toBe(200);
   const m = page.locator('main');
-  await expect(m).toContainText('A workbench for learning hardware');
-  await expect(m).toContainText('Personal project, 2026. Working, local only');
-  await expect(m).toContainText('34');
-  await expect(m).toContainText('normally-closed e-stop');
+  for (const t of [
+    'A workbench for learning hardware',
+    'Version 1.1 is installed on my Mac; there is no public repository and no live site.',
+    'boards and a breadboard, modelled in code, each board with a clickable pin map',
+    'The rules it keeps',
+    'It is one offline file. No account, no server, no analytics.',
+    'Wire: sensors and a drone track',
+    'How it grew',
+    'Two working sessions, four weeks apart.',
+    'Problems along the way',
+    'A servo that kept moving with the power cut',
+    'Next is the real bench:',
+  ]) await expect(m, t).toContainText(t);
+  const text = await m.innerText();
+  expect(text).not.toMatch(/\bten boards\b|\b10 boards\b/i);
+  expect(text).not.toMatch(/amazon/i);
   await expect(m.locator('a[href^="http"]')).toHaveCount(0);
   await expect(m.locator('a[href*="github"]')).toHaveCount(0);
+
+  // "How it grew" rows open on select
+  const rows = page.locator('#since details.rf-item');
+  await expect(rows).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const row = rows.nth(i);
+    await row.scrollIntoViewIfNeeded();
+    await expect(row).not.toHaveAttribute('open', '');
+    await row.locator('summary').click();
+    await expect(row).toHaveAttribute('open', '');
+    await expect(row.locator('.rf-body')).toBeVisible();
+  }
+
   const imgs = page.locator('#sheet img');
-  await expect(imgs).toHaveCount(4);
-  for (let i = 0; i < 4; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
+  await expect(imgs).toHaveCount(6);
+  for (let i = 0; i < 6; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
+  const srcs = await imgs.evaluateAll((es) => es.map((e) => (e as HTMLImageElement).getAttribute('src') ?? ''));
+  expect(srcs.slice(4)).toEqual(['/assets/board-lab-meter-640.webp', '/assets/board-lab-gps-640.webp']);
+  const caps = (await page.locator('#sheet .sc-sheet-cap').allTextContents()).join(' ');
+  const alts = (await imgs.evaluateAll((es) => es.map((e) => e.getAttribute('alt') ?? ''))).join(' ');
+  expect(caps + ' ' + alts).not.toMatch(/amazon|\bJG\b/i);
   await page.waitForLoadState('networkidle');
   expect(foreign).toEqual([]);
-  expect(await m.innerText()).not.toMatch(/amazon/i);
 
   await page.goto('/projects/');
   const card = page.locator('article[data-project="Board Lab"]');
   await expect(card).toHaveCount(1);
+  await expect(card).toContainText('Nine boards and a breadboard, modelled in code');
+  await expect(card).toContainText('Version 1.1.');
   await expect(card.locator('a[href="/work/board-lab/"]')).toHaveCount(1);
   const cover = card.locator('img.sc-thumb');
   await expect(cover).toHaveCount(1);
   await cover.scrollIntoViewIfNeeded();
   await expect.poll(() => cover.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  expect(await page.locator('main').innerText()).not.toMatch(/\bten boards\b/i);
 
   await page.goto('/control-room/');
   await expect(page.getByText('BAY 03 · 6 UNITS')).toBeVisible();
@@ -214,4 +246,8 @@ test('Board Lab: new project page and entry carry only the checked facts, four p
   await expect(unit).toContainText('U37');
   await unit.click();
   await expect(page.locator('a[href="/work/board-lab/"]').first()).toBeVisible();
+  const room = await page.locator('body').innerText();
+  expect(room).toContain('Nine boards and a breadboard, modelled in code');
+  expect(room).not.toMatch(/\bten boards\b/i);
 });
+

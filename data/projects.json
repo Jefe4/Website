@@ -342,7 +342,7 @@
    "name": "Board Lab",
    "status": "Working build",
    "plain": "An offline desktop and web app for learning embedded hardware: an interactive 3D electronics workbench with boards modelled in code, a virtual soldering exercise and guided wiring lessons.",
-   "tech": "JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Ten boards modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Personal project, 2026. Working, local only, with no public repository or live site.",
+   "tech": "JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Nine boards and a breadboard, modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Version 1.1. Personal project, 2026. Working, local only, with no public repository or live site.",
    "links": [
     {
      "label": "Project page",
