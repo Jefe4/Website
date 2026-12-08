@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'37'}</span>
+            <span className="de8abef0">{'38'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'11'}</span>
+            <span className="de8abef0">{'12'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -942,7 +942,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 04 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 04 · 6 UNITS'}</p>
               <h2 className="dc177ba4">{'Health and gym'}</h2>
               <p className="d68bd2b2">{'Built around my own training and the gym where I work.'}</p>
             </div>{' '}
@@ -1084,6 +1084,39 @@ export default function ControlRoomPageInteractive() {
                   <span className="dd77edda">{'under the hood › '}</span>
                   {'A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.'}
                 </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o37}
+                aria-expanded={v.x37}
+                style={{ background: v.b37 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U38'}</span>
+                <span className="d53fd7c2" aria-hidden="true"></span> <span className="db2e8cdc">{'Cell Explorer'}</span>{' '}
+                <span className="db6e8d27">{'Prototype'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m37}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p37 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {'An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.'}
+                </p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 7 data checks passed in the recorded run of 8 December 2026. Version 1. Personal project, 2026. Prototype, local only, with no public repository or live site. Research and education only, not medical advice.'}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/cell-explorer/">
+                    {'Project page →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
           </section>

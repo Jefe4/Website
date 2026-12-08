@@ -109,5 +109,9 @@
  "Board Lab": [
   "boardlab",
   "electronics workbench"
+ ],
+ "Cell Explorer": [
+  "cell explorer",
+  "3d cell"
  ]
 }

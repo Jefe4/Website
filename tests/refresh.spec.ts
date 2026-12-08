@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/', '/work/board-lab/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/', '/work/board-lab/', '/work/cell-explorer/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -251,3 +251,74 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   expect(room).not.toMatch(/\bten boards\b/i);
 });
 
+test('Cell Explorer: case study page has its sections, six pictures, the education-only line and no links out', async ({ page }) => {
+  const foreign: string[] = [];
+  page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) foreign.push(r.url()); });
+  const res = await page.goto('/work/cell-explorer/');
+  expect(res?.status()).toBe(200);
+  const m = page.locator('main');
+  for (const t of [
+    'A cell you can take apart',
+    'Research and education only, not medical advice.',
+    'there is no public repository and no live site',
+    'clickable parts, each with a plain explainer',
+    'The rules it keeps',
+    'Those are not my work',
+    'Six short processes',
+    'How it came together',
+    'Problems along the way',
+    'Facts still to check',
+    'Where it stands',
+    'It is a teaching picture, not a scale model',
+  ]) await expect(m, t).toContainText(t);
+  const text = await m.innerText();
+  expect(text).not.toMatch(/diagnos|treatment|cure\b|prescri/i);
+  await expect(m.locator('a[href^="http"]')).toHaveCount(0);
+  await expect(m.locator('a[href*="github"]')).toHaveCount(0);
+
+  const rows = page.locator('#since details.rf-item');
+  await expect(rows).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    const row = rows.nth(i);
+    await row.scrollIntoViewIfNeeded();
+    await expect(row).not.toHaveAttribute('open', '');
+    await row.locator('summary').click();
+    await expect(row).toHaveAttribute('open', '');
+    await expect(row.locator('.rf-body')).toBeVisible();
+  }
+
+  const imgs = page.locator('#sheet img');
+  await expect(imgs).toHaveCount(6);
+  for (let i = 0; i < 6; i++) {
+    await imgs.nth(i).scrollIntoViewIfNeeded();
+    await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    await expect(imgs.nth(i)).toHaveAttribute('width', '640');
+    await expect(imgs.nth(i)).toHaveAttribute('height', '384');
+    expect(((await imgs.nth(i).getAttribute('alt')) ?? '').length).toBeGreaterThan(60);
+  }
+  const caps = (await page.locator('#sheet .sc-sheet-cap').allTextContents()).join(' ');
+  const alts = (await imgs.evaluateAll((es) => es.map((e) => e.getAttribute('alt') ?? ''))).join(' ');
+  expect(caps + ' ' + alts).not.toMatch(/\/Users\/|\/workspace\/|localhost|@/i);
+  await page.waitForLoadState('networkidle');
+  expect(foreign).toEqual([]);
+
+  await page.goto('/projects/');
+  const card = page.locator('article[data-project="Cell Explorer"]');
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText('Prototype');
+  await expect(card).toContainText('six kinds of cell');
+  await expect(card.locator('a[href="/work/cell-explorer/"]')).toHaveCount(1);
+  const cover = card.locator('img.sc-thumb');
+  await expect(cover).toHaveCount(1);
+  await cover.scrollIntoViewIfNeeded();
+  await expect.poll(() => cover.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+
+  await page.goto('/control-room/');
+  await expect(page.getByText('BAY 04 · 6 UNITS')).toBeVisible();
+  const unit = page.locator('button[aria-expanded]').filter({ hasText: 'Cell Explorer' });
+  await expect(unit).toHaveCount(1);
+  await expect(unit).toContainText('U38');
+  await unit.click();
+  await expect(page.locator('a[href="/work/cell-explorer/"]').first()).toBeVisible();
+  expect(await page.locator('body').innerText()).toContain('six kinds of cell');
+});

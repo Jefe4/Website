@@ -57,9 +57,9 @@ test.describe('Health case study', () => {
     await expect(page.locator('dialog.sc-dialog[open]')).toHaveCount(0);
   });
 
-  test('/projects: the Health card is In progress, has a cover and links to the page; project count stays 37', async ({ page }) => {
+  test('/projects: the Health card is In progress, has a cover and links to the page; project count stays 38', async ({ page }) => {
     const portfolio = require('../data/portfolio-data.json') as { projects: { name: string }[] };
-    expect(portfolio.projects).toHaveLength(37);
+    expect(portfolio.projects).toHaveLength(38);
     await page.goto('/projects/');
     const card = page.locator('article[data-project="Health"]');
     await expect(card.locator('img.sc-thumb')).toHaveAttribute('alt', /^Health Bot home screen/);
