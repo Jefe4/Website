@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -21,7 +21,7 @@ for (const route of PAGES) {
 }
 
 test('rows open on select on the refreshed case studies', async ({ page }) => {
-  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/', '/work/radar/', '/work/drone/', '/work/dog-watchdog/', '/work/supply/', '/work/decompiler-desk/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/']) {
+  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/', '/work/radar/', '/work/drone/', '/work/dog-watchdog/', '/work/supply/', '/work/decompiler-desk/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/']) {
     await page.goto(route);
     const first = page.locator('details.rf-item').first();
     await first.scrollIntoViewIfNeeded();
@@ -142,4 +142,23 @@ test('batch 4: Gamecast, PenTesting and Perspective carry their checked facts an
   await expect(page.locator('body')).toContainText('Prompt Builder');
   await page.goto('/projects/');
   await expect(page.locator('main')).toContainText('Thirteen guided questions in three levels');
+});
+
+test('batch 5: Publish Kit and Iron Brief pages, and the four entry-only projects, carry their checked facts', async ({ page }) => {
+  await page.goto('/work/publish-kit/');
+  let m = page.locator('main');
+  await expect(m).toContainText('Report only');
+  await expect(m).toContainText('Limits I know about');
+  await expect(m).toContainText('It has no automated tests');
+  await page.goto('/work/iron-brief/');
+  m = page.locator('main');
+  await expect(m).toContainText('Sources shown, nothing invented');
+  await expect(m).toContainText('159');
+  await expect(m).toContainText('Paused since 24 October 2026');
+  expect(await m.innerText()).not.toMatch(/Local Ops Router|Kalshi|Polymarket/i);
+  await page.goto('/projects/');
+  const main = page.locator('main');
+  for (const t of ['A script that writes a digest of new AI models, datasets and research papers', 'a blank quiz for me to fill in']) await expect(main).toContainText(t);
+  const all = await main.innerText();
+  expect(all).not.toMatch(/dmvirongymmaintenance|onrender\.com|Squarespace/i);
 });

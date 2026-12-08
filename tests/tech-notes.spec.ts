@@ -69,10 +69,10 @@ test('/projects: cards with notes but no page get an expandable row; cards with 
     await expect(card, p.name).toHaveCount(1);
     await expect(card.locator('details.pf-notes'), p.name).toHaveCount(p.page ? 0 : 1);
   }
-  const card = page.locator('article[data-project="Publish Kit"]');
-  await card.locator('details.pf-notes summary').click();
-  await expect(card.locator('pre.tn-pre')).toHaveCount(1);
-  await expect(card.locator('pre.tn-pre')).toContainText('github-token');
+  // Publish Kit has had its own page since batch 5, so its excerpt now lives there instead of in a card row.
+  await page.goto('/work/publish-kit/');
+  await expect(page.locator('pre.tn-pre')).toHaveCount(1);
+  await expect(page.locator('pre.tn-pre')).toContainText('github-token');
 });
 
 test('new pages show what is not done and never claim a picture', async ({ page }) => {

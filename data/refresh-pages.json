@@ -1278,5 +1278,201 @@
     }
    ]
   }
+ },
+ "publish-kit": {
+  "note": {
+   "heading": "Report only",
+   "text": "Publish Kit reads files and tells me what it found. It never edits, deletes, pushes or publishes anything, and it never prints a secret it matched: only the file, the line and the name of the rule.",
+   "status": "One commit, on 30 October 2026. It runs when I run it, and nothing runs it for me."
+  },
+  "evidence": {
+   "items": [
+    [
+     "9",
+     "pattern rules for keys, tokens and private paths"
+    ],
+    [
+     "5 MB",
+     "size above which a file is flagged"
+    ],
+    [
+     "8",
+     "points on the publish checklist"
+    ],
+    [
+     "0",
+     "packages installed or network requests"
+    ]
+   ],
+   "asOf": "Counted from the scanner's source and checklist."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Looks for secrets",
+     "text": "Chat-bot tokens, code-host tokens, AI-service keys, cloud access keys, private-key blocks and passwords or keys assigned in code."
+    },
+    {
+     "title": "Looks for private paths",
+     "text": "Paths into a home folder on my Mac or on my work machine, which would show a real username."
+    },
+    {
+     "title": "Flags sensitive file names",
+     "text": "Environment files, SSH keys and credential files are flagged by name and are never opened."
+    },
+    {
+     "title": "Flags large files",
+     "text": "Anything over 5 MB is flagged before it ends up in a public repository."
+    },
+    {
+     "title": "Gives a clear answer",
+     "text": "Exit code 0 means nothing was flagged. Exit code 1 means read the list before going any further."
+    },
+    {
+     "title": "Templates and a checklist",
+     "text": "An MIT licence text as the default, a \"recreate this project\" prompt that every published project carries, and an eight-point checklist that ends with my own yes."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How I use it",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "On this site, before every release",
+     "text": "I scan this site's built pages and the committed files with it before anything leaves my computer. Every batch of this refresh was clean on both."
+    },
+    {
+     "title": "A human gate",
+     "text": "The checklist asks first whether a project should be public at all, then licence, scan, third-party content, the recreate prompt, the README, the name and visibility. Nothing is pushed until I say yes in my own words."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I know about",
+   "items": [
+    {
+     "title": "Patterns, not proof",
+     "text": "The scanner matches known shapes of secrets. A secret in an unusual shape, or a private detail that is not a path or a key, will pass. It narrows the risk; it does not replace reading what I publish."
+    },
+    {
+     "title": "Some places are skipped",
+     "text": "Version-control folders, installed packages, virtual environments and build output folders are not scanned, and files that are not plain text are skipped."
+    },
+    {
+     "title": "No tests of its own",
+     "text": "It is a short script that I check by running it on a folder and reading the result. It has no automated tests."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working: I use it as the last step before a release.",
+    "Local only: nothing in the kit pushes, creates a repository or publishes.",
+    "Still open: the page for my own developer site that the checklist mentions comes later."
+   ]
+  }
+ },
+ "iron-brief": {
+  "note": {
+   "heading": "Sources shown, nothing invented",
+   "text": "Iron Brief is a short weekday research digest for a gym. Every item links its source, a claim is marked KEEP, DEBUNK or MIXED, and when the offline fallback writes a brief it quotes the study's own takeaway and never invents a stance.",
+   "status": "Paused since 24 October 2026. The last brief is from 23 October, and the weekday routine has not been resumed."
+  },
+  "evidence": {
+   "items": [
+    [
+     "33",
+     "dated briefs, from 1 September to 23 October 2026"
+    ],
+    [
+     "159",
+     "items in the ledger; 90 carry a verdict (43 KEEP, 29 DEBUNK, 18 MIXED)"
+    ],
+    [
+     "8",
+     "items a day at most"
+    ],
+    [
+     "145",
+     "tests, counted from the test files and not re-run"
+    ]
+   ],
+   "asOf": "Counted from the briefs, the ledger and the test files on 8 December 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "A daily brief in four lanes",
+     "text": "Research, equipment, claims and programming (with a weight-loss drugs lane), at most eight items a day, each with its source."
+    },
+    {
+     "title": "Skips what it has already covered",
+     "text": "A dedupe check against every earlier brief by link and by paper identifier, so nothing is sent twice."
+    },
+    {
+     "title": "A claim desk",
+     "text": "Collects every verdict by topic into one searchable page with a short FAQ, and answers a question such as \"creatine\" from my own past briefs."
+    },
+    {
+     "title": "A history I can search",
+     "text": "A single offline page with filters for lane and verdict, plus a command-line search."
+    },
+    {
+     "title": "Self-checks",
+     "text": "A check on each brief for errors and warnings, a weekly roll-up for Monday planning, and a week-against-week comparison."
+    },
+    {
+     "title": "An offline fallback",
+     "text": "When the normal run cannot happen, it builds a brief from my local health-research data, human studies from the last 14 days, up to four items."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew in two days",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "23 October",
+     "text": "The offline fallback, then a ledger of every item, the archive page and the dedupe check."
+    },
+    {
+     "title": "24 October",
+     "text": "The claim desk, the weekly roll-up, the brief check, an orchestrator that runs them in order after each brief, notes for the equipment and programming lanes, search, a health report, a sync to my notes vault, the week comparison and a staff pack of the useful pages."
+    },
+    {
+     "title": "13 local branches",
+     "text": "Each step lives on its own local branch, stacked in order. None is merged and none is pushed. I decide the merges."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I know about",
+   "items": [
+    {
+     "title": "The routine does not use the fallback yet",
+     "text": "The weekday routine's prompt has not been changed to call the offline fallback if the web search fails, so a rate limit still means no brief."
+    },
+    {
+     "title": "Offline briefs are unreviewed",
+     "text": "Items from the fallback are labelled \"unreviewed\": it adds no opinion of its own. Equipment and programming items need my own notes first."
+    },
+    {
+     "title": "Counts are not a recent run",
+     "text": "The test count is a count of test functions in the files. I did not run them for this page."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Built and paused: 33 briefs written, then the routine stopped on 24 October.",
+    "Waiting on me: resume the routine, then decide which branches to merge.",
+    "Python standard library only; nothing was installed."
+   ]
+  }
  }
 }

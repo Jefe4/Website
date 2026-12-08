@@ -815,7 +815,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release. This site is scanned with it before every release.'}
+                  {'Python standard library scanner with nine rules for keys, tokens and private paths. It flags sensitive file names and files over 5 MB, and never prints a matched secret. Plus an MIT licence template, a recreate-this-project prompt and an eight-point checklist. It reports only: nothing in it pushes or publishes. I scan this site with it before every release. It has no automated tests of its own. This site is scanned with it before every release.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -839,10 +839,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p14 }}>
                 {' '}
-                <p className="dd74c77a">{'A regular digest of new AI models and research papers.'}</p>{' '}
+                <p className="dd74c77a">{'A script that writes a digest of new AI models, datasets and research papers whenever I run it.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script reading the Hugging Face Hub and arXiv feeds.'}
+                  {'Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026; I did not run it for this refresh.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -865,10 +865,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p15 }}>
                 {' '}
-                <p className="dd74c77a">{'Turns a page of research notes into a lesson outline with a quiz.'}</p>{' '}
+                <p className="dd74c77a">{'Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script.'}
+                  {'Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note\'s headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October; I did not re-run it. No HTML explainer or quiz grading yet.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -967,7 +967,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Searches PubMed, bioRxiv and Europe PMC.'}
+                  {'Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests, and I did not run it for this refresh. Paused.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -991,11 +991,11 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p24 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'A short weekday digest for the gym: new studies, equipment news and popular claims checked.'}
+                  {'A short weekday digest for the gym: new studies, equipment news and popular claims checked. Paused since 24 October.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python scripts that remove duplicates and run quality checks. At most eight items a day.'}
+                  {'Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests, counted from the test files. Paused since 24 October 2026; the work sits on 13 local branches, none merged.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1018,10 +1018,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p25 }}>
                 {' '}
-                <p className="dd74c77a">{"Floor maps and work orders for the gym's day-to-day operations."}</p>{' '}
+                <p className="dd74c77a">{"Floor maps, machines and work orders for the gym's day-to-day maintenance, on the Mac and as a phone-friendly site behind sign-in."}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'2D desk view with floor maps and maintenance work orders.'}
+                  {'A map-and-maintenance desk for a multi-location gym: floor maps with placed machines, work orders and a work log, and roles from staff up to owner. It runs as a local Mac app and, since 12 November 2026, as an online version behind sign-in. A phone-friendly overview site shows one card per gym and a repair flow; staff only see their own gym; changes go through requests. Sign-in has lockout and security headers. 62 tests passed on 12 November (recorded).'}
                 </p>{' '}
               </div>{' '}
             </div>

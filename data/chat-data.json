@@ -1519,16 +1519,28 @@
    ],
    "field": "AI and machine learning",
    "status": "Prototype",
-   "plain": "A regular digest of new AI models and research papers.",
-   "tech": "Python standard library script reading the Hugging Face Hub and arXiv feeds.",
+   "plain": "A script that writes a digest of new AI models, datasets and research papers whenever I run it.",
+   "tech": "Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026; I did not run it for this refresh.",
    "skills": [
     "Python",
     "Data feeds"
    ],
    "features": [
     {
-     "text": "Model and paper digest",
+     "text": "Digest of recent models, datasets and papers",
      "state": "done"
+    },
+    {
+     "text": "Triage checklist in every digest",
+     "state": "done"
+    },
+    {
+     "text": "Licence check",
+     "state": "planned"
+    },
+    {
+     "text": "Weekly run on a schedule",
+     "state": "planned"
     }
    ],
    "page": null,
@@ -1540,16 +1552,28 @@
    "aliases": [],
    "field": "AI and machine learning",
    "status": "Prototype",
-   "plain": "Turns a page of research notes into a lesson outline with a quiz.",
-   "tech": "Python standard library script.",
+   "plain": "Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.",
+   "tech": "Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note's headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October; I did not re-run it. No HTML explainer or quiz grading yet.",
    "skills": [
     "Python",
     "Teaching"
    ],
    "features": [
     {
-     "text": "Outline and quiz from notes",
+     "text": "Lesson stub from a research note: outline, summary, teaching prompts",
      "state": "done"
+    },
+    {
+     "text": "Four blank quiz questions to fill in",
+     "state": "done"
+    },
+    {
+     "text": "HTML explainer",
+     "state": "planned"
+    },
+    {
+     "text": "Quiz answers and grading",
+     "state": "planned"
     }
    ],
    "page": null,
@@ -1698,7 +1722,7 @@
    "field": "Security",
    "status": "Working build",
    "plain": "A checklist and scanner I run before making a project public, so nothing private slips out.",
-   "tech": "Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release.",
+   "tech": "Python standard library scanner with nine rules for keys, tokens and private paths. It flags sensitive file names and files over 5 MB, and never prints a matched secret. Plus an MIT licence template, a recreate-this-project prompt and an eight-point checklist. It reports only: nothing in it pushes or publishes. I scan this site with it before every release. It has no automated tests of its own.",
    "skills": [
     "Python",
     "Security testing",
@@ -1706,15 +1730,23 @@
    ],
    "features": [
     {
-     "text": "Secret, private-path and large-file scanner",
+     "text": "Scanner for secrets, private paths, sensitive file names and large files",
      "state": "done"
     },
     {
-     "text": "Publish checklist and templates",
+     "text": "Never prints a secret it finds, only the file, line and rule",
+     "state": "done"
+    },
+    {
+     "text": "Eight-point publish checklist",
+     "state": "done"
+    },
+    {
+     "text": "Licence template and a recreate-this-project prompt",
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/publish-kit",
    "live": null,
    "stage": null
   },
@@ -1941,20 +1973,36 @@
    ],
    "field": "Apps and tools",
    "status": "In progress",
-   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
-   "tech": "2D desk view with floor maps and maintenance work orders.",
+   "plain": "Floor maps, machines and work orders for the gym's day-to-day maintenance, on the Mac and as a phone-friendly site behind sign-in.",
+   "tech": "A map-and-maintenance desk for a multi-location gym: floor maps with placed machines, work orders and a work log, and roles from staff up to owner. It runs as a local Mac app and, since 12 November 2026, as an online version behind sign-in. A phone-friendly overview site shows one card per gym and a repair flow; staff only see their own gym; changes go through requests. Sign-in has lockout and security headers. 62 tests passed on 12 November (recorded).",
    "skills": [
     "JavaScript",
     "Operations tooling"
    ],
    "features": [
     {
-     "text": "Floor maps",
+     "text": "Floor maps with machines placed and rotated",
      "state": "done"
     },
     {
-     "text": "Maintenance work orders",
+     "text": "Work orders and a work log",
      "state": "done"
+    },
+    {
+     "text": "Roles from staff to owner, with per-gym access",
+     "state": "done"
+    },
+    {
+     "text": "Phone-friendly overview with a repair flow",
+     "state": "done"
+    },
+    {
+     "text": "Online version behind sign-in (12 November 2026)",
+     "state": "done"
+    },
+    {
+     "text": "Merging the working branch and the Mac and online sync",
+     "state": "planned"
     }
    ],
    "page": null,
@@ -2003,14 +2051,26 @@
    "field": "Apps and tools",
    "status": "Paused",
    "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
-   "tech": "Searches PubMed, bioRxiv and Europe PMC.",
+   "tech": "Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests, and I did not run it for this refresh. Paused.",
    "skills": [
     "Python",
     "Research tooling"
    ],
    "features": [
     {
-     "text": "Claim to studies lookup",
+     "text": "Claim extraction from pasted text, with an optional local model",
+     "state": "done"
+    },
+    {
+     "text": "Search of Europe PMC (PubMed, preprints) with scoring of matching papers",
+     "state": "done"
+    },
+    {
+     "text": "Hype-wording and \"company credited, no paper\" signals",
+     "state": "done"
+    },
+    {
+     "text": "Four verdicts: supported, old news repackaged, overstated, no evidence found",
      "state": "done"
     }
    ],
@@ -2023,19 +2083,39 @@
    "aliases": [],
    "field": "Apps and tools",
    "status": "Paused",
-   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked.",
-   "tech": "Python scripts that remove duplicates and run quality checks. At most eight items a day.",
+   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked. Paused since 24 October.",
+   "tech": "Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests, counted from the test files. Paused since 24 October 2026; the work sits on 13 local branches, none merged.",
    "skills": [
     "Python",
     "Data feeds"
    ],
    "features": [
     {
-     "text": "Weekday digest with quality checks",
+     "text": "Weekday digest in four lanes, at most eight items a day",
      "state": "done"
+    },
+    {
+     "text": "Dedupe, ledger and a searchable archive of every brief",
+     "state": "done"
+    },
+    {
+     "text": "Claim desk: verdicts by topic with a short FAQ",
+     "state": "done"
+    },
+    {
+     "text": "Weekly roll-up, week-against-week comparison and a self-check on each brief",
+     "state": "done"
+    },
+    {
+     "text": "Offline fallback from my local health-research data",
+     "state": "done"
+    },
+    {
+     "text": "Weekday routine calls the fallback when the web search fails",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/iron-brief",
    "live": null,
    "stage": null
   },
