@@ -103,5 +103,51 @@
    "A weekday digest that only goes out when there is something new.",
    "Personal logs and the paper inbox stored locally, with no Full Disk Access and no cloud account."
   ]
+ },
+ "detail": {
+  "heading": "Paper detail view",
+  "intro": "Each paper can now open a brief with more detail. It was built on a local branch of Health Bot (8 December 2026), with 272 of 272 tests passing in that branch's recorded run.",
+  "items": [
+   {
+    "title": "Evidence badge and a one-line description",
+    "text": "The brief opens with a badge for the kind of evidence, such as a randomized trial, a preprint or an animal study, and one line saying what the paper is."
+   },
+   {
+    "title": "Up to three tiles",
+    "text": "What was studied, the design and size, and the population."
+   },
+   {
+    "title": "Up to three takeaways, quoted word for word",
+    "text": "The takeaways are quoted from the paper's own abstract, with numbered citations. A test checks that every quote comes from that paper's own abstract."
+   },
+   {
+    "title": "A visible caution box and references",
+    "text": "A caution box sits under the takeaways, for example that a preprint is not peer-reviewed or that a finding from an animal study may not carry over to people, and the references follow."
+   }
+  ],
+  "caveat": "Full detail shows for papers with saved abstracts; newer feed papers show a title-only view until the pipeline stores abstracts.",
+  "sheet": {
+   "heading": "The paper detail view in pictures",
+   "sub": "Screenshots of the built web version of Health Bot, taken in a headless browser, not from the installed Mac app. Select one to enlarge it.",
+   "width": 1440,
+   "height": 900,
+   "items": [
+    {
+     "image": "health-detail-meta",
+     "caption": "A peer-reviewed meta-analysis: the evidence badge, the one-line description, the tiles, three quoted takeaways with numbered citations, and the caution box.",
+     "alt": "Health Bot paper detail view for a peer-reviewed meta-analysis on its dark theme: an evidence badge, a one-line description of the paper, tiles for what was studied, design and size, and who was studied, three quoted takeaways with numbered citations, an amber caution box and a numbered reference"
+    },
+    {
+     "image": "health-detail-preprint",
+     "caption": "A preprint meta-analysis: a Preprint chip beside the evidence badge, and a caution that a preprint is not peer-reviewed. The \"For you\" line, which hinted at the reader's age, was removed from this picture.",
+     "alt": "Health Bot paper detail view for a preprint on its dark theme: a Preprint chip next to a review or meta-analysis badge, tiles, three quoted takeaways with numbered citations, an amber caution box saying preprint, not peer-reviewed, and a numbered reference"
+    },
+    {
+     "image": "health-detail-animal",
+     "caption": "An animal study: an Animal study badge, a tile saying it is not a human study, and a caution that the findings may not carry over to people.",
+     "alt": "Health Bot paper detail view for a mouse study on its dark theme: an Animal study badge, tiles, three quoted takeaways with numbered citations, an amber caution box saying animal-model study, findings may not carry over to people, and a numbered reference"
+    }
+   ]
+  }
  }
 }

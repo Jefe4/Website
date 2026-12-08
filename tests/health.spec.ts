@@ -35,7 +35,7 @@ test.describe('Health case study', () => {
     const external = await page.locator('main a[href^="http"]').count();
     expect(external).toBe(0);
     const hrefs = await page.locator('main a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href') ?? ''));
-    for (const h of hrefs) expect(h, h).toMatch(/^(\/assets\/health-[a-z]+-1440\.webp|#.*)$/);
+    for (const h of hrefs) expect(h, h).toMatch(/^(\/assets\/health-[a-z-]+-1440\.webp|#.*)$/);
     const body = await page.locator('body').innerText();
     expect(body).not.toMatch(/\bNOVA\b|Fairfax|Northern Virginia|\b25M\b|\babout 25\b|\b25-year/i);
     expect(body).not.toMatch(/kalshi|betting|sportsbook|polymarket|slatescores?|trading|\/Users\/|\/home\//i);
@@ -100,4 +100,20 @@ test.describe('Health case study', () => {
       expect(r.text, q).not.toMatch(/installed/i);
     }
   });
+});
+
+test('Health paper detail view: section, caveat, three pictures, and no outside or source links', async ({ page }) => {
+  await page.goto(PAGE);
+  const sec = page.locator('#paper-detail');
+  await expect(sec.getByRole('heading', { level: 2, name: 'Paper detail view' })).toBeVisible();
+  await expect(sec).toContainText('272 of 272 tests passing');
+  await expect(sec).toContainText('every quote comes from that paper');
+  await expect(sec).toContainText('Full detail shows for papers with saved abstracts; newer feed papers show a title-only view until the pipeline stores abstracts.');
+  await expect(sec.locator('h3')).toHaveCount(4);
+  const imgs = page.locator('#detail-sheet img');
+  await expect(imgs).toHaveCount(3);
+  for (let i = 0; i < 3; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
+  expect(await page.locator('main a[href^="http"]').count()).toBe(0);
+  await expect(page.locator('.sc-evidence li').nth(0)).toContainText('15');
+  await expect(page.locator('.sc-evidence li').nth(3)).toContainText('300');
 });

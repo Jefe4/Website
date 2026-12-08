@@ -16,6 +16,7 @@ const d = raw as unknown as {
   sheet: Sheet;
   challenges: { heading: string; items: Item[] };
   outcomes: { heading: string; items: string[] };
+  detail: { heading: string; intro: string; items: Item[]; caveat: string; sheet: Sheet };
 };
 
 export function HealthAfterHero() {
@@ -73,6 +74,26 @@ export function HealthPictures() {
           <p className="sc-sub">{d.sheet.sub}</p>
         </div>
         <ContactSheet data={d.sheet} id="sheet" />
+      </section>
+      <section className="d767a2c8" id="paper-detail" aria-labelledby="paper-detail-h">
+        <h2 className="dc80d679" id="paper-detail-h">{d.detail.heading}</h2>
+        <div className="de47b9af">
+          <p className="d2a0ca83">{d.detail.intro}</p>
+          {d.detail.items.map((item) => (
+            <div key={item.title}>
+              <h3 className="d9d605b2">{item.title}</h3>
+              <p className="d2a0ca83">{item.text}</p>
+            </div>
+          ))}
+          <p className="d2a0ca83">{d.detail.caveat}</p>
+        </div>
+      </section>
+      <section className="sc-section" id="detail-screens" aria-labelledby="detail-screens-h">
+        <div className="sc-head">
+          <h2 className="sc-h2" id="detail-screens-h">{d.detail.sheet.heading}</h2>
+          <p className="sc-sub">{d.detail.sheet.sub}</p>
+        </div>
+        <ContactSheet data={d.detail.sheet} id="detail-sheet" />
       </section>
       <section className="d767a2c8" id="challenges" aria-labelledby="challenges-h">
         <h2 className="dc80d679" id="challenges-h">{d.challenges.heading}</h2>
