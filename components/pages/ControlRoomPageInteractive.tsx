@@ -181,7 +181,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.'
+                    'Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine. A newer local build of the site adds plain-word explanations and a lockfile check, with 36 passing tests; it is not on the live site yet.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -232,7 +232,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.'
+                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -452,12 +452,12 @@ export default function ControlRoomPageInteractive() {
                   alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses"
                 />
                 <p className="dd74c77a">
-                  {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
+                  {'Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.'
+                    'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. The Mac app adds route options, editable places, a when-to-leave chart and a private commute log. Privacy checks block addresses and precise coordinates from shipping.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -660,13 +660,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.'
+                    'A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine with sample scans, and is not yet installed on my Mac.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.'
+                    'Python collectors and 39 behaviour and health rules, plus YARA, OSV and indicator feeds, a Mac program inspector and a decoder for hidden addresses; an Electron menu-bar app with a health score, Trust/Ignore, and a quarantine that only moves a file after a typed confirmation. 185 Python tests and 18 app tests.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -723,12 +723,12 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.'
+                    'A set of small helpers that each do one job: draft short videos, write reports and digests, and suggest their own improvements. Nothing posts or changes itself; I approve everything.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.'}
+                  {'Python. A core loop of plan, execute, report, review and propose with 66 automated tests, plus 29 units, 27 of them with their own tests (523 in all), as of 24 October 2026.'}
                 </p>{' '}
               </div>{' '}
             </div>

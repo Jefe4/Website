@@ -1,7 +1,7 @@
 export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
   '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/',
-  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/',
+  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/', '/work/swarm/', '/work/automation/',
   '/story/', '/es/', '/one-page/',
 ];
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.
@@ -45,7 +45,7 @@ export const ALL_PAGES = [...ROUTES, PROMPT_BUILDER, WORKFLOW_BENCH];
 export const ALL_THEMED = [...THEMED, PROMPT_BUILDER, WORKFLOW_BENCH];
 export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc043715e4aa31da0c3bb474';
 
-// Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; otherwise unchanged.
+// Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; gym title changed from '&' to 'and' 2026-12-08 (RES-12) to match the site.
 export const RESUME_PATH = '/Jeffrey-Gomez-resume.pdf';
-export const RESUME_SHA256 = '7dc4a43ee84551a1ae74da95821e756813b9fb6df85aa19e0cff2083e5d62529';
-export const RESUME_BYTES = 91357;
+export const RESUME_SHA256 = '7698ef7ba9fbfd86adbf0d46da7f453948ed8b36e710a4674c79297b6925234f';
+export const RESUME_BYTES = 91808;

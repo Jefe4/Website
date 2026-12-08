@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 import CaseNovumPageInteractive from './CaseNovumPageInteractive';
 
 // Generated from design/CaseNovum.dc.html by the box-side converter. Copy is verbatim from the design.
@@ -244,6 +245,7 @@ export default function CaseNovumPage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="novum" label="Novum in numbers" />{' '}
         <TechNotes name="Novum" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">

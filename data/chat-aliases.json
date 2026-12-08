@@ -32,7 +32,10 @@
   "router",
   "localops"
  ],
- "Automation": [],
+ "Automation": [
+  "automation units",
+  "units"
+ ],
  "Datasets and Models Watch": [
   "models watch",
   "datasets"
@@ -47,7 +50,9 @@
   "pentest",
   "penetration"
  ],
- "Swarm": [],
+ "Swarm": [
+  "swarm defense"
+ ],
  "Publish Kit": [
   "prepublish"
  ],

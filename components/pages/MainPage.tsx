@@ -521,7 +521,7 @@ export default function MainPage() {
               </p>{' '}
               <h3 className="d2ec1f58">{'Commute'}</h3>{' '}
               <p className="d3f1bf2f">
-                {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
+                {'Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.'}
               </p>{' '}
               <p className="db20dc21">{'Electron, TypeScript, MapLibre GL, Valhalla, OpenStreetMap, Vercel.'}</p>{' '}
               <div className="d2f45885">

@@ -1,0 +1,141 @@
+{
+ "swarm": {
+  "note": {
+   "heading": "Sample scans, not my Mac",
+   "text": "Every picture on this page comes from a test run on made-up sample machines: one full of fake malware traces and one clean. Swarm has not scanned my own Mac yet.",
+   "status": "It runs on a Linux test machine. Quarantine only ever moves a file, and I approve each one by typing its name."
+  },
+  "evidence": {
+   "items": [
+    ["39", "behaviour and health rules, plus YARA, OSV and indicator feeds"],
+    ["185 + 18", "Python tests and app tests passing (one more Python test needs the network and is skipped)"],
+    ["96 / 0", "alerts on the fake-malware sample machine and on the clean one, with no collector errors on the clean one"],
+    ["0", "files deleted: quarantine only moves a file, and I can restore it"]
+  ],
+  "asOf": "Numbers come from the 7 December 2026 test report."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Nothing is ever deleted. Quarantine moves one item into a folder in the home folder, and only after I approve that exact item by typing its name. Anything moved can be restored.",
+    "It is local only. The app has no network access, and Swarm only reads settings: changing one is always my call.",
+    "Feed updates are signed. The trust file is signed by a root key, feed keys can be rotated or revoked, bundles expire, and an update can be rolled back."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {"title": "Collects what is on the Mac", "text": "Startup items, several browsers, developer tools, AI-tool settings, and package lists from npm, pnpm, yarn, uv, poetry and Python environments."},
+    {"title": "Explains every alert in plain words", "text": "Each alert says why it matters, what to do and what evidence it found, and the overview lists what to look at first. A health score summarises the open alerts."},
+    {"title": "Looks inside programs", "text": "A small built-in parser reads a Mac program's file structure, entropy and code signature to flag packed or unsigned binaries. It has only been tried on made-up files so far."},
+    {"title": "Decodes hidden addresses", "text": "Web addresses and wallet addresses hidden inside encoded commands are decoded (two layers of base64 or hex) and matched against known-bad indicators."},
+    {"title": "Checks more ways to start at login", "text": "Plug-ins, login and logout hooks, old startup items and injected libraries, following the categories used by established Mac security tools."}
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from a sample scan",
+   "sub": "Both screens show the sample machine full of fake malware traces. Select a picture to enlarge it.",
+   "width": 1280,
+   "height": 792,
+   "items": [
+    {"image": "swarm-overview", "caption": "Overview: health score and what to look at first", "alt": "Swarm Defense overview on a sample scan: a health score of 0 marked Act now, counts of 24 critical, 50 high, 20 medium and 2 low alerts, and a list of the first critical alerts to look at"},
+    {"image": "swarm-health", "caption": "Mac health: built-in protections it only reads", "alt": "Swarm Defense Mac health tab from a sample scan, listing firewall, update and signature checks with a note that nothing leaves the computer"}
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {"title": "A test folder was being ignored", "text": "A version-control rule silently skipped the sample machines' own folders. After the test box was refreshed, three tests failed. The rule is now anchored and the samples are tracked."},
+    {"title": "Thresholds are untested on real files", "text": "The program inspector is only tested on made-up files. Its limits need tuning on real programs before I would trust it."}
+   ]
+  },
+  "outcomes": {
+   "heading": "What came out of it",
+   "items": [
+    "The fake-malware sample raises 96 alerts and every expected rule fires.",
+    "The clean sample raises none.",
+    "Not yet installed on my Mac, and kernel extensions and Login Items still need root access to check."
+   ]
+  }
+ },
+ "novum": {
+  "evidence": {
+   "items": [
+    ["0.11", "version I have installed; 0.12 is built on local branches"],
+    ["64", "harness checks passing on the latest local branch"],
+    ["13", "checks on the new beginner mode, Training wheels"],
+    ["0", "new dependencies added in the 0.12.6 and 0.12.7 work"]
+   ],
+   "asOf": "From the 7 December 2026 build report. None of this is in the installed app yet."
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built on local 0.12 branches. Select a row to read it.",
+   "items": [
+    {"title": "Plan first, then act", "text": "A Plan mode is read-only: file edits are refused and apply, commit and terminal are off. Act is still the default."},
+    {"title": "A confined terminal", "text": "Commands like sudo and su, and shells, never run, even when approved. Paths outside the project are refused, and Documents, Desktop and Downloads cannot be the project folder."},
+    {"title": "Project rules files", "text": "The harness reads a project's rules file (.novumrules, then AGENTS.md, CLAUDE.md or .cursorrules), size-capped, and shows which one it loaded. An optional MIT-licensed rules pack is bundled and off by default."},
+    {"title": "Training wheels", "text": "A beginner mode: the model plans, then proposes each change in plain words with the reason and the diff, and nothing is written until I approve. It uses one small local model and a five-step ladder on a scratch project, never a real one."},
+    {"title": "Small-window compaction and better edits", "text": "When the context window fills, old tool output is cleared first and older turns are summarised by the small model. File edits match text tolerantly, so a small model is not stopped by a stray space."},
+    {"title": "An optional cloud preset, off by default", "text": "A cloud model preset was added. It is off by default, and no paid call is made unless I switch it on."}
+   ]
+  }
+ },
+ "commute": {
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "New in the Mac app. Select a row to read it.",
+   "items": [
+    {"title": "Route options", "text": "Avoid tolls, avoid highways, or go via or avoid a named road. This is also in the public demo, using recorded routes."},
+    {"title": "When to leave", "text": "The app tries departures from 3:30 to 5:00 PM in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."},
+    {"title": "Editable places", "text": "Set and rename Work and Home, keep saved places, search offline, pick on the map and swap the two. Personal places live only in the app's own data folder, never in the project files."},
+    {"title": "A commute log", "text": "Start trip and I'm home buttons, manual edits, stats and a CSV export. It keeps no coordinates and no GPS, and a local reminder can nudge me."},
+    {"title": "Runs on the Mac", "text": "The routing server and Virginia map data are set up on the Mac, the app starts with one command, and the routing server stops when the app quits."}
+   ]
+  }
+ },
+ "watchtower": {
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built and tested locally on 4 December 2026. The live site has not been updated with the website items yet. Select a row to read it.",
+   "items": [
+    {"title": "Plain words, two reading levels (site, not live yet)", "text": "Service pages explain what each state means and what to do, without guessing causes. Switch between plain words with analogies and the full technical view. A glossary and a stage track help."},
+    {"title": "Check a project (site, not live yet)", "text": "Drop or paste a lockfile and see known vulnerabilities in your packages, with what to do and a JSON or CSV export. Eleven lockfile formats are read in the browser, and the lookup goes through a rate-limited route that logs and stores nothing."},
+    {"title": "Mac app: no password prompts (app)", "text": "The Mac app no longer asks for the Keychain password at launch or when scanning, and finds more projects without counting the same folder twice."}
+   ]
+  }
+ },
+ "automation": {
+  "note": {
+   "heading": "Drafts only",
+   "text": "Automation makes drafts, reports and proposals. It never posts anything and never applies a change by itself: I review, approve and post by hand.",
+   "status": "The unit counts below come from my own unit list as of 24 October 2026."
+  },
+  "evidence": {
+   "items": [
+    ["29", "units in the unit list, from short-video makers to weekly reports"],
+    ["27", "of those have their own tests, 523 tests in all"],
+    ["66", "tests on the core plan, execute, report, review and propose loop"],
+    ["0", "posts made by Automation: I approve and post by hand"]
+   ],
+   "asOf": "Unit list as of 24 October 2026; core tests as of 20 October 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {"title": "Short-video drafts", "text": "Quote cards, captioned explainer shorts, news explainers and cartoon scenes, built from my own recordings, original animation and public-domain material. Each is a draft until I approve it."},
+    {"title": "Reports and digests", "text": "A weekly review, a backup-age check, a local-model health check, a broken-link check for my notes and a digest of what I saved to read."},
+    {"title": "Proposals that wait", "text": "Helper units write improvement proposals and patches but never apply them. Applying one takes a separate command and a marker file that only I create."},
+    {"title": "A roster instead of a feed", "text": "Every idea moves through a roster from candidate to rendered to approved. The tool refuses to mark anything as posted; I do that by hand."}
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "The core loop and about two dozen units are built and tested.",
+    "Real multi-voice scenes need a local text-to-speech install that I have not approved yet.",
+    "Nothing leaves the machine unless I post it."
+   ]
+  }
+ }
+}

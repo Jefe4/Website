@@ -1188,7 +1188,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
-   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -1209,6 +1209,14 @@
     {
      "text": "Progress notes the model keeps for itself",
      "state": "done"
+    },
+    {
+     "text": "Read-only Plan mode, a confined terminal and project rules files (local 0.12 build, not installed)",
+     "state": "progress"
+    },
+    {
+     "text": "Training wheels: a five-step beginner mode where I approve every change (local 0.12 build, not installed)",
+     "state": "progress"
     },
     {
      "text": "Measured benchmark against a cloud model",
@@ -1407,11 +1415,14 @@
   },
   {
    "name": "Automation",
-   "aliases": [],
+   "aliases": [
+    "automation units",
+    "units"
+   ],
    "field": "AI and machine learning",
    "status": "In progress",
-   "plain": "Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.",
-   "tech": "Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.",
+   "plain": "A set of small helpers that each do one job: draft short videos, write reports and digests, and suggest their own improvements. Nothing posts or changes itself; I approve everything.",
+   "tech": "Python. A core loop of plan, execute, report, review and propose with 66 automated tests, plus 29 units, 27 of them with their own tests (523 in all), as of 24 October 2026.",
    "skills": [
     "Python",
     "Agent design",
@@ -1424,7 +1435,15 @@
      "state": "done"
     },
     {
-     "text": "Daily report",
+     "text": "Daily and weekly reports",
+     "state": "done"
+    },
+    {
+     "text": "Short-video drafts: quote cards, explainers and cartoon scenes",
+     "state": "done"
+    },
+    {
+     "text": "Digests and health checks for my notes, backups and local models",
      "state": "done"
     },
     {
@@ -1432,7 +1451,7 @@
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/automation",
    "live": null,
    "stage": null
   },
@@ -1489,7 +1508,7 @@
    "field": "Security",
    "status": "Live",
    "plain": "Tells you quickly whether an online service you rely on is down, and which security news deserves your attention.",
-   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.",
+   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine. A newer local build of the site adds plain-word explanations and a lockfile check, with 36 passing tests; it is not on the live site yet.",
    "skills": [
     "Electron",
     "Next.js",
@@ -1513,6 +1532,10 @@
     {
      "text": "Globe of outages and incidents",
      "state": "done"
+    },
+    {
+     "text": "Plain-word explanations and a lockfile check (built locally, not on the live site yet)",
+     "state": "progress"
     },
     {
      "text": "Version 1.0 release",
@@ -1568,11 +1591,13 @@
   },
   {
    "name": "Swarm",
-   "aliases": [],
+   "aliases": [
+    "swarm defense"
+   ],
    "field": "Security",
    "status": "Prototype",
-   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.",
-   "tech": "Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.",
+   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine with sample scans, and is not yet installed on my Mac.",
+   "tech": "Python collectors and 39 behaviour and health rules, plus YARA, OSV and indicator feeds, a Mac program inspector and a decoder for hidden addresses; an Electron menu-bar app with a health score, Trust/Ignore, and a quarantine that only moves a file after a typed confirmation. 185 Python tests and 18 app tests.",
    "skills": [
     "Python",
     "Electron",
@@ -1581,7 +1606,7 @@
    ],
    "features": [
     {
-     "text": "Collectors and 34 behaviour rules",
+     "text": "Collectors and 39 behaviour and health rules",
      "state": "done"
     },
     {
@@ -1593,11 +1618,19 @@
      "state": "done"
     },
     {
+     "text": "Program inspector, hidden-address decoder and more login-time checks (tested on made-up samples)",
+     "state": "done"
+    },
+    {
      "text": "Installed and running on my Mac",
+     "state": "planned"
+    },
+    {
+     "text": "Tuned on real programs, not just samples",
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/swarm",
    "live": null,
    "stage": null
   },
@@ -1713,8 +1746,8 @@
    ],
    "field": "Apps and tools",
    "status": "Live",
-   "plain": "Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.",
-   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.",
+   "plain": "Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.",
+   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. The Mac app adds route options, editable places, a when-to-leave chart and a private commute log. Privacy checks block addresses and precise coordinates from shipping.",
    "skills": [
     "Electron",
     "TypeScript",
@@ -1732,12 +1765,24 @@
      "state": "done"
     },
     {
+     "text": "No tolls, no highways, and via or avoid a named road",
+     "state": "done"
+    },
+    {
      "text": "Weather-aware risk view",
      "state": "done"
     },
     {
-     "text": "Learning from past trips",
-     "state": "planned"
+     "text": "Editable places and a when-to-leave chart (Mac app, not in the demo)",
+     "state": "done"
+    },
+    {
+     "text": "Commute log with CSV export, no GPS (Mac app, not in the demo)",
+     "state": "done"
+    },
+    {
+     "text": "Learning from past trips: the log already shifts when-to-leave times",
+     "state": "progress"
     }
    ],
    "page": "/work/commute",
