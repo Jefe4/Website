@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -21,7 +21,7 @@ for (const route of PAGES) {
 }
 
 test('rows open on select on the refreshed case studies', async ({ page }) => {
-  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/']) {
+  for (const route of ['/work/novum/', '/work/commute/', '/work/watchtower/', '/work/mission-control/', '/work/anchor/', '/work/radar/', '/work/drone/', '/work/dog-watchdog/', '/work/supply/', '/work/decompiler-desk/']) {
     await page.goto(route);
     const first = page.locator('details.rf-item').first();
     await first.scrollIntoViewIfNeeded();
@@ -53,7 +53,7 @@ test('Automation: states the unit counts with their date and that nothing posts'
 
 test('/projects: Swarm and Automation link to their pages, tech line no longer has the quarantine path', async ({ page }) => {
   await page.goto('/projects/');
-  for (const [name, href] of [['Swarm', '/work/swarm/'], ['Automation', '/work/automation/'], ['Anchor', '/work/anchor/'], ['Human OS', '/work/human-os/'], ['Grid Down', '/work/grid-down/'], ['Gym Master Pro', '/work/gym-master-pro/']]) {
+  for (const [name, href] of [['Swarm', '/work/swarm/'], ['Automation', '/work/automation/'], ['Anchor', '/work/anchor/'], ['Human OS', '/work/human-os/'], ['Grid Down', '/work/grid-down/'], ['Gym Master Pro', '/work/gym-master-pro/'], ['Supply', '/work/supply/'], ['Decompiler Desk', '/work/decompiler-desk/'], ['Radar', '/work/radar/'], ['Drone', '/work/drone/'], ['Dog Watchdog', '/work/dog-watchdog/']]) {
     await expect(page.locator(`article[data-project="${name}"] a[href="${href}"]`).first()).toBeVisible();
   }
   expect(await page.locator('body').innerText()).not.toMatch(/trashclute/);
@@ -81,4 +81,36 @@ test('batch 2 pages: Anchor and Human OS stay text only; Gym Master Pro says its
   expect(t).not.toMatch(/training local AI models/);
   expect(t).toContain('coding harness');
   expect(t).toContain('task queue for helper bots');
+});
+
+test('batch 3: Radar, Drone, Dog Watchdog, Supply and Decompiler Desk carry their checked facts', async ({ page }) => {
+  const foreign: string[] = [];
+  page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) foreign.push(r.url()); });
+  await page.goto('/work/radar/');
+  let m = page.locator('main');
+  await expect(m).toContainText('Read-only on purpose');
+  await expect(m).toContainText('10 outside sources');
+  expect(await m.innerText()).not.toMatch(/FMHY|piracy/i);
+  await page.goto('/work/drone/');
+  m = page.locator('main');
+  await expect(m).toContainText('Simulation only');
+  await expect(m).toContainText('1.5 million steps');
+  await page.goto('/work/dog-watchdog/');
+  m = page.locator('main');
+  await expect(m).toContainText('Always supervised');
+  await expect(m).toContainText('No board has been built');
+  await page.goto('/work/supply/');
+  m = page.locator('main');
+  await expect(m).toContainText('Measure, never guess');
+  await expect(m).toContainText('166');
+  await expect(m.locator('img')).toHaveCount(0);
+  await page.goto('/work/decompiler-desk/');
+  m = page.locator('main');
+  await expect(m).toContainText('Only for software I own');
+  await expect(m).toContainText('139');
+  const imgs = page.locator('#sheet img');
+  await expect(imgs).toHaveCount(3);
+  for (let i = 0; i < 3; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
+  await page.waitForLoadState('networkidle');
+  expect(foreign).toEqual([]);
 });

@@ -617,5 +617,473 @@
     }
    ]
   }
+ },
+ "radar": {
+  "note": {
+   "heading": "Read-only on purpose",
+   "text": "Radar only reads public pages and release feeds. It never installs, upgrades or changes anything, and it uses no sign-in tokens. When something matters it writes a short note with the source link, and I decide what happens next.",
+   "status": "Delta mode is built and has been run by hand. Running it on a timer, the advisory lookup and the rising-projects check are still plans."
+  },
+  "evidence": {
+   "items": [
+    [
+     "0",
+     "dependencies and sign-in tokens: Python's standard library only"
+    ],
+    [
+     "6",
+     "written sweeps of my tools, between 19 and 30 October 2026"
+    ],
+    [
+     "2",
+     "rounds of routed tips, on 24 and 30 October 2026"
+    ],
+    [
+     "10",
+     "outside sources on a hand-kept reference list, added 8 December 2026"
+    ]
+   ],
+   "asOf": "Counted from Radar's own saved reports and its code history."
+  },
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "A reference list of outside sources (8 December)",
+     "text": "I added a list of 10 outside sources: AI release trackers, a model hub, two model makers' public project pages, a local-model index, a leaderboard, a vulnerability database, a security news site, a developer news site and an open coding-agent project I use as a reference. Each row says what it covers and which helper it would feed. The list is for reference only: the tool does not read it yet, none of the 10 sites has been opened and checked, and none has a feed address."
+    },
+    {
+     "title": "Tips go out in notes, one helper at a time",
+     "text": "Radar groups its findings by the helper that owns the affected project, for example security, local models and the apps that use Electron, and adds a one-paragraph summary for a daily digest. Every item carries its source link. Radar writes the notes; sending them on is still a manual step, which is why \"Route\" is marked in progress."
+    },
+    {
+     "title": "Advice can be replaced by newer facts",
+     "text": "On 24 October Radar advised moving a pinned package to one version. By 30 October a second advisory showed that version was not enough, and the 30 October note says it replaces the earlier advice. A change that flips an earlier tip is the case the tool is built for."
+    },
+    {
+     "title": "A daily check for fast-rising projects (planned)",
+     "text": "A daily look at which public projects in my areas are gaining attention fastest. It is planned only: nothing is scheduled and nothing runs until I say go."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "Keeping every figure sourced",
+     "text": "Each number in a sweep comes from a page or feed that was fully opened during that run. Anything seen only in a search summary goes under \"Unverified\" with no figures."
+    },
+    {
+     "title": "A small bug in the first snapshot",
+     "text": "The first version read the Node version Electron pins with a stray quote mark on the end, It was fixed the same day, 24 October."
+    },
+    {
+     "title": "Public limits",
+     "text": "GitHub's unauthenticated milestone lookup can be rate-limited. Radar uses no token, so that one check can fail while the others still work."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Run by hand, not on a timer. It was last built on 30 October, with the source list added on 8 December.",
+    "The 30 October comparison found each change in the sweep by itself, against the 24 October snapshot.",
+    "It does not scan my lockfiles or apply upgrades; that stays with the helpers that own each project."
+   ]
+  }
+ },
+ "drone": {
+  "note": {
+   "heading": "Simulation only",
+   "text": "Nothing here has flown. Everything is a simulated 27 g Crazyflie in a physics simulator on my own computer, and a result only counts when a real run with logs exists.",
+   "status": "The last training run stopped on 30 October 2026 and has no result. No parts have been bought and no firmware has been started."
+  },
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "The headline numbers come from one kind of policy",
+     "text": "The 100, 82, 32 and 4 percent above are for a policy that sets the speed of each of the four motors directly. I also trained a second kind that outputs a velocity target and lets a built-in controller handle the motors. On the same four difficulty levels, the saved checkpoints of that second policy scored 100% and 100% for the first two, then 78% on hard, and 38% or 46% on extreme, depending on the checkpoint. It is a different design that includes a fast built-in controller, and I have one training run of each."
+    },
+    {
+     "title": "An observation bug, then an unfair test",
+     "text": "The network's own record of its last commands showed the delayed commands instead of the ones it had just sent. I fixed that on 24 October. The first retrain after the fix did worse on hard conditions (72% of starts crashed against 44% before), but it used 3 parallel simulators instead of 8, so each learning update saw 6,144 samples instead of 16,384. That makes it an unfair comparison, not a verdict on the fix."
+    },
+    {
+     "title": "The fairer rerun stopped at 1.5 million steps",
+     "text": "I restarted it with the original amount of data per update on 30 October. It stopped at 1.5 million steps when the training environment's files disappeared, cause unknown. No evaluation was possible, so there is no number for it. The checkpoints are saved."
+    },
+    {
+     "title": "Follow-a-person setup, untrained",
+     "text": "A training setup for following a moving target exists, with preset walking paces and angles, poles to avoid and a keep-out zone. Its first test ended every episode after one step because of three bugs, which I fixed on 24 October; the old model from that test is invalid. It runs about 25 times slower than hover training, and there is no trained follow policy."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "The simulator quietly changed the drone's weight distribution",
+     "text": "Randomising the drone's mass made the simulator recompute its inertia, making it 2.7 to 3.3 times larger. I caught it about eight minutes into a run, stopped it, passed the correct values in myself, checked that the easiest level matched the earlier setup exactly, and started again."
+    },
+    {
+     "title": "A controller that ran too slowly",
+     "text": "The stock controller updated once per 30 Hz step. With a 60 ms motor lag it crashed 10 of 10 test starts; running it at 240 Hz crashed none of the 10. That is why the velocity policy has a fast inner controller."
+    },
+    {
+     "title": "A shared computer",
+     "text": "The training machine was busy with other helpers' work, so two of the three seeds of one experiment stopped at 3 million steps instead of 5 million."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A hover policy that is perfect with no disturbances and holds 82% of starts in mild ones.",
+    "Hard and extreme conditions are not solved; I have no result newer than 30 October.",
+    "Next step, when I say so: rebuild the training environment and evaluate the saved checkpoints."
+   ]
+  }
+ },
+ "dog-watchdog": {
+  "note": {
+   "heading": "Always supervised",
+   "text": "Dog Watchdog is a supervised treat dispenser. A treat is only released when the dog has held a sit and a person is present, and the dispenser's own firmware checks for a person again.",
+   "status": "No camera footage has been captured, no model has been trained and no dispenser has been built. The software and firmware are written, and the state machine has tests."
+  },
+  "evidence": {
+   "items": [
+    [
+     "3 s",
+     "a sit must be held before a treat can be released"
+    ],
+    [
+     "0.6",
+     "minimum confidence before the camera's guess is trusted"
+    ],
+    [
+     "0",
+     "treats released without a person present: the state machine and the firmware both refuse"
+    ],
+    [
+     "4",
+     "tests on the state machine, counted from the test file"
+    ]
+   ],
+   "asOf": "Settings come from the project's own configuration file. I counted the tests; they were not re-run for this page."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Capture and label",
+     "text": "Saves frames from a webcam or a video, then labels them as absent, sit, stand, lie or other, by hand or from folder names."
+    },
+    {
+     "title": "Train",
+     "text": "Trains a small MobileNetV3-Small image classifier on the Mac. If PyTorch is not installed it says so and stops. It never prints made-up accuracy."
+    },
+    {
+     "title": "Decide",
+     "text": "A state machine watches the camera's guesses. It asks for a treat only after a sit has been held for 3 seconds at 0.6 confidence or more, the dispenser is ready, and a person is present."
+    },
+    {
+     "title": "Dispense",
+     "text": "ESP32 firmware (C++) answers a request on the home network and turns a servo. It refuses without a person present, refuses a second request while one is running, and enforces an hourly limit."
+    },
+    {
+     "title": "Move to a Pi later",
+     "text": "The classifier exports to ONNX, so a Raspberry Pi can take over the camera work later."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Select a row to open it. These are recorded as of 12 November 2026.",
+   "items": [
+    {
+     "title": "More software on local branches",
+     "text": "Five more pieces of work sit on separate branches on my Mac and are not merged: a bench test harness, a live-inference pipeline, a jam-detection stub, a switch to choose the training device, and tests, run on the computer, for an emergency-stop firmware. None of it is on the main branch yet."
+    },
+    {
+     "title": "A circuit-board layout",
+     "text": "A layout for the dispenser's circuit board exists as a local design. Its electrical and design-rule checks were clean as of 12 November. No board has been built."
+    },
+    {
+     "title": "What is waiting on me",
+     "text": "A camera and a real capture session, installing PyTorch for training, flashing the firmware onto a real board, and any hardware purchase. Each needs my go-ahead."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I wrote down",
+   "items": [
+    {
+     "title": "Two checks, not one",
+     "text": "The state machine decides, but the firmware refuses on its own too. If the Mac software had a bug, the dispenser would still say no."
+    },
+    {
+     "title": "Power for the servo",
+     "text": "The servo needs its own regulated 5 V supply with a shared ground. Running it from the board's 3.3 V pin is not safe, so the firmware notes say never to."
+    },
+    {
+     "title": "An open door on the network",
+     "text": "The dispenser's web address has no password. It is only meant for a trusted, isolated home network, never the internet."
+    },
+    {
+     "title": "No invented results",
+     "text": "The metrics and \"what broke\" sections of the project notes are empty on purpose until real runs fill them."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Capture, label, train and decide scripts are written for the Mac, and the firmware is written.",
+    "The firmware has not run on a built dispenser yet.",
+    "The next real step is a first capture session with a camera."
+   ]
+  }
+ },
+ "supply": {
+  "note": {
+   "heading": "Measure, never guess",
+   "text": "Supply watches my Mac's disk, backups and credit usage and warns me early. It is read-only: no installs, no network, no deletes. Any figure it could not measure is shown as UNKNOWN instead of an estimate.",
+   "status": "Paused since 30 October 2026. It runs when I start it; the schedule file is written but not loaded."
+  },
+  "evidence": {
+   "items": [
+    [
+     "166",
+     "tests, counted from the test file (last recorded run 30 October 2026)"
+    ],
+    [
+     "20",
+     "versions in eight days, from 0.1 on 23 October to 2.0 on 30 October 2026"
+    ],
+    [
+     "50 GB",
+     "free-space floor used to work out how many days of room are left"
+    ],
+    [
+     "0",
+     "deletes, installs or network requests"
+    ]
+   ],
+   "asOf": "Counts come from the project's code history and test file."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Disk and snapshots",
+     "text": "Free space and the local backup snapshots, with names and sizes when macOS reports them."
+    },
+    {
+     "title": "Names the growers",
+     "text": "When free space drops, the alert lists the three folders that grew most, and reports any growth they do not explain as a number of gigabytes."
+    },
+    {
+     "title": "Backups",
+     "text": "Compares what should be in the newest backup set with what is there. It warns at 48 hours and calls it critical at 168 hours (7 days)."
+    },
+    {
+     "title": "Runway",
+     "text": "Works out how many days are left until free space reaches 50 GB, from the measured drop per day only. It warns under 7 days."
+    },
+    {
+     "title": "Credit usage",
+     "text": "Takes my own readings of how much of a plan I have used, and warns at 80% and 95%. With a single reading it says UNKNOWN."
+    },
+    {
+     "title": "Dashboard and status file",
+     "text": "An offline dashboard, an alert list and a status file that other helpers can read."
+    },
+    {
+     "title": "Clean-up suggestions",
+     "text": "It can suggest which older working folders could be cleared, but it measures only and never deletes."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew in eight days",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "Versions 0.1 to 0.4",
+     "text": "A read-only collector, threshold alerts and an offline dashboard, then growth attribution by folder, a backup inventory and the \"unexplained gap\" figure."
+    },
+    {
+     "title": "Versions 0.5 to 1.0",
+     "text": "A fix so the gap figure and its alert agree, a link to my cost ledger for the credit runway, a free-space history line, a list of backups still missing, a status file for other helpers and copies of the outputs to chosen folders."
+    },
+    {
+     "title": "Versions 1.1 to 1.9",
+     "text": "Fewer false alarms and clearer alerts: backup sidecar files no longer double-counted, the biggest consumers ranked by size, a clearer message when the nightly backup report was blocked, and the clean-up suggestions."
+    },
+    {
+     "title": "Version 2.0",
+     "text": "The free-disk runway from 24-hour and 7-day measured burn, and credit usage thresholds from my own readings."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "macOS privacy folders",
+     "text": "Documents, Desktop and Downloads are refused even if someone adds them to the settings, and the scheduled run must not depend on them. The nightly backup job was blocked by a macOS permission, so Supply was reporting stale backups, one past its 7-day critical limit on 30 October."
+    },
+    {
+     "title": "Alerts that repeated themselves",
+     "text": "Early versions copied the same permission advice into nested alerts. Fixes in 0.1 and 1.7 make it appear once."
+    },
+    {
+     "title": "Thin history",
+     "text": "If the last 24 hours have no folder sizes, the alert uses the previous snapshot and says so, rather than inventing a baseline."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working and paused: I run it by hand and read the dashboard.",
+    "Held for my decision: loading the schedule, an off-Mac copy of its reports and clearing a flagged snapshot.",
+    "A deliberate rule: it measures and reports, and I do the clearing."
+   ]
+  }
+ },
+ "decompiler-desk": {
+  "note": {
+   "heading": "Only for software I own",
+   "text": "Decompiler Desk is for programs and firmware I wrote or that are open source. It is static analysis only: it never runs, emulates, patches or repacks a file, and it does not help with licence cracking or copy protection.",
+   "status": "Version 2.4.0 is not released. The app installed on my Mac is an older build, and the code lives only on my computer."
+  },
+  "evidence": {
+   "items": [
+    [
+     "139",
+     "automated tests passing, plus 63 checks that drive the real window"
+    ],
+    [
+     "5",
+     "file formats read by parsers I wrote by hand: Mach-O, ELF, PE, ESP32 images and Electron's asar"
+    ],
+    [
+     "4",
+     "instruction sets shown: arm64, x86-64, x86 and ARM"
+    ],
+    [
+     "0",
+     "files ever run or changed"
+    ]
+   ],
+   "asOf": "Last run on 30 November 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Specimen map",
+     "text": "Every section of a program is drawn at its real position and size in the file, with an entropy strip that shows padding, text, code and packed data from the actual bytes."
+    },
+    {
+     "title": "Calipers and hex bench",
+     "text": "Drag two brass jaws across the map to measure any range, then read the bytes. Hover a byte to see its section, its string and the instruction that covers it. Everything works from the keyboard."
+    },
+    {
+     "title": "Disassembly",
+     "text": "Machine code shown with the Capstone library for four instruction sets. Bytes it cannot decode are shown as data instead of being guessed."
+    },
+    {
+     "title": "Search and references",
+     "text": "Search strings, symbols and sections as you type, or every byte of the file with wildcards. Press X to list the instructions that point at the bytes you measured."
+    },
+    {
+     "title": "Universal binaries",
+     "text": "A Mac program with two builds in one file gets a slice picker. The chosen slice drives everything else, and a band on the map marks it."
+    },
+    {
+     "title": "Compare two builds",
+     "text": "Match each section by name and hash it, to see what is the same, moved, resized, changed, added or removed."
+    },
+    {
+     "title": "Case file with a local model",
+     "text": "A model running on my own Mac answers questions. Every address it cites becomes an evidence card that jumps to the bytes, and each cite is checked against the file. Text inside a binary that reads like an instruction to the model is flagged and never obeyed."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from the desk",
+   "sub": "All three screens use the small sample programs that ship with the project, which I wrote for it. Select a picture to enlarge it.",
+   "width": 1149,
+   "height": 780,
+   "items": [
+    {
+     "image": "dd-slices",
+     "caption": "A universal sample with two builds: the picker, the specimen map and the zoom button",
+     "alt": "Decompiler Desk on a universal Mac sample: a slice picker with arm64 and x86-64 slices, the file summary, a search field and the specimen map with entropy bars"
+    },
+    {
+     "image": "dd-compare",
+     "caption": "Comparing two builds of a sample section by section",
+     "alt": "Decompiler Desk comparing two builds of a sample ELF program: counts of same, moved, resized and changed sections, two bars of section lanes and a table of each section's change"
+    },
+    {
+     "image": "dd-casefile",
+     "caption": "The case file: each cited address becomes an evidence card, and the cites are checked",
+     "alt": "Decompiler Desk case file: a question to the local model, a flag for one uncited claim, a note that all six cites match the file, and eight evidence cards"
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Versions 2.2 to 2.4, all built on 30 November",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "2.2: hostile and huge files",
+     "text": "Damaged, cut-off and very large files open with whatever could be read, and say what is wrong. Keyboard control, go-to with back and forward, cross-references, search, notebook, compare and the first citation checks arrived here."
+    },
+    {
+     "title": "2.3: universal files and readable colours",
+     "text": "The slice picker, PE files over 32 MB, local times with the zone named in exports, and contrast fixes that bring text and controls up to the WCAG AA level."
+    },
+    {
+     "title": "2.4: the slice band and window checks",
+     "text": "A band on the map for the chosen slice, zoom to slice, and the choice remembered per file. A new set of 63 checks drives the real window, including an accessibility audit of every tab."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "Wrong bytes in universal files",
+     "text": "Offsets inside a later build of a universal file were counted from the wrong place, so the entry-point disassembly read the wrong bytes. All offsets are now absolute."
+    },
+    {
+     "title": "A failure only on the Mac",
+     "text": "One test passed on the other machine I test on and failed on the Mac, because macOS spells the temporary folder two ways. The desk now accepts a file opened through either spelling."
+    },
+    {
+     "title": "Files built to break it",
+     "text": "I fuzzed the parsers with thousands of cut-off, bit-flipped and spliced copies of the samples. That found crashes on cut-off load commands, on PE files without an optional header and on ELF tables past the end of the file."
+    },
+    {
+     "title": "Not trusting the model",
+     "text": "Text inside a binary is controlled by whoever made the binary. Tool output is fenced as untrusted, and each cited address, quote and symbol is checked against the real file."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working on my Mac from source, with 139 tests passing as of 30 November.",
+    "Not yet rebuilt or installed as version 2.4.0, and not on GitHub: both wait on my go-ahead.",
+    "Everything on this page uses the project's own sample programs, never anyone else's software."
+   ]
+  }
  }
 }

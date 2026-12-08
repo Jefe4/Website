@@ -207,8 +207,13 @@
    "name": "Decompiler Desk",
    "status": "Working build",
    "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
-   "tech": "Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.",
-   "links": []
+   "tech": "Mac app, version 2.4.0 (not yet released or installed), MIT licence. Pure JavaScript parsers for Mach-O, ELF, PE, ESP32 images and asar, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. 139 tests, last run 30 November 2026. Static analysis only; it never runs or changes a file.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/decompiler-desk"
+    }
+   ]
   },
   {
    "n": 13,
@@ -216,7 +221,7 @@
    "name": "Radar",
    "status": "Working build",
    "plain": "An outward watch on the tools and models my projects depend on. It notices a new release or a security advisory and tells the helper that owns the affected project.",
-   "tech": "Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one.",
+   "tech": "Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A hand-kept list of 10 outside sources is for reference only; the tool does not read it yet.",
    "links": [
     {
      "label": "Project page",
@@ -285,8 +290,13 @@
    "name": "Supply",
    "status": "Working build",
    "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
-   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown.",
-   "links": []
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests, counted from the test file. Paused since 30 October 2026.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/supply"
+    }
+   ]
   },
   {
    "n": 20,
@@ -303,7 +313,7 @@
    "name": "Dog Watchdog",
    "status": "In progress",
    "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
-   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.",
+   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A circuit-board layout for the dispenser exists as a local design. A Raspberry Pi body is planned.",
    "links": [
     {
      "label": "Project page",
@@ -317,7 +327,7 @@
    "name": "Drone",
    "status": "Early stage",
    "plain": "A drone that will fly by itself. I am building its brain first: a small neural network learns to hover in a physics simulator on my own computer. Nothing flies for real yet.",
-   "tech": "Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level.",
+   "tech": "Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Two kinds of policy have been compared; the last training run stopped on 30 October with no result.",
    "links": [
     {
      "label": "Project page",

@@ -1,7 +1,7 @@
 export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
   '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/',
-  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/', '/work/swarm/', '/work/automation/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/',
+  '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/', '/work/swarm/', '/work/automation/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/supply/', '/work/decompiler-desk/',
   '/story/', '/es/', '/one-page/',
 ];
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.

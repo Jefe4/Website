@@ -92,7 +92,7 @@ test('card: dots with text states, stage box, skill links, legend once, covers o
   await page.goto('/projects/');
   await expect(page.getByLabel('What the dots on a card mean')).toHaveCount(1);
   const dog = page.locator('article[data-project="Dog Watchdog"]');
-  await expect(dog.locator('.pf-feature')).toHaveCount(5);
+  await expect(dog.locator('.pf-feature')).toHaveCount(7);
   await expect(dog.locator('.pf-feature').first()).toContainText('(done)');
   await expect(dog.locator('.pf-feature').last()).toContainText('(planned)');
   await expect(dog.locator('.pf-stage-row')).toHaveCount(3);

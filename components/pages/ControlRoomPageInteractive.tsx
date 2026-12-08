@@ -534,7 +534,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
+                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests, counted from the test file. Paused since 30 October 2026. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -594,7 +594,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.'
+                    'Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A circuit-board layout for the dispenser exists as a local design. A Raspberry Pi body is planned.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -625,7 +625,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Decisions are written down as short records before anything is bought or installed.'}
+                  {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Two kinds of policy have been compared; the last training run stopped on 30 October with no result. Decisions are written down as short records before anything is bought or installed.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -758,7 +758,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.'
+                    'Mac app, version 2.4.0 (not yet released or installed), MIT licence. Pure JavaScript parsers for Mach-O, ELF, PE, ESP32 images and asar, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. 139 tests, last run 30 November 2026. Static analysis only; it never runs or changes a file.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -787,7 +787,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A delta mode prints only what changed since the last snapshot.'}
+                  {'Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A hand-kept list of 10 outside sources is for reference only; the tool does not read it yet. A delta mode prints only what changed since the last snapshot.'}
                 </p>{' '}
               </div>{' '}
             </div>

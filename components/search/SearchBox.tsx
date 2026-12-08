@@ -42,6 +42,8 @@ const PAGES: [string, string, string][] = [
   ['Human OS', '/work/human-os/', 'Project page'],
   ['Grid Down', '/work/grid-down/', 'Project page'],
   ['Gym Master Pro', '/work/gym-master-pro/', 'Project page'],
+  ['Supply', '/work/supply/', 'Project page'],
+  ['Decompiler Desk', '/work/decompiler-desk/', 'Project page'],
   ['Prompt Builder', '/prompt-builder/', 'Live tool'],
   ['Control room view', '/control-room/', 'Another way to see the portfolio'],
   ['Board view', '/board/', 'Another way to see the portfolio'],
