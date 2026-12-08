@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'36'}</span>
+            <span className="de8abef0">{'37'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'15'}</span>
+            <span className="de8abef0">{'16'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -474,7 +474,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 03 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 03 · 6 UNITS'}</p>
               <h2 className="dc177ba4">{'Home and hardware'}</h2>
               <p className="d68bd2b2">{'Projects that touch the physical world.'}</p>
             </div>{' '}
@@ -627,6 +627,39 @@ export default function ControlRoomPageInteractive() {
                   <span className="dd77edda">{'under the hood › '}</span>
                   {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Two kinds of policy have been compared; the last training run stopped on 30 October with no result. Decisions are written down as short records before anything is bought or installed.'}
                 </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o36}
+                aria-expanded={v.x36}
+                style={{ background: v.b36 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U37'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Board Lab'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m36}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p36 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {'An offline desktop and web app for learning embedded hardware: an interactive 3D electronics workbench with boards modelled in code, a virtual soldering exercise and guided wiring lessons.'}
+                </p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Ten boards modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Personal project, 2026. Working, local only, with no public repository or live site.'}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/board-lab/">
+                    {'Project page →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
           </section>

@@ -1474,5 +1474,90 @@
     "Python standard library only; nothing was installed."
    ]
   }
+ },
+ "board-lab": {
+  "note": {
+   "heading": "A workbench for learning hardware",
+   "text": "Board Lab is an offline desktop and web app for learning embedded hardware. It shows boards in 3D, lets you practise soldering on screen, and walks you through guided wiring lessons.",
+   "status": "Personal project, 2026. Working, local only: there is no public repository and no live site."
+  },
+  "evidence": {
+   "items": [
+    [
+     "10",
+     "boards modelled in code, each with a clickable pin map"
+    ],
+    [
+     "12",
+     "guided wiring lessons with simplified circuit simulation"
+    ],
+    [
+     "34",
+     "Vitest unit tests, plus Playwright browser tests and a headless Electron launch test"
+    ],
+    [
+     "0",
+     "public repositories or live sites"
+    ]
+   ],
+   "asOf": "Counts come from the project itself."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Boards in 3D",
+     "text": "Ten boards are modelled in code, including the ESP32, the ESP32-CAM, the Raspberry Pi Pico 2 and Arduino boards. Each has a clickable pin map."
+    },
+    {
+     "title": "Virtual soldering",
+     "text": "A step-by-step virtual soldering exercise."
+    },
+    {
+     "title": "Guided wiring lessons",
+     "text": "Twelve lessons with simplified circuit simulation. They cover a normally-closed e-stop, finding faults with a multimeter, flashing the ESP32-CAM, wiring sensors, and drone GPS and optical-flow modules."
+    },
+    {
+     "title": "Desktop and web",
+     "text": "The same app runs in the browser and as a desktop app built with Electron, packaged for Apple Silicon macOS."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from the app",
+   "sub": "Screens from the running app. Select a picture to enlarge it.",
+   "width": 1600,
+   "height": 1110,
+   "items": [
+    {
+     "image": "board-lab-solder",
+     "caption": "Build: the virtual soldering exercise on an ESP32 DevKitC, partway through the joints",
+     "alt": "Board Lab build view: a 3D ESP32 DevKitC on the assembly bench with a soldering iron at one joint, and a side panel listing the build steps and solder-joint progress"
+    },
+    {
+     "image": "board-lab-servo",
+     "caption": "Wire: an ESP32 and a servo on a breadboard, with the guided wiring checklist",
+     "alt": "Board Lab wire view: an ESP32 connected by jumper wires to a servo and a separate supply on a breadboard, beside a panel with the lesson text and a four-step wiring checklist"
+    },
+    {
+     "image": "board-lab-estop",
+     "caption": "Wire: a servo supply through a normally-closed e-stop, shown latched",
+     "alt": "Board Lab e-stop lesson: an ESP32, a breadboard, a yellow and red e-stop button and a servo, with a side panel showing the e-stop latched and the servo supply cut"
+    },
+    {
+     "image": "board-lab-esp32cam",
+     "caption": "Wire: an ESP32-CAM with a programmer board and a laptop, in a simulated upload",
+     "alt": "Board Lab ESP32-CAM lesson: an ESP32-CAM on a programmer board connected by cable to a laptop showing a serial monitor, with a side panel for the programmer and a simulated firmware upload"
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working, local only. It is a personal project from 2026.",
+    "Runs as a desktop app for Apple Silicon macOS and as a web app.",
+    "No public repository and no live site, so there is nothing to link to."
+   ]
+  }
  }
 }

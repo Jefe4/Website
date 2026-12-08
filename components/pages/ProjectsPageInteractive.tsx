@@ -12,6 +12,7 @@ import {
 const COVER_ALT: Record<string, string> = {
   "decompiler-desk": "Decompiler Desk compare view: a section-by-section comparison of two sample builds, with sizes, offsets and which sections changed",
   "drone-viewer": "Simulation: the drone replay viewer comparing a failed hover policy with a trained one, with a 3D flight view and the neural network's activity for each",
+  "board-lab": "Board Lab: the Arduino Uno shown in 3D on the workbench, with a row of boards to pick from and a pin inspector on the right",
   "workflow-bench": "Workflow Bench with the \u201cIs this safe to publish?\u201d recipe loaded and run to step 4, each step explained in plain words and technically",
   "6starswanted": "6StarsWanted home page: a Grand Theft Auto VI fan site with a live headline strip, a search box and a phone mock-up of the news feed",
   "radar-delta": "Terminal output of Radar in delta mode, comparing now with a saved snapshot from 24 October and listing only the changed versions, Electron's bundled Node first",

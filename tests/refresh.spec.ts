@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/', '/work/board-lab/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -177,4 +177,41 @@ test('batch 6: the seven older entries carry their checked facts, text only', as
   await expect(main).toContainText('170 tests in the recorded 30 October 2026 run');
   await expect(main).toContainText('MySQL game-library schema of 10 tables');
   await expect(main).toContainText('Offline settings checklist and DNS blocklist check');
+});
+
+test('Board Lab: new project page and entry carry only the checked facts, four pictures, no links out', async ({ page }) => {
+  const foreign: string[] = [];
+  page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) foreign.push(r.url()); });
+  const res = await page.goto('/work/board-lab/');
+  expect(res?.status()).toBe(200);
+  const m = page.locator('main');
+  await expect(m).toContainText('A workbench for learning hardware');
+  await expect(m).toContainText('Personal project, 2026. Working, local only');
+  await expect(m).toContainText('34');
+  await expect(m).toContainText('normally-closed e-stop');
+  await expect(m.locator('a[href^="http"]')).toHaveCount(0);
+  await expect(m.locator('a[href*="github"]')).toHaveCount(0);
+  const imgs = page.locator('#sheet img');
+  await expect(imgs).toHaveCount(4);
+  for (let i = 0; i < 4; i++) { await imgs.nth(i).scrollIntoViewIfNeeded(); await expect.poll(() => imgs.nth(i).evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true); }
+  await page.waitForLoadState('networkidle');
+  expect(foreign).toEqual([]);
+  expect(await m.innerText()).not.toMatch(/amazon/i);
+
+  await page.goto('/projects/');
+  const card = page.locator('article[data-project="Board Lab"]');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('a[href="/work/board-lab/"]')).toHaveCount(1);
+  const cover = card.locator('img.sc-thumb');
+  await expect(cover).toHaveCount(1);
+  await cover.scrollIntoViewIfNeeded();
+  await expect.poll(() => cover.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+
+  await page.goto('/control-room/');
+  await expect(page.getByText('BAY 03 · 6 UNITS')).toBeVisible();
+  const unit = page.locator('button[aria-expanded]').filter({ hasText: 'Board Lab' });
+  await expect(unit).toHaveCount(1);
+  await expect(unit).toContainText('U37');
+  await unit.click();
+  await expect(page.locator('a[href="/work/board-lab/"]').first()).toBeVisible();
 });

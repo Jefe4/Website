@@ -328,7 +328,7 @@ export default function EsPage() {
             </div>
           </div>
           <a className="d4bc5054" href="/projects/">
-            {'Ver los 36 proyectos con detalle técnico (en inglés) →'}
+            {'Ver los 37 proyectos con detalle técnico (en inglés) →'}
           </a>
         </section>{' '}
         <section className="dd5f4ca6">

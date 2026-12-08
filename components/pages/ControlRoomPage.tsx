@@ -27,7 +27,7 @@ export default function ControlRoomPage() {
               {'DATACENTER TECHNICIAN BY DAY · BUILDER AT NIGHT'}
             </p>{' '}
             <h1 className="d6a128c6">
-              {'36 projects in one rack. '}
+              {'37 projects in one rack. '}
               <em className="d5a8d8fc">{'Every light tells the truth.'}</em>
             </h1>{' '}
             <p className="da0acc9d">
@@ -47,7 +47,7 @@ export default function ControlRoomPage() {
             <div className="df265ed3">
               <span className="d3dbd9f1" aria-hidden="true"></span>
               <span className="d634a28b">{'Working build'}</span>
-              <span className="d67130d4">{'15'}</span>
+              <span className="d67130d4">{'16'}</span>
             </div>{' '}
             <div className="df265ed3">
               <span className="d53fd7c2" aria-hidden="true"></span>

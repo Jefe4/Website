@@ -105,5 +105,9 @@
   "http server",
   "web server"
  ],
- "Coursework": []
+ "Coursework": [],
+ "Board Lab": [
+  "boardlab",
+  "electronics workbench"
+ ]
 }
