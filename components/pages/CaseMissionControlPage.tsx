@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 import EvidenceStrip from '@/components/showcase/EvidenceStrip';
 import ClipPlayer from '@/components/showcase/ClipPlayer';
 import NumberedShot from '@/components/showcase/NumberedShot';
@@ -250,6 +251,7 @@ export default function CaseMissionControlPage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="mission-control" />{' '}
         <TechNotes name="Mission Control" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">

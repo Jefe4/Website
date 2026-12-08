@@ -7,12 +7,24 @@
   },
   "evidence": {
    "items": [
-    ["39", "behaviour and health rules, plus YARA, OSV and indicator feeds"],
-    ["185 + 18", "Python tests and app tests passing (one more Python test needs the network and is skipped)"],
-    ["96 / 0", "alerts on the fake-malware sample machine and on the clean one, with no collector errors on the clean one"],
-    ["0", "files deleted: quarantine only moves a file, and I can restore it"]
-  ],
-  "asOf": "Numbers come from the 7 December 2026 test report."
+    [
+     "39",
+     "behaviour and health rules, plus YARA, OSV and indicator feeds"
+    ],
+    [
+     "185 + 18",
+     "Python tests and app tests passing (one more Python test needs the network and is skipped)"
+    ],
+    [
+     "96 / 0",
+     "alerts on the fake-malware sample machine and on the clean one, with no collector errors on the clean one"
+    ],
+    [
+     "0",
+     "files deleted: quarantine only moves a file, and I can restore it"
+    ]
+   ],
+   "asOf": "Numbers come from the 7 December 2026 test report."
   },
   "why": {
    "heading": "The rules it keeps",
@@ -25,11 +37,26 @@
   "does": {
    "heading": "What it does",
    "items": [
-    {"title": "Collects what is on the Mac", "text": "Startup items, several browsers, developer tools, AI-tool settings, and package lists from npm, pnpm, yarn, uv, poetry and Python environments."},
-    {"title": "Explains every alert in plain words", "text": "Each alert says why it matters, what to do and what evidence it found, and the overview lists what to look at first. A health score summarises the open alerts."},
-    {"title": "Looks inside programs", "text": "A small built-in parser reads a Mac program's file structure, entropy and code signature to flag packed or unsigned binaries. It has only been tried on made-up files so far."},
-    {"title": "Decodes hidden addresses", "text": "Web addresses and wallet addresses hidden inside encoded commands are decoded (two layers of base64 or hex) and matched against known-bad indicators."},
-    {"title": "Checks more ways to start at login", "text": "Plug-ins, login and logout hooks, old startup items and injected libraries, following the categories used by established Mac security tools."}
+    {
+     "title": "Collects what is on the Mac",
+     "text": "Startup items, several browsers, developer tools, AI-tool settings, and package lists from npm, pnpm, yarn, uv, poetry and Python environments."
+    },
+    {
+     "title": "Explains every alert in plain words",
+     "text": "Each alert says why it matters, what to do and what evidence it found, and the overview lists what to look at first. A health score summarises the open alerts."
+    },
+    {
+     "title": "Looks inside programs",
+     "text": "A small built-in parser reads a Mac program's file structure, entropy and code signature to flag packed or unsigned binaries. It has only been tried on made-up files so far."
+    },
+    {
+     "title": "Decodes hidden addresses",
+     "text": "Web addresses and wallet addresses hidden inside encoded commands are decoded (two layers of base64 or hex) and matched against known-bad indicators."
+    },
+    {
+     "title": "Checks more ways to start at login",
+     "text": "Plug-ins, login and logout hooks, old startup items and injected libraries, following the categories used by established Mac security tools."
+    }
    ]
   },
   "sheet": {
@@ -38,15 +65,29 @@
    "width": 1280,
    "height": 792,
    "items": [
-    {"image": "swarm-overview", "caption": "Overview: health score and what to look at first", "alt": "Swarm Defense overview on a sample scan: a health score of 0 marked Act now, counts of 24 critical, 50 high, 20 medium and 2 low alerts, and a list of the first critical alerts to look at"},
-    {"image": "swarm-health", "caption": "Mac health: built-in protections it only reads", "alt": "Swarm Defense Mac health tab from a sample scan, listing firewall, update and signature checks with a note that nothing leaves the computer"}
+    {
+     "image": "swarm-overview",
+     "caption": "Overview: health score and what to look at first",
+     "alt": "Swarm Defense overview on a sample scan: a health score of 0 marked Act now, counts of 24 critical, 50 high, 20 medium and 2 low alerts, and a list of the first critical alerts to look at"
+    },
+    {
+     "image": "swarm-health",
+     "caption": "Mac health: built-in protections it only reads",
+     "alt": "Swarm Defense Mac health tab from a sample scan, listing firewall, update and signature checks with a note that nothing leaves the computer"
+    }
    ]
   },
   "challenges": {
    "heading": "Problems along the way",
    "items": [
-    {"title": "A test folder was being ignored", "text": "A version-control rule silently skipped the sample machines' own folders. After the test box was refreshed, three tests failed. The rule is now anchored and the samples are tracked."},
-    {"title": "Thresholds are untested on real files", "text": "The program inspector is only tested on made-up files. Its limits need tuning on real programs before I would trust it."}
+    {
+     "title": "A test folder was being ignored",
+     "text": "A version-control rule silently skipped the sample machines' own folders. After the test box was refreshed, three tests failed. The rule is now anchored and the samples are tracked."
+    },
+    {
+     "title": "Thresholds are untested on real files",
+     "text": "The program inspector is only tested on made-up files. Its limits need tuning on real programs before I would trust it."
+    }
    ]
   },
   "outcomes": {
@@ -61,10 +102,22 @@
  "novum": {
   "evidence": {
    "items": [
-    ["0.11", "version I have installed; 0.12 is built on local branches"],
-    ["64", "harness checks passing on the latest local branch"],
-    ["13", "checks on the new beginner mode, Training wheels"],
-    ["0", "new dependencies added in the 0.12.6 and 0.12.7 work"]
+    [
+     "0.11",
+     "version I have installed; 0.12 is built on local branches"
+    ],
+    [
+     "64",
+     "harness checks passing on the latest local branch"
+    ],
+    [
+     "13",
+     "checks on the new beginner mode, Training wheels"
+    ],
+    [
+     "0",
+     "new dependencies added in the 0.12.6 and 0.12.7 work"
+    ]
    ],
    "asOf": "From the 7 December 2026 build report. None of this is in the installed app yet."
   },
@@ -72,12 +125,30 @@
    "heading": "Since this page was written",
    "sub": "Built on local 0.12 branches. Select a row to read it.",
    "items": [
-    {"title": "Plan first, then act", "text": "A Plan mode is read-only: file edits are refused and apply, commit and terminal are off. Act is still the default."},
-    {"title": "A confined terminal", "text": "Commands like sudo and su, and shells, never run, even when approved. Paths outside the project are refused, and Documents, Desktop and Downloads cannot be the project folder."},
-    {"title": "Project rules files", "text": "The harness reads a project's rules file (.novumrules, then AGENTS.md, CLAUDE.md or .cursorrules), size-capped, and shows which one it loaded. An optional MIT-licensed rules pack is bundled and off by default."},
-    {"title": "Training wheels", "text": "A beginner mode: the model plans, then proposes each change in plain words with the reason and the diff, and nothing is written until I approve. It uses one small local model and a five-step ladder on a scratch project, never a real one."},
-    {"title": "Small-window compaction and better edits", "text": "When the context window fills, old tool output is cleared first and older turns are summarised by the small model. File edits match text tolerantly, so a small model is not stopped by a stray space."},
-    {"title": "An optional cloud preset, off by default", "text": "A cloud model preset was added. It is off by default, and no paid call is made unless I switch it on."}
+    {
+     "title": "Plan first, then act",
+     "text": "A Plan mode is read-only: file edits are refused and apply, commit and terminal are off. Act is still the default."
+    },
+    {
+     "title": "A confined terminal",
+     "text": "Commands like sudo and su, and shells, never run, even when approved. Paths outside the project are refused, and Documents, Desktop and Downloads cannot be the project folder."
+    },
+    {
+     "title": "Project rules files",
+     "text": "The harness reads a project's rules file (.novumrules, then AGENTS.md, CLAUDE.md or .cursorrules), size-capped, and shows which one it loaded. An optional MIT-licensed rules pack is bundled and off by default."
+    },
+    {
+     "title": "Training wheels",
+     "text": "A beginner mode: the model plans, then proposes each change in plain words with the reason and the diff, and nothing is written until I approve. It uses one small local model and a five-step ladder on a scratch project, never a real one."
+    },
+    {
+     "title": "Small-window compaction and better edits",
+     "text": "When the context window fills, old tool output is cleared first and older turns are summarised by the small model. File edits match text tolerantly, so a small model is not stopped by a stray space."
+    },
+    {
+     "title": "An optional cloud preset, off by default",
+     "text": "A cloud model preset was added. It is off by default, and no paid call is made unless I switch it on."
+    }
    ]
   }
  },
@@ -86,11 +157,26 @@
    "heading": "Since this page was written",
    "sub": "New in the Mac app. Select a row to read it.",
    "items": [
-    {"title": "Route options", "text": "Avoid tolls, avoid highways, or go via or avoid a named road. This is also in the public demo, using recorded routes."},
-    {"title": "When to leave", "text": "The app tries departures from 3:30 to 5:00 PM in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."},
-    {"title": "Editable places", "text": "Set and rename Work and Home, keep saved places, search offline, pick on the map and swap the two. Personal places live only in the app's own data folder, never in the project files."},
-    {"title": "A commute log", "text": "Start trip and I'm home buttons, manual edits, stats and a CSV export. It keeps no coordinates and no GPS, and a local reminder can nudge me."},
-    {"title": "Runs on the Mac", "text": "The routing server and Virginia map data are set up on the Mac, the app starts with one command, and the routing server stops when the app quits."}
+    {
+     "title": "Route options",
+     "text": "Avoid tolls, avoid highways, or go via or avoid a named road. This is also in the public demo, using recorded routes."
+    },
+    {
+     "title": "When to leave",
+     "text": "The app tries departures from 3:30 to 5:00 PM in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."
+    },
+    {
+     "title": "Editable places",
+     "text": "Set and rename Work and Home, keep saved places, search offline, pick on the map and swap the two. Personal places live only in the app's own data folder, never in the project files."
+    },
+    {
+     "title": "A commute log",
+     "text": "Start trip and I'm home buttons, manual edits, stats and a CSV export. It keeps no coordinates and no GPS, and a local reminder can nudge me."
+    },
+    {
+     "title": "Runs on the Mac",
+     "text": "The routing server and Virginia map data are set up on the Mac, the app starts with one command, and the routing server stops when the app quits."
+    }
    ]
   }
  },
@@ -99,9 +185,18 @@
    "heading": "Since this page was written",
    "sub": "Built and tested locally on 4 December 2026. The live site has not been updated with the website items yet. Select a row to read it.",
    "items": [
-    {"title": "Plain words, two reading levels (site, not live yet)", "text": "Service pages explain what each state means and what to do, without guessing causes. Switch between plain words with analogies and the full technical view. A glossary and a stage track help."},
-    {"title": "Check a project (site, not live yet)", "text": "Drop or paste a lockfile and see known vulnerabilities in your packages, with what to do and a JSON or CSV export. Eleven lockfile formats are read in the browser, and the lookup goes through a rate-limited route that logs and stores nothing."},
-    {"title": "Mac app: no password prompts (app)", "text": "The Mac app no longer asks for the Keychain password at launch or when scanning, and finds more projects without counting the same folder twice."}
+    {
+     "title": "Plain words, two reading levels (site, not live yet)",
+     "text": "Service pages explain what each state means and what to do, without guessing causes. Switch between plain words with analogies and the full technical view. A glossary and a stage track help."
+    },
+    {
+     "title": "Check a project (site, not live yet)",
+     "text": "Drop or paste a lockfile and see known vulnerabilities in your packages, with what to do and a JSON or CSV export. Eleven lockfile formats are read in the browser, and the lookup goes through a rate-limited route that logs and stores nothing."
+    },
+    {
+     "title": "Mac app: no password prompts (app)",
+     "text": "The Mac app no longer asks for the Keychain password at launch or when scanning, and finds more projects without counting the same folder twice."
+    }
    ]
   }
  },
@@ -113,20 +208,44 @@
   },
   "evidence": {
    "items": [
-    ["29", "units in the unit list, from short-video makers to weekly reports"],
-    ["27", "of those have their own tests, 523 tests in all"],
-    ["66", "tests on the core plan, execute, report, review and propose loop"],
-    ["0", "posts made by Automation: I approve and post by hand"]
+    [
+     "29",
+     "units in the unit list, from short-video makers to weekly reports"
+    ],
+    [
+     "27",
+     "of those have their own tests, 523 tests in all"
+    ],
+    [
+     "66",
+     "tests on the core plan, execute, report, review and propose loop"
+    ],
+    [
+     "0",
+     "posts made by Automation: I approve and post by hand"
+    ]
    ],
    "asOf": "Unit list as of 24 October 2026; core tests as of 20 October 2026."
   },
   "does": {
    "heading": "What it does",
    "items": [
-    {"title": "Short-video drafts", "text": "Quote cards, captioned explainer shorts, news explainers and cartoon scenes, built from my own recordings, original animation and public-domain material. Each is a draft until I approve it."},
-    {"title": "Reports and digests", "text": "A weekly review, a backup-age check, a local-model health check, a broken-link check for my notes and a digest of what I saved to read."},
-    {"title": "Proposals that wait", "text": "Helper units write improvement proposals and patches but never apply them. Applying one takes a separate command and a marker file that only I create."},
-    {"title": "A roster instead of a feed", "text": "Every idea moves through a roster from candidate to rendered to approved. The tool refuses to mark anything as posted; I do that by hand."}
+    {
+     "title": "Short-video drafts",
+     "text": "Quote cards, captioned explainer shorts, news explainers and cartoon scenes, built from my own recordings, original animation and public-domain material. Each is a draft until I approve it."
+    },
+    {
+     "title": "Reports and digests",
+     "text": "A weekly review, a backup-age check, a local-model health check, a broken-link check for my notes and a digest of what I saved to read."
+    },
+    {
+     "title": "Proposals that wait",
+     "text": "Helper units write improvement proposals and patches but never apply them. Applying one takes a separate command and a marker file that only I create."
+    },
+    {
+     "title": "A roster instead of a feed",
+     "text": "Every idea moves through a roster from candidate to rendered to approved. The tool refuses to mark anything as posted; I do that by hand."
+    }
    ]
   },
   "outcomes": {
@@ -135,6 +254,367 @@
     "The core loop and about two dozen units are built and tested.",
     "Real multi-voice scenes need a local text-to-speech install that I have not approved yet.",
     "Nothing leaves the machine unless I post it."
+   ]
+  }
+ },
+ "anchor": {
+  "note": {
+   "heading": "Educational only",
+   "text": "Anchor is a reflection and learning app. It is not therapy and not a medical device. In the US, the 988 line and the IASP helpline links stay visible on every screen.",
+   "status": "It is a private project made as a gift for one person. There is no public download."
+  },
+  "evidence": {
+   "items": [
+    [
+     "20",
+     "short readings, each with a cited public-domain quote and a labelled paraphrase"
+    ],
+    [
+     "57",
+     "lenses in 10 families, from an engine that uses no network"
+    ],
+    [
+     "52 + 64",
+     "crisis-check cases and Lenses tests passing"
+    ],
+    [
+     "0",
+     "accounts, servers, analytics or AI calls"
+    ]
+   ],
+   "asOf": "From the project README and the 7 December 2026 gate report."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "No feeds, streaks, scores or badges. Nothing advances on its own, and every screen has Back, Skip and Leave.",
+    "No invented quotes. Sayings are public-domain texts with the work, the place in it and the translator. Anything else is labelled as a paraphrase.",
+    "Crisis first. Free-text fields are checked for crisis language. A match shows a hold with 988 and IASP, and only an id, a time and a source are recorded. The text itself is never stored. Faith content is opt-in."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Today",
+     "text": "Six short starts: settle the body, name a mood, sit with a timer, read a mentor, pick a theme, or get help. Lessons sit underneath as links."
+    },
+    {
+     "title": "Lenses",
+     "text": "Type an event and the app restates it neutrally, separating facts from claims and unknowns, then offers a handful of lenses. Each lens card turns over to show what that lens can miss."
+    },
+    {
+     "title": "Lessons",
+     "text": "Short readings from public-domain thinkers on ruled journal pages with index tabs. A stamp says whether a line is a cited quote or a paraphrase."
+    },
+    {
+     "title": "Central line",
+     "text": "Write down up to three things that bring you back, such as a song, a place or a sound. They become keepsake cards stored only on the device."
+    },
+    {
+     "title": "Review and Jar",
+     "text": "An evening review on ruled writing paper, and a quick-capture jar with a weekly look-back. All of it stays on the device and can be exported or deleted."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built on a local branch that is not merged. Select a row to read it.",
+   "items": [
+    {
+     "title": "A rights ledger for media",
+     "text": "A machine-checked list requires a source, a licence, a rights holder, an original script and an origin for every media file, and rejects downloader-style sources. It has 20 checks."
+    },
+    {
+     "title": "Local scripts, nothing installed",
+     "text": "Optional scripts report which tools are present, transcribe with Whisper, cut, burn in captions and even out loudness with FFmpeg. They never install anything and never download."
+    },
+    {
+     "title": "Captions in the player",
+     "text": "Theme clips can carry WebVTT captions, with a Captions switch on the player that works with a screen reader."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A log that kept too much",
+     "text": "The first crisis log stored a reversible hash of the text. A privacy review replaced it with time and screen only, plus a migration that scrubs old records."
+    },
+    {
+     "title": "Silent controls on the web",
+     "text": "react-native-web dropped the accessibility state, so toggles, tabs and disabled buttons were silent to screen readers. A small helper now adds the right ARIA states on 29 controls."
+    },
+    {
+     "title": "False alarms in the engine",
+     "text": "Early versions flagged harmless text such as a running distance. They were fixed one review round at a time."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Runs on the web, iOS and as a Mac desktop window from one codebase.",
+    "The gate passes on 46 web routes with 29 of 29 crisis probes caught and no leaks.",
+    "Explainer videos are planned and nothing has been made yet."
+   ]
+  }
+ },
+ "human-os": {
+  "note": {
+   "heading": "Educational only",
+   "text": "Human OS is not therapy, not a chatbot and not a quote feed. It is a private app for reading real thinkers through their own lens, and every route links to a crisis line.",
+   "status": "The Field Journal and the newer lenses live on a local branch that is not yet merged into the app's main line."
+  },
+  "evidence": {
+   "items": [
+    [
+     "23",
+     "advisors, none ranked above another"
+    ],
+    [
+     "57",
+     "unit tests passing"
+    ],
+    [
+     "4",
+     "Field Journal plates: two specimens, a time ruler, two ways to live it and a reflective path"
+    ],
+    [
+     "0",
+     "scores, streaks or ranks: a copy check blocks those words in the interface"
+    ]
+   ],
+   "asOf": "From the project README on the 30 November 2026 branch."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Many lenses, equal standing. When two lenses disagree, both stay on screen with their own evidence, and nothing is merged into one verdict.",
+    "No invented quotes. Every quote carries a work, a place in it and a translator, and a check blocks thin sources and known misattributions.",
+    "Local first. The journal stays on the device, with no account and no server."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Field Journal",
+     "text": "A hands-on page in four plates. Pair two sourced lens cards by a recorded clash, across time or across place, drag the seam to lean in, move a loupe along a time ruler, and walk a reflective path that has no score."
+    },
+    {
+     "title": "Advisor Council",
+     "text": "Bring a situation and each advisor is shown through their own lens, with filters for era and region and lines for where they clash or overlap."
+    },
+    {
+     "title": "Umbra, the Eclipse Desk",
+     "text": "Two outlooks collide like an eclipse. Deeper ring pages replace zooming a canvas."
+    },
+    {
+     "title": "Inbox to Sitting",
+     "text": "Save a passage, theme or link with a required source, then sit with it for a fixed time with a hard stop. There is no feed."
+    },
+    {
+     "title": "Research loop",
+     "text": "Local scripts draft research packets and keep a sourced library in step. Nothing is published automatically and every change is reviewed first."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "What I learned",
+   "items": [
+    {
+     "title": "Rules as code",
+     "text": "Values such as no invented quotes, no scores and a crisis line on every route are enforced by checks, not left to good intentions."
+    },
+    {
+     "title": "Disagreement as a feature",
+     "text": "Showing two lenses side by side, each with its own evidence and critique, turned out more honest than one blended answer."
+    },
+    {
+     "title": "Tactile beats static",
+     "text": "Dragging a seam and measuring real dates makes the content stick better than a list of cards."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Four lens and sync additions are still on local branches, on hold.",
+    "Ideas that are not built: spaced revisits, analogies at several levels and a neuroscience lens.",
+    "MIT licensed."
+   ]
+  }
+ },
+ "grid-down": {
+  "note": {
+   "heading": "A planning aid, not an authority",
+   "text": "Grid Down is a personal planning aid for one household. It does not replace official alerts or emergency services. The medical quick reference always carries cautions, a source link and a disclaimer.",
+   "status": "The large offline library has been checked but not downloaded, and the Mac app shell and device builds exist on paper only."
+  },
+  "evidence": {
+   "items": [
+    [
+     "195",
+     "tests passing, 1 skipped; last run 8 December 2026"
+    ],
+    [
+     "17",
+     "example pack manifests across 15 subject areas"
+    ],
+    [
+     "375",
+     "official places on the map: cooling centres, hospitals, fire and EMS and police"
+    ],
+    [
+     "2.99 GB",
+     "size of the core library, measured from the real files and not yet downloaded"
+    ]
+   ],
+   "asOf": "Test count from 8 December 2026; map and library numbers from the 24 October 2026 progress note."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Ask",
+     "text": "A local model answers from the library and each answer is checked against the passage it cites. An eval harness runs a fixed set of questions against a fake model."
+    },
+    {
+     "title": "Offline map",
+     "text": "Offline map tiles are served from one file, with emergency layers drawn only from official open data and OpenStreetMap kept separate. My plan places can be shown on it."
+    },
+    {
+     "title": "Readiness",
+     "text": "A readiness score and a printable go binder show what is missing."
+    },
+    {
+     "title": "Checklists",
+     "text": "Checklists follow Ready.gov, including a 19-item water storage and purification list with the sources re-checked."
+    },
+    {
+     "title": "Setup and wallet card",
+     "text": "A first-run wizard, plan contacts as a contact card, and a printable emergency-contact wallet card."
+    },
+    {
+     "title": "Backups and radio",
+     "text": "Layered USB backups. The radio tab is a stub that works with none, a fake or a raw serial device; real mesh radio stays out because of its licence."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A pack that no longer exists",
+     "text": "The medicine pack named in the library list returns a 404 and is absent from the catalogue. It has to be replaced before any download."
+    },
+    {
+     "title": "Downloads stay gated",
+     "text": "Library downloads need my approval. Until then the tool only asks for file sizes, and about 3 GB of core content is measured but not fetched."
+    },
+    {
+     "title": "Licences",
+     "text": "A mesh radio project is GPL, so the radio tab stays a stub and the licence is written down."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A weekday-morning test routine has been green at 195 of 196.",
+    "A scan of sources for more offline content produced a plan only. Nothing was downloaded.",
+    "No dependencies, at runtime or in development."
+   ]
+  }
+ },
+ "gym-master-pro": {
+  "note": {
+   "heading": "A prototype with example data",
+   "text": "Gym Master Pro is a web prototype for the DMV Iron Gym floor. The three machines in it are examples, not the gym's real equipment, and there are no real floor scans.",
+   "status": "There is no iOS project yet. It does not touch the gym's own desk system."
+  },
+  "evidence": {
+   "items": [
+    [
+     "3",
+     "example machines in the catalogue"
+    ],
+    [
+     "4",
+     "prototype stages built: cards, QR links, a 3D placeholder and a printable QR sheet"
+    ],
+    [
+     "4–6",
+     "steps on each how-to card, with a safety line"
+    ],
+    [
+     "0",
+     "real machines or gym scans in it"
+    ]
+   ],
+   "asOf": "From the project handoff of 24 October 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Machine cards",
+     "text": "Each card shows the machine, its muscles, its status and a how-to with four to six steps and a safety line."
+    },
+    {
+     "title": "QR links",
+     "text": "Every machine has a link you can open directly or share as an offline QR code."
+    },
+    {
+     "title": "Printable QR sheet",
+     "text": "A sheet of example QR codes is made from the catalogue as plain SVG, with no network."
+    },
+    {
+     "title": "Filters",
+     "text": "A client-side list filters by status and by muscle group."
+    },
+    {
+     "title": "An honest 3D placeholder",
+     "text": "The 3D page says plainly that no real model exists yet."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A local checker confirms the catalogue is valid and that the web copy matches it.",
+    "Next would be real equipment and an iOS app, only with the gym's agreement.",
+    "Paused; the last work was on 24 October 2026."
+   ]
+  }
+ },
+ "mission-control": {
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Version 0.1.0 at commit 53599fe is installed on my Mac. I re-ran its tests on 8 December 2026 and all 161 pass. Select a row to read it.",
+   "items": [
+    {
+     "title": "One rule for who needs me",
+     "text": "The header, the Chats list and the Activity panel share one count. A helper whose only news is an unread reply is Needs you, not Blocked, and waiting on me outranks a blocker that appears only in text."
+    },
+    {
+     "title": "Chats",
+     "text": "Replies show without markdown clutter in pop-ups, empty drafts are dropped and draft threads are marked."
+    },
+    {
+     "title": "Status cards read correctly",
+     "text": "A dated heading counts as a status, 'idle CPU' no longer means idle, and the newest log line is chosen by its time stamp rather than its place in the file."
+    },
+    {
+     "title": "The office stays clickable",
+     "text": "Night, dusk and rain tints no longer swallow clicks."
+    },
+    {
+     "title": "Not done yet",
+     "text": "Retina rendering, label and zoom items and level-of-detail work are still to do, and there is no public demo mode."
+    }
    ]
   }
  }

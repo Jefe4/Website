@@ -280,7 +280,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office. A read-only reader turns plain-text status cards into the office.'}
+                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests, all passing when re-run on 8 December 2026. A read-only reader turns plain-text status cards into the office.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/mission-control/">
@@ -505,7 +505,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.'
+                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1045,11 +1045,11 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p26 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.'}
+                  {'A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'iOS concept with QR lookup and machine cards.'}
+                  {'A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1175,13 +1175,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.'
+                    'A private reflection and learning app made as a gift for one person. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Local-first app built with Expo and Electron. Educational only, not therapy.'
+                    'Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1207,13 +1207,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.'
+                    'A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.'
+                    'Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.'
                   }
                 </p>{' '}
               </div>{' '}

@@ -223,7 +223,7 @@
    "field": "Embedded engineering",
    "status": "In progress",
    "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
-   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
    "skills": [
     "JavaScript",
     "Node.js",
@@ -232,7 +232,7 @@
    ],
    "features": [
     {
-     "text": "Offline library and supplies plan",
+     "text": "Supplies plan and a library plan with sizes checked against the real files",
      "state": "done"
     },
     {
@@ -244,15 +244,31 @@
      "state": "done"
     },
     {
-     "text": "Offline maps for one county",
+     "text": "Readiness score and a printable go binder",
+     "state": "done"
+    },
+    {
+     "text": "Ready.gov checklists, including a 19-item water list",
+     "state": "done"
+    },
+    {
+     "text": "Setup wizard and an emergency-contact wallet card",
+     "state": "done"
+    },
+    {
+     "text": "Offline map with official emergency layers (map tiles not downloaded yet)",
      "state": "progress"
     },
     {
-     "text": "Portable device build",
+     "text": "Download the offline library (waits for my approval)",
+     "state": "planned"
+    },
+    {
+     "text": "Mac app shell and portable device build (paper only)",
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/grid-down",
    "live": null,
    "cover": null,
    "stage": {
@@ -339,6 +355,10 @@
      "state": "done"
     },
     {
+     "text": "Task queue for helper bots that run on local models while the app is open (in the installed 0.11)",
+     "state": "done"
+    },
+    {
      "text": "Read-only Plan mode, a confined terminal and project rules files (local 0.12 build, not installed)",
      "state": "progress"
     },
@@ -371,7 +391,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
-   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests, all passing when re-run on 8 December 2026. A read-only reader turns plain-text status cards into the office.",
    "skills": [
     "Electron",
     "React",
@@ -394,8 +414,16 @@
      "state": "done"
     },
     {
-     "text": "Demo mode with sample data for public use",
+     "text": "Installed on my Mac as version 0.1.0",
+     "state": "done"
+    },
+    {
+     "text": "Sample-board mode for public screenshots (a test board works through a developer setting; no finished demo mode)",
      "state": "progress"
+    },
+    {
+     "text": "Retina rendering, label zoom and level-of-detail work",
+     "state": "planned"
     }
    ],
    "page": "/work/mission-control",
@@ -412,7 +440,7 @@
     "limits": "Read-only over the status cards. Sending a message goes through one secured address and the key never appears on screen.",
     "parts": "A reader that parses plain-text status cards, a projection into rooms and desks, the PixiJS office, and the ask-and-tell channel.",
     "why": "PixiJS because the whole office is drawn in code; plain-text cards so any agent can write one.",
-    "testing": "161 automated tests (160 pass, 1 skipped), including the reader run against real status cards."
+    "testing": "161 automated tests, all passing when re-run on 8 December 2026 at the installed commit, including the reader run against real status cards."
    }
   },
   {
@@ -1132,23 +1160,32 @@
    "name": "Gym Master Pro",
    "field": "Apps and tools",
    "status": "Early stage",
-   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
-   "tech": "iOS concept with QR lookup and machine cards.",
+   "plain": "A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.",
+   "tech": "A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.",
    "skills": [
     "Swift",
-    "iOS"
+    "iOS",
+    "JavaScript"
    ],
    "features": [
     {
-     "text": "QR lookup concept",
-     "state": "progress"
+     "text": "Machine cards with how-to steps and a safety line (example machines)",
+     "state": "done"
     },
     {
-     "text": "Machine cards",
-     "state": "progress"
+     "text": "QR links and a printable QR sheet",
+     "state": "done"
+    },
+    {
+     "text": "Filters by status and muscle group",
+     "state": "done"
+    },
+    {
+     "text": "Real equipment list and an iOS app",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/gym-master-pro",
    "live": null,
    "cover": null,
    "stage": null,
@@ -1373,8 +1410,8 @@
    "name": "Anchor",
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
-   "tech": "Local-first app built with Expo and Electron. Educational only, not therapy.",
+   "plain": "A private reflection and learning app made as a gift for one person. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
    "skills": [
     "TypeScript",
     "Expo",
@@ -1384,21 +1421,46 @@
     {
      "text": "Journal-style lessons with sources",
      "state": "done"
+    },
+    {
+     "text": "Lenses: a deterministic engine offers several ways to see one event",
+     "state": "done"
+    },
+    {
+     "text": "Crisis check on every free-text field, with 988 and IASP always visible",
+     "state": "done"
+    },
+    {
+     "text": "Central line: keepsake cards stored only on the device",
+     "state": "done"
+    },
+    {
+     "text": "Control states that reach screen readers, and Reduce Motion support",
+     "state": "done"
+    },
+    {
+     "text": "Optional local caption and clip pipeline for rights-cleared media (local branch, not merged)",
+     "state": "progress"
     }
    ],
-   "page": null,
+   "page": "/work/anchor",
    "live": null,
    "cover": null,
    "stage": null,
    "aliases": [],
-   "notes": null
+   "notes": {
+    "limits": "Educational only, not therapy and not a medical device. Everything stays on the device. Crisis records keep only an id, a time and a source, never the text.",
+    "parts": "A lenses engine in plain TypeScript with no network, lesson content with cited sources, a crisis check on every free-text screen, a local store, and an Electron shell for the Mac.",
+    "why": "One codebase for the web, iOS and a Mac window, and a pure-TypeScript engine so the same code runs in the app and in the tests.",
+    "testing": "A crisis check with 52 cases, 64 tests and 3 mirrored-pair checks on the lenses engine, a lesson-link check, and a route gate that passed on 46 web routes with 29 of 29 crisis probes caught and no leaks."
+   }
   },
   {
    "name": "Human OS",
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
-   "tech": "Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.",
+   "plain": "A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.",
+   "tech": "Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.",
    "skills": [
     "JavaScript",
     "Offline-first"
@@ -1409,16 +1471,33 @@
      "state": "done"
     },
     {
-     "text": "Field Journal comparison",
+     "text": "Field Journal: two lenses side by side, a time ruler and a reflective path with no score (local branch, not merged)",
+     "state": "progress"
+    },
+    {
+     "text": "Advisor Council with 23 advisors, none ranked above another",
+     "state": "done"
+    },
+    {
+     "text": "Checks that enforce the rules: sourced quotes, no scores or streaks",
+     "state": "done"
+    },
+    {
+     "text": "Research loop: local scripts draft sourced packets for my review",
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/human-os",
    "live": null,
    "cover": null,
    "stage": null,
    "aliases": [],
-   "notes": null
+   "notes": {
+    "limits": "Not therapy, not a chatbot and not a quote feed. No scores, streaks or ranks. The journal stays on the device and every route links to a crisis line.",
+    "parts": "Advisors and situations as authored JSON, a Field Journal built from plain React Native views, an Advisor Council, an Umbra desk, an inbox with a fixed-time sitting, and local research scripts.",
+    "why": "Plain React Native pieces so it runs in Expo Go and on the web with no extra native modules.",
+    "testing": "57 unit tests on Node's test runner, and plain-Node checks for copy, quotes and accessibility labels, as of the 30 November 2026 branch."
+   }
   },
   {
    "name": "Bitácora",

@@ -109,13 +109,13 @@ test('the active option stays put when the project list arrives', async ({ page 
 test('a project without its own page opens the project list; nothing found says so', async ({ page }) => {
   await go(page, '/story/');
   await page.keyboard.press('Control+k');
-  await input(page).fill('grid down');
-  await expect(options(page).first()).toContainText('Grid Down');
+  await input(page).fill('llave');
+  await expect(options(page).first()).toContainText('Llave');
   await input(page).fill('zzzz nothing');
   await expect(options(page)).toHaveCount(0);
   await expect(box(page)).toContainText('Nothing matches');
   await expect(box(page)).toContainText('0 results');
-  await input(page).fill('grid down');
+  await input(page).fill('llave');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/projects\/$/);
   // Release 4: Drone has its own page now. Start from a settled page so the shortcut is bound.
@@ -125,6 +125,13 @@ test('a project without its own page opens the project list; nothing found says 
   await expect(options(page).first()).toContainText('Drone');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/work\/drone\/$/);
+  // Release 5: Grid Down has its own page now.
+  await go(page, '/story/');
+  await page.keyboard.press('Control+k');
+  await input(page).fill('grid down');
+  await expect(options(page).first()).toContainText('Grid Down');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/work\/grid-down\/$/);
 });
 
 test('the résumé and email actions point at the real file and address', async ({ page }) => {

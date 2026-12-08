@@ -92,7 +92,7 @@
    "name": "Mission Control",
    "status": "Working build",
    "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
-   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests, all passing when re-run on 8 December 2026. A read-only reader turns plain-text status cards into the office.",
    "links": [
     {
      "label": "Case study",
@@ -271,8 +271,13 @@
    "name": "Grid Down",
    "status": "In progress",
    "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
-   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.",
-   "links": []
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/grid-down"
+    }
+   ]
   },
   {
    "n": 19,
@@ -366,9 +371,14 @@
    "group": "Health and gym",
    "name": "Gym Master Pro",
    "status": "Early stage",
-   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
-   "tech": "iOS concept with QR lookup and machine cards.",
-   "links": []
+   "plain": "A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.",
+   "tech": "A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/gym-master-pro"
+    }
+   ]
   },
   {
    "n": 28,
@@ -412,18 +422,28 @@
    "group": "Games, sports and media",
    "name": "Anchor",
    "status": "Working build",
-   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
-   "tech": "Local-first app built with Expo and Electron. Educational only, not therapy.",
-   "links": []
+   "plain": "A private reflection and learning app made as a gift for one person. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/anchor"
+    }
+   ]
   },
   {
    "n": 32,
    "group": "Games, sports and media",
    "name": "Human OS",
    "status": "Working build",
-   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
-   "tech": "Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.",
-   "links": []
+   "plain": "A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.",
+   "tech": "Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.",
+   "links": [
+    {
+     "label": "Case study",
+     "href": "/work/human-os"
+    }
+   ]
   },
   {
    "n": 33,
