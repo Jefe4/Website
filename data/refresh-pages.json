@@ -1175,6 +1175,38 @@
     "The build stays on my computer: the code is not published and nothing is deployed.",
     "Still ahead: official live racing data and a video-tracking plan."
    ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "gamecast-1",
+   "width": 1440,
+   "height": 900,
+   "alt": "Gamecast 3D field view of an American football field from a broadcast camera, with the line of scrimmage, a gold scoring-play marker, arcs for the ball's path and a play scrubber below",
+   "caption": "The 3D field view: the view switcher, the field and the play scrubber lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 180,
+     "y": 20,
+     "w": 1086,
+     "h": 51,
+     "lift": 6
+    },
+    {
+     "x": 183,
+     "y": 84,
+     "w": 1073,
+     "h": 605,
+     "lift": 14
+    },
+    {
+     "x": 183,
+     "y": 706,
+     "w": 1073,
+     "h": 177,
+     "lift": 9
+    }
+   ]
   }
  },
  "pentesting": {
