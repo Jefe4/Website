@@ -29,6 +29,9 @@ function walk(dir, acc = []) {
   if (!existsSync(dir)) return acc;
   for (const name of readdirSync(dir, { withFileTypes: true })) {
     if (name.name === 'node_modules' || name.name === '.next' || name.name === '.git') continue;
+    // Addendum 13: public/classic/ is the frozen, already-built earlier site. It is checked as built pages
+    // (out/classic/, same rule as every other built page), not as source copy.
+    if (name.name === 'classic' && /(^|[\/])public$/.test(dir)) continue;
     const p = join(dir, name.name);
     if (name.isDirectory()) walk(p, acc);
     else acc.push(p);

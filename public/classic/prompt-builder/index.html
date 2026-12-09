@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Builder</title>
+<style>
+:root {
+  /* layout: questions on the left, a sticky live preview on the right; one column on phones */
+  --ground: #F6F4EE; --surface: #FFFFFF; --sunk: #ECE8DE; --ink: #1A1917; --muted: #5E5B54;
+  --line: #CFC9BB; --accent: #1F4D3F; --on-accent: #FFFFFF; --mark: #DDEBE4; --warn: #8A4B0F; --warn-bg: #FBE9D2;
+  --display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --ground: #151716; --surface: #1E2120; --sunk: #272B29; --ink: #ECEAE4; --muted: #A9A69D; --line: #3B403D; --accent: #7FC4A8; --on-accent: #10201A; --mark: #24382F; --warn: #F0B978; --warn-bg: #3A2C18; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --ground: #151716; --surface: #1E2120; --sunk: #272B29; --ink: #ECEAE4; --muted: #A9A69D; --line: #3B403D; --accent: #7FC4A8; --on-accent: #10201A; --mark: #24382F; --warn: #F0B978; --warn-bg: #3A2C18; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 16px/1.55 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; }
+h1 { margin: 0; font: 400 clamp(34px, 5vw, 52px)/1.05 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.lead { margin: 6px 0 0; color: var(--muted); max-width: 52ch; }
+h2 { margin: 0; font: 600 15px/1.3 var(--body); }
+.levels { display: flex; flex-direction: column; gap: 8px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--sunk); border-radius: 999px; }
+.seg button, .chip, .btn { font: 500 15px/1 var(--body); cursor: pointer; border-radius: 999px; min-height: 44px; }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 0 18px; }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.cols { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.form { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.side { flex: 1 1 420px; min-width: 0; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.q:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.q-top { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+.q label, .q .legend { font-weight: 600; }
+.step { font: 500 13px/1 var(--body); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+input[type="text"], textarea { width: 100%; font: 16px/1.5 var(--body); color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+textarea { resize: vertical; min-height: 76px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--ground); color: var(--ink); padding: 0 16px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.toggle { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.toggle input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.note { background: var(--warn-bg); color: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.meter { height: 8px; background: var(--sunk); border-radius: 999px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s; }
+.meter-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.tip { margin: 0; font-size: 14px; }
+.tip b { font-weight: 600; }
+.layouts { display: flex; flex-wrap: wrap; gap: 8px; }
+.layout { flex: 1 1 120px; text-align: left; border: 1px solid var(--line); background: var(--ground); color: var(--ink); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: 14px/1.35 var(--body); min-height: 44px; }
+.layout strong { display: block; font-weight: 600; }
+.layout span { color: var(--muted); font-size: 13px; }
+.layout[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--mark); }
+pre { margin: 0; font: 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; max-height: 420px; overflow: auto; }
+pre .part { border-radius: 4px; }
+pre .part.on { background: var(--mark); box-shadow: 0 0 0 3px var(--mark); }
+pre .empty { color: var(--muted); font-family: var(--body); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 0 20px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.count { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: 14px; }
+
+.rows { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+.row .n { flex: 0 0 22px; text-align: center; font: 500 13px/1 var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.row input[type="text"] { flex: 1 1 90px; max-width: 170px; min-width: 0; background: var(--surface); padding: 8px 10px; font-size: 15px; }
+.row input.wide { flex: 4 1 220px; max-width: none; }
+.icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 16px/1 var(--body); cursor: pointer; }
+.icon:disabled { opacity: .35; cursor: default; }
+.wire { display: flex; flex-direction: column; gap: 6px; }
+.wire div { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.wire b { font-weight: 600; }
+.guess { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.guess li { padding-left: 14px; border-left: 3px solid var(--warn); }
+.added { margin: 0; font-size: 13px; color: var(--muted); }
+.versions { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.versions li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; }
+.link { background: none; border: 0; padding: 12px 4px; color: var(--accent); font: 500 14px/1 var(--body); text-decoration: underline; cursor: pointer; }
+@media (max-width: 900px) { .side { position: static; } }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+</style>
+</head>
+<body><div class="classic-banner" role="note" lang="en" style="margin:0;padding:9px 16px;text-align:center;font:14px/1.4 system-ui,sans-serif;background:#efeae0;color:#1c1b19;border-bottom:1px solid #d8d2c4">You are viewing the earlier version of this site. <a href="/" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Go to the new version.</a></div>
+<div class="wrap">
+  <p style="margin: 0 0 12px"><a href="/classic/" style="color: inherit; font: 500 15px/1 var(--body); display: inline-block; padding: 12px 0">← Back to portfolio</a></p>
+  <header>
+    <div>
+      <h1>Prompt Builder</h1>
+      <p class="lead">Answer a few questions, design the answer you want, and get a prompt written for the model or agent that will read it.</p>
+    </div>
+    <div class="levels">
+      <h2 id="lvl-h">How much have you worked with AI assistants?</h2>
+      <div class="seg" role="group" aria-labelledby="lvl-h" id="levels"></div>
+    </div>
+  </header>
+  <main>
+
+  <div class="note" id="example-note" hidden>
+    <span>An example is loaded so you can see how it works.</span>
+    <button class="btn" type="button" id="clear-example">Clear it and start my own</button>
+  </div>
+
+  <div class="cols">
+    <form class="form" id="form" autocomplete="off"></form>
+
+    <aside class="side" aria-label="Your prompt">
+      <div class="card">
+        <div class="meter-row"><h2>How complete it is</h2><span id="score"></span></div>
+        <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+        <p class="tip" id="tip"></p>
+        <ul class="guess" id="guess"></ul>
+      </div>
+      <div class="card">
+        <h2 id="lay-h">Who will read this prompt?</h2>
+        <div class="layouts" role="group" aria-labelledby="lay-h" id="layouts"></div>
+        <p class="added" id="added"></p>
+      </div>
+      <div class="card">
+        <h2>Your prompt</h2>
+        <pre id="preview" tabindex="0" role="region" aria-label="Your prompt" aria-live="polite"></pre>
+        <div class="actions">
+          <button class="btn primary" type="button" id="copy">Copy prompt</button>
+          <button class="btn" type="button" id="load-example">Load the example</button>
+          <span class="count" id="count"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2 id="fix-h">Tried it? Say what went wrong</h2>
+        <p class="hint">Each choice adds a targeted instruction. Save a version, try again, and keep the one that works best.</p>
+        <div class="chips" role="group" aria-labelledby="fix-h" id="fixes"></div>
+        <label for="fix-note" class="hint">Anything else it got wrong?</label>
+        <input type="text" id="fix-note">
+        <div class="actions"><button class="btn" type="button" id="save-version">Save this version</button></div>
+        <ul class="versions" id="versions"></ul>
+      </div>
+    </aside>
+  </div>
+  </main>
+  <footer>Nothing you type leaves this page. Your draft is kept in this browser only.</footer>
+</div>
+
+<script>
+const LEVELS = ["New to it", "Used it a bit", "Use it daily"];
+const TEMPLATES = {
+  "Email": [["Subject line", "under eight words"], ["Opening", "one sentence on why I am writing"], ["The request", "what I need and by when"], ["Close", "a polite sign-off"]],
+  "Report": [["Summary", "three sentences, main finding first"], ["Findings", "one short section per finding"], ["Recommendation", "what to do next and why"]],
+  "Lesson": [["Hook", "a question or a surprising fact"], ["Explanation", "plain words, one idea at a time"], ["Try it", "one hands-on activity"], ["Quiz", "three questions with answers"]],
+  "How-to": [["What you need", "a short list"], ["Steps", "numbered, one action each"], ["Check", "how to tell it worked"]],
+  "Comparison": [["The options", "one line each"], ["Table", "one row per option, one column per criterion"], ["Pick", "which one and why"]],
+  "Free form": []
+};
+const QUESTIONS = [
+  { id: "goal", level: 0, type: "area", label: "What do you want the AI to do?", hint: "Say it the way you would ask a helpful person. One or two sentences is enough.", tip: "Say what you want done" },
+  { id: "audience", level: 0, type: "text", label: "Who is the result for?", hint: "The answer changes a lot depending on who will read it.", tip: "Say who it is for", guess: "Who it is for. It will write for a general reader." },
+  { id: "blueprint", level: 0, type: "blueprint", label: "Design the answer", hint: "Pick a starting template. Each part becomes an instruction in the prompt.", tip: "Design the answer", guess: "The structure. It will choose its own." },
+  { id: "length", level: 0, type: "chips", label: "How long?", hint: "", options: ["short", "medium", "detailed"], tip: "Pick a length", guess: "The length. It will pick one, often too long." },
+  { id: "context", level: 1, type: "area", label: "What should it know first?", hint: "Background the AI cannot guess: what happened, what you already tried, the numbers involved.", tip: "Add background", guess: "The background. It knows only what is in your request." },
+  { id: "tone", level: 1, type: "chips", label: "What tone?", hint: "", options: ["friendly", "professional", "polite but firm", "plain and direct", "enthusiastic"], tip: "Pick a tone", guess: "The tone. It will default to neutral and polite." },
+  { id: "unclear", level: 1, type: "chips", label: "If something is unclear, what should it do?", hint: "Most wrong answers start with a silent guess. Decide now how gaps get handled.", options: ["ask me first", "state its assumptions and continue"], tip: "Say what to do when something is unclear", guess: "What to do when unsure. It will guess without telling you." },
+  { id: "example", level: 1, type: "area", label: "Do you have an example of what good looks like?", hint: "Paste a sample you like. An example often teaches more than a description.", tip: "Paste an example" },
+  { id: "role", level: 2, type: "text", label: "Who should the AI act as?", hint: "A role sets the level of expertise, for example \"a tenant-rights adviser\".", tip: "Give it a role" },
+  { id: "include", level: 2, type: "text", label: "What must it include?", hint: "Facts, names or points that have to appear.", tip: "List what must be included" },
+  { id: "avoid", level: 2, type: "text", label: "What must it avoid?", hint: "Words, topics or mistakes to stay away from.", tip: "List what to avoid" },
+  { id: "process", level: 2, type: "toggles", label: "How should it work?", hint: "", options: [
+      ["steps", "Work through it step by step", "Work through the problem step by step and show your reasoning."],
+      ["sources", "Name its sources", "Name the sources for any facts you state."],
+      ["unsure", "Say when it is unsure", "If you are unsure about a fact, say so instead of guessing."] ], tip: "Choose how it should work" },
+  { id: "check", level: 2, type: "text", label: "How will you know the answer is good?", hint: "One test the answer has to pass.", tip: "Say how you will judge it", guess: "What good looks like. It will decide for itself." }
+];
+/* Each target changes how the same answers are written: the wrapper, the order, and a few rules that reader needs. */
+const TARGETS = [
+  ["chat", "Any chat assistant", "A plain message", "plain", []],
+  ["claude", "Claude", "Parts in labelled tags", "tagged", []],
+  ["gpt", "GPT", "Outcome and test first", "sections", []],
+  ["local", "Small local model", "Short, numbered, one task", "numbered", ["Do only this one task."]],
+  ["coder", "Coding agent", "A task brief with done-when", "brief", ["Stay inside this project. Do not change files the task does not need.", "Run the tests before you say you are done."]],
+  ["agent", "Long-running agent", "A brief with stop rules", "brief", ["Stop and report if you meet something this brief does not cover.", "Do not spend money, send messages or delete anything without asking me first."]],
+  ["flow", "Workflow step", "Strict output, no chatter", "plain", ["Return only the output described above. No greeting and no explanation."]]
+];
+const FIXES = [
+  ["long", "Too long", "Last time the answer was too long. Cut the length by half, lead with the answer and drop anything I did not ask for."],
+  ["thin", "Too thin", "Last time the answer was too thin. Add specifics and one concrete example for each main point."],
+  ["tone", "Wrong tone", "Last time the tone was off. Match the tone I asked for in every sentence."],
+  ["point", "Missed the point", "Last time the answer drifted. Do exactly the task described and nothing else."],
+  ["made", "Made things up", "Use only facts I gave you or that you can name a source for. If you do not know, say so."],
+  ["format", "Wrong format", "Follow the structure I described exactly, with the same parts in the same order."],
+  ["generic", "Too generic", "Avoid general advice. Tie every point to my situation as I described it."],
+  ["rule", "Ignored a rule", "Before you answer, check your draft against every instruction here and fix anything that breaks one."]
+];
+const EXAMPLE = { goal: "Write an email asking my landlord to fix the leaking tap in my kitchen.", audience: "my landlord, who is busy and slow to reply", length: "short",
+  context: "I reported the leak by phone two weeks ago and nothing has happened. My lease says repairs are made within 14 days.", tone: "polite but firm", unclear: "ask me first", example: "",
+  role: "a tenant-rights adviser", include: "the date I first reported it, and a request for a repair date", avoid: "threats or legal jargon", process: { unsure: true }, check: "My landlord can reply with a date in one line." };
+const KEY = "prompt-builder.v2";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const sentence = (s) => { s = s.trim(); return s && !/[.!?]$/.test(s) ? s + "." : s; };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+let state = { level: 0, target: "chat", answers: {}, template: "", blocks: [], fixes: {}, fixNote: "", versions: [], isExample: false };
+let focused = null;
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.answers) state = Object.assign(state, saved); else loadExample(false); } catch (e) { loadExample(false); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function loadExample(render) { state.answers = clone(EXAMPLE); state.template = "Email"; state.blocks = clone(TEMPLATES.Email); state.fixes = {}; state.fixNote = ""; state.isExample = true; state.level = Math.max(state.level, 1); if (render) { buildForm(); update(); } }
+
+function visible() { return QUESTIONS.filter((q) => q.level <= state.level); }
+function filled(q) {
+  if (q.type === "blueprint") return state.blocks.some((b) => b[0].trim());
+  const a = state.answers[q.id];
+  return q.type === "toggles" ? !!a && Object.values(a).some(Boolean) : !!(a && String(a).trim());
+}
+const target = () => TARGETS.find((t) => t[0] === state.target) || TARGETS[0];
+
+/* Builds the list of prompt parts from the answers visible at this level. */
+function parts() {
+  const a = state.answers, on = new Set(visible().map((q) => q.id)), out = [];
+  const get = (id) => (on.has(id) && a[id] ? String(a[id]).trim() : "");
+  const add = (key, title, text) => { if (text) out.push({ key, title, text }); };
+  add("role", "Role", get("role") && "Act as " + sentence(get("role")));
+  add("goal", "Task", sentence(get("goal")));
+  add("context", "Background", get("context") && sentence(get("context")));
+  add("audience", "Reader", get("audience") && "The reader is " + sentence(get("audience")));
+  const blocks = state.blocks.filter((b) => b[0].trim());
+  const shape = blocks.length ? "Structure the answer in " + blocks.length + (blocks.length === 1 ? " part" : " parts, in this order") + ":\n" + blocks.map((b, i) => (i + 1) + ". " + b[0].trim() + (b[1].trim() ? ": " + b[1].trim() : "")).join("\n") : "";
+  const len = { short: "Keep it short, under 150 words.", medium: "Aim for about 300 words.", detailed: "Be as detailed as the task needs." }[get("length")] || "";
+  add("format", "Format", [shape, len].filter(Boolean).join("\n"));
+  add("tone", "Tone", get("tone") && "Use a " + get("tone") + " tone.");
+  add("example", "Example", get("example") && "Here is an example of what good looks like:\n" + get("example"));
+  add("include", "Must include", get("include") && "Be sure to include " + sentence(get("include")));
+  add("avoid", "Must avoid", get("avoid") && "Avoid " + sentence(get("avoid")));
+  if (on.has("process") && a.process) { const q = QUESTIONS.find((x) => x.id === "process"); add("process", "How to work", q.options.filter((o) => a.process[o[0]]).map((o) => o[2]).join(" ")); }
+  add("unclear", "If unclear", { "ask me first": "If anything important is unclear, ask me before you start.", "state its assumptions and continue": "If anything is unclear, make a reasonable assumption, state it at the top of your answer, and continue." }[get("unclear")] || "");
+  add("check", "Test", get("check") && "A good answer passes this test: " + sentence(get("check")));
+  add("target", "Working rules", target()[4].join(" "));
+  const fixes = FIXES.filter((f) => state.fixes[f[0]]).map((f) => f[2]);
+  if (state.fixNote.trim()) fixes.push("Also fix this: " + sentence(state.fixNote));
+  add("fixes", "Changes after the last try", fixes.join(" "));
+  return out;
+}
+/* Returns [{keys, text}] chunks written for the chosen target; joined with blank lines they are the prompt. */
+function render() {
+  const p = parts(), wrap = target()[3], by = (k) => p.find((x) => x.key === k);
+  if (wrap === "tagged") return p.map((x) => { const t = x.title.toLowerCase().replace(/ /g, "_"); return { keys: [x.key], text: "<" + t + ">\n" + x.text + "\n</" + t + ">" }; });
+  if (wrap === "sections") { const first = ["goal", "check"], ordered = first.map(by).filter(Boolean).concat(p.filter((x) => !first.includes(x.key))); return ordered.map((x) => ({ keys: [x.key], text: "## " + x.title + "\n" + x.text })); }
+  if (wrap === "numbered") { const out = p.map((x, i) => ({ keys: [x.key], text: (i + 1) + ". " + x.text.replace(/\n(\d+)\. /g, "\n   $1) ") })); const g = by("goal"); if (g) out.push({ keys: ["goal"], text: "Remember, the task is: " + g.text }); return out; }
+  if (wrap === "brief") {
+    const groups = [["Goal", ["goal"]], ["Context", ["role", "context", "audience"]], ["Output", ["format", "tone", "example"]], ["Constraints", ["include", "avoid", "process", "target"]], ["If unclear", ["unclear"]], ["Done when", ["check"]], ["Changes after the last try", ["fixes"]]];
+    const out = groups.map(([title, keys]) => { const xs = keys.map(by).filter(Boolean); return xs.length ? { keys, text: "## " + title + "\n" + xs.map((x) => x.text).join("\n") } : null; }).filter(Boolean);
+    if (out.length) out.push({ keys: [], text: "## Report back\nWhen you finish, say what you did, what you left alone, and anything you were unsure about." });
+    return out;
+  }
+  return p.map((x) => ({ keys: [x.key], text: x.text }));
+}
+const promptText = () => render().map((c) => c.text).join("\n\n");
+const KEY_OF = { length: "format", blueprint: "format" };
+
+function update() {
+  const chunks = render(), hot = KEY_OF[focused] || focused;
+  $("preview").innerHTML = chunks.length ? chunks.map((c) => '<span class="part' + (c.keys.includes(hot) ? " on" : "") + '">' + esc(c.text) + "</span>").join("\n\n")
+    : '<span class="empty">Your prompt will appear here as you answer.</span>';
+  const vis = visible(), done = vis.filter(filled).length;
+  $("score").textContent = done + " of " + vis.length + " parts";
+  $("bar").style.width = Math.round((done / vis.length) * 100) + "%";
+  const goal = (state.answers.goal || "").trim(), next = vis.find((q) => !filled(q));
+  const guesses = vis.filter((q) => q.guess && !filled(q));
+  let tip;
+  if (goal && goal.split(/\s+/).length < 5) tip = "<b>Your request is very short.</b> Say what you want and what it is for.";
+  else if (guesses.length) tip = "<b>The AI will have to guess " + guesses.length + (guesses.length === 1 ? " thing" : " things") + ":</b>";
+  else if (next) tip = "<b>Next:</b> " + next.tip.charAt(0).toLowerCase() + next.tip.slice(1) + ".";
+  else if (state.level < 2) tip = "<b>Nothing is left to guess at this level.</b> Move up a level for more control.";
+  else tip = "<b>Nothing is left to guess.</b> Copy it and try it.";
+  $("tip").innerHTML = tip;
+  $("guess").innerHTML = goal && goal.split(/\s+/).length < 5 ? "" : guesses.map((q) => "<li>" + esc(q.guess) + "</li>").join("");
+  const text = promptText(), words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  $("count").textContent = words + (words === 1 ? " word" : " words");
+  $("example-note").hidden = !state.isExample;
+  const t = target();
+  $("added").textContent = t[4].length ? "Added for this reader: " + t[4].join(" ") : "";
+  for (const b of $("levels").children) b.setAttribute("aria-pressed", String(+b.dataset.v === state.level));
+  for (const b of $("layouts").children) b.setAttribute("aria-pressed", String(b.dataset.v === state.target));
+  for (const b of $("fixes").children) b.setAttribute("aria-pressed", String(!!state.fixes[b.dataset.v]));
+  $("versions").innerHTML = state.versions.map((v, i) => "<li><span><b>Version " + v.n + "</b> · " + esc(v.label) + '</span><button class="link" type="button" data-i="' + i + '" id="restore-' + v.n + '">Go back to this one</button></li>').join("");
+  save();
+}
+
+function blueprintEditor(card, fid) {
+  const a = state, box = document.createElement("div"); box.className = "rows";
+  const chips = document.createElement("div"); chips.className = "chips"; chips.setAttribute("role", "group"); chips.setAttribute("aria-labelledby", fid + "-l");
+  const draw = () => {
+    box.textContent = "";
+    for (const c of chips.children) c.setAttribute("aria-pressed", String(a.template === c.textContent));
+    if (state.level === 0) { const w = document.createElement("div"); w.className = "wire"; w.innerHTML = a.blocks.length ? a.blocks.map((b) => "<div><b>" + esc(b[0]) + "</b>" + (b[1] ? " · " + esc(b[1]) : "") + "</div>").join("") : '<p class="hint">No fixed structure. The AI will choose.</p>'; box.appendChild(w); return; }
+    a.blocks.forEach((b, i) => {
+      const row = document.createElement("div"); row.className = "row";
+      row.innerHTML = '<span class="n">' + (i + 1) + "</span>";
+      const mk = (idx, cls, label) => { const el = document.createElement("input"); el.type = "text"; el.id = fid + "-b" + i + "-" + idx; el.value = b[idx]; if (cls) el.className = cls; el.setAttribute("aria-label", label + " of part " + (i + 1)); el.addEventListener("input", () => { b[idx] = el.value; a.isExample = false; update(); }); return el; };
+      const btn = (txt, label, fn, off) => { const el = document.createElement("button"); el.type = "button"; el.className = "icon"; el.textContent = txt; el.setAttribute("aria-label", label + " part " + (i + 1)); el.disabled = !!off; el.addEventListener("click", () => { fn(); a.isExample = false; draw(); update(); }); return el; };
+      row.appendChild(mk(0, "", "Name")); row.appendChild(mk(1, "wide", "Instruction"));
+      row.appendChild(btn("↑", "Move up", () => { a.blocks.splice(i - 1, 0, a.blocks.splice(i, 1)[0]); }, i === 0));
+      row.appendChild(btn("↓", "Move down", () => { a.blocks.splice(i + 1, 0, a.blocks.splice(i, 1)[0]); }, i === a.blocks.length - 1));
+      row.appendChild(btn("×", "Remove", () => { a.blocks.splice(i, 1); }));
+      box.appendChild(row);
+    });
+    const addBtn = document.createElement("button"); addBtn.type = "button"; addBtn.className = "btn"; addBtn.id = fid + "-add"; addBtn.textContent = "Add a part"; addBtn.style.alignSelf = "flex-start";
+    addBtn.addEventListener("click", () => { a.blocks.push(["", ""]); a.isExample = false; draw(); update(); const el = $(fid + "-b" + (a.blocks.length - 1) + "-0"); if (el) el.focus(); });
+    box.appendChild(addBtn);
+  };
+  Object.keys(TEMPLATES).forEach((name, n) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.id = fid + "-t" + n; b.textContent = name;
+    b.addEventListener("click", () => { a.template = name; a.blocks = clone(TEMPLATES[name]); a.isExample = false; draw(); update(); }); chips.appendChild(b); });
+  card.appendChild(chips); card.appendChild(box); draw();
+}
+
+function buildForm() {
+  const form = $("form"); form.textContent = "";
+  visible().forEach((q, i, all) => {
+    const card = document.createElement("div"); card.className = "card q"; card.dataset.q = q.id;
+    const fid = "q-" + q.id, isGroup = q.type !== "text" && q.type !== "area";
+    card.innerHTML = '<div class="q-top">' + (isGroup ? '<span class="legend" id="' + fid + '-l">' + q.label + "</span>" : '<label for="' + fid + '">' + q.label + "</label>") +
+      '<span class="step">' + (i + 1) + " of " + all.length + "</span></div>" + (q.hint ? '<p class="hint">' + esc(q.hint) + "</p>" : "");
+    const a = state.answers;
+    if (q.type === "blueprint") blueprintEditor(card, fid);
+    else if (q.type === "text" || q.type === "area") {
+      const el = document.createElement(q.type === "area" ? "textarea" : "input"); if (q.type === "text") el.type = "text";
+      el.id = fid; el.value = a[q.id] || "";
+      el.addEventListener("input", () => { a[q.id] = el.value; state.isExample = false; update(); });
+      card.appendChild(el);
+    } else if (q.type === "chips") {
+      const box = document.createElement("div"); box.className = "chips"; box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", fid + "-l");
+      q.options.forEach((o, n) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.id = fid + "-" + n; b.textContent = o; b.setAttribute("aria-pressed", String(a[q.id] === o));
+        b.addEventListener("click", () => { a[q.id] = a[q.id] === o ? "" : o; state.isExample = false; for (const c of box.children) c.setAttribute("aria-pressed", String(a[q.id] === c.textContent)); update(); });
+        box.appendChild(b); });
+      card.appendChild(box);
+    } else {
+      const box = document.createElement("div"); box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", fid + "-l");
+      a[q.id] = a[q.id] || {};
+      q.options.forEach((o) => { const l = document.createElement("label"); l.className = "toggle"; const c = document.createElement("input"); c.type = "checkbox"; c.id = fid + "-" + o[0]; c.checked = !!a[q.id][o[0]];
+        c.addEventListener("change", () => { a[q.id][o[0]] = c.checked; state.isExample = false; update(); });
+        l.appendChild(c); l.appendChild(document.createTextNode(o[1])); box.appendChild(l); });
+      card.appendChild(box);
+    }
+    card.addEventListener("focusin", () => { focused = q.id; update(); });
+    form.appendChild(card);
+  });
+}
+
+LEVELS.forEach((name, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.dataset.v = i; b.id = "level-" + i;
+  b.addEventListener("click", () => { state.level = i; buildForm(); update(); }); $("levels").appendChild(b); });
+TARGETS.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.className = "layout"; b.dataset.v = t[0]; b.id = "target-" + t[0];
+  b.innerHTML = "<strong>" + t[1] + "</strong><span>" + t[2] + "</span>"; b.addEventListener("click", () => { state.target = t[0]; update(); }); $("layouts").appendChild(b); });
+FIXES.forEach((f) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.v = f[0]; b.id = "fix-" + f[0]; b.textContent = f[1];
+  b.addEventListener("click", () => { state.fixes[f[0]] = !state.fixes[f[0]]; focused = "fixes"; update(); }); $("fixes").appendChild(b); });
+$("fix-note").value = state.fixNote;
+$("fix-note").addEventListener("input", (e) => { state.fixNote = e.target.value; focused = "fixes"; update(); });
+$("save-version").addEventListener("click", () => {
+  const labels = FIXES.filter((f) => state.fixes[f[0]]).map((f) => f[1]); if (state.fixNote.trim()) labels.push("a note");
+  const n = (state.versions.length ? state.versions[0].n : 0) + 1;
+  const snap = clone({ level: state.level, target: state.target, answers: state.answers, template: state.template, blocks: state.blocks, fixes: state.fixes, fixNote: state.fixNote });
+  state.versions.unshift({ n, label: (labels.length ? "fixes: " + labels.join(", ") : "no fixes") + " · for " + target()[1], snap }); state.versions = state.versions.slice(0, 8); update();
+});
+$("versions").addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i === undefined) return; Object.assign(state, clone(state.versions[+i].snap)); state.isExample = false; $("fix-note").value = state.fixNote; buildForm(); update(); });
+$("form").addEventListener("submit", (e) => e.preventDefault());
+$("clear-example").addEventListener("click", () => { state.answers = {}; state.template = ""; state.blocks = []; state.fixes = {}; state.fixNote = ""; $("fix-note").value = ""; state.isExample = false; buildForm(); update(); const first = $("q-goal"); if (first) first.focus(); });
+$("load-example").addEventListener("click", () => { loadExample(true); $("fix-note").value = ""; });
+$("copy").addEventListener("click", async () => { const b = $("copy"); try { await navigator.clipboard.writeText(promptText()); b.textContent = "Copied"; } catch (e) { b.textContent = "Select the text and copy it"; const r = document.createRange(); r.selectNodeContents($("preview")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  setTimeout(() => { b.textContent = "Copy prompt"; }, 1800); });
+buildForm(); update();
+</script>
+</body>
+</html>

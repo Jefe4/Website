@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Bench · Jeffrey Gomez</title>
+<meta name="description" content="Chain tools into a workflow and see each step explained in plain words and in technical terms. A concept simulation.">
+<style>
+:root{--paper:#F6F4EE;--card:#FBFAF7;--white:#FFFFFF;--ink:#1A1917;--ink2:#45423C;--ink3:#6B675E;--line:#CFC9BB;--rule:#DCD7CB;--green:#1F4D3F;--tint:#DDEBE4;--amber:#8A4B0F;--amberT:#F6E7D2;--red:#8C2F26;--redT:#F5DFDB;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #B8691C;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header.top a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--amber);background:var(--amberT);padding:4px 12px;border-radius:999px}
+h1{font:400 clamp(40px,6vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:14px 0 12px}
+h2{font:400 26px/1.2 var(--serif);margin:0 0 4px}
+h3{font:600 15px/1.3 var(--sans);margin:0}
+.lede{font-size:19px;color:var(--ink2);max-width:720px;margin:0 0 24px}
+.btn{padding:10px 16px;border-radius:999px;border:1px solid var(--ink);background:var(--white);color:var(--ink);font-size:14px;font-weight:500;min-height:44px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn[aria-pressed=true]{background:var(--tint);border-color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start;margin:20px 0 28px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.hint{font-size:14px;color:var(--ink3);margin:0 0 14px}
+.group{margin-top:16px}
+.group>p{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.tool{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;min-height:44px}
+.tool:hover{border-color:var(--green)}
+.tool b{display:block;font-weight:600}
+.tool span{display:block;font-size:13px;color:var(--ink2)}
+ol.chain{list-style:none;margin:14px 0 0;padding:0}
+.step{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.step.now{border-color:var(--green);box-shadow:0 0 0 2px var(--tint)}
+.step .head{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step.done .num{background:var(--green)}
+.step .name{flex:1;min-width:0}
+.step .name small{display:block;font-size:13px;color:var(--ink3)}
+.mini{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1}
+.io{font-size:13px;color:var(--ink3);margin:8px 0 0 38px}
+.io b{color:var(--ink2);font-weight:600}
+.out{margin:10px 0 0 38px;padding-top:10px;border-top:1px solid var(--rule)}
+.out p{margin:0 0 8px}
+.out .k{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);display:block}
+.out .tech{font:13px/1.6 var(--mono);color:var(--ink2)}
+.out .sample{background:var(--card);border-left:3px solid var(--green);padding:8px 12px;font-size:14px;border-radius:0 6px 6px 0}
+.link{margin:6px 0 6px 13px;padding:4px 0 4px 24px;border-left:2px solid var(--line);font-size:13px;color:var(--ink3)}
+.link.gap{border-left-color:var(--red);color:var(--red)}
+.gapbox{background:var(--redT);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.gapbox .btn{margin-top:8px;min-height:36px;padding:6px 12px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:28px;text-align:center;color:var(--ink3)}
+.status{margin:14px 0 0;font-size:14px;color:var(--ink2);min-height:22px}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:500}
+pre{background:var(--ink);color:#EDEAE2;padding:16px;border-radius:10px;font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+footer{border-top:1px solid var(--rule);padding:24px 0 48px;font-size:14px;color:var(--ink3)}
+.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:no-preference){.step{transition:border-color .2s,box-shadow .2s}}
+</style>
+</head>
+<body><div class="classic-banner" role="note" lang="en" style="margin:0;padding:9px 16px;text-align:center;font:14px/1.4 system-ui,sans-serif;background:#efeae0;color:#1c1b19;border-bottom:1px solid #d8d2c4">You are viewing the earlier version of this site. <a href="/" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Go to the new version.</a></div>
+<div class="wrap">
+<header class="top"><a href="/classic/">← Back to portfolio</a><span class="tag">Concept simulation · nothing real runs</span></header>
+<main>
+<h1>Workflow Bench</h1>
+<p class="lede">Pick tools, put them in order, and press Run. Each step is explained twice: once in plain words, once the way an engineer would say it. The bench also tells you when two tools do not fit together, and what to put between them.</p>
+
+<div class="row" role="group" aria-label="Start from a recipe">
+<span style="font-size:14px;color:var(--ink2)">Start from a recipe:</span>
+<button class="btn" data-recipe="publish">Is this safe to publish?</button>
+<button class="btn" data-recipe="morning">Morning check</button>
+<button class="btn" data-recipe="change">Make a change with a local AI</button>
+<button class="btn" data-recipe="clear">Clear</button>
+</div>
+
+<div class="grid">
+<section class="panel" aria-labelledby="shelfH">
+<h2 id="shelfH">Tool shelf</h2>
+<p class="hint">Click a tool to add it to the end of your workflow. Every tool here is one of my own projects.</p>
+<div id="shelf"></div>
+</section>
+
+<section class="panel" aria-labelledby="chainH">
+<div class="row" style="justify-content:space-between">
+<h2 id="chainH">Your workflow</h2>
+<div class="row" role="group" aria-label="How to explain each step">
+<button class="btn" data-view="plain" aria-pressed="false">Plain</button>
+<button class="btn" data-view="both" aria-pressed="true">Both</button>
+<button class="btn" data-view="tech" aria-pressed="false">Technical</button>
+</div>
+</div>
+<ol class="chain" id="chain"></ol>
+<div class="row" style="margin-top:16px">
+<button class="btn green" id="run">Run</button>
+<button class="btn" id="stepBtn">Next step</button>
+<button class="btn" id="reset">Start over</button>
+<button class="btn" id="copy">Copy as a written plan</button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<details><summary>Read the workflow as a written plan</summary><pre id="plan"></pre></details>
+</section>
+</div>
+
+<section class="panel" style="margin-bottom:32px">
+<h2>Why I built this</h2>
+<p style="max-width:760px;margin:8px 0 0;color:var(--ink2)">More people can direct AI every day, and fewer people know what happens underneath. This bench puts both views next to each other, so someone new can see what a workflow really does, and someone technical can see it explained the way they would explain it to a colleague. The outputs here are samples. No tool is run, no file is read and nothing is sent anywhere.</p>
+</section>
+</main>
+<footer>Workflow Bench v0.1 · one HTML file, no dependencies, no network requests · the sample outputs are made up for illustration and are labelled as samples.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+// What flows between tools
+var KIND={signal:"a list of things noticed",brief:"a clear written task",work:"a finished draft or change",findings:"a list of problems found",ok:"your approval"};
+var GROUPS=[["watch","Notice"],["shape","Shape the task"],["do","Do the work"],["check","Check it"],["decide","Decide"]];
+var T={
+watchtower:{g:"watch",name:"Watchtower",takes:[],gives:"signal",
+ plain:"Looks at the services and software you depend on and lists what is down or newly risky.",
+ tech:"Polls official status pages and probes each service directly; merges advisories from public security feeds and matches them against installed package versions.",
+ sample:"1 service reports an outage. 2 new advisories affect a package version you have installed."},
+radar:{g:"watch",name:"Radar",takes:[],gives:"signal",
+ plain:"Checks whether the tools you rely on have a new version.",
+ tech:"Zero-dependency Python CLI. Read-only requests to public release feeds, no sign-in tokens.",
+ sample:"3 tools have a newer release. 1 is a security release."},
+models:{g:"watch",name:"Datasets and Models Watch",takes:[],gives:"signal",
+ plain:"Collects new AI models and research papers into one short digest.",
+ tech:"Python standard-library script reading the Hugging Face Hub and arXiv feeds.",
+ sample:"5 new models and 4 papers since the last digest."},
+swarm:{g:"watch",name:"Swarm",takes:[],gives:"signal",
+ plain:"Checks a computer for signs of malware and risky settings, and raises alerts for a person to decide on.",
+ tech:"Python collectors with behaviour rules, YARA, OSV and indicator feeds. Alerts only; quarantine moves a file and never deletes it.",
+ sample:"1 alert: a login item was added that is not on the trusted list."},
+prompt:{g:"shape",name:"Prompt Builder",takes:["signal","findings",""],gives:"brief",
+ plain:"Turns a rough idea, or a list of things that need attention, into one clear request an AI can act on.",
+ tech:"Structured prompt assembly: task, audience, output shape, constraints and an example, rendered for a chat assistant, a coding agent or an automated run.",
+ sample:"Task: update the affected package to the fixed version. Constraints: change nothing else; show the diff before applying."},
+router:{g:"shape",name:"Local Ops Router",takes:["brief"],gives:"brief",
+ plain:"Decides which AI model on your own computer should take the job, and has a backup ready.",
+ tech:"Read-only health checks against local model runtimes, then a fallback chain chosen by role.",
+ sample:"Planner: small local model. Worker: larger local model. Backup: second local runtime."},
+novum:{g:"do",name:"Novum",takes:["brief"],gives:"work",
+ plain:"A local AI does the task in small steps and stops when it reaches the limit you set. You can rewind any step.",
+ tech:"Plan-and-act loop: a small local model plans, a larger one executes, with a turn cap and per-step checkpoints for rewind. Runs through Ollama or MLX.",
+ sample:"Change prepared in 4 steps. 1 file edited. Checkpoint saved before each step."},
+automation:{g:"do",name:"Automation",takes:["brief"],gives:"work",
+ plain:"A scheduled helper does one job, writes a report and suggests its own improvement for you to approve.",
+ tech:"Python units running a plan, execute, report, review and propose loop on a schedule.",
+ sample:"Job finished. Daily report written. 1 improvement proposed, waiting for approval."},
+teach:{g:"do",name:"Teaching Factory",takes:["signal","brief"],gives:"work",
+ plain:"Turns a page of notes into a lesson outline with a quiz.",
+ tech:"Python standard-library script: sections the notes, drafts an outline and generates quiz items from it.",
+ sample:"Outline with 5 sections and a 6-question quiz."},
+pentest:{g:"check",name:"PenTesting",takes:["work","findings"],gives:"findings",
+ plain:"Looks at your own software for weak spots and writes up what it finds. It reports and never attacks.",
+ tech:"Scope check in code before any request; GET, HEAD and OPTIONS only; rate limited; a stop file halts the run; secrets redacted in saved evidence.",
+ sample:"Scope OK. 2 findings: a missing security header, and a version number shown to visitors."},
+publish:{g:"check",name:"Publish Kit",takes:["work","findings"],gives:"findings",
+ plain:"Scans a project before it goes public so nothing private slips out.",
+ tech:"Python scanner for secrets, private file paths and large files, plus licence and README checks.",
+ sample:"1 private file path found in a config file. No secrets. No large files."},
+mission:{g:"decide",name:"Mission Control",takes:["work","findings","signal"],gives:"same",
+ plain:"Shows which AI helpers are working, blocked or waiting on you, so nothing sits unnoticed.",
+ tech:"Read-only reader over plain-text status cards; one definition of 'needs me' shared by the header count and the activity list.",
+ sample:"1 helper is waiting on you with these results."},
+you:{g:"decide",name:"Your approval",takes:["work","findings"],gives:"ok",
+ plain:"Nothing is published, installed or sent until you say yes.",
+ tech:"Human-in-the-loop gate: the run halts here; approval is recorded with a date, a time and the exact version approved.",
+ sample:"Waiting for you. Nothing has left your computer."}
+};
+var RECIPES={
+ publish:["prompt","novum","publish","pentest","mission","you"],
+ morning:["watchtower","radar","prompt","router"],
+ change:["prompt","router","novum","pentest","you"],
+ clear:[]
+};
+var chain=["watchtower","novum"], ran=0, view="both", timer=null;
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// what the chain carries after step i
+function carried(i){var k="";for(var j=0;j<=i;j++){var g=T[chain[j]].gives;if(g!=="same")k=g;}return k;}
+function fits(i){var t=T[chain[i]];if(!t.takes.length)return (i===0||carried(i-1)==="signal")?true:"start";var prev=i===0?"":carried(i-1);return t.takes.indexOf(prev)>-1;}
+function bridge(i){ // a tool that fits between i-1 and i
+ var prev=i===0?"":carried(i-1), want=T[chain[i]].takes;
+ for(var id in T){var t=T[id];if(t.gives==="same")continue;if(t.takes.indexOf(prev)>-1&&want.indexOf(t.gives)>-1)return id;}
+ return null;}
+function gapText(i){
+ var t=T[chain[i]],f=fits(i);
+ if(f==="start")return esc(t.name)+" starts a workflow by itself. It does not use what came before it, so it belongs at the start, next to the other tools that notice things.";
+ var prev=i===0?null:carried(i-1);
+ var need=t.takes.filter(function(x){return x}).map(function(x){return KIND[x]}).join(" or ");
+ return (prev?"The step before hands over "+KIND[prev]+". ":"Nothing comes before this step. ")+esc(t.name)+" needs "+need+".";}
+
+function renderShelf(){
+ var h="";GROUPS.forEach(function(g){h+='<div class="group"><p>'+g[1]+'</p>';
+  for(var id in T)if(T[id].g===g[0])h+='<button class="tool" data-add="'+id+'"><b>'+esc(T[id].name)+'</b><span>'+esc(T[id].plain)+'</span></button>';
+  h+="</div>";});
+ $("shelf").innerHTML=h;}
+function render(){
+ var h="";
+ if(!chain.length)h='<li class="empty">Your workflow is empty. Add a tool from the shelf, or start from a recipe.</li>';
+ chain.forEach(function(id,i){
+  var t=T[id],f=fits(i),ok=f===true,done=i<ran,now=i===ran-1;
+  if(i>0||!ok){
+   if(ok)h+='<li class="link" aria-hidden="true">hands over '+KIND[carried(i-1)]+'</li>';
+   else{var b=bridge(i);h+='<li class="link gap"><div class="gapbox"><b>These two do not fit yet.</b> '+gapText(i)+(b&&f!=="start"?'<br><button class="btn" data-bridge="'+i+'" data-with="'+b+'">Put '+esc(T[b].name)+' between them</button>':f==="start"?'<br><button class="btn" data-first="'+i+'">Move it to the start</button>':'')+'</div></li>';}
+  }
+  h+='<li class="step'+(done?" done":"")+(now?" now":"")+'"><div class="head"><span class="num">'+(done?"✓":i+1)+'</span><div class="name"><h3>'+esc(t.name)+'</h3><small>'+esc(t.plain)+'</small></div>'
+   +'<button class="mini" data-up="'+i+'" aria-label="Move '+esc(t.name)+' up"'+(i===0?" disabled":"")+'>↑</button><button class="mini" data-down="'+i+'" aria-label="Move '+esc(t.name)+' down"'+(i===chain.length-1?" disabled":"")+'>↓</button><button class="mini" data-del="'+i+'" aria-label="Remove '+esc(t.name)+'">×</button></div>';
+  if(done){h+='<div class="out">';
+   if(view!=="tech")h+='<p><span class="k">In plain words</span>'+esc(t.plain)+'</p>';
+   if(view!=="plain")h+='<p><span class="k">Under the hood</span><span class="tech">'+esc(t.tech)+'</span></p>';
+   h+='<p class="sample"><span class="k">Sample result</span>'+esc(t.sample)+'</p></div>';}
+  h+='</li>';});
+ $("chain").innerHTML=h;
+ var bad=chain.some(function(_,i){return fits(i)!==true});
+ $("run").disabled=$("stepBtn").disabled=!chain.length||bad||ran>=chain.length;
+ $("run").textContent=timer?"Pause":"Run";
+ if(timer)$("run").disabled=false;
+ $("plan").textContent=plan();
+ document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.view===view?"true":"false")});
+}
+function say(s){$("status").textContent=s}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function step(){
+ if(ran>=chain.length)return;ran++;
+ var t=T[chain[ran-1]];
+ say(ran>=chain.length?(chain[ran-1]==="you"?"The workflow stops here and waits for your approval.":"Finished. "+chain.length+" steps ran. These are sample results."):"Step "+ran+" of "+chain.length+": "+t.name+".");
+ if(ran>=chain.length)stop();render();}
+function reset(msg){stop();ran=0;say(msg||"");render()}
+function plan(){
+ if(!chain.length)return"(empty)";
+ var s="WORKFLOW PLAN\n";
+ chain.forEach(function(id,i){var t=T[id];s+="\n"+(i+1)+". "+t.name+"\n   What it does: "+t.plain+"\n   How: "+t.tech+"\n   Hands over: "+(t.gives==="same"?"the same thing it received":KIND[t.gives])+"\n";});
+ s+="\nRule: nothing is published, installed or sent without a person's approval.";return s;}
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;var d=b.dataset,i;
+ if(d.add){chain.push(d.add);reset(T[d.add].name+" added as step "+chain.length+".");}
+ else if(d.del){i=+d.del;var n=T[chain[i]].name;chain.splice(i,1);reset(n+" removed.");}
+ else if(d.up){i=+d.up;chain.splice(i-1,0,chain.splice(i,1)[0]);reset("Moved up.");}
+ else if(d.down){i=+d.down;chain.splice(i+1,0,chain.splice(i,1)[0]);reset("Moved down.");}
+ else if(d.bridge){chain.splice(+d.bridge,0,d.with);reset(T[d.with].name+" added between them.");}
+ else if(d.first){i=+d.first;chain.unshift(chain.splice(i,1)[0]);reset("Moved to the start.");}
+ else if(d.recipe){chain=RECIPES[d.recipe].slice();reset(d.recipe==="clear"?"Cleared.":"Recipe loaded. Press Run.");}
+ else if(d.view){view=d.view;render();}
+ else if(b.id==="run"){if(timer){stop();say("Paused.");render();return;}
+  if(reduce){while(ran<chain.length)step();return;}
+  step();if(ran<chain.length){timer=setInterval(step,1400);render();}}
+ else if(b.id==="stepBtn"){stop();step();}
+ else if(b.id==="reset"){reset("Back to the start.");}
+ else if(b.id==="copy"){var txt=plan();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){say("Plan copied.")},function(){say("Could not copy. Open the written plan below and copy it from there.")});
+  else say("Open the written plan below and copy it from there.");}
+});
+renderShelf();render();say("Two tools are loaded that do not fit together yet. See the red note for the fix.");
+})();
+</script>
+<noscript><div class="wrap"><p>This page needs JavaScript to run the simulation. Nothing on it loads from another site.</p></div></noscript>
+</body>
+</html>
