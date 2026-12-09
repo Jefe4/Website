@@ -8,3 +8,11 @@
 .rf-sum:hover { color: var(--green); }
 .rf-sum:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .rf-body { margin: 0; padding: 0 4px 18px; max-width: 70ch; }
+
+/* Cell Explorer: the open-the-app block on the case-study page. */
+.ce-try-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 18px 0 14px; }
+.ce-open { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--green); color: var(--paper); font-weight: 600; font-size: 17px; text-decoration: none; }
+.ce-open:hover { filter: brightness(1.12); }
+.ce-open:focus-visible, .ce-credits:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.ce-credits { color: var(--ink); text-underline-offset: 3px; }
+.ce-try-fine { font-size: 15px; color: var(--ink-2); }

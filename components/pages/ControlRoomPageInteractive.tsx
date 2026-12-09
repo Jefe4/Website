@@ -1110,7 +1110,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 7 data checks passed in the recorded run of 8 December 2026. Version 1. Personal project, 2026. Prototype, local only, with no public repository or live site. Research and education only, not medical advice.'}
+                  {'TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 7 data checks passed in the recorded run of 8 December 2026. Version 1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/cell-explorer/">

@@ -1635,7 +1635,7 @@
   "note": {
    "heading": "A cell you can take apart",
    "text": "Cell Explorer is an offline 3D model of a cell, made for learning. I pick one of six kinds of cell, turn it around, zoom in and click a part to read what it does in plain words, how big it really is and what the model leaves out. Each cell can also play one short process, such as a nerve signal or a bacterium splitting in two. I asked for it on 8 December 2026 and my Cell bot built it that morning. It sits beside Hype Check, my tool for checking biology claims, but the two do not depend on each other.",
-   "status": "Research and education only, not medical advice. Version 1, built on 8 December 2026. It is a prototype: there is no public repository and no live site, and it has not been tried yet on my own Mac or PC."
+   "status": "Research and education only, not medical advice. Version 1, built on 8 December 2026. It is a prototype: there is no public repository, and it has not been tried yet on my own Mac or PC. You can open the app from this page."
   },
   "evidence": {
    "items": [
@@ -1765,7 +1765,7 @@
    "items": [
     {
      "title": "Black flashes in the glow effect",
-     "text": "The glow effect sometimes showed black frames. Switching it to an 8-bit colour buffer fixed that, but the scene now keeps redrawing while Glow is on, even with Motion off, which uses more of the graphics card than it needs to."
+     "text": "The glow effect sometimes showed black frames. Switching it to an 8-bit colour buffer fixed that, but the scene now keeps redrawing while Glow is on, even with Motion off, which uses more of the graphics card than it needs to. On this site it pauses when the tab is hidden and starts with Glow off if the system asks for reduced motion."
     },
     {
      "title": "Looking right, not just running",

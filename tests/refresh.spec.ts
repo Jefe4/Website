@@ -260,7 +260,8 @@ test('Cell Explorer: case study page has its sections, six pictures, the educati
   for (const t of [
     'A cell you can take apart',
     'Research and education only, not medical advice.',
-    'there is no public repository and no live site',
+    'there is no public repository, and it has not been tried yet on my own Mac or PC',
+    'You can open the app from this page',
     'clickable parts, each with a plain explainer',
     'The rules it keeps',
     'Those are not my work',
