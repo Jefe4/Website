@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/work/cell-explorer/app/credits.html", "destination": "/work/cell-explorer/app/credits/", "permanent": false }
+  ]
+}
