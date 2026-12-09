@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 import CaseQuantumPageInteractive from './CaseQuantumPageInteractive';
 import { QuantumWhatItDoes, QuantumPictures } from './QuantumLabSections';
 
@@ -109,6 +110,7 @@ export default function CaseQuantumPage() {
             </p>{' '}
           </div>
         </section>{' '}
+        <RefreshSections slug="quantum-lab" part="bottom" />
       </main>{' '}
       <footer className="dc34dde5">
         <div className="da55c15d">

@@ -240,7 +240,65 @@
      "text": "The Mac app no longer asks for the Keychain password at launch or when scanning, and finds more projects without counting the same folder twice."
     }
    ]
-  }
+  },
+  "history": [
+   {
+    "date": "2026-11-30",
+    "caption": "The Globe in version 0.8: outage, incident, cable, breach and routing layers.",
+    "image": "watchtower/2026-11-30-wt-globe",
+    "alt": "Earlier Watchtower Globe, version 0.8: a dark globe with coloured incident bubbles and a list of six layers",
+    "width": 1280,
+    "height": 832,
+    "sizes": [
+     640,
+     1024,
+     1280
+    ],
+    "screen": "the Globe"
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "Security in version 0.7: five counts and a ranked feed of exploited bugs.",
+    "image": "watchtower/2026-11-30-wt-security-stats",
+    "alt": "Earlier Watchtower Security screen, version 0.7: five counts at the top, filter chips and a ranked list of exploited vulnerabilities",
+    "width": 1280,
+    "height": 832,
+    "sizes": [
+     640,
+     1024,
+     1280
+    ],
+    "screen": "the Security screen"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "Version 1.0 pre-release: a Trending tab, Briefing and What's new buttons, and an offline fixture build.",
+    "image": "watchtower/2026-12-02-wt-globe",
+    "alt": "Globe showing internet outages and incidents as coloured bubbles, with a list of layers",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Globe"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "Security gained a coverage row of sources and pinned technologies to watch.",
+    "image": "watchtower/2026-12-02-wt-security-stats",
+    "alt": "Security screen with five counts at the top and a filtered list of vulnerabilities",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Security screen"
+   }
+  ]
  },
  "automation": {
   "note": {
@@ -658,7 +716,63 @@
      "text": "Retina rendering, label and zoom items and level-of-detail work are still to do, and there is no public demo mode."
     }
    ]
-  }
+  },
+  "history": [
+   {
+    "date": "2026-11-30",
+    "caption": "The board as first shown here: nine rooms and the activity panel.",
+    "image": "mission-control/2026-11-30-mc-2d",
+    "alt": "Earlier top-down view of the Mission Control office: nine coloured rooms of desks and a lounge, with an activity panel of recent messages on the right",
+    "width": 1440,
+    "height": 860,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the office board"
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "The first chat panel: a message to one bot, copied to the clipboard because no webhook was set up.",
+    "image": "mission-control/2026-11-30-mc-chat",
+    "alt": "Earlier Mission Control chat panel open over the lounge, with a sample question to the Drone bot and a placeholder reply",
+    "width": 1440,
+    "height": 744,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "A glass-walled CEO office joined the board, and the top bar gained Chats, Quick cycle and Needs me.",
+    "image": "mission-control/2026-12-02-mc-2d",
+    "alt": "Top-down view of the office with an activity panel listing recent messages and status changes",
+    "width": 1440,
+    "height": 836,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the office board"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "The Ask composer in the isometric office, with a sample question typed in.",
+    "image": "mission-control/2026-12-02-mc-chat",
+    "alt": "The Ask composer open over the office, with a sample question typed in",
+    "width": 1440,
+    "height": 836,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   }
+  ]
  },
  "radar": {
   "note": {
@@ -1990,5 +2104,63 @@
    "alt": "Screen recording of the Cell Explorer macrophage at step 2 of 5 of phagocytosis: long pseudopods reach toward an orange rod-shaped bacterium, beside the parts list and the step panel",
    "caption": "Macrophage, step 2 of phagocytosis: pseudopods reach out and wrap around the bacterium."
   }
+ },
+ "quantum-lab": {
+  "history": [
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the dark design, with the Bell state lesson and the optional local tutor beside it.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-tutor",
+    "alt": "Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor",
+    "width": 1440,
+    "height": 990,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Bell state lesson"
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the circuit editor in the dark design.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-circuit",
+    "alt": "The circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the local tutor panel closed",
+    "width": 1440,
+    "height": 1125,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the tutor prompt you can copy into a local model.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-prompt",
+    "alt": "The optional local Ollama tutor prompt, which teaches from the lab on screen and never leaves the computer",
+    "width": 1440,
+    "height": 1125,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Afternoon: recaptured after the app moved to its light design, with Gallery, Interference Bench and Compare tabs.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-circuit-recapture",
+    "alt": "Quantum lab in its light design: the Bell state lesson at step 3 of 5 with the lab list, the explanation and the circuit below",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Bell state lesson"
+   }
+  ]
  }
 }
