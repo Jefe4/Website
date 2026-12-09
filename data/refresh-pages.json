@@ -745,6 +745,38 @@
     "Hard and extreme conditions are not solved; I have no result newer than 30 October.",
     "Next step, when I say so: rebuild the training environment and evaluate the saved checkpoints."
    ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "drone-sim-1",
+   "width": 1440,
+   "height": 900,
+   "alt": "Simulation: the replay viewer comparing a crashed policy with the trained policy, with a 3D flight view and network activity for each",
+   "caption": "Simulation · The replay viewer: the top bar and the two 3D flight views lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 38,
+     "lift": 6
+    },
+    {
+     "x": 8,
+     "y": 204,
+     "w": 709,
+     "h": 342,
+     "lift": 16
+    },
+    {
+     "x": 724,
+     "y": 204,
+     "w": 707,
+     "h": 342,
+     "lift": 12
+    }
+   ]
   }
  },
  "dog-watchdog": {
