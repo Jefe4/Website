@@ -268,7 +268,7 @@ test('Cell Explorer: case study page has its sections, six pictures, the educati
     'Six short processes',
     'How it came together',
     'Problems along the way',
-    'Facts still to check',
+    'Sources checked in version 1.1',
     'Where it stands',
     'It is a teaching picture, not a scale model',
   ]) await expect(m, t).toContainText(t);

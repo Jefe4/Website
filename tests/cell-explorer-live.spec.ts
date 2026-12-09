@@ -102,17 +102,23 @@ for (const [name, width] of [['desktop', 1440], ['phone', 390]] as const) {
   });
 }
 
-test('app: without JavaScript a message links back to the case study', async ({ browser }) => {
+test('app: without JavaScript a message explains why', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(APP);
-  await expect(page.getByRole('link', { name: /case-study page/ })).toHaveAttribute('href', '/work/cell-explorer/');
+  expect(await page.content()).toContain('<noscript><p style="margin:0;padding:24px;color:#eef0ff;font:16px/1.5 system-ui,sans-serif">The Cell Explorer needs JavaScript and WebGL, and neither is available here.</p></noscript>');
+  // without scripting the noscript content is ordinary page text, so it shows
+  expect(await page.evaluate(() => (document.querySelector('noscript') as HTMLElement).innerText)).toBe('The Cell Explorer needs JavaScript and WebGL, and neither is available here.');
   await ctx.close();
 });
 
 test('app: footer links to the case study and the credits page; credits lists licenses and the sources', async ({ page }) => {
   await page.goto(APP);
-  await expect(page.locator('.site-links a', { hasText: 'Case study' })).toHaveAttribute('href', '/work/cell-explorer/');
+  const back = page.locator('.site-links a', { hasText: 'Case study' });
+  await expect(back).toHaveAttribute('href', '../');
+  await back.click();
+  await expect(page).toHaveURL(/\/work\/cell-explorer\/$/);
+  await page.goto(APP);
   await page.locator('.site-links a', { hasText: 'Credits and licenses' }).click();
   await expect(page).toHaveURL(/credits\.html$/);
   const main = page.locator('main');
@@ -122,7 +128,7 @@ test('app: footer links to the case study and the credits page; credits lists li
 
 test('app: the build holds no local paths, secrets or personal details', async ({ request }) => {
   const idx = await (await request.get(APP)).text();
-  const files = [APP, APP + 'credits.html', ...[...idx.matchAll(/(?:src|href)="(\/work\/cell-explorer\/app\/assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])];
+  const files = [APP, APP + 'credits.html', ...[...idx.matchAll(/(?:src|href)="(?:\.\/|\/work\/cell-explorer\/app\/)(assets\/[^"]+\.(?:js|css))"/g)].map((m) => APP + m[1])];
   expect(files.length).toBeGreaterThan(3);
   for (const f of files) {
     const body = await (await request.get(f)).text();

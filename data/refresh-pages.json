@@ -1635,7 +1635,7 @@
   "note": {
    "heading": "A cell you can take apart",
    "text": "Cell Explorer is an offline 3D model of a cell, made for learning. I pick one of six kinds of cell, turn it around, zoom in and click a part to read what it does in plain words, how big it really is and what the model leaves out. Each cell can also play one short process, such as a nerve signal or a bacterium splitting in two. I asked for it on 8 December 2026 and my Cell bot built it that morning. It sits beside Hype Check, my tool for checking biology claims, but the two do not depend on each other.",
-   "status": "Research and education only, not medical advice. Version 1, built on 8 December 2026. It is a prototype: there is no public repository, and it has not been tried yet on my own Mac or PC. You can open the app from this page."
+   "status": "Research and education only, not medical advice. Version 1 was built on 8 December 2026, and version 1.1 followed on 9 December 2026. It is a prototype: there is no public repository, and it has not been tried yet on my own Mac or PC. You can open the app from this page."
   },
   "evidence": {
    "items": [
@@ -1780,19 +1780,19 @@
      "text": "For the bacterium splitting, it shows the copied chromosomes moving apart and the wall pinching in, but it does not claim a specific way the chromosomes are pulled apart."
     },
     {
-     "title": "Facts still to check",
-     "text": "The red blood cell's disk shape uses a classic formula whose numbers were written from memory and have not been checked against a source. Two macrophage claims, that actin pushes out the pseudopods and that the Golgi packages cytokines, are only lightly backed by the pages that were read."
+     "title": "Sources checked in version 1.1",
+     "text": "In version 1.1 (9 December 2026) the red blood cell’s shape was checked against sources: it follows the Evans & Fung 1972 profile, with the numbers read from Valchev et al. 2015. The full 1972 paper was not available to us. Three claims that no source we read supports were removed: that the dimple is where the nucleus used to be, that red cells make ATP without oxygen, and that the macrophage Golgi ships digestive enzymes to the lysosomes. The macrophage pseudopod text now follows the Freeman & Grinstein 2014 abstract. The Golgi line is narrower: in an activated macrophage, at least some cytokines, such as TNF, leave through carriers that form at the Golgi’s trans face, and cytokine release also uses other routes still being mapped."
     }
    ]
   },
   "outcomes": {
    "heading": "Where it stands",
    "items": [
-    "Version 1 is built as a prototype. Its 7 data checks passed in the recorded run of 8 December 2026, and a keyboard walk-through passed too. The checks cover the cell data and the sources, not the 3D drawing, and no automated accessibility audit has been run.",
+    "Version 1.1 is built as a prototype. Its 9 data checks passed in version 1.1 on 9 December 2026, and a keyboard walk-through passed too. The checks cover the cell data and the sources, not the 3D drawing, and no automated accessibility audit has been run.",
     "The pictures on this page came from a software renderer. It has not been tried on a real graphics card, on my Mac or on my PC.",
     "It is a teaching picture, not a scale model: ribosomes, centrioles, synapses and the bacterium are hugely enlarged, counts are cut and colours are false. The real sizes are in each panel and in the chart.",
     "Research and education only, not medical advice.",
-    "Next: check the red blood cell shape and the two macrophage claims against sources, try it on my Mac and PC, add an automated accessibility check and a text-size setting, and maybe link it from Hype Check."
+    "Next: try it on my Mac and PC, add an automated accessibility check and a text-size setting, and maybe link it from Hype Check."
    ]
   }
  }

@@ -2257,7 +2257,7 @@
    "field": "Apps and tools",
    "status": "Prototype",
    "plain": "An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.",
-   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 7 data checks passed in the recorded run of 8 December 2026. Version 1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.",
+   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 9 data checks passed in version 1.1 on 9 December 2026. Version 1.1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.",
    "skills": [
     "TypeScript",
     "React",
@@ -2289,7 +2289,7 @@
      "state": "done"
     },
     {
-     "text": "Try it on a real Mac and PC graphics card, and check the red blood cell shape against a source",
+     "text": "Try it on a real Mac and PC graphics card",
      "state": "planned"
     }
    ],

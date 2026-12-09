@@ -10,7 +10,7 @@ export default function CellTry() {
           <a className="ce-open" href="/work/cell-explorer/app/">{'Open the 3D explorer'}<span aria-hidden="true">{'→'}</span></a>
           <a className="ce-credits" href="/work/cell-explorer/app/credits.html">{'Credits and licenses'}</a>
         </p>
-        <p className="d2a0ca83 ce-try-fine">{'It needs WebGL for the 3D view. Without WebGL the parts list, descriptions and sources still work. It works from the keyboard, and it starts with Glow off if your system asks for reduced motion. Research and education only, not medical advice.'}</p>
+        <p className="d2a0ca83 ce-try-fine">{'It needs WebGL for the 3D view. Without WebGL the parts list, descriptions and sources still work. It works from the keyboard. It starts with a still picture of the cell: on a computer the 3D view loads by itself once the page is ready, and on a phone you tap Start the 3D view. It starts with Glow off if your system asks for reduced motion, and on low-end devices. Research and education only, not medical advice.'}</p>
       </div>
     </section>
   );
