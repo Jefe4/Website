@@ -1,0 +1,127 @@
+import { test, expect, type Page } from '@playwright/test';
+
+// Addendum 12: scroll depth cut from one real screenshot (tier 1) and short real clips on project pages.
+const DEPTH: [string, string, number][] = [
+  ['/work/board-lab/', 'board-lab-servo', 3],
+  ['/work/cell-explorer/', 'cell-explorer-animal', 4],
+  ['/work/gamecast/', 'gamecast-1', 3],
+  ['/work/drone/', 'drone-sim-1', 3],
+];
+const CLIPS: [string, string][] = [
+  ['/work/board-lab/', 'board-lab-servo-clip'],
+  ['/work/cell-explorer/', 'cell-explorer-macrophage-clip'],
+];
+
+// Mean and max channel difference between two PNG screenshots, decoded in the page.
+async function diff(page: Page, a: Buffer, b: Buffer) {
+  return page.evaluate(async ([x, y]) => {
+    const load = async (s: string) => { const r = await fetch(`data:image/png;base64,${s}`); return createImageBitmap(await r.blob()); };
+    const [ia, ib] = [await load(x), await load(y)];
+    const px = (im: ImageBitmap) => { const c = new OffscreenCanvas(im.width, im.height); const g = c.getContext('2d')!; g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
+    if (ia.width !== ib.width || ia.height !== ib.height) return { mean: 999, max: 999, off: 1 };
+    const [da, db] = [px(ia), px(ib)];
+    let sum = 0, max = 0, off = 0;
+    for (let i = 0; i < da.length; i += 4) {
+      const d = Math.max(Math.abs(da[i] - db[i]), Math.abs(da[i + 1] - db[i + 1]), Math.abs(da[i + 2] - db[i + 2]));
+      sum += d; if (d > max) max = d; if (d > 24) off++;
+    }
+    return { mean: sum / (da.length / 4), max, off: off / (da.length / 4) };
+  }, [a.toString('base64'), b.toString('base64')] as const);
+}
+
+for (const [route, image, n] of DEPTH) {
+  test(`${route}: depth stack uses one real picture, ${n} raised crops, flat at scroll 0`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const sec = page.locator('section#depth');
+    await expect(sec).toHaveCount(1);
+    const layers = sec.locator('.dp-layer');
+    await expect(layers).toHaveCount(n);
+    await expect(sec.locator('.dp-base')).toHaveAttribute('src', `/assets/${image}-1440.webp`);
+    for (const l of await layers.all()) {
+      await expect(l).toHaveAttribute('aria-hidden', 'true');
+      await expect(l.locator('img')).toHaveAttribute('src', `/assets/${image}-1440.webp`);
+      await expect(l.locator('img')).toHaveAttribute('alt', '');
+    }
+    // At scroll position 0 every plane sits exactly on the pixels it was cut from.
+    const moved = await layers.evaluateAll((els) => els.map((e) => getComputedStyle(e).translate).filter((t) => t !== 'none' && t !== '0px' && t !== '0px 0px'));
+    expect(moved).toEqual([]);
+    // Mid-scroll (picture centred) the planes rise: that is the depth effect.
+    await sec.locator('.dp-stage').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await page.waitForTimeout(100);
+    const lifted = await layers.evaluateAll((els) => els.map((e) => getComputedStyle(e).translate).filter((t) => t !== 'none' && t !== '0px' && t !== '0px 0px'));
+    expect(lifted.length).toBe(n);
+    // Every plane shows the same file the base shows (no extra download).
+    await page.waitForFunction(() => [...document.querySelectorAll('#depth img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
+    const srcs = await sec.locator('img').evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLImageElement).currentSrc))]);
+    expect(srcs.length).toBe(1);
+  });
+
+  test(`${route}: reduced motion shows one static picture that matches the original`, async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto(route);
+    const stage = page.locator('#depth .dp-stage');
+    await stage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('#depth img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
+    const anims = await page.locator('#depth .dp-layer').evaluateAll((els) => els.map((e) => getComputedStyle(e).animationName));
+    expect(anims.every((a) => a === 'none')).toBe(true);
+    const withLayers = await stage.screenshot();
+    await page.addStyleTag({ content: '#depth .dp-layer { visibility: hidden !important; }' });
+    const baseOnly = await stage.screenshot();
+    const d = await diff(page, withLayers, baseOnly);
+    expect(d.mean).toBeLessThan(1);
+    expect(d.off).toBeLessThan(0.002);
+    await ctx.close();
+  });
+}
+
+for (const [route, clip] of CLIPS) {
+  test(`${route}: clip loads only on scroll, plays muted on a loop, pauses off screen`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const media: string[] = [];
+    page.on('request', (r) => { if (/\.(webm|mp4)$/.test(r.url())) media.push(r.url()); });
+    await page.goto(route);
+    const sec = page.locator('section#clip');
+    await expect(sec).toHaveCount(1);
+    await expect(sec.locator('video')).toHaveCount(0);
+    await expect(sec.locator('img.sc-clip-poster')).toHaveAttribute('src', `/media/${clip}-poster-1280.webp`);
+    expect(media).toEqual([]);
+    await sec.locator('.sc-clip-frame').scrollIntoViewIfNeeded();
+    const v = sec.locator('video');
+    await expect(v).toHaveCount(1);
+    expect(await v.evaluate((e: HTMLVideoElement) => [e.muted, e.loop, e.getAttribute('preload')])).toEqual([true, true, 'none']);
+    await expect(v.locator('source')).toHaveCount(2);
+    await expect.poll(() => v.evaluate((e: HTMLVideoElement) => !e.paused)).toBe(true);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => v.evaluate((e: HTMLVideoElement) => e.paused)).toBe(true);
+    await sec.locator('.sc-clip-frame').scrollIntoViewIfNeeded();
+    await expect.poll(() => v.evaluate((e: HTMLVideoElement) => !e.paused)).toBe(true);
+    await sec.getByRole('button', { name: 'Pause' }).click();
+    await expect.poll(() => v.evaluate((e: HTMLVideoElement) => e.paused)).toBe(true);
+    await expect(sec.getByRole('button', { name: 'Play' })).toBeVisible();
+  });
+
+  test(`${route}: reduced motion shows the clip poster only`, async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const media: string[] = [];
+    page.on('request', (r) => { if (/\.(webm|mp4)$/.test(r.url())) media.push(r.url()); });
+    await page.goto(route);
+    const sec = page.locator('section#clip');
+    await sec.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await expect(sec.locator('video')).toHaveCount(0);
+    await expect(sec.locator('img.sc-clip-poster')).toBeVisible();
+    await expect(sec.locator('button')).toHaveCount(0);
+    expect(media).toEqual([]);
+    await ctx.close();
+  });
+}
+
+test('home and projects pages gain no clips or depth layers', async ({ page }) => {
+  for (const route of ['/', '/projects/']) {
+    await page.goto(route);
+    await expect(page.locator('#depth, #clip, .dp-layer, video')).toHaveCount(0);
+  }
+});
