@@ -1835,6 +1835,54 @@
     "Research and education only, not medical advice.",
     "Next: check the red blood cell shape and the two macrophage claims against sources, try it on my Mac and PC, add an automated accessibility check and a text-size setting, and maybe link it from Hype Check."
    ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "cell-explorer-animal",
+   "width": 1440,
+   "height": 864,
+   "alt": "Cell Explorer home view: a see-through animal cell with a quarter cut away, showing a blue nucleus with an orange nucleolus, folded teal endoplasmic reticulum, a stack of yellow Golgi sacs, red bean-shaped mitochondria and purple lysosomes, beside a list of eleven parts and six cell-type buttons",
+   "caption": "The animal cell: the parts list, the toolbar, the nucleus and the Protein synthesis button lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 21,
+     "y": 141,
+     "w": 225,
+     "h": 475,
+     "lift": 9
+    },
+    {
+     "x": 976,
+     "y": 20,
+     "w": 442,
+     "h": 39,
+     "lift": 6
+    },
+    {
+     "x": 661,
+     "y": 295,
+     "w": 239,
+     "h": 232,
+     "lift": 18
+    },
+    {
+     "x": 633,
+     "y": 773,
+     "w": 174,
+     "h": 43,
+     "lift": 8
+    }
+   ]
+  },
+  "clip": {
+   "heading": "In motion",
+   "sub": "A real screen recording of the app, 8 seconds, no sound. It plays while it is on screen.",
+   "clip": "cell-explorer-macrophage-clip",
+   "width": 1280,
+   "height": 768,
+   "alt": "Screen recording of the Cell Explorer macrophage at step 2 of 5 of phagocytosis: long pseudopods reach toward an orange rod-shaped bacterium, beside the parts list and the step panel",
+   "caption": "Macrophage, step 2 of phagocytosis: pseudopods reach out and wrap around the bacterium."
   }
  }
 }
