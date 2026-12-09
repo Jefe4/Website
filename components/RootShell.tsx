@@ -15,7 +15,11 @@ export default function RootShell({ lang, children }: { lang: 'en' | 'es'; child
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Addendum 13: the one link to the frozen earlier site (served from /classic/, marked noindex there). */}
+        <div className="site-earlier" lang="en"><a href="/classic/">Earlier version</a></div>
+      </body>
     </html>
   );
 }
