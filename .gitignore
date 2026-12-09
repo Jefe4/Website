@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 .lighthouse/
 .vercel/
+# Addendum 12: local secrets and raw captures never ship
+.env*.local
+_captures/

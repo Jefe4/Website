@@ -58,12 +58,12 @@ test('Ctrl+K and ⌘K open it, Escape closes it, focus returns to the Search but
   await expect(btn).toBeFocused();
 });
 
-test('it lists the pages, all 36 projects and the four actions', async ({ page }) => {
+test('it lists the pages, all 38 projects and the four actions', async ({ page }) => {
   await page.goto('/');
   await page.locator('header').getByRole('button', { name: 'Search' }).click();
   const names = projects.projects.map((p) => p.name);
-  expect(names).toHaveLength(36);
-  await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Project' }) })).toHaveCount(36);
+  expect(names).toHaveLength(38);
+  await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Project' }) })).toHaveCount(38);
   await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Action' }) })).toHaveCount(4);
   for (const a of ['Download résumé (PDF)', 'Email Jeffrey', 'Ask a question', 'Switch light or dark']) await expect(options(page).filter({ hasText: a })).toHaveCount(1);
   await expect(options(page).filter({ has: page.locator('.sb-kind', { hasText: 'Page' }) }).first()).toBeVisible();
@@ -109,13 +109,13 @@ test('the active option stays put when the project list arrives', async ({ page 
 test('a project without its own page opens the project list; nothing found says so', async ({ page }) => {
   await go(page, '/story/');
   await page.keyboard.press('Control+k');
-  await input(page).fill('grid down');
-  await expect(options(page).first()).toContainText('Grid Down');
+  await input(page).fill('llave');
+  await expect(options(page).first()).toContainText('Llave');
   await input(page).fill('zzzz nothing');
   await expect(options(page)).toHaveCount(0);
   await expect(box(page)).toContainText('Nothing matches');
   await expect(box(page)).toContainText('0 results');
-  await input(page).fill('grid down');
+  await input(page).fill('llave');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/projects\/$/);
   // Release 4: Drone has its own page now. Start from a settled page so the shortcut is bound.
@@ -125,6 +125,13 @@ test('a project without its own page opens the project list; nothing found says 
   await expect(options(page).first()).toContainText('Drone');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/work\/drone\/$/);
+  // Release 5: Grid Down has its own page now.
+  await go(page, '/story/');
+  await page.keyboard.press('Control+k');
+  await input(page).fill('grid down');
+  await expect(options(page).first()).toContainText('Grid Down');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/work\/grid-down\/$/);
 });
 
 test('the résumé and email actions point at the real file and address', async ({ page }) => {

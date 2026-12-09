@@ -1,0 +1,238 @@
+diff --git a/index.html b/index.html
+index 6be915a..6c2b232 100644
+--- a/index.html
++++ b/index.html
+@@ -3,12 +3,13 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <meta name="description" content="Interactive 3D Cell Explorer: animal, plant, bacterium and neuron. Research and education only." />
++    <meta name="description" content="Interactive 3D Cell Explorer: animal, plant, bacterium, neuron, red blood cell and macrophage. Runs offline in your browser. Research and education only." />
+     <title>Cell Explorer</title>
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23ff7a1a%22/%3E%3Ccircle cx=%2228%22 cy=%2230%22 r=%2211%22 fill=%22%237c8cff%22/%3E%3C/svg%3E" />
+   </head>
+   <body>
+     <div id="root"></div>
++    <noscript><p style="margin:0;padding:24px;color:#eef0ff;font:16px/1.5 system-ui,sans-serif">The Cell Explorer needs JavaScript and WebGL. <a href="/work/cell-explorer/" style="color:#8ad8ff">Read about it on the case-study page</a> instead.</p></noscript>
+     <script type="module" src="/src/main.tsx"></script>
+   </body>
+ </html>
+diff --git a/scripts/credits.mjs b/scripts/credits.mjs
+new file mode 100644
+index 0000000..fda8be1
+--- /dev/null
++++ b/scripts/credits.mjs
+@@ -0,0 +1,45 @@
++// Renders CREDITS.md to public/credits.html (a small, self-contained page; no scripts, no outside requests).
++import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
++const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
++const inline = (s) => esc(s)
++  .replace(/`([^`]+)`/g, '<code>$1</code>')
++  .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
++  .replace(/\*([^*]+)\*/g, '<i>$1</i>')
++  .replace(/(?<![">])(https?:\/\/[^\s<)]+[^\s<).,;])/g, '<a href="$1" rel="noopener">$1</a>')
++const lines = readFileSync('CREDITS.md', 'utf8').split('\n')
++let out = [], i = 0, para = [], list = false
++const flush = () => { if (para.length) { out.push('<p>' + inline(para.join(' ')) + '</p>'); para = [] } }
++const closeList = () => { if (list) { out.push('</ul>'); list = false } }
++while (i < lines.length) {
++  const l = lines[i]
++  if (/^\|/.test(l) && /^\|[\s|:-]+\|?$/.test(lines[i + 1] || '')) {
++    flush(); closeList()
++    const row = (r, t) => '<tr>' + r.replace(/^\||\|$/g, '').split('|').map((c) => `<${t}>${inline(c.trim())}</${t}>`).join('') + '</tr>'
++    out.push('<table><thead>' + row(l, 'th') + '</thead><tbody>'); i += 2
++    while (i < lines.length && /^\|/.test(lines[i])) { out.push(row(lines[i], 'td')); i++ }
++    out.push('</tbody></table>'); continue
++  }
++  const h = /^(#{1,3}) (.*)/.exec(l)
++  if (h) { flush(); closeList(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`) }
++  else if (/^- /.test(l)) { flush(); if (!list) { out.push('<ul>'); list = true } out.push('<li>' + inline(l.slice(2)) + '</li>') }
++  else if (/^\s+\S/.test(l) && list) { out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ' ' + inline(l.trim()) + '</li>') }
++  else if (!l.trim()) { flush(); closeList() }
++  else para.push(l.trim())
++  i++
++}
++flush(); closeList()
++const html = `<!doctype html>
++<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Cell Explorer: credits and licenses</title>
++<meta name="description" content="Software, fonts and scientific sources behind the Cell Explorer, with their licenses.">
++<style>body{margin:0;background:#07070f;color:#eef0ff;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
++main{max-width:860px;margin:0 auto;padding:32px 24px 64px}h1,h2{font-weight:600;line-height:1.25}h1{font-size:28px}h2{font-size:20px;margin-top:36px}
++a{color:#8ad8ff}a:focus-visible{outline:2px solid #ff7a1a;outline-offset:2px}code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:.92em}
++table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
++td a{overflow-wrap:anywhere}li{margin:6px 0}.back{display:inline-block;margin-bottom:12px}</style></head>
++<body><main><a class="back" href="/work/cell-explorer/app/">← Back to the Cell Explorer</a> · <a class="back" href="/work/cell-explorer/">Case study</a>
++${out.join('\n')}
++<p>Research and education only — not medical advice.</p></main></body></html>
++`
++mkdirSync('public', { recursive: true })
++writeFileSync('public/credits.html', html)
+diff --git a/src/App.tsx b/src/App.tsx
+index 7fedb8a..1430834 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,6 @@
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+ import { CELLS, CELL_BY_ID, CellId } from './data/cells'
+-import { Stage } from './scene/Stage'
++import { HAS_WEBGL, Stage } from './scene/Stage'
+ import { InfoPanel } from './ui/InfoPanel'
+ import { About } from './ui/About'
+ import { SizeLadder } from './ui/SizeLadder'
+@@ -17,7 +17,8 @@ export function App() {
+   const [step, setStep] = useState<number | null>(params.has('step') ? Number(params.get('step')) : null)
+   const [playing, setPlaying] = useState(false)
+   const [motion, setMotion] = useState(params.has('motion') ? params.get('motion') === '1' : !prefersReduced)
+-  const [effects, setEffects] = useState(params.get('fx') !== '0')
++  // Glow (bloom) redraws every frame, so it starts off when the system asks for reduced motion (still a toggle).
++  const [effects, setEffects] = useState(params.has('fx') ? params.get('fx') !== '0' : !prefersReduced)
+   const [about, setAbout] = useState(params.get('about') === '1')
+   const [homeKey, setHomeKey] = useState(0)
+   const [sizes, setSizes] = useState(params.get('sizes') === '1')
+@@ -92,7 +93,7 @@ export function App() {
+   const startProcess = () => { setSelected(null); setStep(0); setPlaying(true); setHomeKey((k) => k + 1) }
+ 
+   return (
+-    <div className={'app' + (info ? ' has-info' : '')}>
++    <div className={'app' + (info ? ' has-info' : '') + (HAS_WEBGL ? '' : ' no-gl')}>
+       <a className="skip" href="#parts-list" onClick={(e) => { e.preventDefault(); (partsRef.current?.querySelector('button') as HTMLButtonElement | null)?.focus() }}>Skip to parts list</a>
+       <div className="sr-only" aria-live="polite" aria-atomic="true">{announce}</div>
+       <p className="sr-only" id="scene-desc">{def.name} 3D model. {def.modelNotes} Use the parts list to explore each part; selecting one moves the camera to it and opens a description.</p>
+@@ -217,6 +218,7 @@ export function App() {
+       <footer className="footer">
+         Research and education only — not medical advice.<span className="fine"> Not to scale · counts reduced · false colors.</span>
+         <span className="hint-keys"> Drag to rotate · scroll to zoom · right-drag to pan · keys 1–6 switch cells · About lists all shortcuts</span>
++        <span className="site-links"> <a href="/work/cell-explorer/">Case study</a> · <a href="/work/cell-explorer/app/credits.html">Credits and licenses</a></span>
+       </footer>
+ 
+       {about && <About onClose={() => setAbout(false)} />}
+diff --git a/src/scene/Stage.tsx b/src/scene/Stage.tsx
+index 6055793..25274ae 100644
+--- a/src/scene/Stage.tsx
++++ b/src/scene/Stage.tsx
+@@ -1,4 +1,4 @@
+-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
++import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+ import { Canvas, ThreeEvent, useFrame, useThree } from '@react-three/fiber'
+ import { Environment, Html, Lightformer, OrbitControls, Sparkles } from '@react-three/drei'
+ import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
+@@ -129,7 +129,48 @@ function RendererSetup() {
+   return null
+ }
+ 
++/** True when this browser can make a WebGL context (checked once). */
++export const HAS_WEBGL = (() => {
++  try {
++    const c = document.createElement('canvas')
++    return !!(c.getContext('webgl2') || c.getContext('webgl'))
++  } catch { return false }
++})()
++
++/** Shown instead of the 3D view when WebGL is missing or fails at start-up. The parts list and descriptions stay usable. */
++export function NoWebGL() {
++  return (
++    <div className="nogl" role="status">
++      <p><b>The 3D view needs WebGL, and this browser can’t start it.</b> The parts list, the descriptions, the real-size chart and the sources still work: choose a part to read about it.</p>
++      <p className="more">You can also turn on hardware acceleration, or open this page in another browser.</p>
++    </div>
++  )
++}
++
++class GLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
++  state = { failed: false }
++  static getDerivedStateFromError() { return { failed: true } }
++  render() { return this.state.failed ? <NoWebGL /> : this.props.children }
++}
++
++/** True while the tab is visible; the canvas stops drawing when it is hidden. */
++function usePageVisible() {
++  const [visible, setVisible] = useState(() => !document.hidden)
++  useEffect(() => {
++    const on = () => setVisible(!document.hidden)
++    document.addEventListener('visibilitychange', on)
++    return () => document.removeEventListener('visibilitychange', on)
++  }, [])
++  return visible
++}
++
+ export function Stage(p: Props) {
++  if (!HAS_WEBGL) return <NoWebGL />
++  return <GLBoundary><StageGL {...p} /></GLBoundary>
++}
++
++function StageGL(p: Props) {
++  const visible = usePageVisible()
+   const glow = useMemo(() => {
+     const c = CELL_BY_ID[p.cell]
+     if (p.step === null || !c.process) return new Set<string>()
+@@ -169,13 +210,14 @@ export function Stage(p: Props) {
+     <Canvas
+       // Known issue: with the bloom composer, on-demand rendering intermittently produced a black frame in
+       // headless Chrome, so we only switch to on-demand rendering when Glow is off.
+-      frameloop={p.motion || p.effects ? 'always' : 'demand'}
++      frameloop={!visible ? 'never' : p.motion || p.effects ? 'always' : 'demand'}
+       dpr={p.effects ? [1, 2] : 1}
+       camera={{ position: home(p.cell).position, fov: typeof window !== "undefined" && window.innerWidth < window.innerHeight ? 58 : 42, near: 0.1, far: 200 }}
+       gl={{ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: CAPTURE }}
+       onCreated={(state) => { if (CAPTURE) (window as any).__ce = state }}
+       onPointerLeave={() => p.setHovered(null)}
+       style={{ cursor: p.hovered ? 'pointer' : 'grab' }}
++      role="img"
+       aria-label="3D cell model. Use the parts list for keyboard access."
+     >
+       <RendererSetup />
+diff --git a/src/styles.css b/src/styles.css
+index ed1869f..c33a62f 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -2,7 +2,7 @@
+   --night: #07070f;
+   --ink: #eef0ff;
+   --muted: #a3a6c4;
+-  --slate: #6f7392;
++  --dusk: #6f7392;
+   --tangerine: #ff7a1a;
+   --ice: #8ad8ff;
+   --leaf: #2bcb63;
+@@ -55,7 +55,7 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spac
+ .parts { position: absolute; left: 24px; top: 158px; width: 250px; max-height: calc(100vh - 250px); overflow: auto; padding: 14px 10px 12px; z-index: 2; }
+ .parts-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 8px 6px; }
+ .parts h2 { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+-.count { font-size: 12px; color: var(--slate); }
++.count { font-size: 12px; color: var(--dusk); }
+ .parts ul { list-style: none; margin: 0; padding: 0; }
+ .part { width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #d9dbf2; transition: background 0.15s; }
+ .part:hover, .part.hover { background: rgba(255, 255, 255, 0.07); }
+@@ -104,7 +104,7 @@ h1 { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spac
+ .toolbar button:hover { background: rgba(255, 255, 255, 0.1); }
+ .toolbar button[aria-pressed='true'] { color: #fff; }
+ .footer { position: absolute; left: 24px; right: 24px; bottom: 14px; font-size: 12px; color: var(--muted); z-index: 2; text-align: center; }
+-.hint-keys { color: var(--slate); }
++.hint-keys { color: var(--dusk); }
+ 
+ /* ---------- 3D labels ---------- */
+ .scene-label { white-space: nowrap; font: 600 13px var(--font); color: #fff; background: rgba(10, 10, 24, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+@@ -198,3 +198,22 @@ kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; pa
+ .part-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+ .part-nav button { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.05); font-size: 13px; }
+ .part-nav button:hover { background: rgba(255,255,255,.1); }
++
++/* ---------- no WebGL ---------- */
++.nogl { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); width: min(480px, calc(100% - 48px)); z-index: 4; padding: 18px 22px; border-radius: var(--radius);
++  background: var(--glass-strong); border: 1px solid var(--line); color: var(--ink); line-height: 1.5; font-size: 15px; }
++.nogl p { margin: 0 0 8px; } .nogl p:last-child { margin: 0; }
++.site-links a { color: var(--ice); }
++@media (max-width: 900px) {
++  /* the footer now has a second line of links, so lift the toolbar and the panels above it */
++  .footer { line-height: 1.35; }
++  .toolbar { bottom: 52px; }
++  .bottom { bottom: 144px; }
++  .info-panel { bottom: 144px; }
++  /* without WebGL the parts list is the only way to pick a part, so keep it on small screens too */
++  .app.no-gl .nogl { top: 214px; bottom: auto; left: 12px; right: 12px; width: auto; transform: none; font-size: 14px; padding: 12px 14px; }
++  .app.no-gl .nogl .more { display: none; }
++  .app.no-gl .parts { display: block; left: 12px; right: 12px; width: auto; top: 322px; max-height: 36vh; }
++  /* with a part open, its description takes the space: the notice and the list step aside (Prev / Next part and Close stay) */
++  .app.no-gl.has-info .parts, .app.no-gl.has-info .nogl { display: none; }
++}

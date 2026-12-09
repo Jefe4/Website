@@ -1,0 +1,2166 @@
+{
+ "swarm": {
+  "note": {
+   "heading": "Sample scans, not my Mac",
+   "text": "Every picture on this page comes from a test run on made-up sample machines: one full of fake malware traces and one clean. Swarm has not scanned my own Mac yet.",
+   "status": "It runs on a Linux test machine. Quarantine only ever moves a file, and I approve each one by typing its name."
+  },
+  "evidence": {
+   "items": [
+    [
+     "39",
+     "behaviour and health rules, plus YARA, OSV and indicator feeds"
+    ],
+    [
+     "185 + 18",
+     "Python tests and app tests passing (one more Python test needs the network and is skipped)"
+    ],
+    [
+     "96 / 0",
+     "alerts on the fake-malware sample machine and on the clean one, with no collector errors on the clean one"
+    ],
+    [
+     "0",
+     "files deleted: quarantine only moves a file, and I can restore it"
+    ]
+   ],
+   "asOf": "Numbers come from the 7 December 2026 test report."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Nothing is ever deleted. Quarantine moves one item into a folder in the home folder, and only after I approve that exact item by typing its name. Anything moved can be restored.",
+    "It is local only. The app has no network access, and Swarm only reads settings: changing one is always my call.",
+    "Feed updates are signed. The trust file is signed by a root key, feed keys can be rotated or revoked, bundles expire, and an update can be rolled back."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Collects what is on the Mac",
+     "text": "Startup items, several browsers, developer tools, AI-tool settings, and package lists from npm, pnpm, yarn, uv, poetry and Python environments."
+    },
+    {
+     "title": "Explains every alert in plain words",
+     "text": "Each alert says why it matters, what to do and what evidence it found, and the overview lists what to look at first. A health score summarises the open alerts."
+    },
+    {
+     "title": "Looks inside programs",
+     "text": "A small built-in parser reads a Mac program's file structure, entropy and code signature to flag packed or unsigned binaries. It has only been tried on made-up files so far."
+    },
+    {
+     "title": "Decodes hidden addresses",
+     "text": "Web addresses and wallet addresses hidden inside encoded commands are decoded (two layers of base64 or hex) and matched against known-bad indicators."
+    },
+    {
+     "title": "Checks more ways to start at login",
+     "text": "Plug-ins, login and logout hooks, old startup items and injected libraries, following the categories used by established Mac security tools."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from a sample scan",
+   "sub": "Both screens show the sample machine full of fake malware traces. Select a picture to enlarge it.",
+   "width": 1280,
+   "height": 792,
+   "items": [
+    {
+     "image": "swarm-overview",
+     "caption": "Overview: health score and what to look at first",
+     "alt": "Swarm Defense overview on a sample scan: a health score of 0 marked Act now, counts of 24 critical, 50 high, 20 medium and 2 low alerts, and a list of the first critical alerts to look at"
+    },
+    {
+     "image": "swarm-health",
+     "caption": "Mac health: built-in protections it only reads",
+     "alt": "Swarm Defense Mac health tab from a sample scan, listing firewall, update and signature checks with a note that nothing leaves the computer"
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A test folder was being ignored",
+     "text": "A version-control rule silently skipped the sample machines' own folders. After the test box was refreshed, three tests failed. The rule is now anchored and the samples are tracked."
+    },
+    {
+     "title": "Thresholds are untested on real files",
+     "text": "The program inspector is only tested on made-up files. Its limits need tuning on real programs before I would trust it."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "What came out of it",
+   "items": [
+    "The fake-malware sample raises 96 alerts and every expected rule fires.",
+    "The clean sample raises none.",
+    "Not yet installed on my Mac, and kernel extensions and Login Items still need root access to check."
+   ]
+  }
+ },
+ "novum": {
+  "evidence": {
+   "items": [
+    [
+     "0.11",
+     "version I have installed; 0.12 is built on local branches"
+    ],
+    [
+     "64",
+     "harness checks passing on the latest local branch"
+    ],
+    [
+     "13",
+     "checks on the new beginner mode, Training wheels"
+    ],
+    [
+     "0",
+     "new dependencies added in the 0.12.6 and 0.12.7 work"
+    ]
+   ],
+   "asOf": "From the 7 December 2026 build report. None of this is in the installed app yet."
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built on local 0.12 branches. Select a row to read it.",
+   "items": [
+    {
+     "title": "Plan first, then act",
+     "text": "A Plan mode is read-only: file edits are refused and apply, commit and terminal are off. Act is still the default."
+    },
+    {
+     "title": "A confined terminal",
+     "text": "Commands like sudo and su, and shells, never run, even when approved. Paths outside the project are refused, and Documents, Desktop and Downloads cannot be the project folder."
+    },
+    {
+     "title": "Project rules files",
+     "text": "The harness reads a project's rules file (.novumrules, then AGENTS.md, CLAUDE.md or .cursorrules), size-capped, and shows which one it loaded. An optional MIT-licensed rules pack is bundled and off by default."
+    },
+    {
+     "title": "Training wheels",
+     "text": "A beginner mode: the model plans, then proposes each change in plain words with the reason and the diff, and nothing is written until I approve. It uses one small local model and a five-step ladder on a scratch project, never a real one."
+    },
+    {
+     "title": "Small-window compaction and better edits",
+     "text": "When the context window fills, old tool output is cleared first and older turns are summarised by the small model. File edits match text tolerantly, so a small model is not stopped by a stray space."
+    },
+    {
+     "title": "An optional cloud preset, off by default",
+     "text": "A cloud model preset was added. It is off by default, and no paid call is made unless I switch it on."
+    }
+   ]
+  },
+  "history": [
+   {
+    "date": "2026-11-30",
+    "caption": "The first pictures of the build screen on this site: a task card, progress notes and the terminal panel.",
+    "image": "novum/2026-11-30-novum",
+    "alt": "Novum build screen with a task card, progress notes and a terminal panel",
+    "width": 1400,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1400
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "Rewind lists the files it will change before anything is touched.",
+    "image": "novum/2026-11-30-nv-rewind-control",
+    "alt": "Rewind control listing the files that will change, with confirm and cancel buttons",
+    "width": 1400,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1400
+    ]
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "Progress notes record what was done, what was checked and what comes next.",
+    "image": "novum/2026-11-30-nv-progress-notes",
+    "alt": "Novum progress notes panel listing the task, outputs, checks, decisions, open issues and the next action, under the build card",
+    "width": 1400,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1400
+    ]
+   }
+  ],
+  "historyNote": "Novum has one dated set so far; newer pictures will be added next to these, not over them."
+ },
+ "commute": {
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "New in the Mac app. Select a row to read it.",
+   "items": [
+    {
+     "title": "Route options",
+     "text": "Avoid tolls, avoid highways, or go via or avoid a named road. This is also in the public demo, using recorded routes."
+    },
+    {
+     "title": "When to leave",
+     "text": "The app tries a range of afternoon departures in 15-minute steps, plus a morning trip, and blends the answer with my own commute log. Mac app only, not in the public demo."
+    },
+    {
+     "title": "Editable places",
+     "text": "Set and rename Work and Home, keep saved places, search offline, pick on the map and swap the two. Personal places live only in the app's own data folder, never in the project files."
+    },
+    {
+     "title": "A commute log",
+     "text": "Start trip and I'm home buttons, manual edits, stats and a CSV export. It keeps no coordinates and no GPS, and a local reminder can nudge me."
+    },
+    {
+     "title": "Runs on the Mac",
+     "text": "The routing server and Virginia map data are set up on the Mac, the app starts with one command, and the routing server stops when the app quits."
+    }
+   ]
+  }
+ },
+ "watchtower": {
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built and tested locally on 4 December 2026. The live site has not been updated with the website items yet. Select a row to read it.",
+   "items": [
+    {
+     "title": "Plain words, two reading levels (site, not live yet)",
+     "text": "Service pages explain what each state means and what to do, without guessing causes. Switch between plain words with analogies and the full technical view. A glossary and a stage track help."
+    },
+    {
+     "title": "Check a project (site, not live yet)",
+     "text": "Drop or paste a lockfile and see known vulnerabilities in your packages, with what to do and a JSON or CSV export. Eleven lockfile formats are read in the browser, and the lookup goes through a rate-limited route that logs and stores nothing."
+    },
+    {
+     "title": "Mac app: no password prompts (app)",
+     "text": "The Mac app no longer asks for the Keychain password at launch or when scanning, and finds more projects without counting the same folder twice."
+    }
+   ]
+  },
+  "history": [
+   {
+    "date": "2026-11-30",
+    "caption": "The Globe in version 0.8: outage, incident, cable, breach and routing layers.",
+    "image": "watchtower/2026-11-30-wt-globe",
+    "alt": "Earlier Watchtower Globe, version 0.8: a dark globe with coloured incident bubbles and a list of six layers",
+    "width": 1280,
+    "height": 832,
+    "sizes": [
+     640,
+     1024,
+     1280
+    ],
+    "screen": "the Globe"
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "Security in version 0.7: five counts and a ranked feed of exploited bugs.",
+    "image": "watchtower/2026-11-30-wt-security-stats",
+    "alt": "Earlier Watchtower Security screen, version 0.7: five counts at the top, filter chips and a ranked list of exploited vulnerabilities",
+    "width": 1280,
+    "height": 832,
+    "sizes": [
+     640,
+     1024,
+     1280
+    ],
+    "screen": "the Security screen"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "Version 1.0 pre-release: a Trending tab, Briefing and What's new buttons, and an offline fixture build.",
+    "image": "watchtower/2026-12-02-wt-globe",
+    "alt": "Globe showing internet outages and incidents as coloured bubbles, with a list of layers",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Globe"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "Security gained a coverage row of sources and pinned technologies to watch.",
+    "image": "watchtower/2026-12-02-wt-security-stats",
+    "alt": "Security screen with five counts at the top and a filtered list of vulnerabilities",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Security screen"
+   }
+  ]
+ },
+ "automation": {
+  "note": {
+   "heading": "Drafts only",
+   "text": "Automation makes drafts, reports and proposals. It never posts anything and never applies a change by itself: I review, approve and post by hand.",
+   "status": "The unit counts below come from my own unit list as of 24 October 2026."
+  },
+  "evidence": {
+   "items": [
+    [
+     "29",
+     "units in the unit list, from short-video makers to weekly reports"
+    ],
+    [
+     "27",
+     "of those have their own tests, 523 tests in all"
+    ],
+    [
+     "66",
+     "tests on the core plan, execute, report, review and propose loop"
+    ],
+    [
+     "0",
+     "posts made by Automation: I approve and post by hand"
+    ]
+   ],
+   "asOf": "Unit list as of 24 October 2026; core tests as of 20 October 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Short-video drafts",
+     "text": "Quote cards, captioned explainer shorts, news explainers and cartoon scenes, built from my own recordings, original animation and public-domain material. Each is a draft until I approve it."
+    },
+    {
+     "title": "Reports and digests",
+     "text": "A weekly review, a backup-age check, a local-model health check, a broken-link check for my notes and a digest of what I saved to read."
+    },
+    {
+     "title": "Proposals that wait",
+     "text": "Helper units write improvement proposals and patches but never apply them. Applying one takes a separate command and a marker file that only I create."
+    },
+    {
+     "title": "A roster instead of a feed",
+     "text": "Every idea moves through a roster from candidate to rendered to approved. The tool refuses to mark anything as posted; I do that by hand."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "The core loop and about two dozen units are built and tested.",
+    "Real multi-voice scenes need a local text-to-speech install that I have not approved yet.",
+    "Nothing leaves the machine unless I post it."
+   ]
+  }
+ },
+ "anchor": {
+  "note": {
+   "heading": "Educational only",
+   "text": "Anchor is a reflection and learning app. It is not therapy and not a medical device. In the US, the 988 line and the IASP helpline links stay visible on every screen.",
+   "status": "It is a private project. There is no public download."
+  },
+  "evidence": {
+   "items": [
+    [
+     "20",
+     "short readings, each with a cited public-domain quote and a labelled paraphrase"
+    ],
+    [
+     "57",
+     "lenses in 10 families, from an engine that uses no network"
+    ],
+    [
+     "52 + 64",
+     "crisis-check cases and Lenses tests passing"
+    ],
+    [
+     "0",
+     "accounts, servers, analytics or AI calls"
+    ]
+   ],
+   "asOf": "From the project README and the 7 December 2026 gate report."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "No feeds, streaks, scores or badges. Nothing advances on its own, and every screen has Back, Skip and Leave.",
+    "No invented quotes. Sayings are public-domain texts with the work, the place in it and the translator. Anything else is labelled as a paraphrase.",
+    "Crisis first. Free-text fields are checked for crisis language. A match shows a hold with 988 and IASP, and only an id, a time and a source are recorded. The text itself is never stored. Faith content is opt-in."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Today",
+     "text": "Six short starts: settle the body, name a mood, sit with a timer, read a mentor, pick a theme, or get help. Lessons sit underneath as links."
+    },
+    {
+     "title": "Lenses",
+     "text": "Type an event and the app restates it neutrally, separating facts from claims and unknowns, then offers a handful of lenses. Each lens card turns over to show what that lens can miss."
+    },
+    {
+     "title": "Lessons",
+     "text": "Short readings from public-domain thinkers on ruled journal pages with index tabs. A stamp says whether a line is a cited quote or a paraphrase."
+    },
+    {
+     "title": "Central line",
+     "text": "Write down up to three things that bring you back, such as a song, a place or a sound. They become keepsake cards stored only on the device."
+    },
+    {
+     "title": "Review and Jar",
+     "text": "An evening review on ruled writing paper, and a quick-capture jar with a weekly look-back. All of it stays on the device and can be exported or deleted."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Built on a local branch that is not merged. Select a row to read it.",
+   "items": [
+    {
+     "title": "A rights ledger for media",
+     "text": "A machine-checked list requires a source, a licence, a rights holder, an original script and an origin for every media file, and rejects downloader-style sources. It has 20 checks."
+    },
+    {
+     "title": "Local scripts, nothing installed",
+     "text": "Optional scripts report which tools are present, transcribe with Whisper, cut, burn in captions and even out loudness with FFmpeg. They never install anything and never download."
+    },
+    {
+     "title": "Captions in the player",
+     "text": "Theme clips can carry WebVTT captions, with a Captions switch on the player that works with a screen reader."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A log that kept too much",
+     "text": "The first crisis log stored a reversible hash of the text. A privacy review replaced it with time and screen only, plus a migration that scrubs old records."
+    },
+    {
+     "title": "Silent controls on the web",
+     "text": "react-native-web dropped the accessibility state, so toggles, tabs and disabled buttons were silent to screen readers. A small helper now adds the right ARIA states on 29 controls."
+    },
+    {
+     "title": "False alarms in the engine",
+     "text": "Early versions flagged harmless text such as a running distance. They were fixed one review round at a time."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Runs on the web, iOS and as a Mac desktop window from one codebase.",
+    "The gate passes on 46 web routes with 29 of 29 crisis probes caught and no leaks.",
+    "Explainer videos are planned and nothing has been made yet."
+   ]
+  }
+ },
+ "human-os": {
+  "note": {
+   "heading": "Educational only",
+   "text": "Human OS is not therapy, not a chatbot and not a quote feed. It is a private app for reading real thinkers through their own lens, and every route links to a crisis line.",
+   "status": "The Field Journal and the newer lenses live on a local branch that is not yet merged into the app's main line."
+  },
+  "evidence": {
+   "items": [
+    [
+     "23",
+     "advisors, none ranked above another"
+    ],
+    [
+     "57",
+     "unit tests passing"
+    ],
+    [
+     "4",
+     "Field Journal plates: two specimens, a time ruler, two ways to live it and a reflective path"
+    ],
+    [
+     "0",
+     "scores, streaks or ranks: a copy check blocks those words in the interface"
+    ]
+   ],
+   "asOf": "From the project README on the 30 November 2026 branch."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Many lenses, equal standing. When two lenses disagree, both stay on screen with their own evidence, and nothing is merged into one verdict.",
+    "No invented quotes. Every quote carries a work, a place in it and a translator, and a check blocks thin sources and known misattributions.",
+    "Local first. The journal stays on the device, with no account and no server."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Field Journal",
+     "text": "A hands-on page in four plates. Pair two sourced lens cards by a recorded clash, across time or across place, drag the seam to lean in, move a loupe along a time ruler, and walk a reflective path that has no score."
+    },
+    {
+     "title": "Advisor Council",
+     "text": "Bring a situation and each advisor is shown through their own lens, with filters for era and region and lines for where they clash or overlap."
+    },
+    {
+     "title": "Umbra, the Eclipse Desk",
+     "text": "Two outlooks collide like an eclipse. Deeper ring pages replace zooming a canvas."
+    },
+    {
+     "title": "Inbox to Sitting",
+     "text": "Save a passage, theme or link with a required source, then sit with it for a fixed time with a hard stop. There is no feed."
+    },
+    {
+     "title": "Research loop",
+     "text": "Local scripts draft research packets and keep a sourced library in step. Nothing is published automatically and every change is reviewed first."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "What I learned",
+   "items": [
+    {
+     "title": "Rules as code",
+     "text": "Values such as no invented quotes, no scores and a crisis line on every route are enforced by checks, not left to good intentions."
+    },
+    {
+     "title": "Disagreement as a feature",
+     "text": "Showing two lenses side by side, each with its own evidence and critique, turned out more honest than one blended answer."
+    },
+    {
+     "title": "Tactile beats static",
+     "text": "Dragging a seam and measuring real dates makes the content stick better than a list of cards."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Four lens and sync additions are still on local branches, on hold.",
+    "Ideas that are not built: spaced revisits, analogies at several levels and a neuroscience lens.",
+    "MIT licensed."
+   ]
+  }
+ },
+ "grid-down": {
+  "note": {
+   "heading": "A planning aid, not an authority",
+   "text": "Grid Down is a personal planning aid for one household. It does not replace official alerts or emergency services. The medical quick reference always carries cautions, a source link and a disclaimer.",
+   "status": "The large offline library has been checked but not downloaded, and the Mac app shell and device builds exist on paper only."
+  },
+  "evidence": {
+   "items": [
+    [
+     "195",
+     "tests passing, 1 skipped; last run 8 December 2026"
+    ],
+    [
+     "17",
+     "example pack manifests across 15 subject areas"
+    ],
+    [
+     "375",
+     "official places on the map: cooling centres, hospitals, fire and EMS and police"
+    ],
+    [
+     "2.99 GB",
+     "size of the core library, measured from the real files and not yet downloaded"
+    ]
+   ],
+   "asOf": "Test count from 8 December 2026; map and library numbers from the 24 October 2026 progress note."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Ask",
+     "text": "A local model answers from the library and each answer is checked against the passage it cites. An eval harness runs a fixed set of questions against a fake model."
+    },
+    {
+     "title": "Offline map",
+     "text": "Offline map tiles are served from one file, with emergency layers drawn only from official open data and OpenStreetMap kept separate. My plan places can be shown on it."
+    },
+    {
+     "title": "Readiness",
+     "text": "A readiness score and a printable go binder show what is missing."
+    },
+    {
+     "title": "Checklists",
+     "text": "Checklists follow Ready.gov, including a 19-item water storage and purification list with the sources re-checked."
+    },
+    {
+     "title": "Setup and wallet card",
+     "text": "A first-run wizard, plan contacts as a contact card, and a printable emergency-contact wallet card."
+    },
+    {
+     "title": "Backups and radio",
+     "text": "Layered USB backups. The radio tab is a stub that works with none, a fake or a raw serial device; real mesh radio stays out because of its licence."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A pack that no longer exists",
+     "text": "The medicine pack named in the library list returns a 404 and is absent from the catalogue. It has to be replaced before any download."
+    },
+    {
+     "title": "Downloads stay gated",
+     "text": "Library downloads need my approval. Until then the tool only asks for file sizes, and about 3 GB of core content is measured but not fetched."
+    },
+    {
+     "title": "Licences",
+     "text": "A mesh radio project is GPL, so the radio tab stays a stub and the licence is written down."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A weekday-morning test routine has been green at 195 of 196.",
+    "A scan of sources for more offline content produced a plan only. Nothing was downloaded.",
+    "No dependencies, at runtime or in development."
+   ]
+  }
+ },
+ "gym-master-pro": {
+  "note": {
+   "heading": "A prototype with example data",
+   "text": "Gym Master Pro is a web prototype for the DMV Iron Gym floor. The three machines in it are examples, not the gym's real equipment, and there are no real floor scans.",
+   "status": "There is no iOS project yet. It does not touch the gym's own desk system."
+  },
+  "evidence": {
+   "items": [
+    [
+     "3",
+     "example machines in the catalogue"
+    ],
+    [
+     "4",
+     "prototype stages built: cards, QR links, a 3D placeholder and a printable QR sheet"
+    ],
+    [
+     "4–6",
+     "steps on each how-to card, with a safety line"
+    ],
+    [
+     "0",
+     "real machines or gym scans in it"
+    ]
+   ],
+   "asOf": "From the project notes of 24 October 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Machine cards",
+     "text": "Each card shows the machine, its muscles, its status and a how-to with four to six steps and a safety line."
+    },
+    {
+     "title": "QR links",
+     "text": "Every machine has a link you can open directly or share as an offline QR code."
+    },
+    {
+     "title": "Printable QR sheet",
+     "text": "A sheet of example QR codes is made from the catalogue as plain SVG, with no network."
+    },
+    {
+     "title": "Filters",
+     "text": "A client-side list filters by status and by muscle group."
+    },
+    {
+     "title": "An honest 3D placeholder",
+     "text": "The 3D page says plainly that no real model exists yet."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A local checker confirms the catalogue is valid and that the web copy matches it.",
+    "Next would be real equipment and an iOS app, only with the gym's agreement.",
+    "Paused; the last work was on 24 October 2026."
+   ]
+  }
+ },
+ "mission-control": {
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Version 0.1.0 is installed on my Mac. I re-ran its tests on 8 December 2026 and all 161 pass. Select a row to read it.",
+   "items": [
+    {
+     "title": "One rule for who needs me",
+     "text": "The header, the Chats list and the Activity panel share one count. A helper whose only news is an unread reply is Needs you, not Blocked, and waiting on me outranks a blocker that appears only in text."
+    },
+    {
+     "title": "Chats",
+     "text": "Replies show without markdown clutter in pop-ups, empty drafts are dropped and draft threads are marked."
+    },
+    {
+     "title": "Status cards read correctly",
+     "text": "A dated heading counts as a status, 'idle CPU' no longer means idle, and the newest log line is chosen by its time stamp rather than its place in the file."
+    },
+    {
+     "title": "The office stays clickable",
+     "text": "Night, dusk and rain tints no longer swallow clicks."
+    },
+    {
+     "title": "Not done yet",
+     "text": "Retina rendering, label and zoom items and level-of-detail work are still to do, and there is no public demo mode."
+    }
+   ]
+  },
+  "history": [
+   {
+    "date": "2026-11-30",
+    "caption": "The board as first shown here: nine rooms and the activity panel.",
+    "image": "mission-control/2026-11-30-mc-2d",
+    "alt": "Earlier top-down view of the Mission Control office: nine coloured rooms of desks and a lounge, with an activity panel of recent messages on the right",
+    "width": 1440,
+    "height": 860,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the office board"
+   },
+   {
+    "date": "2026-11-30",
+    "caption": "The first chat panel: a message to one bot, copied to the clipboard because no webhook was set up.",
+    "image": "mission-control/2026-11-30-mc-chat",
+    "alt": "Earlier Mission Control chat panel open over the lounge, with a sample question to the Drone bot and a placeholder reply",
+    "width": 1440,
+    "height": 744,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "A glass-walled CEO office joined the board, and the top bar gained Chats, Quick cycle and Needs me.",
+    "image": "mission-control/2026-12-02-mc-2d",
+    "alt": "Top-down view of the office with an activity panel listing recent messages and status changes",
+    "width": 1440,
+    "height": 836,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the office board"
+   },
+   {
+    "date": "2026-12-02",
+    "caption": "The Ask composer in the isometric office, with a sample question typed in.",
+    "image": "mission-control/2026-12-02-mc-chat",
+    "alt": "The Ask composer open over the office, with a sample question typed in",
+    "width": 1440,
+    "height": 836,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   }
+  ]
+ },
+ "radar": {
+  "note": {
+   "heading": "Read-only on purpose",
+   "text": "Radar only reads public pages and release feeds. It never installs, upgrades or changes anything, and it uses no sign-in tokens. When something matters it writes a short note with the source link, and I decide what happens next.",
+   "status": "Delta mode is built and has been run by hand. Running it on a timer, the advisory lookup and the rising-projects check are still plans."
+  },
+  "evidence": {
+   "items": [
+    [
+     "0",
+     "dependencies and sign-in tokens: Python's standard library only"
+    ],
+    [
+     "6",
+     "written sweeps of my tools, between 19 and 30 October 2026"
+    ],
+    [
+     "2",
+     "rounds of routed tips, on 24 and 30 October 2026"
+    ],
+    [
+     "10",
+     "outside sources on a hand-kept reference list, added 8 December 2026"
+    ]
+   ],
+   "asOf": "Counted from Radar's own saved reports and its code history."
+  },
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "A reference list of outside sources (8 December)",
+     "text": "I added a list of 10 outside sources: AI release trackers, a model hub, two model makers' public project pages, a local-model index, a leaderboard, a vulnerability database, a security news site, a developer news site and an open coding-agent project I use as a reference. Each row says what it covers and which helper it would feed. The list is for reference only: the tool does not read it yet, none of the 10 sites has been opened and checked, and none has a feed address."
+    },
+    {
+     "title": "Tips go out in notes, one helper at a time",
+     "text": "Radar groups its findings by the helper that owns the affected project, for example security, local models and the apps that use Electron, and adds a one-paragraph summary for a daily digest. Every item carries its source link. Radar writes the notes; sending them on is still a manual step, which is why \"Route\" is marked in progress."
+    },
+    {
+     "title": "Advice can be replaced by newer facts",
+     "text": "On 24 October Radar advised moving a pinned package to one version. By 30 October a second advisory showed that version was not enough, and the 30 October note says it replaces the earlier advice. A change that flips an earlier tip is the case the tool is built for."
+    },
+    {
+     "title": "A daily check for fast-rising projects (planned)",
+     "text": "A daily look at which public projects in my areas are gaining attention fastest. It is planned only: nothing is scheduled and nothing runs until I say go."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "Keeping every figure sourced",
+     "text": "Each number in a sweep comes from a page or feed that was fully opened during that run. Anything seen only in a search summary goes under \"Unverified\" with no figures."
+    },
+    {
+     "title": "A small bug in the first snapshot",
+     "text": "The first version read the Node version Electron pins with a stray quote mark on the end. It was fixed the same day, 24 October."
+    },
+    {
+     "title": "Public limits",
+     "text": "GitHub's unauthenticated milestone lookup can be rate-limited. Radar uses no token, so that one check can fail while the others still work."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Run by hand, not on a timer. It was last built on 30 October, with the source list added on 8 December.",
+    "The 30 October comparison found each change in the sweep by itself, against the 24 October snapshot.",
+    "It does not scan my lockfiles or apply upgrades; that stays with the helpers that own each project."
+   ]
+  }
+ },
+ "drone": {
+  "note": {
+   "heading": "Simulation only",
+   "text": "Nothing here has flown. Everything is a simulated 27 g Crazyflie in a physics simulator on my own computer, and a result only counts when a real run with logs exists.",
+   "status": "The last training run stopped on 30 October 2026 and has no result. No parts have been bought and no firmware has been started."
+  },
+  "updates": {
+   "heading": "Where it stands now",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "The headline numbers come from one kind of policy",
+     "text": "The 100, 82, 32 and 4 percent above are for a policy that sets the speed of each of the four motors directly. I also trained a second kind that outputs a velocity target and lets a built-in controller handle the motors. On the same four difficulty levels, the saved checkpoints of that second policy scored 100% and 100% for the first two, then 78% on hard, and 38% or 46% on extreme, depending on the checkpoint. It is a different design that includes a fast built-in controller, and I have one training run of each."
+    },
+    {
+     "title": "An observation bug, then an unfair test",
+     "text": "The network's own record of its last commands showed the delayed commands instead of the ones it had just sent. I fixed that on 24 October. The first retrain after the fix did worse on hard conditions (72% of starts crashed against 44% before), but it used 3 parallel simulators instead of 8, so each learning update saw 6,144 samples instead of 16,384. That makes it an unfair comparison, not a verdict on the fix."
+    },
+    {
+     "title": "The fairer rerun stopped at 1.5 million steps",
+     "text": "I restarted it with the original amount of data per update on 30 October. It stopped at 1.5 million steps when the training environment's files disappeared, cause unknown. No evaluation was possible, so there is no number for it. The checkpoints are saved."
+    },
+    {
+     "title": "Follow-a-person setup, untrained",
+     "text": "A training setup for following a moving target exists, with preset walking paces and angles, poles to avoid and a keep-out zone. Its first test ended every episode after one step because of three bugs, which I fixed on 24 October; the old model from that test is invalid. It runs about 25 times slower than hover training, and there is no trained follow policy."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "The simulator quietly changed the drone's weight distribution",
+     "text": "Randomising the drone's mass made the simulator recompute its inertia, making it 2.7 to 3.3 times larger. I caught it about eight minutes into a run, stopped it, passed the correct values in myself, checked that the easiest level matched the earlier setup exactly, and started again."
+    },
+    {
+     "title": "A controller that ran too slowly",
+     "text": "The stock controller updated once per 30 Hz step. With a 60 ms motor lag it crashed 10 of 10 test starts; running it at 240 Hz crashed none of the 10. That is why the velocity policy has a fast inner controller."
+    },
+    {
+     "title": "A shared computer",
+     "text": "The training machine was busy with other helpers' work, so two of the three seeds of one experiment stopped at 3 million steps instead of 5 million."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "A hover policy that is perfect with no disturbances and holds 82% of starts in mild ones.",
+    "Hard and extreme conditions are not solved; I have no result newer than 30 October.",
+    "Next step, when I say so: rebuild the training environment and evaluate the saved checkpoints."
+   ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "drone-sim-1",
+   "width": 1440,
+   "height": 900,
+   "alt": "Simulation: the replay viewer comparing a crashed policy with the trained policy, with a 3D flight view and network activity for each",
+   "caption": "Simulation · The replay viewer: the top bar and the two 3D flight views lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 38,
+     "lift": 6
+    },
+    {
+     "x": 8,
+     "y": 204,
+     "w": 709,
+     "h": 342,
+     "lift": 16
+    },
+    {
+     "x": 724,
+     "y": 204,
+     "w": 707,
+     "h": 342,
+     "lift": 12
+    }
+   ]
+  }
+ },
+ "dog-watchdog": {
+  "note": {
+   "heading": "Always supervised",
+   "text": "Dog Watchdog is a supervised treat dispenser. A treat is only released when the dog has held a sit and a person is present, and the dispenser's own firmware checks for a person again.",
+   "status": "No camera footage has been captured, no model has been trained and no dispenser has been built. The software and firmware are written, and the state machine has tests."
+  },
+  "evidence": {
+   "items": [
+    [
+     "3 s",
+     "a sit must be held before a treat can be released"
+    ],
+    [
+     "0.6",
+     "minimum confidence before the camera's guess is trusted"
+    ],
+    [
+     "0",
+     "treats released without a person present: the state machine and the firmware both refuse"
+    ],
+    [
+     "4",
+     "tests on the state machine"
+    ]
+   ],
+   "asOf": "Settings come from the project's own configuration file. The tests were not re-run since November."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Capture and label",
+     "text": "Saves frames from a webcam or a video, then labels them as absent, sit, stand, lie or other, by hand or from folder names."
+    },
+    {
+     "title": "Train",
+     "text": "Trains a small MobileNetV3-Small image classifier on the Mac. If PyTorch is not installed it says so and stops. It never prints made-up accuracy."
+    },
+    {
+     "title": "Decide",
+     "text": "A state machine watches the camera's guesses. It asks for a treat only after a sit has been held for 3 seconds at 0.6 confidence or more, the dispenser is ready, and a person is present."
+    },
+    {
+     "title": "Dispense",
+     "text": "ESP32 firmware (C++) answers a request on the home network and turns a servo. It refuses without a person present, refuses a second request while one is running, and enforces an hourly limit."
+    },
+    {
+     "title": "Move to a Pi later",
+     "text": "The classifier exports to ONNX, so a Raspberry Pi can take over the camera work later."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Select a row to open it. These are recorded as of 12 November 2026.",
+   "items": [
+    {
+     "title": "More software on local branches",
+     "text": "Five more pieces of work sit on separate branches on my Mac and are not merged: a bench test harness, a live-inference pipeline, a jam-detection stub, a switch to choose the training device, and tests, run on the computer, for an emergency-stop firmware. None of it is on the main branch yet."
+    },
+    {
+     "title": "A circuit-board layout",
+     "text": "A layout for the dispenser's circuit board exists as a local design. Its electrical and design-rule checks were clean as of 12 November. No board has been built."
+    },
+    {
+     "title": "What is waiting on me",
+     "text": "A camera and a real capture session, installing PyTorch for training, flashing the firmware onto a real board, and any hardware purchase. Each needs my go-ahead."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I wrote down",
+   "items": [
+    {
+     "title": "Two checks, not one",
+     "text": "The state machine decides, but the firmware refuses on its own too. If the Mac software had a bug, the dispenser would still say no."
+    },
+    {
+     "title": "Power for the servo",
+     "text": "The servo needs its own regulated 5 V supply with a shared ground. Running it from the board's 3.3 V pin is not safe, so the firmware notes say never to."
+    },
+    {
+     "title": "An open door on the network",
+     "text": "The dispenser's web address has no password. It is only meant for a trusted, isolated home network, never the internet."
+    },
+    {
+     "title": "No invented results",
+     "text": "The metrics and \"what broke\" sections of the project notes are empty on purpose until real runs fill them."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Capture, label, train and decide scripts are written for the Mac, and the firmware is written.",
+    "The firmware has not run on a built dispenser yet.",
+    "The next real step is a first capture session with a camera."
+   ]
+  }
+ },
+ "supply": {
+  "note": {
+   "heading": "Measure, never guess",
+   "text": "Supply watches my Mac's disk, backups and credit usage and warns me early. It is read-only: no installs, no network, no deletes. Any figure it could not measure is shown as UNKNOWN instead of an estimate.",
+   "status": "Paused since 30 October 2026. It runs when I start it; the schedule file is written but not loaded."
+  },
+  "evidence": {
+   "items": [
+    [
+     "166",
+     "tests (not re-run since October)"
+    ],
+    [
+     "20",
+     "versions in eight days, from 0.1 on 23 October to 2.0 on 30 October 2026"
+    ],
+    [
+     "50 GB",
+     "free-space floor used to work out how many days of room are left"
+    ],
+    [
+     "0",
+     "deletes, installs or network requests"
+    ]
+   ],
+   "asOf": "Counts come from the project's code history and test file."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Disk and snapshots",
+     "text": "Free space and the local backup snapshots, with names and sizes when macOS reports them."
+    },
+    {
+     "title": "Names the growers",
+     "text": "When free space drops, the alert lists the three folders that grew most, and reports any growth they do not explain as a number of gigabytes."
+    },
+    {
+     "title": "Backups",
+     "text": "Compares what should be in the newest backup set with what is there. It warns at 48 hours and calls it critical at 168 hours (7 days)."
+    },
+    {
+     "title": "Runway",
+     "text": "Works out how many days are left until free space reaches 50 GB, from the measured drop per day only. It warns under 7 days."
+    },
+    {
+     "title": "Credit usage",
+     "text": "Takes my own readings of how much of a plan I have used, and warns at 80% and 95%. With a single reading it says UNKNOWN."
+    },
+    {
+     "title": "Dashboard and status file",
+     "text": "An offline dashboard, an alert list and a status file that other helpers can read."
+    },
+    {
+     "title": "Clean-up suggestions",
+     "text": "It can suggest which older working folders could be cleared, but it measures only and never deletes."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew in eight days",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "Versions 0.1 to 0.4",
+     "text": "A read-only collector, threshold alerts and an offline dashboard, then growth attribution by folder, a backup inventory and the \"unexplained gap\" figure."
+    },
+    {
+     "title": "Versions 0.5 to 1.0",
+     "text": "A fix so the gap figure and its alert agree, a link to my cost ledger for the credit runway, a free-space history line, a list of backups still missing, a status file for other helpers and copies of the outputs to chosen folders."
+    },
+    {
+     "title": "Versions 1.1 to 1.9",
+     "text": "Fewer false alarms and clearer alerts: backup sidecar files no longer double-counted, the biggest consumers ranked by size, a clearer message when the nightly backup report was blocked, and the clean-up suggestions."
+    },
+    {
+     "title": "Version 2.0",
+     "text": "The free-disk runway from 24-hour and 7-day measured burn, and credit usage thresholds from my own readings."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "macOS privacy folders",
+     "text": "Documents, Desktop and Downloads are refused even if someone adds them to the settings, and the scheduled run must not depend on them. The nightly backup job was blocked by a macOS permission, so Supply was reporting stale backups, one past its 7-day critical limit on 30 October."
+    },
+    {
+     "title": "Alerts that repeated themselves",
+     "text": "Early versions copied the same permission advice into nested alerts. Fixes in 0.1 and 1.7 make it appear once."
+    },
+    {
+     "title": "Thin history",
+     "text": "If the last 24 hours have no folder sizes, the alert uses the previous snapshot and says so, rather than inventing a baseline."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working and paused: I run it by hand and read the dashboard.",
+    "Held for my decision: loading the schedule, an off-Mac copy of its reports and clearing a flagged snapshot.",
+    "A deliberate rule: it measures and reports, and I do the clearing."
+   ]
+  }
+ },
+ "decompiler-desk": {
+  "note": {
+   "heading": "Only for software I own",
+   "text": "Decompiler Desk is for programs and firmware I wrote or that are open source. It is static analysis only: it never runs, emulates, patches or repacks a file, and it does not help with licence cracking or copy protection.",
+   "status": "Version 2.4.0 is not released. The app installed on my Mac is an older build, and the code lives only on my computer."
+  },
+  "evidence": {
+   "items": [
+    [
+     "139",
+     "automated tests passing, plus 63 checks that drive the real window"
+    ],
+    [
+     "5",
+     "file formats read by parsers I wrote by hand: Mach-O, ELF, PE, ESP32 images and Electron's asar"
+    ],
+    [
+     "4",
+     "instruction sets shown: arm64, x86-64, x86 and ARM"
+    ],
+    [
+     "0",
+     "files ever run or changed"
+    ]
+   ],
+   "asOf": "Last run on 30 November 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Specimen map",
+     "text": "Every section of a program is drawn at its real position and size in the file, with an entropy strip that shows padding, text, code and packed data from the actual bytes."
+    },
+    {
+     "title": "Calipers and hex bench",
+     "text": "Drag two brass jaws across the map to measure any range, then read the bytes. Hover a byte to see its section, its string and the instruction that covers it. Everything works from the keyboard."
+    },
+    {
+     "title": "Disassembly",
+     "text": "Machine code shown with the Capstone library for four instruction sets. Bytes it cannot decode are shown as data instead of being guessed."
+    },
+    {
+     "title": "Search and references",
+     "text": "Search strings, symbols and sections as you type, or every byte of the file with wildcards. Press X to list the instructions that point at the bytes you measured."
+    },
+    {
+     "title": "Universal binaries",
+     "text": "A Mac program with two builds in one file gets a slice picker. The chosen slice drives everything else, and a band on the map marks it."
+    },
+    {
+     "title": "Compare two builds",
+     "text": "Match each section by name and hash it, to see what is the same, moved, resized, changed, added or removed."
+    },
+    {
+     "title": "Case file with a local model",
+     "text": "A model running on my own Mac answers questions. Every address it cites becomes an evidence card that jumps to the bytes, and each cite is checked against the file. Text inside a binary that reads like an instruction to the model is flagged and never obeyed."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from the desk",
+   "sub": "All three screens use the small sample programs that ship with the project, which I wrote for it. Select a picture to enlarge it.",
+   "width": 1149,
+   "height": 780,
+   "items": [
+    {
+     "image": "dd-slices",
+     "caption": "A universal sample with two builds: the picker, the specimen map and the zoom button",
+     "alt": "Decompiler Desk on a universal Mac sample: a slice picker with arm64 and x86-64 slices, the file summary, a search field and the specimen map with entropy bars"
+    },
+    {
+     "image": "dd-compare",
+     "caption": "Comparing two builds of a sample section by section",
+     "alt": "Decompiler Desk comparing two builds of a sample ELF program: counts of same, moved, resized and changed sections, two bars of section lanes and a table of each section's change"
+    },
+    {
+     "image": "dd-casefile",
+     "caption": "The case file: each cited address becomes an evidence card, and the cites are checked",
+     "alt": "Decompiler Desk case file: a question to the local model, a flag for one uncited claim, a note that all six cites match the file, and eight evidence cards"
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Versions 2.2 to 2.4, all built on 30 November",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "2.2: hostile and huge files",
+     "text": "Damaged, cut-off and very large files open with whatever could be read, and say what is wrong. Keyboard control, go-to with back and forward, cross-references, search, notebook, compare and the first citation checks arrived here."
+    },
+    {
+     "title": "2.3: universal files and readable colours",
+     "text": "The slice picker, PE files over 32 MB, local times with the zone named in exports, and contrast fixes that bring text and controls up to the WCAG AA level."
+    },
+    {
+     "title": "2.4: the slice band and window checks",
+     "text": "A band on the map for the chosen slice, zoom to slice, and the choice remembered per file. A new set of 63 checks drives the real window, including an accessibility audit of every tab."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "Wrong bytes in universal files",
+     "text": "Offsets inside a later build of a universal file were counted from the wrong place, so the entry-point disassembly read the wrong bytes. All offsets are now absolute."
+    },
+    {
+     "title": "A failure only on the Mac",
+     "text": "One test passed on the other machine I test on and failed on the Mac, because macOS spells the temporary folder two ways. The desk now accepts a file opened through either spelling."
+    },
+    {
+     "title": "Files built to break it",
+     "text": "I fuzzed the parsers with thousands of cut-off, bit-flipped and spliced copies of the samples. That found crashes on cut-off load commands, on PE files without an optional header and on ELF tables past the end of the file."
+    },
+    {
+     "title": "Not trusting the model",
+     "text": "Text inside a binary is controlled by whoever made the binary. Tool output is fenced as untrusted, and each cited address, quote and symbol is checked against the real file."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working on my Mac from source, with 139 tests passing as of 30 November.",
+    "Not yet rebuilt or installed as version 2.4.0, and not on GitHub: both wait on my go-ahead.",
+    "Everything on this page uses the project's own sample programs, never anyone else's software."
+   ]
+  }
+ },
+ "gamecast": {
+  "note": {
+   "heading": "Real data, honestly labelled",
+   "text": "Scores, schedules and play-by-play come from public sports data. Anything estimated, such as player dots or the ball's path, is labelled on screen. The measuring tool and the win-probability scrubber read the chart's own geometry and the published win probability, never invented tracking.",
+   "status": "The 30 November 2026 build is local only: it runs on my own computer and is not published."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Wall and focused game view",
+     "text": "Football, college football, basketball, baseball, hockey, soccer and more: last play, key-play swings, box scores, lineups and highlight clips."
+    },
+    {
+     "title": "To-scale diagrams",
+     "text": "A football field, basketball court, hockey rink and baseball diamond, with replay at 0.5 to 4 times speed and motion trails, plus shot charts, pitch trackers and spray charts."
+    },
+    {
+     "title": "Tactile tools",
+     "text": "Drag the win-probability playhead to scrub a game. Drag across a chart or field to measure a distance in feet or yards."
+    },
+    {
+     "title": "Globe of today's games",
+     "text": "Team-logo pins with live scores, clustering and filters for sport, league and date. Grab it to spin."
+    },
+    {
+     "title": "Calendar for every league",
+     "text": "Month, week and agenda views, with an export to a calendar file. Times are Eastern."
+    },
+    {
+     "title": "Race replay",
+     "text": "Real car positions from a public racing data project, with a timing tower."
+    },
+    {
+     "title": "Field journal",
+     "text": "Press N, click a chart and pin a note of your own. Notes are labelled \"your note · not data\" and stay in your browser."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "Since the screenshots",
+   "sub": "Select a row to open it. All of this was built on 30 November 2026.",
+   "items": [
+    {
+     "title": "A field-journal look",
+     "text": "Paper-textured pages with hand-ruled grids, tactile button presses, a page turn, and a FINAL stamp when a game ends. The paper tap sound is off by default."
+    },
+    {
+     "title": "Notes and keys",
+     "text": "Annotation pins on charts (up to 40 per page, 140 characters each), and a two-key shortcut: press g then h, a, g or c to jump to the hub, all sports, the globe or the calendar."
+    },
+    {
+     "title": "72 more places on the globe",
+     "text": "I added 72 city-level venue positions from open map data, each labelled with its source, so more games land on the globe."
+    },
+    {
+     "title": "Racing timing tower",
+     "text": "The tower now shows \"+1 lap\" or \"Retired · L34\" instead of a bare number of laps down."
+    },
+    {
+     "title": "Calendar files that long titles cannot break",
+     "text": "Lines in the exported calendar file are now folded at 75 bytes, as the standard requires, instead of by a different count of 74 characters."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A crawl that finds what I miss",
+     "text": "I wrote a headless crawl that opens every route of a running copy and reports error responses, page errors, console errors and content that spills sideways. It found a crash on a soccer game that had not started and a card that overflowed. I fixed both and added 19 offline regression tests. A separate fix keeps the top bar on one row at common laptop widths."
+    },
+    {
+     "title": "A double stamp",
+     "text": "The FINAL stamp sometimes read \"FINAL FINAL\", and after the banner redrew it could take a moment to come back. Now it stamps only the banner's own label and re-stamps as soon as the banner redraws."
+    },
+    {
+     "title": "Splitting the real from the guessed",
+     "text": "Real position data is only wired up for racing. For other sports, positions are estimated and labelled, and a plan for tracking from video comes later."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "About 810 automated checks across 69 suites, up from about 734 before the 30 November sweep (recorded from that day's run).",
+    "The build stays on my computer: the code is not published and nothing is deployed.",
+    "Still ahead: official live racing data and a video-tracking plan."
+   ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "gamecast-1",
+   "width": 1440,
+   "height": 900,
+   "alt": "Gamecast 3D field view of an American football field from a broadcast camera, with the line of scrimmage, a gold scoring-play marker, arcs for the ball's path and a play scrubber below",
+   "caption": "The 3D field view: the view switcher, the field and the play scrubber lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 180,
+     "y": 20,
+     "w": 1086,
+     "h": 51,
+     "lift": 6
+    },
+    {
+     "x": 183,
+     "y": 84,
+     "w": 1073,
+     "h": 605,
+     "lift": 14
+    },
+    {
+     "x": 183,
+     "y": 706,
+     "w": 1073,
+     "h": 177,
+     "lift": 9
+    }
+   ]
+  }
+ },
+ "pentesting": {
+  "updates": {
+   "heading": "How the guardrails work",
+   "sub": "Select a row to open it. All of these are enforced in the code, not left to good habits.",
+   "items": [
+    {
+     "title": "Scope check",
+     "text": "Every address is parsed strictly and compared with the exact host and port named in advance. Attempts to sneak in another address, and redirects to another host or port, are refused, and each refusal is written to the log."
+    },
+    {
+     "title": "Written permission with an expiry",
+     "text": "A test needs a permission record saying who allowed it, when, for which host and port, in which mode, and until when. It lasts 30 days at most. Expired or missing records stop the scanner before any request. Real targets are switched off in the code until I approve the charter."
+    },
+    {
+     "title": "Rate limit and a stop file",
+     "text": "A budget caps requests at two a second and limits the total number and time. Creating a stop file halts it, even in the middle of a wait."
+    },
+    {
+     "title": "A fixed list of checks",
+     "text": "The scanner can only run checks from a fixed catalogue of read-only questions. It cannot invent a new one, and a test checks that the catalogue holds nothing harmful."
+    },
+    {
+     "title": "Secrets never reach the disk",
+     "text": "Anything that looks like a key, a token or a password is masked before evidence is saved. Evidence and the log are chained with hashes, so tampering shows."
+    },
+    {
+     "title": "A second look before a finding counts",
+     "text": "A verifier re-runs each check once more before a finding is marked confirmed."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "What a practice run shows",
+   "items": [
+    {
+     "title": "A deliberately weak practice app",
+     "text": "Against a purpose-built weak app on my own computer, the passive mode confirmed 19 findings (1 high, 4 medium, 10 low, 4 informational) with 23 requests, using only read-only methods. The deeper mode found 23 findings with 46 requests, still read-only."
+    },
+    {
+     "title": "A hardened practice app",
+     "text": "Against the hardened version of the same app, the checks stayed quiet. These are practice results and say nothing about any of my real software."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Built and tested on practice servers only; the written charter is still a draft.",
+    "The next step needs my approval: sign off the charter and name a first target I own.",
+    "The tool reports problems. It does not exploit them, extract data or change anything."
+   ]
+  }
+ },
+ "perspective": {
+  "evidence": {
+   "items": [
+    [
+     "38",
+     "steps in the release check, all passed in the 30 October QA run: type checks, data sources, window security, crash recovery and an accessibility audit"
+    ],
+    [
+     "21",
+     "tests that centre the app on a chosen home city, passing on 17 November 2026"
+    ],
+    [
+     "3",
+     "home places tested: Chicago, London and the Washington region"
+    ],
+    [
+     "0",
+     "accounts or trackers"
+    ]
+   ],
+   "asOf": "From the project's QA report of 30 October 2026 and its notes of 17 November 2026."
+  },
+  "updates": {
+   "heading": "Since this page was written",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "AI company overviews that show their dates",
+     "text": "An AI tab gives each company a news-first overview with figures taken live from public company filings, labelled with the period and the date. Leader names come from a public knowledge base with a dated fallback, with a photo or initials and never the wrong person. In the real app, prices are live only: there are no stand-in demo quotes. This is in the build installed on my Mac."
+    },
+    {
+     "title": "Summaries of paywalled articles that quote",
+     "text": "When an article is behind a paywall, the app builds a short summary from sentences in the article itself, cut at sentence ends and marked with an ellipsis when a quote starts mid-sentence. It still cannot invent anything."
+    },
+    {
+     "title": "Weather on the globe (local branch, not installed)",
+     "text": "Hurricane forecast tracks, rings for official weather alerts and nearby counties on a place brief were built on a local branch on 24 to 28 October and have not been installed."
+    },
+    {
+     "title": "A general edition that follows the place you choose (built 17 November)",
+     "text": "I built a version that is not centred on my home area. The breadcrumb, weather alerts, local news and the daily pass all follow a home city you pick. Local stories use the real publisher's name. It was tested with Chicago, London and the Washington region, and the full release check passed. It is built and tested on my computer and is not installed on my Mac."
+    },
+    {
+     "title": "Keeping the app safe",
+     "text": "The release check also covers the window's security settings, the fuses that turn off risky Electron features, network handling and recovery from a crashed window. A security review cleared the current Electron version (44.10.0)."
+    }
+   ]
+  }
+ },
+ "publish-kit": {
+  "note": {
+   "heading": "Report only",
+   "text": "Publish Kit reads files and tells me what it found. It never edits, deletes, pushes or publishes anything, and it never prints a secret it matched: only the file, the line and the name of the rule.",
+   "status": "One commit, on 30 October 2026. It runs when I run it, and nothing runs it for me."
+  },
+  "evidence": {
+   "items": [
+    [
+     "9",
+     "pattern rules for keys, tokens and private paths"
+    ],
+    [
+     "5 MB",
+     "size above which a file is flagged"
+    ],
+    [
+     "8",
+     "points on the publish checklist"
+    ],
+    [
+     "0",
+     "packages installed or network requests"
+    ]
+   ],
+   "asOf": "Counted from the scanner's source and checklist."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Looks for secrets",
+     "text": "Chat-bot tokens, code-host tokens, AI-service keys, cloud access keys, private-key blocks and passwords or keys assigned in code."
+    },
+    {
+     "title": "Looks for private paths",
+     "text": "Paths into a home folder on my Mac or on my build machine, which would show a real username."
+    },
+    {
+     "title": "Flags sensitive file names",
+     "text": "Environment files, SSH keys and credential files are flagged by name and are never opened."
+    },
+    {
+     "title": "Flags large files",
+     "text": "Anything over 5 MB is flagged before it ends up in a public repository."
+    },
+    {
+     "title": "Gives a clear answer",
+     "text": "Exit code 0 means nothing was flagged. Exit code 1 means read the list before going any further."
+    },
+    {
+     "title": "Templates and a checklist",
+     "text": "An MIT licence text as the default, a \"recreate this project\" prompt that every published project carries, and an eight-point checklist that ends with my own yes."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How I use it",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "On this site, before every release",
+     "text": "I scan this site's built pages and the committed files with it before anything leaves my computer. Every release of this site so far has been clean on both."
+    },
+    {
+     "title": "A human gate",
+     "text": "The checklist asks first whether a project should be public at all, then licence, scan, third-party content, the recreate prompt, the README, the name and visibility. Nothing is pushed until I say yes in my own words."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I know about",
+   "items": [
+    {
+     "title": "Patterns, not proof",
+     "text": "The scanner matches known shapes of secrets. A secret in an unusual shape, or a private detail that is not a path or a key, will pass. It narrows the risk; it does not replace reading what I publish."
+    },
+    {
+     "title": "Some places are skipped",
+     "text": "Version-control folders, installed packages, virtual environments and build output folders are not scanned, and files that are not plain text are skipped."
+    },
+    {
+     "title": "No tests of its own",
+     "text": "It is a short script that I check by running it on a folder and reading the result. It has no automated tests."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working: I use it as the last step before a release.",
+    "Local only: nothing in the kit pushes, creates a repository or publishes.",
+    "Still open: the page for my own developer site that the checklist mentions comes later."
+   ]
+  }
+ },
+ "iron-brief": {
+  "note": {
+   "heading": "Sources shown, nothing invented",
+   "text": "Iron Brief is a short weekday research digest for a gym. Every item links its source, a claim is marked KEEP, DEBUNK or MIXED, and when the offline fallback writes a brief it quotes the study's own takeaway and never invents a stance.",
+   "status": "Paused since 24 October 2026. The last brief is from 23 October, and the weekday routine has not been resumed."
+  },
+  "evidence": {
+   "items": [
+    [
+     "33",
+     "dated briefs, from 1 September to 23 October 2026"
+    ],
+    [
+     "159",
+     "items in the ledger; 90 carry a verdict (43 KEEP, 29 DEBUNK, 18 MIXED)"
+    ],
+    [
+     "8",
+     "items a day at most"
+    ],
+    [
+     "145",
+     "tests (not re-run since October)"
+    ]
+   ],
+   "asOf": "Counted from the briefs, the ledger and the test files on 8 December 2026."
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "A daily brief in four lanes",
+     "text": "Research, equipment, claims and programming (with a weight-loss drugs lane), at most eight items a day, each with its source."
+    },
+    {
+     "title": "Skips what it has already covered",
+     "text": "A dedupe check against every earlier brief by link and by paper identifier, so nothing is sent twice."
+    },
+    {
+     "title": "A claim desk",
+     "text": "Collects every verdict by topic into one searchable page with a short FAQ, and answers a question such as \"creatine\" from my own past briefs."
+    },
+    {
+     "title": "A history I can search",
+     "text": "A single offline page with filters for lane and verdict, plus a command-line search."
+    },
+    {
+     "title": "Self-checks",
+     "text": "A check on each brief for errors and warnings, a weekly roll-up for Monday planning, and a week-against-week comparison."
+    },
+    {
+     "title": "An offline fallback",
+     "text": "When the normal run cannot happen, it builds a brief from my local health-research data, human studies from the last 14 days, up to four items."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew in two days",
+   "sub": "Select a row to open it.",
+   "items": [
+    {
+     "title": "23 October",
+     "text": "The offline fallback, then a ledger of every item, the archive page and the dedupe check."
+    },
+    {
+     "title": "24 October",
+     "text": "The claim desk, the weekly roll-up, the brief check, an orchestrator that runs them in order after each brief, notes for the equipment and programming lanes, search, a health report, a sync to my notes vault, the week comparison and a staff pack of the useful pages."
+    },
+    {
+     "title": "13 local branches",
+     "text": "Each step lives on its own local branch, stacked in order. None is merged and none is pushed. I decide the merges."
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Limits I know about",
+   "items": [
+    {
+     "title": "The routine does not use the fallback yet",
+     "text": "The weekday routine's prompt has not been changed to call the offline fallback if the web search fails, so a rate limit still means no brief."
+    },
+    {
+     "title": "Offline briefs are unreviewed",
+     "text": "Items from the fallback are labelled \"unreviewed\": it adds no opinion of its own. Equipment and programming items need my own notes first."
+    },
+    {
+     "title": "The test count is from the files",
+     "text": "The 145 tests were counted from the test files. They have not been re-run since October."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Built and paused: 33 briefs written, then the routine stopped on 24 October.",
+    "Waiting on me: resume the routine, then decide which branches to merge.",
+    "Python standard library only; nothing was installed."
+   ]
+  }
+ },
+ "board-lab": {
+  "note": {
+   "heading": "A workbench for learning hardware",
+   "text": "Board Lab is an offline app for learning embedded hardware before touching the real thing. It shows boards in 3D, lets me practise soldering on screen, and walks through wiring lessons that refuse an unsafe circuit. I built it for my own return to hardware: the lessons are the ones my dispenser and drone projects need.",
+   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed or run. Version 1.1 is installed on my Mac; there is no public repository and no live site."
+  },
+  "evidence": {
+   "items": [
+    [
+     "9",
+     "boards and a breadboard, modelled in code, each board with a clickable pin map"
+    ],
+    [
+     "12",
+     "guided wiring lessons, each with rules that reject a wrong or unsafe circuit"
+    ],
+    [
+     "34",
+     "unit tests on the circuit rules, plus browser checks that drive every lesson"
+    ],
+    [
+     "0",
+     "network requests, console errors or downloaded 3D models in the offline check"
+    ]
+   ],
+   "asOf": "From the project's verification record of 8 December 2026."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Safety rules gate the simulation. A servo is always powered from a separate regulated 5 V supply with a shared ground, never from USB. The e-stop cuts servo power, and releasing it does not restart anything: I have to press Run again on purpose.",
+    "Every number is honest. A figure on screen is basic physics, a datasheet value, or labelled as simulated. A GPS fix, a compass heading and a firmware upload all say \"simulated\". Where modules differ, the lesson says \"check your module\".",
+    "Everything is made in code. There are no downloaded models, photos or textures: boards, parts and silkscreen are generated when the app starts. Pin names come from each maker's official documentation.",
+    "It is one offline file. No account, no server, no analytics. The desktop app wraps the same file in a locked-down window."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Explore",
+     "text": "Nine boards in 3D, from the Arduino Uno and Nano to the ESP32, ESP32-CAM, Raspberry Pi Pico 2 and Pi 4. Hover or select a pin to see its name, what it can do and its voltage cautions."
+    },
+    {
+     "title": "Build",
+     "text": "Place each group of parts on a bare board, then hold the iron on every joint until it turns into a shiny fillet. An ESP32 DevKitC has 44 joints. Real soldering-safety tips sit beside the exercise."
+    },
+    {
+     "title": "Wire: the basics",
+     "text": "Four lessons: blink an LED through a resistor, read a potentiometer on an analog pin, move a servo, and a supervised treat-dispenser gate. A missing resistor, a pin that cannot read analog, a missing ground or a servo on USB power is rejected with the reason."
+    },
+    {
+     "title": "Wire: tools and safety",
+     "text": "A latching e-stop in series with the servo supply, a multimeter used to find a missing ground, and flashing an ESP32-CAM with a programmer board or a serial adapter, including the pin that must be held low."
+    },
+    {
+     "title": "Wire: sensors and a drone track",
+     "text": "An ultrasonic distance sensor with the voltage divider its echo pin needs, a motion sensor and a temperature sensor. The drone track covers a GPS and compass module and an optical-flow sensor."
+    },
+    {
+     "title": "Kit",
+     "text": "A parts checklist saved only on the computer, a short list of free learning resources, and a calculator for how long it takes to read back servo positions."
+    },
+    {
+     "title": "Desktop and web",
+     "text": "The same single file runs in a browser or as a Mac app. In the app, the page cannot reach the system, every permission request is denied and outside links open in the normal browser."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it grew",
+   "sub": "Two working sessions, four weeks apart. Select a row to read it.",
+   "items": [
+    {
+     "title": "Version 1.0, 11 November 2026",
+     "text": "Seven boards and a breadboard, the pin explorer, the soldering exercise and the first four wiring lessons, packed into one offline file. Twelve unit tests on the circuit rules, and a browser check that ran the real file with the network off."
+    },
+    {
+     "title": "Version 1.1, 8 December 2026",
+     "text": "Two more boards (ESP32-CAM and Pico 2), eight more lessons, the Kit tab and the desktop app. The test count went from 12 to 34, and a second browser check drives every new lesson, including the mistakes each one should refuse."
+    },
+    {
+     "title": "On my Mac, 8 December 2026",
+     "text": "The Mac app was built for Apple Silicon and installed the same day. It opened, stayed up and quit cleanly. It is unsigned, so it is for my own use, not for distribution."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from the app",
+   "sub": "Screens from the running app. Select a picture to enlarge it.",
+   "width": 1600,
+   "height": 1110,
+   "items": [
+    {
+     "image": "board-lab-solder",
+     "caption": "Build: the virtual soldering exercise on an ESP32 DevKitC, partway through the joints",
+     "alt": "Board Lab build view: a 3D ESP32 DevKitC on the assembly bench with a soldering iron at one joint, and a side panel listing the build steps and solder-joint progress"
+    },
+    {
+     "image": "board-lab-servo",
+     "caption": "Wire: an ESP32 and a servo on a breadboard, with the guided wiring checklist",
+     "alt": "Board Lab wire view: an ESP32 connected by jumper wires to a servo and a separate supply on a breadboard, beside a panel with the lesson text and a four-step wiring checklist"
+    },
+    {
+     "image": "board-lab-estop",
+     "caption": "Wire: a servo supply through a normally-closed e-stop, shown latched",
+     "alt": "Board Lab e-stop lesson: an ESP32, a breadboard, a yellow and red e-stop button and a servo, with a side panel showing the e-stop latched and the servo supply cut"
+    },
+    {
+     "image": "board-lab-esp32cam",
+     "caption": "Wire: an ESP32-CAM with a programmer board and a laptop, in a simulated upload",
+     "alt": "Board Lab ESP32-CAM lesson: an ESP32-CAM on a programmer board connected by cable to a laptop showing a serial monitor, with a side panel for the programmer and a simulated firmware upload"
+    },
+    {
+     "image": "board-lab-meter",
+     "caption": "Wire: a multimeter on an LED that will not light, with the meter reading open",
+     "alt": "Board Lab multimeter lesson: an ESP32, an LED on a breadboard and a yellow multimeter with its probes placed, beside a panel showing continuity mode, three completed checks and a reading of OL"
+    },
+    {
+     "image": "board-lab-gps",
+     "caption": "Wire: an ESP32 and a GPS and compass module, with the fix and heading marked as simulated",
+     "alt": "Board Lab drone-track lesson: an ESP32 wired with six coloured jumpers to a GPS and compass module, beside a panel listing the six connections and a simulated fix and heading"
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "A servo that kept moving with the power cut",
+     "text": "In the first version the servo horn still moved after the e-stop removed its supply, which taught the wrong thing. Now an unpowered horn freezes, and the lesson notes that a real gate needs a mechanical fail-safe because cutting power does not close it."
+    },
+    {
+     "title": "A board with no analog input",
+     "text": "A Raspberry Pi has no analog-to-digital converter. Rather than invent one, choosing the sensor lesson on a Pi switches to the ESP32 and explains why."
+    },
+    {
+     "title": "Looking right, not just running",
+     "text": "Reviewing the screenshots caught washed-out lighting, board lettering sitting below the board surface, a resistor that missed its breadboard holes and a GPS module too small to see. Each was fixed, and the last one got its own camera."
+    },
+    {
+     "title": "Progress that vanished",
+     "text": "Finished solder joints were lost when switching between tabs. They now survive a tab change, and a check solders all 20 joints of one board and confirms they are still there."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Working and installed on my Mac as version 1.1. Local only: no public repository and no live site.",
+    "It is a teaching simulation, not a circuit solver: it checks a guided set of connections, and lesson code is reference text that is never run.",
+    "The models are recognisable studies, not engineering drawings, and progress is not saved between sessions.",
+    "Next is the real bench: the same lessons with a real ESP32, a real servo and a real e-stop, each step only with my go-ahead."
+   ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "board-lab-servo",
+   "width": 1440,
+   "height": 999,
+   "alt": "Board Lab wire view: an ESP32 connected by jumper wires to a servo and a separate supply on a breadboard, beside a panel with the lesson text and a four-step wiring checklist",
+   "caption": "The servo lesson: the row of board cards, the breadboard and the lesson panel lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 25,
+     "y": 152,
+     "w": 1387,
+     "h": 73,
+     "lift": 6
+    },
+    {
+     "x": 555,
+     "y": 422,
+     "w": 359,
+     "h": 323,
+     "lift": 17
+    },
+    {
+     "x": 1094,
+     "y": 246,
+     "w": 318,
+     "h": 710,
+     "lift": 10
+    }
+   ]
+  },
+  "clip": {
+   "heading": "In motion",
+   "sub": "A real screen recording of the app, 8 seconds, no sound. It plays while it is on screen.",
+   "clip": "board-lab-servo-clip",
+   "width": 1280,
+   "height": 604,
+   "alt": "Screen recording of the Board Lab bench: an ESP32 wired to a servo on a breadboard with a separate supply; the servo horn swings as the target angle changes and the PWM reading above updates",
+   "caption": "The servo lesson: the angle is set to 160°, then 20°, then back to 90°, and the horn follows each time."
+  }
+ },
+ "cell-explorer": {
+  "note": {
+   "heading": "A cell you can take apart",
+   "text": "Cell Explorer is an offline 3D model of a cell, made for learning. I pick one of six kinds of cell, turn it around, zoom in and click a part to read what it does in plain words, how big it really is and what the model leaves out. Each cell can also play one short process, such as a nerve signal or a bacterium splitting in two. I asked for it on 8 December 2026 and my Cell bot built it that morning. It sits beside Hype Check, my tool for checking biology claims, but the two do not depend on each other.",
+   "status": "Research and education only, not medical advice. Version 1 was built on 8 December 2026, and version 1.1 followed on 9 December 2026. It is a prototype: there is no public repository, and it has not been tried yet on my own Mac or PC. You can open the app from this page."
+  },
+  "evidence": {
+   "items": [
+    [
+     "6",
+     "kinds of cell: animal, plant, bacterium, neuron, red blood cell and macrophage"
+    ],
+    [
+     "54",
+     "clickable parts, each with a plain explainer, a real size and a note on what the model simplifies"
+    ],
+    [
+     "19",
+     "pages from textbooks and reference books opened and read for the facts, each one listed in the app"
+    ],
+    [
+     "0",
+     "outside network requests in the screenshot check, so it runs offline"
+    ]
+   ],
+   "asOf": "Counted from the project's data files and its verification record of 8 December 2026."
+  },
+  "why": {
+   "heading": "The rules it keeps",
+   "paras": [
+    "Education only. It teaches cell biology and nothing else. It gives no medical advice, and the footer on every screen says so.",
+    "It says what it simplifies. The 3D models are not to scale, the counts are cut down (a few mitochondria instead of hundreds) and the colours are false, picked for clarity. Each part carries its own Simplified note, and a real-sizes chart puts ten true sizes on one scale.",
+    "Facts come from named sources. The facts and numbers come from 19 pages of two open textbooks, OpenStax Biology 2e and OpenStax Microbiology, and the free online book Cell Biology by the Numbers. Those are not my work: I use their facts and numbers, and the explainers are written in new words. A check confirms that every citation points to a page on the list.",
+    "Everything is made in code, and it runs offline. There are no downloaded 3D models, photos or textures, and the fonts are bundled, so the screenshot check found no outside requests. It is built on free open-source libraries (three.js, React and Vite), which are not my work, and its look takes cues from a public design site, with no code, images or text copied."
+   ]
+  },
+  "does": {
+   "heading": "What it does",
+   "items": [
+    {
+     "title": "Six cells",
+     "text": "Animal, plant, bacterium (a rod, like E. coli), neuron, red blood cell and macrophage, an immune cell that engulfs and digests bacteria. Every shape is drawn in code. See-through membranes and cutaways let me look inside, and I can orbit, zoom and pan."
+    },
+    {
+     "title": "Click a part",
+     "text": "Hover to highlight a part and click to fly the camera to it. A panel gives a two or three sentence explainer, the real size, a Simplified note and its sources, with Previous and Next part buttons. The six cells have 54 parts between them."
+    },
+    {
+     "title": "See it in action",
+     "text": "A part that matters to a process has a button that jumps to the step where it acts. During a process step, the parts that are not involved dim, so the step is easy to follow."
+    },
+    {
+     "title": "Six short processes",
+     "text": "Each cell plays one sequence, 32 steps in all: making and secreting a protein in the animal and plant cells, binary fission in the bacterium, a nerve signal in the neuron with a simple voltage trace, oxygen pickup and delivery in the red blood cell, and phagocytosis in the macrophage. They are teaching sequences, not simulations."
+    },
+    {
+     "title": "Real sizes",
+     "text": "A chart on a log scale from 10 nanometres to 1 metre: a ribosome, a microtubule, the gap at a synapse, E. coli, a mitochondrion, a nucleus, a red blood cell, a typical cell, the egg cell and the longest neurons. Every row cites its source."
+    },
+    {
+     "title": "Works from the keyboard",
+     "text": "A skip link jumps to the parts list, the keys 1 to 6 switch cells, P plays a process and the arrow keys step through it. Screen readers get an announcement when the cell, the part or the step changes. On a phone the parts list hides, the panel slides up from the bottom and the toolbar shrinks."
+    },
+    {
+     "title": "Motion and glow",
+     "text": "Motion can be switched off, and it starts off when the computer asks for reduced motion: there is no automatic animation, the camera jumps instead of flying and processes play as still steps. A Glow switch turns off the bloom effect for weaker graphics cards."
+    }
+   ]
+  },
+  "updates": {
+   "heading": "How it came together",
+   "sub": "One morning, 8 December 2026. Select a row to read it.",
+   "items": [
+    {
+     "title": "The first four cells",
+     "text": "The first version had the animal cell, the plant cell, the bacterium and the neuron, all drawn in code, with orbit, zoom and click-to-explain panels."
+    },
+    {
+     "title": "Red blood cell and macrophage",
+     "text": "Two more cells joined. The red blood cell shifts from bright to dark red as it gives up oxygen, and the macrophage engulfs a bacterium and ends by signalling other immune cells."
+    },
+    {
+     "title": "Polish and access",
+     "text": "Dimming of the parts that are not involved, keyboard shortcuts, dialogs that keep focus inside, screen-reader announcements, a skip link, the real-sizes chart and the voltage trace for the nerve signal."
+    },
+    {
+     "title": "Binary fission, part buttons and phones",
+     "text": "The bacterium got its process, with the cell wall pinching in as it divides. Then came the Previous and Next part buttons, See it in action and a layout for phones."
+    }
+   ]
+  },
+  "sheet": {
+   "heading": "Pictures from the app",
+   "sub": "Screens from the running app. Select a picture to enlarge it.",
+   "width": 1600,
+   "height": 960,
+   "items": [
+    {
+     "image": "cell-explorer-animal",
+     "caption": "Animal cell: the home view, with the parts list on the left and a button to play protein synthesis",
+     "alt": "Cell Explorer home view: a see-through animal cell with a quarter cut away, showing a blue nucleus with an orange nucleolus, folded teal endoplasmic reticulum, a stack of yellow Golgi sacs, red bean-shaped mitochondria and purple lysosomes, beside a list of eleven parts and six cell-type buttons"
+    },
+    {
+     "image": "cell-explorer-mito",
+     "caption": "A part panel: the mitochondria explainer with its real size, a Simplified note and sources",
+     "alt": "Cell Explorer with the mitochondria selected: a side panel explains cellular respiration, then gives the real size, a note on what the model simplifies and two sources, with Prev part and Next part buttons"
+    },
+    {
+     "image": "cell-explorer-neuron",
+     "caption": "Neuron: step 3 of a nerve signal, with a simple voltage trace",
+     "alt": "Cell Explorer neuron view at step 3 of 5 of the action potential: a nerve cell with branching dendrites, a long myelinated axon and terminals, and a panel with a small voltage graph peaking at about plus 40 millivolts"
+    },
+    {
+     "image": "cell-explorer-fission",
+     "caption": "Bacterium: the last step of binary fission, with two daughter cells",
+     "alt": "Cell Explorer bacterium view at step 5 of 5 of binary fission: a rod-shaped cell pinched into two daughter cells, each holding a coil of DNA, with a flagellum on the left and a panel describing the two daughter cells"
+    },
+    {
+     "image": "cell-explorer-macrophage",
+     "caption": "Macrophage: step 3 of phagocytosis, the membrane folding in around a bacterium",
+     "alt": "Cell Explorer macrophage view at step 3 of 5 of phagocytosis: a see-through immune cell with a rod-shaped bacterium inside a green phagosome and purple lysosomes, and a panel saying the membrane folds in around the bacterium"
+    },
+    {
+     "image": "cell-explorer-sizes",
+     "caption": "Real sizes: ten sizes on one log scale, from a ribosome to the longest neurons",
+     "alt": "Cell Explorer real sizes chart: ten bars on a logarithmic scale from 10 nanometres to 1 metre, from a ribosome and a microtubule up to a human egg cell and the longest neurons, each row with a source"
+    }
+   ]
+  },
+  "challenges": {
+   "heading": "Problems along the way",
+   "items": [
+    {
+     "title": "Black flashes in the glow effect",
+     "text": "The glow effect sometimes showed black frames. Switching it to an 8-bit colour buffer fixed that, but the scene now keeps redrawing while Glow is on, even with Motion off, which uses more of the graphics card than it needs to. On this site it pauses when the tab is hidden and starts with Glow off if the system asks for reduced motion."
+    },
+    {
+     "title": "Looking right, not just running",
+     "text": "Reviewing the screenshots caught over-bright Golgi and synapse highlights, a plant cell cropped in its process view, a panel covering the cell on a phone and a phone toolbar overlapping the footer. Each was fixed."
+    },
+    {
+     "title": "A source that would not load",
+     "text": "One cell biology textbook, from the NCBI bookshelf, returned a bot check page when it was fetched, so it is not cited anywhere. Only pages that were really opened and read are on the list."
+    },
+    {
+     "title": "Not claiming more than it knows",
+     "text": "For the bacterium splitting, it shows the copied chromosomes moving apart and the wall pinching in, but it does not claim a specific way the chromosomes are pulled apart."
+    },
+    {
+     "title": "Sources checked in version 1.1",
+     "text": "In version 1.1 (9 December 2026) the red blood cell’s shape was checked against sources: it follows the Evans & Fung 1972 profile, with the numbers read from Valchev et al. 2015. The full 1972 paper was not available to us. Three claims that no source we read supports were removed: that the dimple is where the nucleus used to be, that red cells make ATP without oxygen, and that the macrophage Golgi ships digestive enzymes to the lysosomes. The macrophage pseudopod text now follows the Freeman & Grinstein 2014 abstract. The Golgi line is narrower: in an activated macrophage, at least some cytokines, such as TNF, leave through carriers that form at the Golgi’s trans face, and cytokine release also uses other routes still being mapped."
+    }
+   ]
+  },
+  "outcomes": {
+   "heading": "Where it stands",
+   "items": [
+    "Version 1.1 is built as a prototype. Its 9 data checks passed in version 1.1 on 9 December 2026, and a keyboard walk-through passed too. The checks cover the cell data and the sources, not the 3D drawing, and no automated accessibility audit has been run.",
+    "The pictures on this page came from a software renderer. It has not been tried on a real graphics card, on my Mac or on my PC.",
+    "It is a teaching picture, not a scale model: ribosomes, centrioles, synapses and the bacterium are hugely enlarged, counts are cut and colours are false. The real sizes are in each panel and in the chart.",
+    "Research and education only, not medical advice.",
+    "Next: try it on my Mac and PC, add an automated accessibility check and a text-size setting, and maybe link it from Hype Check."
+   ]
+  },
+  "depth": {
+   "heading": "One screen, in layers",
+   "sub": "One real capture. The raised parts are cut from that same picture, so nothing is drawn or added. They lift as you scroll and settle back into place.",
+   "image": "cell-explorer-animal",
+   "width": 1440,
+   "height": 864,
+   "alt": "Cell Explorer home view: a see-through animal cell with a quarter cut away, showing a blue nucleus with an orange nucleolus, folded teal endoplasmic reticulum, a stack of yellow Golgi sacs, red bean-shaped mitochondria and purple lysosomes, beside a list of eleven parts and six cell-type buttons",
+   "caption": "The animal cell: the parts list, the toolbar, the nucleus and the Protein synthesis button lift off the capture they were cut from.",
+   "layers": [
+    {
+     "x": 21,
+     "y": 141,
+     "w": 225,
+     "h": 475,
+     "lift": 9
+    },
+    {
+     "x": 976,
+     "y": 20,
+     "w": 442,
+     "h": 39,
+     "lift": 6
+    },
+    {
+     "x": 661,
+     "y": 295,
+     "w": 239,
+     "h": 232,
+     "lift": 18
+    },
+    {
+     "x": 633,
+     "y": 773,
+     "w": 174,
+     "h": 43,
+     "lift": 8
+    }
+   ]
+  },
+  "clip": {
+   "heading": "In motion",
+   "sub": "A real screen recording of the app, 8 seconds, no sound. It plays while it is on screen.",
+   "clip": "cell-explorer-macrophage-clip",
+   "width": 1280,
+   "height": 768,
+   "alt": "Screen recording of the Cell Explorer macrophage at step 2 of 5 of phagocytosis: long pseudopods reach toward an orange rod-shaped bacterium, beside the parts list and the step panel",
+   "caption": "Macrophage, step 2 of phagocytosis: pseudopods reach out and wrap around the bacterium."
+  }
+ },
+ "quantum-lab": {
+  "history": [
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the dark design, with the Bell state lesson and the optional local tutor beside it.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-tutor",
+    "alt": "Quantum lab: the Bell state lesson with the circuit, amplitudes and an optional local tutor",
+    "width": 1440,
+    "height": 990,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Bell state lesson"
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the circuit editor in the dark design.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-circuit",
+    "alt": "The circuit editor: a two-qubit Bell circuit, probability bars and Bloch spheres, with the local tutor panel closed",
+    "width": 1440,
+    "height": 1125,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Morning: the tutor prompt you can copy into a local model.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-prompt",
+    "alt": "The optional local Ollama tutor prompt, which teaches from the lab on screen and never leaves the computer",
+    "width": 1440,
+    "height": 1125,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ]
+   },
+   {
+    "date": "2026-12-03",
+    "caption": "Afternoon: recaptured after the app moved to its light design, with Gallery, Interference Bench and Compare tabs.",
+    "image": "quantum-lab/2026-12-03-quantum-lab-circuit-recapture",
+    "alt": "Quantum lab in its light design: the Bell state lesson at step 3 of 5 with the lab list, the explanation and the circuit below",
+    "width": 1440,
+    "height": 900,
+    "sizes": [
+     640,
+     1024,
+     1440
+    ],
+    "screen": "the Bell state lesson"
+   }
+  ]
+ }
+}

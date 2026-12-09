@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 export default function CaseCommutePage() {
   return (
     <div className="da4e2742 theme-root">
@@ -27,7 +28,7 @@ export default function CaseCommutePage() {
           <p className="d2240b9e">{'Project 08 · Way home · Live on the web'}</p>{' '}
           <h1 className="d4d47f1b">{'Commute'}</h1>{' '}
           <p className="d66c2335">
-            {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
+            {'Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.'}
           </p>{' '}
           <div className="d15895b3">
             <a className="d2448b20" href="https://commute-dmv.vercel.app">
@@ -111,6 +112,7 @@ export default function CaseCommutePage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="commute" label="Commute in numbers" />{' '}
         <TechNotes name="Commute" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">

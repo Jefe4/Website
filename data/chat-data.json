@@ -1010,7 +1010,7 @@
    "field": "Embedded engineering",
    "status": "In progress",
    "plain": "A camera companion that learns to recognise what my husky is doing, such as sitting, and can reward it.",
-   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.",
+   "tech": "Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A circuit-board layout for the dispenser exists as a local design. A Raspberry Pi body is planned.",
    "skills": [
     "Python",
     "C++",
@@ -1031,6 +1031,14 @@
     {
      "text": "ESP32 dispenser firmware: refuses without a person present, one at a time, hourly limit",
      "state": "done"
+    },
+    {
+     "text": "Bench harness, live inference and jam-detection stub on local branches, not merged",
+     "state": "progress"
+    },
+    {
+     "text": "Circuit-board layout for the dispenser (local design, nothing built)",
+     "state": "progress"
     },
     {
      "text": "Dispenser hardware on the bench",
@@ -1059,7 +1067,7 @@
    "field": "Embedded engineering",
    "status": "Early stage",
    "plain": "A drone that will fly by itself. I am building its brain first: a small neural network learns to hover in a physics simulator on my own computer. Nothing flies for real yet.",
-   "tech": "Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level.",
+   "tech": "Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Two kinds of policy have been compared; the last training run stopped on 30 October with no result.",
    "skills": [
     "Python",
     "Reinforcement learning",
@@ -1077,11 +1085,15 @@
      "state": "done"
     },
     {
-     "text": "Robustness tests over randomized starts and harder conditions",
+     "text": "Second policy type (velocity commands) compared on the same four levels",
+     "state": "done"
+    },
+    {
+     "text": "Robustness tests over randomized starts and harder conditions (last run stopped 30 October)",
      "state": "progress"
     },
     {
-     "text": "Follow a person",
+     "text": "Follow a person: training setup written, no trained policy",
      "state": "planned"
     },
     {
@@ -1110,7 +1122,7 @@
    "field": "Embedded engineering",
    "status": "In progress",
    "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
-   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
    "skills": [
     "JavaScript",
     "Node.js",
@@ -1119,7 +1131,7 @@
    ],
    "features": [
     {
-     "text": "Offline library and supplies plan",
+     "text": "Supplies plan and a library plan with sizes checked against the real files",
      "state": "done"
     },
     {
@@ -1131,15 +1143,31 @@
      "state": "done"
     },
     {
-     "text": "Offline maps for one county",
+     "text": "Readiness score and a printable go binder",
+     "state": "done"
+    },
+    {
+     "text": "Ready.gov checklists, including a 19-item water list",
+     "state": "done"
+    },
+    {
+     "text": "Setup wizard and an emergency-contact wallet card",
+     "state": "done"
+    },
+    {
+     "text": "Offline map with official emergency layers (map tiles not downloaded yet)",
      "state": "progress"
     },
     {
-     "text": "Portable device build",
+     "text": "Download the offline library (waits for my approval)",
+     "state": "planned"
+    },
+    {
+     "text": "Mac app shell and portable device build (paper only)",
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/grid-down",
    "live": null,
    "stage": {
     "Simulation": "n/a",
@@ -1153,9 +1181,9 @@
     "roku"
    ],
    "field": "Embedded engineering",
-   "status": "Working build",
+   "status": "Prototype",
    "plain": "Makes a Roku TV less cluttered and less nosy, with a clean launcher page on your phone.",
-   "tech": "Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.",
+   "tech": "Python standard library, 30 tests against a fake TV. Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.",
    "skills": [
     "Python",
     "Networking",
@@ -1167,15 +1195,67 @@
      "state": "done"
     },
     {
-     "text": "Phone launcher page that opens apps on the TV",
+     "text": "Phone launcher page that opens apps on the TV, with pinned and hidden apps",
+     "state": "done"
+    },
+    {
+     "text": "Read-only check of the TV with the fix for each problem",
+     "state": "done"
+    },
+    {
+     "text": "Offline settings checklist and DNS blocklist check",
      "state": "done"
     },
     {
      "text": "Optional DNS blocklist",
      "state": "done"
+    },
+    {
+     "text": "Tested on my own TV",
+     "state": "planned"
     }
    ],
    "page": null,
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Board Lab",
+   "aliases": [
+    "boardlab",
+    "electronics workbench"
+   ],
+   "field": "Embedded engineering",
+   "status": "Working build",
+   "plain": "An offline desktop and web app for learning embedded hardware: an interactive 3D electronics workbench with boards modelled in code, a virtual soldering exercise and guided wiring lessons.",
+   "tech": "JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Nine boards and a breadboard, modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Version 1.1. Personal project, 2026. Working, local only, with no public repository or live site.",
+   "skills": [
+    "JavaScript",
+    "Three.js",
+    "Electron",
+    "Simulation",
+    "Offline-first",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Nine boards and a breadboard, modelled in code, each with a clickable pin map",
+     "state": "done"
+    },
+    {
+     "text": "Step-by-step virtual soldering exercise",
+     "state": "done"
+    },
+    {
+     "text": "Twelve guided wiring lessons with simplified circuit simulation",
+     "state": "done"
+    },
+    {
+     "text": "Desktop app packaged for Apple Silicon macOS, plus a web version",
+     "state": "done"
+    }
+   ],
+   "page": "/work/board-lab",
    "live": null,
    "stage": null
   },
@@ -1188,7 +1268,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
-   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -1211,6 +1291,18 @@
      "state": "done"
     },
     {
+     "text": "Task queue for helper bots that run on local models while the app is open (in the installed 0.11)",
+     "state": "done"
+    },
+    {
+     "text": "Read-only Plan mode, a confined terminal and project rules files (local 0.12 build, not installed)",
+     "state": "progress"
+    },
+    {
+     "text": "Training wheels: a five-step beginner mode where I approve every change (local 0.12 build, not installed)",
+     "state": "progress"
+    },
+    {
      "text": "Measured benchmark against a cloud model",
      "state": "planned"
     }
@@ -1227,7 +1319,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now.",
-   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office.",
+   "tech": "Electron, React 18, TypeScript and PixiJS 8. 161 automated tests, all passing when re-run on 8 December 2026. A read-only reader turns plain-text status cards into the office.",
    "skills": [
     "Electron",
     "React",
@@ -1250,8 +1342,16 @@
      "state": "done"
     },
     {
-     "text": "Demo mode with sample data for public use",
+     "text": "Installed on my Mac as version 0.1.0",
+     "state": "done"
+    },
+    {
+     "text": "Sample-board mode for public screenshots (a test board works through a developer setting; no finished demo mode)",
      "state": "progress"
+    },
+    {
+     "text": "Retina rendering, label zoom and level-of-detail work",
+     "state": "planned"
     }
    ],
    "page": "/work/mission-control",
@@ -1310,7 +1410,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "Helps anyone write a clear request for an AI assistant by answering a few questions, from easy to hard.",
-   "tech": "One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.",
+   "tech": "One HTML file with no dependencies (version 0.3), served on this site at /prompt-builder/. Thirteen guided questions in three levels. It writes the prompt for seven kinds of reader, from a chat assistant to a coding agent or a workflow step. Nothing leaves the page.",
    "skills": [
     "JavaScript",
     "HTML and CSS",
@@ -1319,15 +1419,23 @@
    ],
    "features": [
     {
-     "text": "Seven guided questions",
+     "text": "Thirteen guided questions in three levels, from easy to hard",
      "state": "done"
     },
     {
-     "text": "Four output layouts",
+     "text": "Seven kinds of reader, each written differently",
      "state": "done"
     },
     {
-     "text": "Three experience levels",
+     "text": "Six answer templates to design the reply",
+     "state": "done"
+    },
+    {
+     "text": "\"What went wrong\" fixes that add a targeted instruction, with saved versions",
+     "state": "done"
+    },
+    {
+     "text": "A worked example to start from",
      "state": "done"
     }
    ],
@@ -1341,7 +1449,7 @@
    "field": "AI and machine learning",
    "status": "Prototype",
    "plain": "Chain my tools into a workflow and see every step explained in plain words and in technical terms.",
-   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run.",
+   "tech": "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: 13 steps on a shelf in five groups, three starter recipes, and a check that each tool's output fits the next tool's input, with a suggested tool to put between. No tool is actually run.",
    "skills": [
     "JavaScript",
     "HTML and CSS",
@@ -1350,7 +1458,11 @@
    ],
    "features": [
     {
-     "text": "Tool shelf of my own projects",
+     "text": "Shelf of 12 of my own projects and a step for my approval, in five groups",
+     "state": "done"
+    },
+    {
+     "text": "Three starter recipes",
      "state": "done"
     },
     {
@@ -1358,7 +1470,11 @@
      "state": "done"
     },
     {
-     "text": "Plain and technical explanation of each step",
+     "text": "Plain, technical or both explanations of each step",
+     "state": "done"
+    },
+    {
+     "text": "Copy the workflow as a written plan",
      "state": "done"
     },
     {
@@ -1407,11 +1523,14 @@
   },
   {
    "name": "Automation",
-   "aliases": [],
+   "aliases": [
+    "automation units",
+    "units"
+   ],
    "field": "AI and machine learning",
    "status": "In progress",
-   "plain": "Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.",
-   "tech": "Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.",
+   "plain": "A set of small helpers that each do one job: draft short videos, write reports and digests, and suggest their own improvements. Nothing posts or changes itself; I approve everything.",
+   "tech": "Python. A core loop of plan, execute, report, review and propose with 66 automated tests, plus 29 units, 27 of them with their own tests (523 in all), as of 24 October 2026.",
    "skills": [
     "Python",
     "Agent design",
@@ -1424,7 +1543,15 @@
      "state": "done"
     },
     {
-     "text": "Daily report",
+     "text": "Daily and weekly reports",
+     "state": "done"
+    },
+    {
+     "text": "Short-video drafts: quote cards, explainers and cartoon scenes",
+     "state": "done"
+    },
+    {
+     "text": "Digests and health checks for my notes, backups and local models",
      "state": "done"
     },
     {
@@ -1432,7 +1559,7 @@
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/automation",
    "live": null,
    "stage": null
   },
@@ -1444,16 +1571,28 @@
    ],
    "field": "AI and machine learning",
    "status": "Prototype",
-   "plain": "A regular digest of new AI models and research papers.",
-   "tech": "Python standard library script reading the Hugging Face Hub and arXiv feeds.",
+   "plain": "A script that writes a digest of new AI models, datasets and research papers whenever I run it.",
+   "tech": "Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026.",
    "skills": [
     "Python",
     "Data feeds"
    ],
    "features": [
     {
-     "text": "Model and paper digest",
+     "text": "Digest of recent models, datasets and papers",
      "state": "done"
+    },
+    {
+     "text": "Triage checklist in every digest",
+     "state": "done"
+    },
+    {
+     "text": "Licence check",
+     "state": "planned"
+    },
+    {
+     "text": "Weekly run on a schedule",
+     "state": "planned"
     }
    ],
    "page": null,
@@ -1465,16 +1604,28 @@
    "aliases": [],
    "field": "AI and machine learning",
    "status": "Prototype",
-   "plain": "Turns a page of research notes into a lesson outline with a quiz.",
-   "tech": "Python standard library script.",
+   "plain": "Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.",
+   "tech": "Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note's headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October. No HTML explainer or quiz grading yet.",
    "skills": [
     "Python",
     "Teaching"
    ],
    "features": [
     {
-     "text": "Outline and quiz from notes",
+     "text": "Lesson stub from a research note: outline, summary, teaching prompts",
      "state": "done"
+    },
+    {
+     "text": "Four blank quiz questions to fill in",
+     "state": "done"
+    },
+    {
+     "text": "HTML explainer",
+     "state": "planned"
+    },
+    {
+     "text": "Quiz answers and grading",
+     "state": "planned"
     }
    ],
    "page": null,
@@ -1489,7 +1640,7 @@
    "field": "Security",
    "status": "Live",
    "plain": "Tells you quickly whether an online service you rely on is down, and which security news deserves your attention.",
-   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.",
+   "tech": "Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine. A newer local build of the site adds plain-word explanations and a lockfile check, with 36 passing tests; it is not on the live site yet.",
    "skills": [
     "Electron",
     "Next.js",
@@ -1513,6 +1664,10 @@
     {
      "text": "Globe of outages and incidents",
      "state": "done"
+    },
+    {
+     "text": "Plain-word explanations and a lockfile check (built locally, not on the live site yet)",
+     "state": "progress"
     },
     {
      "text": "Version 1.0 release",
@@ -1568,11 +1723,13 @@
   },
   {
    "name": "Swarm",
-   "aliases": [],
+   "aliases": [
+    "swarm defense"
+   ],
    "field": "Security",
    "status": "Prototype",
-   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.",
-   "tech": "Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.",
+   "plain": "A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine with sample scans, and is not yet installed on my Mac.",
+   "tech": "Python collectors and 39 behaviour and health rules, plus YARA, OSV and indicator feeds, a Mac program inspector and a decoder for hidden addresses; an Electron menu-bar app with a health score, Trust/Ignore, and a quarantine that only moves a file after a typed confirmation. 185 Python tests and 18 app tests.",
    "skills": [
     "Python",
     "Electron",
@@ -1581,7 +1738,7 @@
    ],
    "features": [
     {
-     "text": "Collectors and 34 behaviour rules",
+     "text": "Collectors and 39 behaviour and health rules",
      "state": "done"
     },
     {
@@ -1593,11 +1750,19 @@
      "state": "done"
     },
     {
+     "text": "Program inspector, hidden-address decoder and more login-time checks (tested on made-up samples)",
+     "state": "done"
+    },
+    {
      "text": "Installed and running on my Mac",
+     "state": "planned"
+    },
+    {
+     "text": "Tuned on real programs, not just samples",
      "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/swarm",
    "live": null,
    "stage": null
   },
@@ -1609,7 +1774,7 @@
    "field": "Security",
    "status": "Working build",
    "plain": "A checklist and scanner I run before making a project public, so nothing private slips out.",
-   "tech": "Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release.",
+   "tech": "Python standard library scanner with nine rules for keys, tokens and private paths. It flags sensitive file names and files over 5 MB, and never prints a matched secret. Plus an MIT licence template, a recreate-this-project prompt and an eight-point checklist. It reports only: nothing in it pushes or publishes. I scan this site with it before every release. It has no automated tests of its own.",
    "skills": [
     "Python",
     "Security testing",
@@ -1617,15 +1782,23 @@
    ],
    "features": [
     {
-     "text": "Secret, private-path and large-file scanner",
+     "text": "Scanner for secrets, private paths, sensitive file names and large files",
      "state": "done"
     },
     {
-     "text": "Publish checklist and templates",
+     "text": "Never prints a secret it finds, only the file, line and rule",
+     "state": "done"
+    },
+    {
+     "text": "Eight-point publish checklist",
+     "state": "done"
+    },
+    {
+     "text": "Licence template and a recreate-this-project prompt",
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/publish-kit",
    "live": null,
    "stage": null
   },
@@ -1637,7 +1810,7 @@
    "field": "Security",
    "status": "Working build",
    "plain": "A workbench for looking inside software I own, or that is open source, to learn how it was built.",
-   "tech": "Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.",
+   "tech": "Mac app, version 2.4.0 (not yet released or installed), MIT licence. Pure JavaScript parsers for Mach-O, ELF, PE, ESP32 images and asar, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. 139 tests, last run 30 November 2026. Static analysis only; it never runs or changes a file.",
    "skills": [
     "JavaScript",
     "Electron",
@@ -1662,11 +1835,19 @@
      "state": "done"
     },
     {
-     "text": "Local-model case file",
+     "text": "Local-model case file with citation checks",
      "state": "done"
+    },
+    {
+     "text": "Field notebook and Markdown case file export",
+     "state": "done"
+    },
+    {
+     "text": "Install the 2.4.0 build on my Mac",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/decompiler-desk",
    "live": null,
    "stage": null
   },
@@ -1676,7 +1857,7 @@
    "field": "Apps and tools",
    "status": "Live",
    "plain": "A calm way to follow world news: a 3D globe, a daily briefing and market prices, centred on the place you choose.",
-   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.",
+   "tech": "Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking. A 38-step release check passed in the 30 October 2026 QA run.",
    "skills": [
     "Electron",
     "React",
@@ -1698,8 +1879,16 @@
      "state": "done"
     },
     {
-     "text": "Tests for the data layer",
-     "state": "planned"
+     "text": "AI company overviews with dated figures",
+     "state": "done"
+    },
+    {
+     "text": "Release check of 38 steps, all passed on 30 October",
+     "state": "done"
+    },
+    {
+     "text": "General edition that follows a home city (built and tested, not installed)",
+     "state": "progress"
     }
    ],
    "page": "/work/perspective",
@@ -1713,8 +1902,8 @@
    ],
    "field": "Apps and tools",
    "status": "Live",
-   "plain": "Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.",
-   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.",
+   "plain": "Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.",
+   "tech": "Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. The Mac app adds route options, editable places, a when-to-leave chart and a private commute log. Privacy checks block addresses and precise coordinates from shipping.",
    "skills": [
     "Electron",
     "TypeScript",
@@ -1732,12 +1921,24 @@
      "state": "done"
     },
     {
+     "text": "No tolls, no highways, and via or avoid a named road",
+     "state": "done"
+    },
+    {
      "text": "Weather-aware risk view",
      "state": "done"
     },
     {
-     "text": "Learning from past trips",
-     "state": "planned"
+     "text": "Editable places and a when-to-leave chart (Mac app, not in the demo)",
+     "state": "done"
+    },
+    {
+     "text": "Commute log with CSV export, no GPS (Mac app, not in the demo)",
+     "state": "done"
+    },
+    {
+     "text": "Learning from past trips: the log already shifts when-to-leave times",
+     "state": "progress"
     }
    ],
    "page": "/work/commute",
@@ -1851,23 +2052,32 @@
    ],
    "field": "Apps and tools",
    "status": "Early stage",
-   "plain": "A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.",
-   "tech": "iOS concept with QR lookup and machine cards.",
+   "plain": "A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.",
+   "tech": "A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.",
    "skills": [
     "Swift",
-    "iOS"
+    "iOS",
+    "JavaScript"
    ],
    "features": [
     {
-     "text": "QR lookup concept",
-     "state": "progress"
+     "text": "Machine cards with how-to steps and a safety line (example machines)",
+     "state": "done"
     },
     {
-     "text": "Machine cards",
-     "state": "progress"
+     "text": "QR links and a printable QR sheet",
+     "state": "done"
+    },
+    {
+     "text": "Filters by status and muscle group",
+     "state": "done"
+    },
+    {
+     "text": "Real equipment list and an iOS app",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/gym-master-pro",
    "live": null,
    "stage": null
   },
@@ -1877,14 +2087,26 @@
    "field": "Apps and tools",
    "status": "Paused",
    "plain": "Paste a health claim and get the real studies behind it, plus a plain verdict.",
-   "tech": "Searches PubMed, bioRxiv and Europe PMC.",
+   "tech": "Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests. Paused.",
    "skills": [
     "Python",
     "Research tooling"
    ],
    "features": [
     {
-     "text": "Claim to studies lookup",
+     "text": "Claim extraction from pasted text, with an optional local model",
+     "state": "done"
+    },
+    {
+     "text": "Search of Europe PMC (PubMed, preprints) with scoring of matching papers",
+     "state": "done"
+    },
+    {
+     "text": "Hype-wording and \"company credited, no paper\" signals",
+     "state": "done"
+    },
+    {
+     "text": "Four verdicts: supported, old news repackaged, overstated, no evidence found",
      "state": "done"
     }
    ],
@@ -1897,19 +2119,39 @@
    "aliases": [],
    "field": "Apps and tools",
    "status": "Paused",
-   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked.",
-   "tech": "Python scripts that remove duplicates and run quality checks. At most eight items a day.",
+   "plain": "A short weekday digest for the gym: new studies, equipment news and popular claims checked. Paused since 24 October.",
+   "tech": "Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests (not re-run since October). Paused since 24 October 2026; the work sits on 13 local branches, none merged.",
    "skills": [
     "Python",
     "Data feeds"
    ],
    "features": [
     {
-     "text": "Weekday digest with quality checks",
+     "text": "Weekday digest in four lanes, at most eight items a day",
      "state": "done"
+    },
+    {
+     "text": "Dedupe, ledger and a searchable archive of every brief",
+     "state": "done"
+    },
+    {
+     "text": "Claim desk: verdicts by topic with a short FAQ",
+     "state": "done"
+    },
+    {
+     "text": "Weekly roll-up, week-against-week comparison and a self-check on each brief",
+     "state": "done"
+    },
+    {
+     "text": "Offline fallback from my local health-research data",
+     "state": "done"
+    },
+    {
+     "text": "Weekday routine calls the fallback when the web search fails",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/iron-brief",
    "live": null,
    "stage": null
   },
@@ -1921,7 +2163,7 @@
    "field": "Apps and tools",
    "status": "Working build",
    "plain": "An outward watch on the tools and models my projects depend on. It notices a new release or a security advisory and tells the helper that owns the affected project.",
-   "tech": "Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one.",
+   "tech": "Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A hand-kept list of 10 outside sources is for reference only; the tool does not read it yet.",
    "skills": [
     "Python",
     "Command-line tools",
@@ -1937,6 +2179,10 @@
      "state": "done"
     },
     {
+     "text": "Reference list of 10 outside sources (not read by the tool yet)",
+     "state": "planned"
+    },
+    {
      "text": "Tips routed to the helper that owns the project",
      "state": "progress"
     },
@@ -1946,6 +2192,10 @@
     },
     {
      "text": "Ranked community chatter for a watched tool",
+     "state": "planned"
+    },
+    {
+     "text": "Daily check for fast-rising projects",
      "state": "planned"
     }
    ],
@@ -1959,7 +2209,7 @@
    "field": "Apps and tools",
    "status": "Working build",
    "plain": "Keeps an eye on my Mac's storage and backups, and warns me before space runs out.",
-   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown.",
+   "tech": "Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests (not re-run since October). Paused since 30 October 2026.",
    "skills": [
     "Python",
     "Systems monitoring"
@@ -1974,11 +2224,76 @@
      "state": "done"
     },
     {
-     "text": "Offline dashboard",
+     "text": "Days of free space left, from measured use only",
      "state": "done"
+    },
+    {
+     "text": "Credit usage alerts from my own readings",
+     "state": "done"
+    },
+    {
+     "text": "Offline dashboard and a status file for other helpers",
+     "state": "done"
+    },
+    {
+     "text": "Clean-up suggestions (measure only, never deletes)",
+     "state": "done"
+    },
+    {
+     "text": "Scheduled nightly run (the schedule file is written, not loaded)",
+     "state": "planned"
     }
    ],
-   "page": null,
+   "page": "/work/supply",
+   "live": null,
+   "stage": null
+  },
+  {
+   "name": "Cell Explorer",
+   "aliases": [
+    "cell explorer",
+    "3d cell"
+   ],
+   "field": "Apps and tools",
+   "status": "Prototype",
+   "plain": "An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.",
+   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 9 data checks passed in version 1.1 on 9 December 2026. Version 1.1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.",
+   "skills": [
+    "TypeScript",
+    "React",
+    "Three.js",
+    "3D graphics",
+    "Accessibility",
+    "Offline-first",
+    "Testing"
+   ],
+   "features": [
+    {
+     "text": "Six cell types built from code, with cutaways and see-through membranes",
+     "state": "done"
+    },
+    {
+     "text": "Click a part for a plain explainer, its real size, a Simplified note and sources",
+     "state": "done"
+    },
+    {
+     "text": "Six short process sequences, from protein synthesis to a nerve signal",
+     "state": "done"
+    },
+    {
+     "text": "Real-sizes chart on a log scale, and an About and sources panel",
+     "state": "done"
+    },
+    {
+     "text": "Keyboard use, screen-reader announcements and a reduced-motion setting",
+     "state": "done"
+    },
+    {
+     "text": "Try it on a real Mac and PC graphics card",
+     "state": "planned"
+    }
+   ],
+   "page": "/work/cell-explorer",
    "live": null,
    "stage": null
   },
@@ -1990,8 +2305,8 @@
    ],
    "field": "Games, sports and media",
    "status": "Live",
-   "plain": "An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.",
-   "tech": "Public site on Vercel with its own domain.",
+   "plain": "An unofficial fan site for a video game that launched on 19 November 2026: news, an interactive map of its world and a timeline, with a source on every line.",
+   "tech": "Public site on Vercel with its own domain. It brings together news, an interactive map of the game world, a timeline from the first leak to launch day, character pages, guides and trackers. It says on the page that it is unofficial and not connected to the game's publisher.",
    "skills": [
     "Next.js",
     "Web"
@@ -1999,6 +2314,10 @@
    "features": [
     {
      "text": "News, map and timeline with sources",
+     "state": "done"
+    },
+    {
+     "text": "Character pages, guides and trackers",
      "state": "done"
     }
    ],
@@ -2039,7 +2358,7 @@
    "field": "Games, sports and media",
    "status": "Working build",
    "plain": "Follow a live game as a 2D and 3D field view, with a calendar of every sports event across leagues.",
-   "tech": "Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.",
+   "tech": "Electron app with a 2D-to-3D game view, a globe of today's games, a sports calendar with month, week and agenda views, team filters and calendar-file export, a race replay and a field journal for notes on charts. About 810 automated checks. The hosted version is called Slate.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -2054,6 +2373,18 @@
     {
      "text": "Calendar of every league, with export",
      "state": "done"
+    },
+    {
+     "text": "Globe of today's games with team pins",
+     "state": "done"
+    },
+    {
+     "text": "Race replay from real car positions",
+     "state": "done"
+    },
+    {
+     "text": "Field journal: pin your own notes on charts",
+     "state": "done"
     }
    ],
    "page": "/work/gamecast",
@@ -2065,8 +2396,8 @@
    "aliases": [],
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.",
-   "tech": "Local-first app built with Expo and Electron. Educational only, not therapy.",
+   "plain": "A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
    "skills": [
     "TypeScript",
     "Expo",
@@ -2076,9 +2407,29 @@
     {
      "text": "Journal-style lessons with sources",
      "state": "done"
+    },
+    {
+     "text": "Lenses: a deterministic engine offers several ways to see one event",
+     "state": "done"
+    },
+    {
+     "text": "Crisis check on every free-text field, with 988 and IASP always visible",
+     "state": "done"
+    },
+    {
+     "text": "Central line: keepsake cards stored only on the device",
+     "state": "done"
+    },
+    {
+     "text": "Control states that reach screen readers, and Reduce Motion support",
+     "state": "done"
+    },
+    {
+     "text": "Optional local caption and clip pipeline for rights-cleared media (local branch, not merged)",
+     "state": "progress"
     }
    ],
-   "page": null,
+   "page": "/work/anchor",
    "live": null,
    "stage": null
   },
@@ -2087,8 +2438,8 @@
    "aliases": [],
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.",
-   "tech": "Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.",
+   "plain": "A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.",
+   "tech": "Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.",
    "skills": [
     "JavaScript",
     "Offline-first"
@@ -2099,11 +2450,23 @@
      "state": "done"
     },
     {
-     "text": "Field Journal comparison",
+     "text": "Field Journal: two lenses side by side, a time ruler and a reflective path with no score (local branch, not merged)",
+     "state": "progress"
+    },
+    {
+     "text": "Advisor Council with 23 advisors, none ranked above another",
+     "state": "done"
+    },
+    {
+     "text": "Checks that enforce the rules: sourced quotes, no scores or streaks",
+     "state": "done"
+    },
+    {
+     "text": "Research loop: local scripts draft sourced packets for my review",
      "state": "done"
     }
    ],
-   "page": null,
+   "page": "/work/human-os",
    "live": null,
    "stage": null
   },
@@ -2116,7 +2479,7 @@
    "field": "Foundations",
    "status": "Working build",
    "plain": "A small database that does not lose data if the power cuts out.",
-   "tech": "Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.",
+   "tech": "Python LSM key-value store, standard library only (pytest for the tests). CRC-checked write-ahead log, SSTables with sparse indexes, self-built bloom filters, an atomic manifest and size-tiered compaction. Crash tests kill a real writer process and stop at 10 named crash points, and check that every acknowledged write survives. 83 tests passed in the recorded 30 October 2026 run.",
    "skills": [
     "Python",
     "Databases",
@@ -2133,7 +2496,11 @@
      "state": "done"
     },
     {
-     "text": "Crash-recovery tests",
+     "text": "Crash-recovery tests, checked by mutation",
+     "state": "done"
+    },
+    {
+     "text": "Ordered range scans over a snapshot",
      "state": "done"
     }
    ],
@@ -2149,7 +2516,7 @@
    "field": "Foundations",
    "status": "Working build",
    "plain": "My own version of a popular fast data store.",
-   "tech": "Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.",
+   "tech": "Redis-compatible server in Java (Java 21): RESP2 over raw TCP with one virtual thread per client, a streaming decoder that copes with commands arriving one byte at a time or pipelined. Key expiry, SET options, atomic counters, and append-only-file persistence with three fsync policies, replay on startup and a background rewrite. It has its own open-addressing hash table as an alternative store. 90 tests passed in the recorded 30 October 2026 run.",
    "skills": [
     "Java",
     "Networking",
@@ -2157,7 +2524,19 @@
    ],
    "features": [
     {
-     "text": "RESP2 protocol over raw TCP",
+     "text": "RESP2 protocol over raw TCP, with inline commands",
+     "state": "done"
+    },
+    {
+     "text": "Key expiry and atomic counters",
+     "state": "done"
+    },
+    {
+     "text": "Append-only-file persistence and background rewrite",
+     "state": "done"
+    },
+    {
+     "text": "Its own open-addressing hash table as a store",
      "state": "done"
     }
    ],
@@ -2174,7 +2553,7 @@
    "field": "Foundations",
    "status": "Working build",
    "plain": "A web server built with no frameworks.",
-   "tech": "HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.",
+   "tech": "HTTP/1.1 from raw Java sockets: request parsing per RFC 9112, keep-alive, pipelined requests, chunked request bodies and streaming responses, and the request-smuggling rules (a request with conflicting length headers gets a 400). Routes with path parameters, query strings, 404 versus 405. Static files with directory traversal blocked. Two server modes: one virtual thread per connection, or a non-blocking event loop. gzip and ETag/304 for GET and HEAD. A parser fuzz test runs with every test run. 170 tests in the recorded 30 October 2026 run.",
    "skills": [
     "Java",
     "Networking",
@@ -2182,7 +2561,23 @@
    ],
    "features": [
     {
-     "text": "HTTP/1.1 from raw sockets",
+     "text": "HTTP/1.1 from raw sockets, with keep-alive and pipelining",
+     "state": "done"
+    },
+    {
+     "text": "Request-smuggling checks and traversal-safe static files",
+     "state": "done"
+    },
+    {
+     "text": "Routes with path parameters, 404 versus 405",
+     "state": "done"
+    },
+    {
+     "text": "Second server mode: a non-blocking event loop",
+     "state": "done"
+    },
+    {
+     "text": "gzip and ETag/304 caching",
      "state": "done"
     }
    ],
@@ -2196,7 +2591,7 @@
    "field": "Foundations",
    "status": "Working build",
    "plain": "University work in Java, Python, C++ and SQL.",
-   "tech": "Includes graph search, a hash map with linear probing and a SQL database design.",
+   "tech": "University and personal work in Java, Python, C++ and SQL. A Java room-graph labyrinth with a depth-first search that prefers the most expensive door and a cheapest-fuel path; a Java hash map with linear probing, tombstones and collision statistics, used as a movie catalogue; a Java linked list and a file-backed book list; a C++ multi-client TCP chat; a Python knowledge graph where every edge remembers its source; and a MySQL game-library schema of 10 tables with two views and a small Flask viewer.",
    "skills": [
     "Java",
     "Python",
@@ -2205,7 +2600,19 @@
    ],
    "features": [
     {
-     "text": "Graph search, hash map, SQL design",
+     "text": "Java graph search: expensive-first search and cheapest-fuel path",
+     "state": "done"
+    },
+    {
+     "text": "Java hash map with linear probing and collision statistics",
+     "state": "done"
+    },
+    {
+     "text": "C++ multi-client TCP chat",
+     "state": "done"
+    },
+    {
+     "text": "MySQL game-library schema with a small viewer",
      "state": "done"
     }
    ],

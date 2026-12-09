@@ -1,0 +1,59 @@
+{
+ "_note": "Addendum 12: where every new picture and clip came from. Tier 1 depth uses no model: the planes are CSS crops of the same published file. No AI model has touched any picture yet (section 6 has not run).",
+ "items": [
+  {
+   "file": "public/assets/board-lab-servo-*.webp",
+   "use": "depth stack, /work/board-lab/",
+   "source": "Board Lab screenshot 07-wire-servo (already published in the sheet)",
+   "tool": "CSS crop of the same file (DepthStack)",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "tests/addendum12.spec.ts: reduced-motion stack matches the base picture; planes flat at scroll 0"
+  },
+  {
+   "file": "public/assets/cell-explorer-animal-*.webp",
+   "use": "depth stack, /work/cell-explorer/",
+   "source": "Cell Explorer screenshot 01-animal-overview (already published)",
+   "tool": "CSS crop of the same file (DepthStack)",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "same as above"
+  },
+  {
+   "file": "public/assets/gamecast-1-*.webp",
+   "use": "depth stack, /work/gamecast/",
+   "source": "Gamecast 3D field picture (already published)",
+   "tool": "CSS crop of the same file (DepthStack)",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "same as above"
+  },
+  {
+   "file": "public/assets/drone-sim-1-*.webp",
+   "use": "depth stack, /work/drone/",
+   "source": "Drone replay viewer picture (already published)",
+   "tool": "CSS crop of the same file (DepthStack)",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "same as above"
+  },
+  {
+   "file": "public/media/board-lab-servo-clip.{webm,mp4} and -poster-{640,1024,1280}.webp",
+   "use": "clip, /work/board-lab/",
+   "source": "Board Lab single-file build (commit 811dc91), servo lesson, recorded headless at 1600x1000; bench area cropped and scaled to 1280x604",
+   "tool": "Playwright screenshots with the page clock slowed 40x, frames placed at page time, ffmpeg (VP9 and H.264), 30 fps, 8 s, muted",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "tests/addendum12.spec.ts: loads on scroll, muted loop, pauses off screen, poster only under reduced motion"
+  },
+  {
+   "file": "public/media/cell-explorer-macrophage-clip.{webm,mp4} and -poster-{640,1024,1280}.webp",
+   "use": "clip, /work/cell-explorer/",
+   "source": "Cell Explorer build (commit 2637e39), macrophage, phagocytosis step 2, motion on, recorded headless at 1600x960, scaled to 1280x768",
+   "tool": "same as above",
+   "model": null,
+   "date": "2026-12-09",
+   "test": "same as above"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 import CaseNovumPageInteractive from './CaseNovumPageInteractive';
 
 // Generated from design/CaseNovum.dc.html by the box-side converter. Copy is verbatim from the design.
@@ -80,7 +81,7 @@ export default function CaseNovumPage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'Novum is a personal harness for working with and training local AI models. I built it to break AI down into parts I could understand, and to learn from it as I use it.'
+                'Novum is a personal desk for working with AI models that run on my own Mac. Its centre is a coding harness: a small model plans and a larger one edits files inside one folder I choose, with a turn cap and a rewind for every step. The local 0.12 builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Around it sit a task queue for helper bots that run on local models while the app is open, and screens for seeing how models work. I built it to break AI down into parts I could understand.'
               }
             </p>{' '}
           </div>{' '}
@@ -244,6 +245,7 @@ export default function CaseNovumPage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="novum" label="Novum in numbers" />{' '}
         <TechNotes name="Novum" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">

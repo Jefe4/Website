@@ -1,4 +1,5 @@
 import CasePerspectivePageInteractive from './CasePerspectivePageInteractive';
+import RefreshSections from '@/components/pages/RefreshSections';
 
 // Generated from design/CasePerspective.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CasePerspectivePage() {
@@ -260,6 +261,7 @@ export default function CasePerspectivePage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="perspective" label="Perspective in numbers" />{' '}
         <section className="d767a2c8" id="demo">
           {' '}
           <div className="d2d0b1d3">
@@ -281,8 +283,7 @@ export default function CasePerspectivePage() {
             <h2 className="d6d396ee">{'What is not done'}</h2>{' '}
             <ul className="d5d1b84b">
               {' '}
-              <li className="d9784fbe">{'The data layer has no unit tests yet.'}</li>
-              <li className="d9784fbe">{'Three security hardening fixes are waiting to be applied.'}</li>
+              <li className="d9784fbe">{'The newest build installed on my Mac is from 12 November. The general edition from 17 November is built and tested but not installed.'}</li>
               <li className="d9784fbe">{'The wildfire source is a stub, and the X feed is switched off.'}</li>
               <li className="d9784fbe">{'A browser demo on sample data is planned.'}</li>{' '}
             </ul>{' '}

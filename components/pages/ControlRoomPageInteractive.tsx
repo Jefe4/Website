@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'36'}</span>
+            <span className="de8abef0">{'38'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'10'}</span>
+            <span className="de8abef0">{'12'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -130,7 +130,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking.'
+                    'Electron and React desktop app with a web build on Vercel. Public sources such as GDELT, USGS, NOAA and SEC EDGAR. No account and no tracking. A 38-step release check passed in the 30 October 2026 QA run.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -181,7 +181,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine.'
+                    'Next.js public site on Vercel plus an Electron Mac app. Official status feeds, CISA KEV and GitHub advisories. The Mac app keeps its data on your machine. A newer local build of the site adds plain-word explanations and a lockfile check, with 36 passing tests; it is not on the live site yet.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -232,7 +232,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Paid cloud models are optional, off by default, and no key is stored.'
+                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -280,7 +280,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests. A read-only reader turns plain-text status cards into the office. A read-only reader turns plain-text status cards into the office.'}
+                  {'Electron, React 18, TypeScript and PixiJS 8. 161 automated tests, all passing when re-run on 8 December 2026. A read-only reader turns plain-text status cards into the office.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="/work/mission-control/">
@@ -411,7 +411,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'One HTML file with no dependencies, served on this site at /prompt-builder/. Rewrites the prompt for a chat assistant, a coding agent or an automated workflow.'
+                    'One HTML file with no dependencies (version 0.3), served on this site at /prompt-builder/. Thirteen guided questions in three levels. It writes the prompt for seven kinds of reader, from a chat assistant to a coding agent or a workflow step. Nothing leaves the page.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -452,12 +452,12 @@ export default function ControlRoomPageInteractive() {
                   alt="Commute compare view: two recorded routes with times, distances, highway miles and toll estimates, and no street addresses"
                 />
                 <p className="dd74c77a">
-                  {'Plans the drive home around DC and Northern Virginia, and lets you choose between highways and side streets.'}
+                  {'Plans the drive home around DC and Northern Virginia, lets you choose between highways and side streets, and helps you decide when to leave.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. Privacy checks block addresses and precise coordinates from shipping.'
+                    'Electron, TypeScript and MapLibre GL on self-hosted Valhalla routing and OpenStreetMap data. The public demo is a static site running recorded routes plus live National Weather Service data. The Mac app adds route options, editable places, a when-to-leave chart and a private commute log. Privacy checks block addresses and precise coordinates from shipping.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -474,7 +474,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 03 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 03 · 6 UNITS'}</p>
               <h2 className="dc177ba4">{'Home and hardware'}</h2>
               <p className="d68bd2b2">{'Projects that touch the physical world.'}</p>
             </div>{' '}
@@ -505,7 +505,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests. A portable device version is on paper only.'
+                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -534,11 +534,11 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
+                  {'Python standard library only, version 2.0. Read-only, works offline, with alerts and a dashboard. When free space drops it names the folders that grew; anything not measured is shown as unknown. 166 tests (not re-run since October). Paused since 30 October 2026. When free space drops it names the folders that grew; anything not measured is shown as unknown.'}
                 </p>{' '}
               </div>{' '}
             </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
               {' '}
               <button
                 className="dc7bf087"
@@ -551,7 +551,7 @@ export default function ControlRoomPageInteractive() {
                 <span className="d5ec0549">{'U20'}</span>
                 <span className="d3dbd9f1" aria-hidden="true"></span>{' '}
                 <span className="db2e8cdc">{'Roku cleanup kit'}</span>{' '}
-                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d9eb18b0">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m19}
                 </span>{' '}
@@ -563,7 +563,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library talking to the TV over its local control protocol, one HTML launcher page and an optional DNS blocklist. Dry-run by default: nothing is sent to the TV unless a flag allows it.'}
+                  {'Python standard library, 30 tests against a fake TV. Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it. A read-only check reports whether the TV is reachable and whether its remote control is limited, and prints the fix for each problem. An offline checklist of the privacy and home-screen settings, and an offline check that a DNS blocklist does not block the names the TV needs. A clean launcher page on your phone or Mac, with pinned and hidden apps.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -594,7 +594,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A Raspberry Pi body is planned.'
+                    'Python with a MobileNetV3-Small image classifier on the Mac, a safety state machine that decides when a treat may be released, and ESP32 firmware (C++, PlatformIO) for the dispenser. A circuit-board layout for the dispenser exists as a local design. A Raspberry Pi body is planned.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -625,8 +625,41 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Decisions are written down as short records before anything is bought or installed.'}
+                  {'Reinforcement learning (PPO) in the gym-pybullet-drones simulator on a simulated 27 g Crazyflie, run locally. A replay viewer I can open in a browser shows every recorded flight, what the network sensed and commanded, and why a run crashed. Each policy is scored over 50 randomized starts per difficulty level. Two kinds of policy have been compared; the last training run stopped on 30 October with no result. Decisions are written down as short records before anything is bought or installed.'}
                 </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o36}
+                aria-expanded={v.x36}
+                style={{ background: v.b36 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U37'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Board Lab'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m36}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p36 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {'An offline desktop and web app for learning embedded hardware: an interactive 3D electronics workbench with boards modelled in code, a virtual soldering exercise and guided wiring lessons.'}
+                </p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'JavaScript, Three.js, Vite and Electron, packaged for Apple Silicon macOS. Nine boards and a breadboard, modelled in code (ESP32, ESP32-CAM, Raspberry Pi Pico 2, Arduino and more), each with a clickable pin map. A step-by-step virtual soldering exercise, and twelve guided wiring lessons with simplified circuit simulation. Tested with 34 Vitest unit tests, Playwright browser tests and a headless Electron launch test. Version 1.1. Personal project, 2026. Working, local only, with no public repository or live site.'}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/board-lab/">
+                    {'Project page →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
           </section>
@@ -660,13 +693,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine and is not yet installed on my Mac.'
+                    'A personal checker for a Mac that looks for signs of malware and risky settings, then shows alerts so a person can decide what to do. Nothing is deleted. It has been built and tested on a Linux machine with sample scans, and is not yet installed on my Mac.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Python collectors and 34 behaviour rules plus YARA, OSV and indicator feeds; an Electron menu-bar app with a health score, Trust/Ignore, and quarantine that only moves a file.'
+                    'Python collectors and 39 behaviour and health rules, plus YARA, OSV and indicator feeds, a Mac program inspector and a decoder for hidden addresses; an Electron menu-bar app with a health score, Trust/Ignore, and a quarantine that only moves a file after a typed confirmation. 185 Python tests and 18 app tests.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -723,12 +756,12 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'Scheduled helpers that each do one job, write a daily report and suggest their own improvements for me to approve.'
+                    'A set of small helpers that each do one job: draft short videos, write reports and digests, and suggest their own improvements. Nothing posts or changes itself; I approve everything.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python. Each unit runs a plan, execute, report, review and propose loop. 66 automated tests.'}
+                  {'Python. A core loop of plan, execute, report, review and propose with 66 automated tests, plus 29 units, 27 of them with their own tests (523 in all), as of 24 October 2026.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -758,7 +791,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Mac app, version 2.4.0, MIT licence. Pure JavaScript parsers for Mach-O, ELF and PE, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. Static analysis only; it never runs or changes a file. It also reads ESP32 firmware images.'
+                    'Mac app, version 2.4.0 (not yet released or installed), MIT licence. Pure JavaScript parsers for Mach-O, ELF, PE, ESP32 images and asar, Capstone disassembly, a slice picker for universal Mac binaries, search and cross-references. 139 tests, last run 30 November 2026. Static analysis only; it never runs or changes a file.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -787,7 +820,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A delta mode prints only what changed since the last snapshot.'}
+                  {'Zero-dependency Python command-line tool. Read-only requests to public registries and release feeds, no sign-in tokens. It saves a snapshot each run and a delta mode prints only what changed since the last one. A hand-kept list of 10 outside sources is for reference only; the tool does not read it yet. A delta mode prints only what changed since the last snapshot.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -815,7 +848,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python scanner for secrets, private file paths and large files, plus licence and README templates. This site is scanned with it before every release. This site is scanned with it before every release.'}
+                  {'Python standard library scanner with nine rules for keys, tokens and private paths. It flags sensitive file names and files over 5 MB, and never prints a matched secret. Plus an MIT licence template, a recreate-this-project prompt and an eight-point checklist. It reports only: nothing in it pushes or publishes. I scan this site with it before every release. It has no automated tests of its own. This site is scanned with it before every release.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -839,10 +872,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p14 }}>
                 {' '}
-                <p className="dd74c77a">{'A regular digest of new AI models and research papers.'}</p>{' '}
+                <p className="dd74c77a">{'A script that writes a digest of new AI models, datasets and research papers whenever I run it.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script reading the Hugging Face Hub and arXiv feeds.'}
+                  {'Python standard library script of about 170 lines. It reads the Hugging Face Hub for the most recently changed text-generation models and datasets and the arXiv feed for the newest AI, machine-learning and language papers, then writes a markdown digest with a triage checklist. It does not check licences. One commit on a local branch, 24 October 2026.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -865,10 +898,10 @@ export default function ControlRoomPageInteractive() {
               </button>{' '}
               <div className="da2019a0" style={{ display: v.p15 }}>
                 {' '}
-                <p className="dd74c77a">{'Turns a page of research notes into a lesson outline with a quiz.'}</p>{' '}
+                <p className="dd74c77a">{'Turns one page of my research notes into a lesson outline and a blank quiz for me to fill in.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python standard library script.'}
+                  {'Python standard library script of about 130 lines, with no network and no installs. It reads one research note and writes a lesson stub: the source, a one-line takeaway, a summary from the first paragraph, an outline from the note\'s headings, five teaching prompts and four blank quiz questions. The stub is a draft for me to edit, not a finished lesson. Smoke-tested once on a real note in October. No HTML explainer or quiz grading yet.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -895,7 +928,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: it checks that each tool's output fits the next tool's input, and no tool is actually run."
+                    "One HTML file with no dependencies, served on this site at /workflow-bench/. A concept simulation: 13 steps on a shelf in five groups, three starter recipes, and a check that each tool's output fits the next tool's input, with a suggested tool to put between. No tool is actually run."
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -909,7 +942,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 04 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 04 · 6 UNITS'}</p>
               <h2 className="dc177ba4">{'Health and gym'}</h2>
               <p className="d68bd2b2">{'Built around my own training and the gym where I work.'}</p>
             </div>{' '}
@@ -967,7 +1000,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Searches PubMed, bioRxiv and Europe PMC.'}
+                  {'Python standard library only, about 730 lines. It pulls out the claims in a post, searches Europe PMC (which covers PubMed and the bioRxiv and medRxiv preprints), and can cross-check the counts on PubMed. It also looks for hype wording and for an AI company credited with no paper behind it. Verdicts: supported, old news repackaged, overstated, or no evidence found. A local model can help pick out the claims if one is running. It has no tests. Paused.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -991,11 +1024,11 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p24 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'A short weekday digest for the gym: new studies, equipment news and popular claims checked.'}
+                  {'A short weekday digest for the gym: new studies, equipment news and popular claims checked. Paused since 24 October.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python scripts that remove duplicates and run quality checks. At most eight items a day.'}
+                  {'Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests (not re-run since October). Paused since 24 October 2026; the work sits on 13 local branches, none merged.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1045,12 +1078,45 @@ export default function ControlRoomPageInteractive() {
               <div className="da2019a0" style={{ display: v.p26 }}>
                 {' '}
                 <p className="dd74c77a">
-                  {'A phone app idea for DMV Iron Gym: scan a code on a machine to see how to use it.'}
+                  {'A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.'}
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'iOS concept with QR lookup and machine cards.'}
+                  {'A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.'}
                 </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o37}
+                aria-expanded={v.x37}
+                style={{ background: v.b37 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U38'}</span>
+                <span className="d53fd7c2" aria-hidden="true"></span> <span className="db2e8cdc">{'Cell Explorer'}</span>{' '}
+                <span className="db6e8d27">{'Prototype'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m37}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p37 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {'An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.'}
+                </p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {'TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 9 data checks passed in version 1.1 on 9 December 2026. Version 1.1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.'}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/cell-explorer/">
+                    {'Project page →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
           </section>
@@ -1082,12 +1148,12 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'An unofficial fan site that gathers news, a map and a timeline for an upcoming game, with a source on every line.'
+                    'An unofficial fan site for a video game that launched on 19 November 2026: news, an interactive map of its world and a timeline, with a source on every line.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Public site on Vercel with its own domain.'}
+                  {'Public site on Vercel with its own domain. It brings together news, an interactive map of the game world, a timeline from the first leak to launch day, character pages, guides and trackers. It says on the page that it is unofficial and not connected to the game\'s publisher.'}
                 </p>{' '}
                 <div className="d192902f">
                   <a className="df3ae3f2" href="https://6starswanted.com">
@@ -1149,7 +1215,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app with a 2D-to-3D game view, a sports calendar with month, week and agenda views, team filters and calendar-file export. About 810 automated checks. The hosted version is called Slate.'
+                    'Electron app with a 2D-to-3D game view, a globe of today\'s games, a sports calendar with month, week and agenda views, team filters and calendar-file export, a race replay and a field journal for notes on charts. About 810 automated checks. The hosted version is called Slate.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1175,13 +1241,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private reflection and learning app made as a gift for one person. Lessons are shown as ruled journal pages with sources on the page.'
+                    'A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Local-first app built with Expo and Electron. Educational only, not therapy.'
+                    'Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1207,13 +1273,13 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private library of reflective lessons from philosophy and psychology that works offline, plus a Field Journal that can put two ways of living side by side.'
+                    'A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Offline lesson packs and a Field Journal screen, with a separate review step before any change is merged. Educational only.'
+                    'Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -1248,7 +1314,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'A small database that does not lose data if the power cuts out.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Python LSM key-value store with a CRC-checked write-ahead log, SSTables with sparse indexes, bloom filters and compaction. Crash tests cut the log at every byte and check that a clean prefix is recovered.'}
+                  {'Python LSM key-value store, standard library only (pytest for the tests). CRC-checked write-ahead log, SSTables with sparse indexes, self-built bloom filters, an atomic manifest and size-tiered compaction. Crash tests kill a real writer process and stop at 10 named crash points, and check that every acknowledged write survives. 83 tests passed in the recorded 30 October 2026 run.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1274,7 +1340,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'My own version of a popular fast data store.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Redis-compatible server in Java: RESP2 over raw TCP with virtual-thread connections.'}
+                  {'Redis-compatible server in Java (Java 21): RESP2 over raw TCP with one virtual thread per client, a streaming decoder that copes with commands arriving one byte at a time or pipelined. Key expiry, SET options, atomic counters, and append-only-file persistence with three fsync policies, replay on startup and a background rewrite. It has its own open-addressing hash table as an alternative store. 90 tests passed in the recorded 30 October 2026 run.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1300,7 +1366,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'A web server built with no frameworks.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'HTTP/1.1 from raw Java sockets, request parsing per RFC 9112, keep-alive.'}
+                  {'HTTP/1.1 from raw Java sockets: request parsing per RFC 9112, keep-alive, pipelined requests, chunked request bodies and streaming responses, and the request-smuggling rules (a request with conflicting length headers gets a 400). Routes with path parameters, query strings, 404 versus 405. Static files with directory traversal blocked. Two server modes: one virtual thread per connection, or a non-blocking event loop. gzip and ETag/304 for GET and HEAD. A parser fuzz test runs with every test run. 170 tests in the recorded 30 October 2026 run.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1326,7 +1392,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="dd74c77a">{'University work in Java, Python, C++ and SQL.'}</p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Includes graph search, a hash map with linear probing and a SQL database design.'}
+                  {'University and personal work in Java, Python, C++ and SQL. A Java room-graph labyrinth with a depth-first search that prefers the most expensive door and a cheapest-fuel path; a Java hash map with linear probing, tombstones and collision statistics, used as a movie catalogue; a Java linked list and a file-backed book list; a C++ multi-client TCP chat; a Python knowledge graph where every edge remembers its source; and a MySQL game-library schema of 10 tables with two views and a small Flask viewer.'}
                 </p>{' '}
               </div>{' '}
             </div>

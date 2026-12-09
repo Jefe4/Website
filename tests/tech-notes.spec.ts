@@ -69,18 +69,20 @@ test('/projects: cards with notes but no page get an expandable row; cards with 
     await expect(card, p.name).toHaveCount(1);
     await expect(card.locator('details.pf-notes'), p.name).toHaveCount(p.page ? 0 : 1);
   }
-  const card = page.locator('article[data-project="Publish Kit"]');
-  await card.locator('details.pf-notes summary').click();
-  await expect(card.locator('pre.tn-pre')).toHaveCount(1);
-  await expect(card.locator('pre.tn-pre')).toContainText('github-token');
+  // Publish Kit has had its own page since batch 5, so its excerpt now lives there instead of in a card row.
+  await page.goto('/work/publish-kit/');
+  await expect(page.locator('pre.tn-pre')).toHaveCount(1);
+  await expect(page.locator('pre.tn-pre')).toContainText('github-token');
 });
 
 test('new pages show what is not done and never claim a picture', async ({ page }) => {
   await page.goto('/work/drone/');
   await expect(page.getByRole('heading', { name: 'What is not done' })).toBeVisible();
   // Drone now shows simulator pictures only (Addendum 9 item 3); each one says so in its alt text.
-  const alts = await page.locator('main img').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''));
-  expect(alts.length).toBe(8);
+  // Addendum 12 adds one depth picture (alt also starts "Simulation:"); its raised crops are decorative (alt="", aria-hidden).
+  const alts = await page.locator('main img:not(.dp-layer img)').evaluateAll((els) => els.map((e) => e.getAttribute('alt') || ''));
+  expect(alts.length).toBe(9);
+  await expect(page.locator('main .dp-layer img[alt=""]')).toHaveCount(3);
   for (const a of alts) expect(a).toMatch(/^Simulation:/);
   await expect(page.locator('main')).toContainText('No real flights, no purchases and no installs without approval');
   await page.goto('/work/dog-watchdog/');

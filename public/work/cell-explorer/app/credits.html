@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Explorer: credits and licenses</title>
+<meta name="description" content="Software, fonts and scientific sources behind the Cell Explorer, with their licenses.">
+<style>body{margin:0;background:#07070f;color:#eef0ff;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 24px 64px}h1,h2{font-weight:600;line-height:1.25}h1{font-size:28px}h2{font-size:20px;margin-top:36px}
+a{color:#8ad8ff}a:focus-visible{outline:2px solid #ff7a1a;outline-offset:2px}code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+td a{overflow-wrap:anywhere}li{margin:6px 0}.back{display:inline-block;margin-bottom:12px}</style></head>
+<body><main><a class="back" href="/work/cell-explorer/app/">← Back to the Cell Explorer</a> · <a class="back" href="/work/cell-explorer/">Case study</a>
+<h1>Credits and licenses</h1>
+<p>Cell Explorer v1 uses <b>no downloaded 3D models, textures, HDRIs or images</b>. Every shape is generated in code (three.js primitives, lathe/tube/capsule geometry, seeded random layouts). Lighting reflections come from drei <code>&lt;Lightformer&gt;</code> shapes rendered locally, not from an HDRI file.</p>
+<h2>Software (installed in <code>node_modules</code>, bundled into <code>dist/</code>)</h2>
+<table><thead><tr><th>Package</th><th>License</th><th>Source</th></tr></thead><tbody>
+<tr><td>three</td><td>MIT</td><td><a href="https://github.com/mrdoob/three.js" rel="noopener">https://github.com/mrdoob/three.js</a></td></tr>
+<tr><td>react, react-dom</td><td>MIT</td><td><a href="https://github.com/facebook/react" rel="noopener">https://github.com/facebook/react</a></td></tr>
+<tr><td>@react-three/fiber</td><td>MIT</td><td><a href="https://github.com/pmndrs/react-three-fiber" rel="noopener">https://github.com/pmndrs/react-three-fiber</a></td></tr>
+<tr><td>@react-three/drei</td><td>MIT</td><td><a href="https://github.com/pmndrs/drei" rel="noopener">https://github.com/pmndrs/drei</a></td></tr>
+<tr><td>@react-three/postprocessing</td><td>MIT</td><td><a href="https://github.com/pmndrs/react-postprocessing" rel="noopener">https://github.com/pmndrs/react-postprocessing</a></td></tr>
+<tr><td>postprocessing</td><td>Zlib</td><td><a href="https://github.com/pmndrs/postprocessing" rel="noopener">https://github.com/pmndrs/postprocessing</a></td></tr>
+<tr><td>vite, @vitejs/plugin-react</td><td>MIT</td><td><a href="https://github.com/vitejs/vite" rel="noopener">https://github.com/vitejs/vite</a></td></tr>
+<tr><td>typescript</td><td>Apache-2.0</td><td><a href="https://github.com/microsoft/TypeScript" rel="noopener">https://github.com/microsoft/TypeScript</a></td></tr>
+<tr><td>vitest (dev)</td><td>MIT</td><td><a href="https://github.com/vitest-dev/vitest" rel="noopener">https://github.com/vitest-dev/vitest</a></td></tr>
+<tr><td>puppeteer-core (dev, screenshots only)</td><td>Apache-2.0</td><td><a href="https://github.com/puppeteer/puppeteer" rel="noopener">https://github.com/puppeteer/puppeteer</a></td></tr>
+</tbody></table>
+<h2>Fonts (bundled locally, no CDN)</h2>
+<table><thead><tr><th>Font</th><th>License</th><th>Source</th></tr></thead><tbody>
+<tr><td>Manrope (via @fontsource/manrope)</td><td>SIL Open Font License 1.1</td><td><a href="https://github.com/googlefonts/manrope" rel="noopener">https://github.com/googlefonts/manrope</a></td></tr>
+<tr><td>Unbounded (via @fontsource/unbounded)</td><td>SIL Open Font License 1.1</td><td><a href="https://github.com/googlefonts/unbounded" rel="noopener">https://github.com/googlefonts/unbounded</a></td></tr>
+</tbody></table>
+<h2>Scientific sources (facts and numbers; explainers are written in our own words)</h2>
+<p>All pages below were opened and read on 2026-12-08. The full list with what each was used for is in <code>src/data/sources.ts</code> and in the in-app <b>About &amp; sources</b> panel.</p>
+<ul>
+<li>OpenStax, <i>Biology 2e</i> (Clark, Douglas &amp; Choi, 2018), CC BY 4.0 — sections 4.2, 4.3, 4.4, 4.5, 15.5, 35.1, 35.2, 39.4, 40.2, 42.1. <a href="https://openstax.org/books/biology-2e" rel="noopener">https://openstax.org/books/biology-2e</a></li>
+<li>OpenStax, <i>Microbiology</i> (Parker, Schneegurt et al., 2016), CC BY 4.0 — sections 3.3 and 9.1. <a href="https://openstax.org/books/microbiology" rel="noopener">https://openstax.org/books/microbiology</a></li>
+<li>Milo &amp; Phillips, <i>Cell Biology by the Numbers</i>, free online edition at <a href="https://book.bionumbers.org" rel="noopener">https://book.bionumbers.org</a> (not CC-licensed; only numerical facts are cited, no text copied) — pages on human cell size, nuclei, mitochondria, E. coli, central-dogma machines (ribosome size), synapses, and action-potential speed.</li>
+</ul>
+<h3>Added in v1.1 (2026-12-09): red-cell shape and two macrophage claims</h3>
+<ul>
+<li>Evans E, Fung YC. <i>Improved measurements of the erythrocyte geometry.</i> Microvascular Research 4(4):335–347 (1972), doi:10.1016/0026-2862(72)90069-6, <a href="https://pubmed.ncbi.nlm.nih.gov/4635577/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/4635577/</a> — the origin of the red-cell profile. Closed access: only the bibliographic record and abstract were read. The formula and the measured numbers were read in the secondary source below.</li>
+<li>Valchev GS, Vassilev VM, Djondjorov PA. <i>On different models describing the equilibrium shape of erythrocyte.</i> Bulgarian Chemical Communications 47(Special Issue B):84–94 (2015), <a href="https://bcc.bas.bg/BCC_Volumes/Volume_47_Special_B_2015/BCC-47-SI-B-14.pdf" rel="noopener">https://bcc.bas.bg/BCC_Volumes/Volume_47_Special_B_2015/BCC-47-SI-B-14.pdf</a> — quotes the Evans–Fung equation and a measured cell (D 7.82, d 5.52, τmax 2.52, τmin 0.81 µm). The code recomputes C0 = 0.104, C1 = 0.957, C2 = −0.505 from those measurements, matching the values printed in the paper; a test checks this. Formula and numbers only, no text copied (the file states no license).</li>
+<li>BioNumbers BNID 101712, red-cell volume at 300 mOsm (94 ± 14 µm³, from Evans &amp; Fung 1972), <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101712&amp;ver=4" rel="noopener">https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101712&amp;ver=4</a> — the page timed out on direct fetch, so the value was read from a search-result excerpt of the page.</li>
+<li>Freeman SA, Grinstein S. <i>Phagocytosis: receptors, signal integration, and the cytoskeleton.</i> Immunological Reviews 262(1):193–215 (2014), doi:10.1111/imr.12212, <a href="https://pubmed.ncbi.nlm.nih.gov/25319336/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/25319336/</a> — abstract only; supports "actin polymerization propels pseudopod extension".</li>
+<li>Low PC et al. *Phosphoinositide 3-kinase δ regulates membrane fission of Golgi carriers for selective cytokine secretion.* J Cell Biol 190(6):1053–1065 (2010), doi:10.1083/jcb.201001028, CC BY-NC-SA 3.0 via PubMed Central, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3101599/" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC3101599/</a> — in activated macrophages TNF leaves in carriers formed at the trans-Golgi network. Findings cited, no text copied.</li>
+<li>Lacy P, Stow JL. *Cytokine release from innate immune cells: association with diverse membrane trafficking pathways.* Blood 118(1):9–18 (2011), doi:10.1182/blood-2010-08-265892, <a href="https://pubmed.ncbi.nlm.nih.gov/21562044/" rel="noopener">https://pubmed.ncbi.nlm.nih.gov/21562044/</a> — abstract only; cytokine release uses multiple organelles and routes.</li>
+</ul>
+<p>Claims that no source we read supports were removed in v1.1 (for example, that the red-cell dimple is where the nucleus used to be, that red cells make ATP without oxygen, and that the macrophage Golgi ships enzymes to lysosomes).</p>
+<p>NCBI Bookshelf (Alberts, <i>Molecular Biology of the Cell</i>) was considered but could not be fetched from the build machine (bot check), so it is <b>not</b> cited.</p>
+<h2>Design inspiration</h2>
+<p>Visual direction (dark cinematic stage, bright accent palette, rounded display type, glassy panels) was inspired by the public site <a href="https://iamtechartist.com" rel="noopener">https://iamtechartist.com</a>. No code, assets, images or text from that site were copied.</p>
+<p>Research and education only — not medical advice.</p></main></body></html>

@@ -1,0 +1,22 @@
+# Credits for the UI polish pass (RES-10)
+
+Every effect in this pass is **original code written for this site**, in plain CSS and React, with no new packages. Nothing was
+copied or pasted from any library. The libraries below only gave me the idea of an effect; I read their public pages and wrote
+my own version. Licences were checked on 7 December 2026 from each project's own LICENSE file or terms page.
+
+| Idea in this site | Inspired by | Source | Licence found | How it was used |
+|---|---|---|---|---|
+| The skills marquee (`components/SkillMarquee.tsx`, `.mq-*` in `app/polish.css`): an endless row that pauses on hover | Magic UI, Marquee | https://magicui.design/docs/components/marquee | MIT, copyright Magic UI (`LICENSE.md` in github.com/magicuidesign/magicui) | **Inspired by.** The idea (a looping row with a pause on hover, made seamless by repeating the content) is general. My version is a different structure: a two-list track moved with a CSS `translate`, a real Pause button, an `aria-hidden` loop copy, and a plain wrapped list for reduced motion. No Magic UI code is used. |
+| The soft light that follows the pointer on a project card (`components/Polish.tsx`, `::after` on cards) | Magic UI, Magic Card | https://magicui.design/docs/components/magic-card | MIT, copyright Magic UI | **Inspired by.** Mine is a CSS radial gradient driven by two custom properties (`--mx`, `--my`) set by a 20-line pointer handler. No Magic UI code is used. |
+| The same pointer light, and the idea of a card that lifts on hover | React Bits, Spotlight Card | https://reactbits.dev/components/spotlight-card | MIT **plus the Commons Clause** (`LICENSE.md` in github.com/DavidHDev/react-bits: you may use the components in a site, but not sell, sublicense or redistribute them or a ported version) | **Inspired by only, nothing adapted.** I read only the public description page, not the source. Because of the Commons Clause I did not port or adapt any React Bits code, which keeps this repo clear of it. |
+| Scroll reveal, staged hero entrance, floating card stack, drawn underline, drifting glow | General CSS techniques (scroll-driven animations, keyframes, individual `translate` / `rotate` / `scale` properties) | https://developer.mozilla.org/docs/Web/CSS/animation-timeline | Documentation, no code taken | **Own code.** Nothing adapted. |
+| Component libraries checked for licence only | 21st.dev | https://21st.dev/terms | **No single licence.** Components belong to their individual authors, each under its own terms; the site's terms forbid republishing demos, previews and media and require a link back when a component is redistributed | **Not used.** Unclear per-component licensing, so no code or idea was taken. |
+| | Uiverse.io | https://github.com/uiverse-io/galaxy | MIT, copyright 2023 Uiverse.io | **Not used** in this pass. Licence recorded for later: permissive, would need attribution if any element were adapted. |
+| Reference sites | Mobbin, Inspora, Designeer | https://mobbin.com , https://inspora.design , https://designeer.xyz | Not libraries; their screenshots and designs are the owners' work and not licensed for reuse | **Reference only.** Nothing copied; no screenshot or asset is in this repo. |
+
+## Rules this pass followed
+
+- Only MIT, Apache-2.0 or similarly permissive code may be adapted, with attribution here. Nothing in this pass needed adapting.
+- GPL, Commons Clause, "no redistribution" and unclear licences are not used as a code source.
+- No new dependencies (`package.json` is unchanged), no analytics, no outside requests, self-hosted fonts only.
+- Every animation is off with `prefers-reduced-motion: reduce` and has a plain finished state.

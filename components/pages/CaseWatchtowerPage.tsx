@@ -1,4 +1,5 @@
 import TechNotes from '@/components/TechNotes';
+import RefreshSections from '@/components/pages/RefreshSections';
 import EvidenceStrip from '@/components/showcase/EvidenceStrip';
 import ClipPlayer from '@/components/showcase/ClipPlayer';
 import NumberedShot from '@/components/showcase/NumberedShot';
@@ -285,6 +286,7 @@ export default function CaseWatchtowerPage() {
             </ul>
           </div>{' '}
         </section>{' '}
+        <RefreshSections slug="watchtower" label="Watchtower in numbers" />{' '}
         <TechNotes name="Watchtower" />{' '}
         <section className="d2432df0">
           <div className="d2535f62">
