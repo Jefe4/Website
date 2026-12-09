@@ -1,8 +1,12 @@
 // Case-study sections for the project refresh (RES-12): a note, a numbers strip, what it keeps to, what it does,
 // "since this page was written" rows that open on select, a contact sheet, problems and outcomes.
 // Text comes from data/refresh-pages.json. Native <details>, so it works without JavaScript and has no motion.
+// Addendum 12 adds two optional parts: `depth` (scroll depth cut from one real screenshot, CSS only) and
+// `clip` (one short real screen recording that plays muted while on screen; poster only under reduced motion).
 import EvidenceStrip from '@/components/showcase/EvidenceStrip';
 import ContactSheet from '@/components/showcase/ContactSheet';
+import DepthStack, { type Depth } from '@/components/showcase/DepthStack';
+import LoopClip, { type Loop } from '@/components/showcase/LoopClip';
 import raw from '@/data/refresh-pages.json';
 import type { Evidence, Sheet } from '@/lib/showcase';
 
@@ -14,6 +18,8 @@ type Page = {
   does?: { heading: string; items: Item[] };
   updates?: { heading: string; sub: string; items: Item[] };
   sheet?: Sheet;
+  depth?: Depth;
+  clip?: Loop;
   challenges?: { heading: string; items: Item[] };
   outcomes?: { heading: string; items: string[] };
 };
@@ -72,6 +78,8 @@ export default function RefreshSections({ slug, part = 'all', label }: { slug: s
           </div>
         </section>
       ) : null}
+      {bottom && d.depth ? <DepthStack data={d.depth} /> : null}
+      {bottom && d.clip ? <LoopClip data={d.clip} /> : null}
       {bottom && d.sheet ? (
         <section className="sc-section" id="screens" aria-labelledby="screens-h">
           <div className="sc-head">
