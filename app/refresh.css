@@ -29,6 +29,31 @@
   0%, 100% { translate: 0 0; box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
   50% { translate: 0 calc(var(--dp-lift) * -1); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
 }
+
+/* Addendum 13: picture history. A dated strip, and a then / now compare driven by a native range input and
+   clip-path (no motion of its own, so nothing to switch off; without scripting it is two pictures side by side). */
+.hi-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.hi-item { display: flex; flex-direction: column; gap: 8px; }
+.hi-tile { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper-2); }
+.hi-tile img { display: block; width: 100%; height: auto; }
+.hi-tile:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.hi-cap { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.hi-date { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); }
+.hi-compare { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.hi-h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
+.tn { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.tn-stage { position: relative; background: var(--paper-2); overflow: hidden; }
+.tn-stage img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+.tn-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--white); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.tn-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; background: var(--paper-2); border-top: 1px solid var(--border); font-size: 14px; color: var(--ink); }
+.tn-range { width: 100%; min-height: 32px; accent-color: var(--green); cursor: ew-resize; }
+.tn-range:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tn-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.tn-fig { margin: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper-2); }
+.tn-fig img { display: block; width: 100%; height: auto; }
+.tn-cap { margin: 0; padding: 10px 14px; font-size: 14px; color: var(--ink); border-top: 1px solid var(--border); }
+@media (max-width: 560px) { .tn-bar { grid-template-columns: 1fr 1fr; } .tn-range { grid-column: 1 / -1; grid-row: 2; } .tn-end-r { text-align: right; } }
+
 /* Addendum 13: the one footer link to the earlier site. */
 .site-earlier { margin: 0; padding: 12px 32px 40px; text-align: center; font-size: 14px; background: var(--paper); color: var(--ink); }
 .site-earlier a { color: var(--ink); text-underline-offset: 3px; }

@@ -3,10 +3,12 @@
 // Text comes from data/refresh-pages.json. Native <details>, so it works without JavaScript and has no motion.
 // Addendum 12 adds two optional parts: `depth` (scroll depth cut from one real screenshot, CSS only) and
 // `clip` (one short real screen recording that plays muted while on screen; poster only under reduced motion).
+// Addendum 13 adds `history`: dated real pictures, oldest first, with a then / now compare per repeated screen.
 import EvidenceStrip from '@/components/showcase/EvidenceStrip';
 import ContactSheet from '@/components/showcase/ContactSheet';
 import DepthStack, { type Depth } from '@/components/showcase/DepthStack';
 import LoopClip, { type Loop } from '@/components/showcase/LoopClip';
+import HistorySection, { type HistoryItem } from '@/components/showcase/HistorySection';
 import raw from '@/data/refresh-pages.json';
 import type { Evidence, Sheet } from '@/lib/showcase';
 
@@ -20,6 +22,8 @@ type Page = {
   sheet?: Sheet;
   depth?: Depth;
   clip?: Loop;
+  history?: HistoryItem[];
+  historyNote?: string;
   challenges?: { heading: string; items: Item[] };
   outcomes?: { heading: string; items: string[] };
 };
@@ -89,6 +93,7 @@ export default function RefreshSections({ slug, part = 'all', label }: { slug: s
           <ContactSheet data={d.sheet} id="sheet" />
         </section>
       ) : null}
+      {bottom && d.history ? <HistorySection items={d.history} note={d.historyNote} /> : null}
       {bottom && d.challenges ? (
         <section className="d767a2c8" id="challenges" aria-labelledby="challenges-h">
           <h2 className="dc80d679" id="challenges-h">{d.challenges.heading}</h2>
