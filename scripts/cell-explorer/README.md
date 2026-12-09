@@ -4,22 +4,18 @@
 react-three-fiber). It is served as is by the static export. It needs no backend and makes no outside requests;
 the fonts and every script are inside the folder.
 
-Source: the Cell Explorer project, commit 2637e39 (Cell bot's repository, read-only here; not copied into this repo).
-`cell-explorer-live.patch` holds the small changes made for the site, applied to that commit:
+Source: the Cell Explorer project v1.1, commit 9142e5d (Cell bot's repository, read-only here; not copied into this repo).
 
-- `index.html`: description lists all six cells; a `<noscript>` message linking back to the case study.
-- `src/scene/Stage.tsx`: shows a clear message instead of the 3D view when WebGL is missing or fails to start
-  (the parts list, descriptions, sizes chart and sources keep working); the canvas stops drawing while the tab is hidden.
-- `src/App.tsx`: Glow (bloom, which redraws every frame) starts off when the system asks for reduced motion;
-  a footer with links to the case study and to the credits page; `no-gl` class so the parts list stays visible on phones without WebGL.
-- `src/styles.css`: styles for those.
-- `scripts/credits.mjs`: renders the project's CREDITS.md to `credits.html` (software, fonts and source licenses).
+`cell-explorer-live.merged-in-5351a9b.patch` is the patch written for the first site build (v1, 2637e39). The Cell bot
+merged it into its repository as 5351a9b and made the footer's site links relative, so **do not apply it again**.
+It is kept only as a record. v1.1 adds sourcing (64c9804) and performance work (adc4e48: poster first, lazy three.js /
+react-three-fiber chunk, Start button on phones and low-end devices, preloaded fonts). The build itself generates
+`credits.html` (from CREDITS.md) and `robots.txt`.
 
-Rebuild (in a scratch copy of the source, never in the Cell Explorer repo; install packages only there):
+Rebuild (in a scratch copy of the source at 9142e5d, never in the Cell Explorer repo; install packages only there):
 
 ```
-git apply cell-explorer-live.patch        # inside the copy
-npm ci && node scripts/credits.mjs && npx vite build --base=/work/cell-explorer/app/
+npm ci && npm run build          # base is './' (relative), which works under /work/cell-explorer/app/
 # then replace public/work/cell-explorer/app/ with the copy's dist/
 ```
 
