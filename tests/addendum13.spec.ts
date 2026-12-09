@@ -35,7 +35,7 @@ test('then / now compare works from the keyboard and moves the clip', async ({ p
   await range.focus();
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
   await expect(range).toHaveValue('55');
-  await expect(page.locator('#history .tn-then')).toHaveAttribute('style', /inset\(0px? 45% 0px? 0px?\)/);
+  await expect(page.locator('#history .tnw-then')).toHaveAttribute('style', /inset\(0px? 45% 0px? 0px?\)/);
   await page.keyboard.press('Home');
   await expect(range).toHaveValue('0');
   await page.keyboard.press('End');
@@ -48,8 +48,8 @@ test('then / now falls back to two still pictures under reduced motion and witho
     const page = await ctx.newPage();
     await page.goto('/work/watchtower/');
     await expect(page.locator('#history input[type="range"]')).toHaveCount(0);
-    await expect(page.locator('#history .tn-pair')).toHaveCount(2);
-    await expect(page.locator('#history .tn-pair').first().locator('figure')).toHaveCount(2);
+    await expect(page.locator('#history .tnw-pair')).toHaveCount(2);
+    await expect(page.locator('#history .tnw-pair').first().locator('figure')).toHaveCount(2);
     await ctx.close();
   }
 });

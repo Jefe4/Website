@@ -14,7 +14,7 @@ const HOME_ANCHOR = /(["'`])\/#/g; // "/#work"
 const HOME = /(href\\?"?\s*[:=]\s*\\?["'])\/(\\?["'])/g; // href="/", "href":"/", href:"/"
 const TEXT = new Set(['.html', '.txt', '.js', '.css', '.json', '.xml', '.webmanifest', '.svg']);
 let files = 0, hits = 0, banners = 0;
-const BANNER = '<div class="classic-banner" role="note" lang="en" style="margin:0;padding:9px 16px;text-align:center;font:14px/1.4 system-ui,sans-serif;background:#efeae0;color:#1c1b19;border-bottom:1px solid #d8d2c4">You are viewing the earlier version of this site. <a href="/" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Go to the new version.</a></div>';
+const BANNER = '<div class="classic-banner" role="note" lang="en" style="margin:0;padding:9px 16px;text-align:center;font:14px/1.4 var(--font-sans,system-ui),system-ui,sans-serif;background:#efeae0;color:#1c1b19;border-bottom:1px solid #d8d2c4">You are viewing the earlier version of this site. <a href="/" style="color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px">Go to the new version.</a></div>';
 const walk = (d) => {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
