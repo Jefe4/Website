@@ -1,6 +1,6 @@
 export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
-  '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/',
+  '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/', '/work/mission-control/office/',
   '/work/pentesting/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/', '/work/swarm/', '/work/automation/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/supply/', '/work/publish-kit/', '/work/iron-brief/', '/work/decompiler-desk/', '/work/board-lab/', '/work/cell-explorer/',
   '/story/', '/es/', '/one-page/',
 ];
@@ -31,6 +31,15 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/github\.com\/corrancho\/npm-security-mcp$/,
   /^https:\/\/releasealert\.dev\/$/,
   /^https:\/\/github\.com\/mvanhorn\/last30days-skill$/,
+  // Mission Control office styles: the sources cited for the six world office styles (exact URLs only).
+  /^https:\/\/www\.haradaeigo\.com\/japanese-culture\/en\/island-desks$/,
+  /^https:\/\/officeprinciples\.com\/insights\/scandinavian-interior-design-modern-workplace-benefits$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Office_landscape$/,
+  /^https:\/\/www\.wired\.com\/2014\/04\/how-offices-accidentally-became-hellish-cubicle-farms\/$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Olivetti$/,
+  /^https:\/\/whc\.unesco\.org\/en\/list\/1538$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Siheyuan$/,
+  /^https:\/\/www\.referchina\.com\/2019\/08\/from-office-desks-to-public-parks_96\.html$/,
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
 ];
 
