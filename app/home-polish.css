@@ -34,10 +34,10 @@
   .ddf8e3cd > .d4624ff5 > .dabc4c9b { order: -3; }
   .ddf8e3cd > .d4624ff5 > .sb-slot { order: -2; }
   .ddf8e3cd > .d4624ff5 > .d5b871b4 { order: -1; }
-  .vs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 20px 10px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .vs::-webkit-scrollbar { display: none; }
-  .vs > * { flex: 0 0 auto; }
-  .vs > :last-child { margin-right: 24px; }
+  div.vs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 20px 10px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  div.vs::-webkit-scrollbar { display: none; }
+  div.vs > * { flex: 0 0 auto; }
+  div.vs > :last-child { margin-right: 24px; }
   .de63908b { padding-top: 32px; gap: 40px; }
 }
 

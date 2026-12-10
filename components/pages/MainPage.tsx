@@ -56,7 +56,7 @@ export default function MainPage() {
           {' '}
           <div className="d9fa42da">
             {' '}
-            <p className="d5bbe148">{'Jeffrey Gomez · Building AI systems · Arlington, Virginia'}</p>{' '}
+            <p className="d5bbe148">{'Building AI systems · Arlington, Virginia'}</p>{' '}
             <h1 className="dbf9d330">
               {'I build AI systems you can '}
               <em className="d7adc4f6">{'check.'}</em>
