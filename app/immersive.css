@@ -45,7 +45,9 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
 .ih-title { position: absolute; z-index: 7; pointer-events: none; left: 50%; transform: translateX(-50%); bottom: calc(37.5cqw + 1px); width: 94cqw; margin: 0; text-align: center;
   font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt); letter-spacing: var(--ih-title-ls);
   font-size: clamp(30px, 6.4cqw, 80px); line-height: 1.02; color: var(--ih-title); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
-.ih-title em { font-style: italic; color: inherit; }
+/* Upright, not italic: the italic serif file cost the phone home about 0.3 s of first paint and its Lighthouse 90 (live fixes,
+   10 Dec). On phones, where the headline sits on the page, the second line takes the site's green instead. */
+.ih-title em { font-style: normal; color: inherit; }
 /* Hotspots: native <details>, so they open with a tap, a click, Enter or Space, and read out with a screen reader. */
 .ih-spot { position: absolute; z-index: 6; pointer-events: auto; transform: translate(-50%, -50%); }
 .ih-spot > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 24px; min-height: 24px; border-radius: 999px; }
@@ -151,6 +153,7 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
   .ih-rooms-sub { font-size: 16px; }
   .ih-chrome { height: 24px; }
   .ih-title em { display: block; }
+  .ih-scene > .ih-title em { color: var(--ih-accent); }
   .ih-room-cap { grid-template-columns: minmax(0, 1fr); }
   .ih-room-cap > * { grid-column: 1 !important; grid-row: auto !important; }
   .ih-room-link { white-space: normal; }
