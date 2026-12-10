@@ -1,5 +1,7 @@
 
-// Classic / Liquid design switch (shown on every page, bottom left).
+// Standard / Liquid design switch. From 900 px up it sits in the header just before Search; on phones it floats bottom left.
+// Live fix 11 (10 Dec): the visible option is named "Standard" (it was "Classic", which clashed with the footer's
+// "Earlier version" link to /classic/). The stored value and ?design=classic stay as they were, so saved choices still work.
 // A server component on purpose: it ships no React code of its own. Its behaviour is one small
 // plain script after the markup (switch clicks, the pointer light, the Chromium flag), which also
 // keeps Classic's mobile performance where it was.
@@ -16,7 +18,6 @@ const SWITCH_SCRIPT = [
 "(function(){",
 "var root=document.documentElement,KEY='design',box=document.querySelector('.ds');",
 "if(!box)return;",
-"if('userAgentData' in navigator)root.dataset.refract='';",
 "function isLiquid(){return root.dataset.design==='liquid'}",
 "function mark(){var l=isLiquid();box.querySelector('.ds-classic').setAttribute('aria-pressed',String(!l));box.querySelector('.ds-liquid').setAttribute('aria-pressed',String(l))}",
 "mark();",
@@ -53,19 +54,12 @@ export default function DesignSwitch() {
         <span className="ds-track">
           <span className="ds-drop" aria-hidden="true" />
           <button type="button" className="ds-btn ds-classic" data-design-choice="classic" aria-pressed="true">
-            {'Classic'}
+            {'Standard'}
           </button>
           <button type="button" className="ds-btn ds-liquid" data-design-choice="liquid" aria-pressed="false">
             {'Liquid'}
           </button>
         </span>
-        {/* the gentle ripple seen through the glass header and this switch (Chromium only, see public/liquid/liquid.css) */}
-        <svg className="ds-refract" aria-hidden="true" focusable="false" width="0" height="0" style={{ position: 'absolute' }}>
-          <filter id="lq-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves={1} seed={7} result="ripple" />
-            <feDisplacementMap in="SourceGraphic" in2="ripple" scale={10} xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
       </div>
       <script dangerouslySetInnerHTML={{ __html: SWITCH_SCRIPT }} />
     </>

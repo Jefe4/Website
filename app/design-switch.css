@@ -1,4 +1,4 @@
-/* The Classic / Liquid design switch (components/DesignSwitch.tsx). Always loaded: the switch shows in both designs.
+/* The Standard / Liquid design switch (components/DesignSwitch.tsx; internally the values are still classic and liquid). Always loaded: the switch shows in both designs.
    Its Liquid look, and the Liquid design itself, live in public/liquid/ and load only when Liquid is on. */
 
 .ds {
@@ -42,7 +42,42 @@ html[data-theme='dark'][data-design='liquid'] .ds-liquid { color: #1B1A18; }
   .ds-label { display: none; }
   .ds { left: 12px; bottom: 12px; }
 }
-@media print { .ds { display: none; } }
-body:has(.onepage-root) .ds { display: none; } /* the print sheet keeps its single page */
-
-@media (prefers-reduced-motion: reduce) { .ds-drop { transition: none; } }
+/* Live fix 8 (review A5 and answer 2): the switch no longer sits on the page's text.
+   Phones and narrow windows: it stays floating but compact, and the page gets 76 px at the bottom so its last lines clear
+   both floating buttons (this switch and "Ask about Jeffrey"). */
+@media screen and (max-width: 899px) {
+  .ds { padding: 3px; font-size: 13px; }
+  .ds-btn { min-width: 0; min-height: 36px; padding: 0 12px; }
+  body:not(:has(.onepage-root)) { padding-bottom: 76px; } /* not the one-page print sheet, which must stay one page */
+}
+/* 900 px and up: it sits in the header, just before Search, at a fixed width. The header's search slot reserves the room
+   (a 150 px spacer drawn before the Search button), and the switch is placed on that spacer with CSS anchor positioning,
+   so nothing moves when it appears and the page's own markup is untouched. Browsers without anchor positioning keep it
+   floating bottom left, as before. The home page's header has more links, so there it starts at 1280 px (below that the
+   extra room would push its header onto another row). */
+@media (min-width: 900px) {
+  @supports (anchor-name: --ds) and (top: anchor(--ds top)) {
+    html:not([data-home]) .theme-root > header .sb-slot { anchor-name: --ds-slot; }
+    html:not([data-home]) .theme-root > header .sb-slot::before { content: ''; flex: 0 0 150px; height: 1px; margin-right: 10px; }
+    html:not([data-home]) body:has(.theme-root > header .sb-slot) .ds {
+      position: absolute; position-anchor: --ds-slot; left: anchor(left); top: anchor(center); bottom: auto;
+      translate: 0 -50%; width: 150px; padding: 3px; box-shadow: none; font-size: 13px;
+    }
+    html:not([data-home]) body:has(.theme-root > header .sb-slot) .ds-label { display: none; }
+    html:not([data-home]) body:has(.theme-root > header .sb-slot) .ds-track { width: 100%; }
+    html:not([data-home]) body:has(.theme-root > header .sb-slot) .ds-btn { min-width: 0; min-height: 34px; padding: 0 10px; }
+  }
+}
+@media (min-width: 1280px) {
+  @supports (anchor-name: --ds) and (top: anchor(--ds top)) {
+    html[data-home] .theme-root > header .sb-slot { anchor-name: --ds-slot; }
+    html[data-home] .theme-root > header .sb-slot::before { content: ''; flex: 0 0 150px; height: 1px; margin-right: 10px; }
+    html[data-home] body:has(.theme-root > header .sb-slot) .ds {
+      position: absolute; position-anchor: --ds-slot; left: anchor(left); top: anchor(center); bottom: auto;
+      translate: 0 -50%; width: 150px; padding: 3px; box-shadow: none; font-size: 13px;
+    }
+    html[data-home] body:has(.theme-root > header .sb-slot) .ds-label { display: none; }
+    html[data-home] body:has(.theme-root > header .sb-slot) .ds-track { width: 100%; }
+    html[data-home] body:has(.theme-root > header .sb-slot) .ds-btn { min-width: 0; min-height: 34px; padding: 0 10px; }
+  }
+}

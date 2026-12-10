@@ -24,7 +24,7 @@ html[data-design='liquid'] {
   --lq-fill: rgba(255, 255, 255, 0.60);
   --lq-fill-inner: rgba(255, 255, 255, 0.45);
   --lq-fill-hover: rgba(255, 255, 255, 0.80);
-  --lq-fill-bar: rgba(255, 255, 255, 0.55);
+  --lq-fill-bar: rgba(255, 255, 255, 0.72); /* review A3: 0.55 let page text read through the bar */
   --lq-edge: rgba(255, 255, 255, 0.80);
   --lq-glint: rgba(255, 255, 255, 0.60);
   --lq-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
@@ -33,7 +33,7 @@ html[data-design='liquid'] {
     0 6px 16px -8px rgba(30, 44, 60, 0.35);
   --lq-sheen: radial-gradient(110% 75% at var(--mx) var(--my), var(--lq-glint), rgba(255, 255, 255, 0) 60%);
   --lq-sheen-solid: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 55%);
-  --lq-blur: blur(18px) saturate(175%);
+  --lq-blur: blur(24px) saturate(175%);
   --lq-radius: 22px;
   scroll-padding-top: 100px;
 }
@@ -47,7 +47,7 @@ html[data-design='liquid'][data-theme='dark'] {
   --lq-fill: rgba(30, 34, 40, 0.58);
   --lq-fill-inner: rgba(36, 40, 47, 0.50);
   --lq-fill-hover: rgba(48, 54, 62, 0.75);
-  --lq-fill-bar: rgba(24, 28, 33, 0.55);
+  --lq-fill-bar: rgba(24, 28, 33, 0.70);
   --lq-edge: rgba(255, 255, 255, 0.14);
   --lq-glint: rgba(255, 255, 255, 0.10);
   --lq-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04),
@@ -64,7 +64,7 @@ html[data-design='liquid'][data-theme='dark'] {
     --lq-fill: rgba(30, 34, 40, 0.58);
     --lq-fill-inner: rgba(36, 40, 47, 0.50);
     --lq-fill-hover: rgba(48, 54, 62, 0.75);
-    --lq-fill-bar: rgba(24, 28, 33, 0.55);
+    --lq-fill-bar: rgba(24, 28, 33, 0.70);
     --lq-edge: rgba(255, 255, 255, 0.14);
     --lq-glint: rgba(255, 255, 255, 0.10);
     --lq-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04),
@@ -102,16 +102,11 @@ html[data-design='liquid'] .theme-root > header {
   -webkit-backdrop-filter: var(--lq-blur); backdrop-filter: var(--lq-blur);
 }
 @media (min-width: 900px) {
-  /* Wide screens: the bar stays on top while the page scrolls beneath it. */
-  html[data-design='liquid'] .theme-root > header { position: sticky; top: 12px; max-width: 1200px; margin: 12px auto 8px; }
-}
-/* Chromium only (the switch sets data-refract): a faint ripple in what shows through the
-   bar, from the SVG filter in components/DesignSwitch.tsx. Other browsers keep plain frosted glass. */
-@media (min-width: 900px) and (pointer: fine) {
-  html[data-design='liquid'][data-refract] .theme-root > header,
-  html[data-design='liquid'][data-refract] .ds {
-    backdrop-filter: url(#lq-refract) blur(16px) saturate(175%);
-  }
+  /* Wide screens: the bar stays on top while the page scrolls beneath it. Review A3 (live fix 7): it now docks flush to
+     the top of the window (top: 0, square top corners), so no page text scrolls through a gap above it. The SVG ripple
+     filter is gone (review A2): in Chromium it left a band along the top of the bar unblurred, so headings showed sharp. */
+  html[data-design='liquid'] .theme-root > header { position: sticky; top: 0; max-width: 1200px; margin: 0 auto 8px;
+    border-top: 0; border-radius: 0 0 var(--lq-radius) var(--lq-radius); }
 }
 
 /* ---------- page pieces ---------- */
@@ -135,6 +130,19 @@ html[data-design='liquid'][data-theme='dark'] .site-earlier, html[data-design='l
   html[data-design='liquid']:not([data-theme]) .site-earlier, html[data-design='liquid']:not([data-theme]) .site-earlier a { color: #ECE6D8; }
 }
 html[data-design='liquid'] :is(footer) { border-radius: var(--lq-radius) var(--lq-radius) 0 0; }
+
+/* Control room (.d290e050, the room's root; review A4, live fix 9): the room stays dark whatever the theme, so the switch and the Search button keep
+   the dark glass there instead of light glass (they were grey on grey, under 3:1). */
+html[data-design='liquid'] .d290e050 .sb-button.sb-button { background-color: transparent; background-image: none; box-shadow: none; border-color: var(--room-line); color: var(--room-ink); }
+html[data-design='liquid'] .d290e050 .sb-button.sb-button kbd { background: transparent; border-color: var(--room-line); color: var(--room-muted); }
+html[data-design='liquid'] body:has(.d290e050) .ds.ds {
+  --lq-fill-bar: rgba(24, 28, 33, 0.72); --lq-edge: rgba(255, 255, 255, 0.14); --lq-glint: rgba(255, 255, 255, 0.10);
+  --lq-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  color: #ECE6D8;
+}
+html[data-design='liquid'] body:has(.d290e050) .ds .ds-label { color: #B3AC9C; }
+html[data-design='liquid'] body:has(.d290e050) .ds .ds-drop { background-color: #ECE6D8; }
+html[data-design='liquid'] body:has(.d290e050) .ds .ds-liquid { color: #1B1A18; }
 
 /* in Liquid the switch itself is a glass capsule and the marker a droplet */
 html[data-design='liquid'] .ds {
@@ -261,7 +269,7 @@ html[data-design='liquid'] :is(
   .tnw-fig,
   .tnw-line,
   .tnw-stage
-) {
+):not(:where(.ce-open, .ch-fab, .ch-q, .ch-send, .ch-tab[aria-selected='true'], .d0a499dc, .d17a5b87, .d1a542ce, .d2448b20, .d41fac0d, .d46d7184, .d5205d13, .d62831f6, .d7c04486, .d9025d65, .d940c2fc, .da06cdf1, .da52b81f, .dabc4c9b, .dd22c378, .dfeb4cca, .pf-dot-done, .sc-btn-dark, .sc-btn[aria-pressed='true'], .sc-pin, .sc-thumb-cap, .skip-link, .vs-link.is-on)) {
   background-color: var(--lq-fill);
   background-image: var(--lq-sheen);
   border-color: var(--lq-edge);
@@ -343,7 +351,7 @@ html[data-design='liquid'] :is(a, button):is(
   .tnw-fig,
   .tnw-line,
   .tnw-stage
-):hover { background-color: var(--lq-fill-hover); }
+):not(:where(.ce-open, .ch-fab, .ch-q, .ch-send, .ch-tab[aria-selected='true'], .d0a499dc, .d17a5b87, .d1a542ce, .d2448b20, .d41fac0d, .d46d7184, .d5205d13, .d62831f6, .d7c04486, .d9025d65, .d940c2fc, .da06cdf1, .da52b81f, .dabc4c9b, .dd22c378, .dfeb4cca, .pf-dot-done, .sc-btn-dark, .sc-btn[aria-pressed='true'], .sc-pin, .sc-thumb-cap, .skip-link, .vs-link.is-on)):hover { background-color: var(--lq-fill-hover); }
 
 html[data-design='liquid'] :is(
   .ce-open,

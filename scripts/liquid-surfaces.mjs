@@ -38,6 +38,12 @@ for (const name of FILES) {
   }
 }
 for (const s of groups.cards) groups.bands.delete(s);
+// Review round 1, A1 (live fix 6): a solid button (dark fill, light text) must never get the light "cards" glass fill, or its
+// text sits on a fill of its own colour (the clip Pause/Play button was about 1.1:1). Solids leave the cards set, and the
+// cards rules skip any element that also matches a solid (.sc-btn.sc-btn-dark, .sc-btn[aria-pressed='true']).
+// :not(:where()) keeps the rules' specificity where it was.
+for (const s of groups.solids) groups.cards.delete(s);
+const NOT_SOLID = ':not(:where(' + [...groups.solids].sort().join(', ') + '))';
 
 const L = "html[data-design='liquid']";
 const list = (set) => [...set].sort().join(',\n  ');
@@ -45,9 +51,9 @@ const head = readFileSync(new URL('../styles/liquid-design.css', import.meta.url
 const out = '/* public/liquid/liquid.css is BUILT by scripts/liquid-surfaces.mjs. Edit styles/liquid-design.css, then rerun it. */\n\n' + head +
 '\n/* ---------- generated surface map: what each existing Classic surface turns into ---------- */\n\n' +
 L + ' :is(\n  ' + list(groups.bands) + '\n) { background-color: transparent; }\n\n' +
-L + ' :is(\n  ' + list(groups.cards) + '\n) {\n  background-color: var(--lq-fill);\n  background-image: var(--lq-sheen);\n  border-color: var(--lq-edge);\n  box-shadow: var(--lq-shadow);\n  transition: --mx 0.5s ease, --my 0.5s ease, background-color 0.2s ease;\n}\n\n' +
+L + ' :is(\n  ' + list(groups.cards) + '\n)' + NOT_SOLID + ' {\n  background-color: var(--lq-fill);\n  background-image: var(--lq-sheen);\n  border-color: var(--lq-edge);\n  box-shadow: var(--lq-shadow);\n  transition: --mx 0.5s ease, --my 0.5s ease, background-color 0.2s ease;\n}\n\n' +
 L + ' :is(\n  ' + list(groups.inner) + '\n) { background-color: var(--lq-fill-inner); border-color: var(--lq-edge); }\n\n' +
-L + ' :is(a, button):is(\n  ' + list(groups.cards) + '\n):hover { background-color: var(--lq-fill-hover); }\n\n' +
+L + ' :is(a, button):is(\n  ' + list(groups.cards) + '\n)' + NOT_SOLID + ':hover { background-color: var(--lq-fill-hover); }\n\n' +
 L + ' :is(\n  ' + list(groups.pills) + '\n) { box-shadow: var(--lq-pill-shadow); }\n\n' +
 L + ' :is(\n  ' + list(groups.solids) + '\n) { background-image: var(--lq-sheen-solid); box-shadow: var(--lq-pill-shadow); }\n';
 const target = new URL('../public/liquid/liquid.css', import.meta.url);
