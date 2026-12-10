@@ -1,0 +1,171 @@
+{
+ "perspective": {
+  "base": "perspective",
+  "tag": "globe",
+  "master": [
+   1600,
+   1000
+  ],
+  "box": [
+   500,
+   325,
+   600,
+   600
+  ],
+  "circle_master_px": [
+   799.44,
+   632.34,
+   289.29
+  ],
+  "disks": [],
+  "planes": {
+   "640": {
+    "file": "perspective-globe-640.webp",
+    "size": [
+     240,
+     240
+    ],
+    "box_px": [
+     200,
+     130,
+     240,
+     240
+    ],
+    "bytes": 35646,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 42288,
+    "feather_px": 747
+   },
+   "1024": {
+    "file": "perspective-globe-1024.webp",
+    "size": [
+     384,
+     384
+    ],
+    "box_px": [
+     320,
+     208,
+     384,
+     384
+    ],
+    "bytes": 74206,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 108558,
+    "feather_px": 1186
+   },
+   "1600": {
+    "file": "perspective-globe-1600.webp",
+    "size": [
+     600,
+     600
+    ],
+    "box_px": [
+     500,
+     325,
+     600,
+     600
+    ],
+    "bytes": 163984,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 265645,
+    "feather_px": 1776
+   }
+  },
+  "pct": [
+   31.25,
+   32.5,
+   37.5,
+   60.0
+  ]
+ },
+ "wt-globe": {
+  "base": "wt-globe",
+  "tag": "globe",
+  "master": [
+   1440,
+   900
+  ],
+  "box": [
+   180,
+   90,
+   765,
+   765
+  ],
+  "circle_master_px": [
+   554.49,
+   484.42,
+   347.5
+  ],
+  "disks": [
+   [
+    547.31,
+    137.32,
+    9.4
+   ],
+   [
+    804.24,
+    244.17,
+    9.4
+   ]
+  ],
+  "planes": {
+   "640": {
+    "file": "wt-globe-globe-640.webp",
+    "size": [
+     340,
+     340
+    ],
+    "box_px": [
+     80,
+     40,
+     340,
+     340
+    ],
+    "bytes": 32654,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 75041,
+    "feather_px": 970
+   },
+   "1024": {
+    "file": "wt-globe-globe-1024.webp",
+    "size": [
+     544,
+     544
+    ],
+    "box_px": [
+     128,
+     64,
+     544,
+     544
+    ],
+    "bytes": 72272,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 192547,
+    "feather_px": 1557
+   },
+   "1440": {
+    "file": "wt-globe-globe-1440.webp",
+    "size": [
+     765,
+     765
+    ],
+    "box_px": [
+     180,
+     90,
+     765,
+     765
+    ],
+    "bytes": 126936,
+    "visible_px_differing_from_capture": 0,
+    "opaque": 381219,
+    "feather_px": 2184
+   }
+  },
+  "pct": [
+   12.5,
+   10.0,
+   53.125,
+   85.0
+  ]
+ }
+}

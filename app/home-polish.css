@@ -68,6 +68,8 @@
 .zm-base { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 0 0 1px var(--border); }
 .zm-plane { position: absolute; display: block; opacity: 0; pointer-events: none; transform-origin: 50% 50%; }
 .zm-plane--lift { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 1.2cqw 1.4cqw rgba(12, 12, 10, 0.45)); transition: transform 0.95s cubic-bezier(0.45, 0, 0.55, 1), filter 0.95s ease-out; }
+/* The Perspective globe is a sphere sitting exactly on the capture's own globe: it grows from the same centre and casts no shadow, so no ghost rim or smudge shows around it. */
+.zm-plane--round.zm-plane--lift { transform: scale(1.04); filter: none; }
 .zm-slot { position: absolute; width: 34%; aspect-ratio: var(--zm-ar); pointer-events: none; }
 .zm-slot--tr { top: 5%; right: 3%; }
 .zm-slot--br { bottom: 5%; right: 3%; }

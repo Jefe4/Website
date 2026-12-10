@@ -18,9 +18,9 @@ test.describe('desktop, reduced motion (layers at rest)', () => {
     await expect.poll(() => bg.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
     const b = await box(page, '.ih-win-hero .ih-bg');
     const g = await box(page, '.ih-win-hero .ih-subject');
-    expect(Math.abs(g.x - (b.x + b.width * 0.31875))).toBeLessThan(1.5);
-    expect(Math.abs(g.y - (b.y + b.height * 0.343))).toBeLessThan(1.5);
-    expect(Math.abs(g.width - b.width * 0.3625)).toBeLessThan(1.5);
+    expect(Math.abs(g.x - (b.x + b.width * 0.3125))).toBeLessThan(1.5);
+    expect(Math.abs(g.y - (b.y + b.height * 0.325))).toBeLessThan(1.5);
+    expect(Math.abs(g.width - b.width * 0.375)).toBeLessThan(1.5);
     const z = (sel: string) => page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).zIndex));
     const [zb, zt, zs, zf] = [await z('.ih-win-hero .ih-bg'), await z('.ih-title'), await z('.ih-win-hero .ih-subject'), await z('.ih-win-hero .ih-front')];
     expect(zb).toBeLessThan(zt); expect(zt).toBeLessThan(zs); expect(zs).toBeLessThan(zf);
@@ -45,8 +45,8 @@ test.describe('desktop, reduced motion (layers at rest)', () => {
     await page.locator('#room-watchtower').scrollIntoViewIfNeeded();
     const wb = await box(page, '#room-watchtower .ih-bg');
     const wg = await box(page, '#room-watchtower .ih-subject');
-    expect(Math.abs(wg.x - (wb.x + wb.width * 0.14375))).toBeLessThan(1.5);
-    expect(Math.abs(wg.height - wb.height * 0.78)).toBeLessThan(1.5);
+    expect(Math.abs(wg.x - (wb.x + wb.width * 0.125))).toBeLessThan(1.5);
+    expect(Math.abs(wg.height - wb.height * 0.85)).toBeLessThan(1.5);
     for (const id of ['room-watchtower', 'room-mission-control', 'room-novum']) {
       await expect(page.locator('#' + id).getByRole('link', { name: /case study/ })).toHaveAttribute('href', /^\/work\//);
     }

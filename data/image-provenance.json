@@ -141,6 +141,14 @@
    "tool": "Nano Banana 3 image understanding (3 calls): bounding boxes, segment list, depth order and alt text for Perspective, Watchtower and Mission Control captures. Boxes checked by eye; the Watchtower globe, Undersea cables and Affects you boxes were off and were placed by hand. Numbers the model read but could not see clearly were dropped. All hotspot wording is a proposal awaiting Jeffrey",
    "model": "gemini-nano-banana-3 (text output only)",
    "date": "2026-12-10"
+  },
+  {
+   "file": "public/assets/immersive/perspective-globe-{640,1024,1600}.webp, public/assets/immersive/wt-globe-globe-{640,1024,1440}.webp, public/assets/zoom-plane-perspective.webp",
+   "use": "globe cut-outs on the home hero, the Watchtower room and /zoom/",
+   "source": "Perspective and Watchtower captures already published (same capture files as the bases). Every colour value is copied from the capture file of the same size",
+   "tool": "globe-cleanup, 10 Dec 2026: the sphere is a circle fitted in code (robust least squares on the edge of the earlier Nano Banana mask, rim residual 0.28 px), alpha generated analytically with a 1 px anti-aliased edge by scripts/globe-planes.py; the whole 1.5 px rim stroke is kept; edge markers (Watchtower) and the CRISIS label (Perspective) are added back as whole shapes. No new model calls and no generated pixels",
+   "model": "none (code only). The original mask shape came from gemini-nano-banana-3 on 10 Dec 2026",
+   "date": "2026-12-10"
   }
  ]
 }

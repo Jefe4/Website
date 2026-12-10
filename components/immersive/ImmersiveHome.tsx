@@ -7,7 +7,10 @@
 
 type Plane = { file: string; pct: [number, number, number, number]; cls: string };
 type Spot = { x: number; y: number; label: string; text: string; left?: boolean };
-type Scene = { base: string; widths: number[]; w: number; h: number; alt: string; planes: Plane[] };
+// origin: the point (percent of the capture) the capture, the globe and the UI layer all scale about. It is the sphere centre, so the
+// globe is always concentric with the capture's own globe and the UI layer stays exactly on top of its copy in the capture.
+type Scene = { base: string; widths: number[]; w: number; h: number; alt: string; planes: Plane[]; origin?: [number, number] };
+const originOf = (o: [number, number], pct: [number, number, number, number]) => ((o[0] - pct[0]) / pct[2] * 100).toFixed(3) + '% ' + ((o[1] - pct[1]) / pct[3] * 100).toFixed(3) + '%';
 
 const set = (base: string, widths: number[], dir = '/assets/', tag = '') =>
   widths.map((w) => dir + base + (tag ? '-' + tag : '') + '-' + w + '.webp ' + w + 'w').join(', ');
@@ -17,12 +20,12 @@ function Layers({ s, sizes, priority, word, spots }: { s: Scene; sizes: string; 
   return (
     <div className="ih-stage" style={{ aspectRatio: s.w + ' / ' + s.h }}>
       <img className="ih-l ih-bg" src={'/assets/' + s.base + '-' + big + '.webp'} srcSet={set(s.base, s.widths)} sizes={sizes}
-        width={s.w} height={s.h} alt={s.alt} decoding="async" {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
+        width={s.w} height={s.h} alt={s.alt} decoding="async" style={s.origin ? { transformOrigin: s.origin[0] + '% ' + s.origin[1] + '%' } : undefined} {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />
       {word}
       {s.planes.map((p) => {
         const tag = p.file;
         return (
-          <div key={tag} className={'ih-l ih-plane ' + p.cls} style={{ left: p.pct[0] + '%', top: p.pct[1] + '%', width: p.pct[2] + '%', height: p.pct[3] + '%' }}>
+          <div key={tag} className={'ih-l ih-plane ' + p.cls} style={{ left: p.pct[0] + '%', top: p.pct[1] + '%', width: p.pct[2] + '%', height: p.pct[3] + '%', ...(s.origin && /ih-(front|globe)/.test(p.cls) ? { transformOrigin: originOf(s.origin, p.pct) } : {}) }}>
             {/* Planes load after the page has painted (hero) or as a room comes near (rooms): until then the capture
                 underneath already shows the very same pixels, so nothing is missing, only the depth. */}
             <img data-src={'/assets/immersive/' + s.base + '-' + tag + '-' + big + '.webp'} data-srcset={set(s.base, s.widths, '/assets/immersive/', tag)} sizes={sizes}
@@ -41,18 +44,18 @@ function Layers({ s, sizes, priority, word, spots }: { s: Scene; sizes: string; 
 }
 
 const PERSPECTIVE: Scene = {
-  base: 'perspective', widths: [640, 1024, 1600], w: 1600, h: 1000,
+  base: 'perspective', widths: [640, 1024, 1600], w: 1600, h: 1000, origin: [49.965, 63.234],
   alt: 'Perspective showing a globe with story clusters over North America and Europe',
   planes: [
-    { file: 'globe', pct: [31.875, 34.3, 36.25, 58], cls: 'ih-subject' },
+    { file: 'globe', pct: [31.25, 32.5, 37.5, 60], cls: 'ih-subject ih-globe' },
     { file: 'ui', pct: [0, 0, 100, 24.6], cls: 'ih-front' },
   ],
 };
 const HERO_SPOTS: Record<string, Spot[]> = {
   globe: [
-    { x: 66, y: 12.7, label: 'Crisis · Europe', text: 'A crisis cluster: 50 stories grouped over Europe when this was captured.' },
-    { x: 9, y: 36.2, label: 'West Coast · 10 stories', text: 'Stories are grouped by place. This cluster holds the 10 West Coast stories.' },
-    { x: 38.5, y: 45.7, label: 'DMV · 10 stories', text: 'My watchlist region, DC, Maryland and Virginia, gets its own cluster.' },
+    { x: 65.47, y: 15.28, label: 'Crisis · Europe', text: 'A crisis cluster: 50 stories grouped over Europe when this was captured.' },
+    { x: 10.37, y: 37.99, label: 'West Coast · 10 stories', text: 'Stories are grouped by place. This cluster holds the 10 West Coast stories.' },
+    { x: 38.88, y: 47.18, label: 'DMV · 10 stories', text: 'My watchlist region, DC, Maryland and Virginia, gets its own cluster.' },
   ],
   ui: [{ x: 9, y: 72.8, label: 'Watchlist and filters', text: 'Pick a time window, the places to watch and topics such as World, Economy or Science.' }],
 };
@@ -61,8 +64,8 @@ const ROOMS: { id: string; name: string; word: string; kicker: string; line: str
   {
     id: 'room-watchtower', name: 'Watchtower', word: 'Watch', kicker: '02 · Live on the web', href: '/work/watchtower/', scan: true,
     line: 'Is something I depend on down or exposed? Outages, provider incidents and undersea cables on one globe. This capture uses offline sample data.',
-    s: { base: 'wt-globe', widths: [640, 1024, 1440], w: 1440, h: 900, alt: 'Globe showing internet outages and incidents as coloured bubbles, with a list of layers',
-      planes: [{ file: 'globe', pct: [14.375, 14.556, 48.333, 78], cls: 'ih-subject' }, { file: 'panel', pct: [0, 0, 100, 100], cls: 'ih-front' }] },
+    s: { base: 'wt-globe', widths: [640, 1024, 1440], w: 1440, h: 900, origin: [38.507, 53.824], alt: 'Globe showing internet outages and incidents as coloured bubbles, with a list of layers',
+      planes: [{ file: 'globe', pct: [12.5, 10, 53.125, 85], cls: 'ih-subject ih-globe' }, { file: 'panel', pct: [0, 0, 100, 100], cls: 'ih-front' }] },
     spots: { panel: [
       { x: 86.5, y: 16.8, label: 'Internet outages', left: true, text: 'Country-level connectivity drops from IODA and Georgia Tech, as a layer you can switch on or off.' },
       { x: 86.5, y: 30.7, label: 'Undersea cables', left: true, text: 'Submarine cable routes from the TeleGeography map, drawn as their own layer.' },
@@ -73,7 +76,7 @@ const ROOMS: { id: string; name: string; word: string; kicker: string; line: str
   {
     id: 'room-mission-control', name: 'Mission Control', word: 'Office', kicker: '05 · Working build', href: '/work/mission-control/',
     line: 'A pixel-art office where each of my software helpers sits at a desk and shows what it is really doing right now.',
-    s: { base: 'mission-control-cropped', widths: [640, 1024, 1440], w: 1440, h: 860, alt: 'Mission Control showing the agent fleet as an isometric pixel-art office',
+    s: { base: 'mission-control-cropped', widths: [640, 1024, 1440], w: 1440, h: 860, origin: [50, 50], alt: 'Mission Control showing the agent fleet as an isometric pixel-art office',
       planes: [{ file: 'office', pct: [1.806, 24.419, 74.306, 68.023], cls: 'ih-subject' }, { file: 'ui', pct: [0.694, 1.163, 98.611, 98.837], cls: 'ih-front' }] },
     spots: { ui: [
       { x: 29.5, y: 8, label: 'Status chips', text: 'Coloured chips count the helpers by status, such as working or waiting on me.' },

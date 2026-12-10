@@ -8,7 +8,7 @@ import SCENES from '@/data/zoom-scenes.json';
 // real captures instead of the drawn illustrations, and Watchtower shows its Security screen. Each picture carries a
 // depth plane: the subject cut out of the SAME capture (Nano Banana supplied only the shape; every pixel is original).
 type Plane = { file: string; x: number; y: number; w: number; h: number };
-type SceneData = { name: string; label: string; tagline: string; href: string; image: string; widths: number[]; width: number; height: number; alt: string; corner: 'tl' | 'tr' | 'bl' | 'br'; plane: Plane };
+type SceneData = { name: string; label: string; tagline: string; href: string; image: string; widths: number[]; width: number; height: number; alt: string; corner: 'tl' | 'tr' | 'bl' | 'br'; plane: Plane; round?: boolean };
 const DATA = SCENES as SceneData[];
 const pct = (a: number, b: number) => ((a / b) * 100).toFixed(4) + '%';
 
@@ -59,7 +59,7 @@ export default function ZoomPageInteractive() {
                     aria-hidden="true"
                     decoding="async"
                     fetchPriority="low"
-                    className={'zm-plane' + (s.lift ? ' zm-plane--lift' : '')}
+                    className={'zm-plane' + (d.round ? ' zm-plane--round' : '') + (s.lift ? ' zm-plane--lift' : '')}
                     style={{ left: pct(d.plane.x, d.width), top: pct(d.plane.y, d.height), width: pct(d.plane.w, d.width), height: pct(d.plane.h, d.height) } as CSSProperties}
                   />)}
                   <span className={'zm-slot zm-slot--' + d.corner} data-zm-slot aria-hidden="true" />

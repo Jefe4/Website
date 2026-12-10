@@ -16,11 +16,12 @@
   "corner": "tr",
   "plane": {
    "file": "zoom-plane-perspective.webp",
-   "x": 508,
-   "y": 341,
-   "w": 584,
-   "h": 584
-  }
+   "x": 500,
+   "y": 325,
+   "w": 600,
+   "h": 600
+  },
+  "round": true
  },
  {
   "name": "Watchtower",
