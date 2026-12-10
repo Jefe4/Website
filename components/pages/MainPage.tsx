@@ -4,6 +4,7 @@ import { PROJECTS } from '@/lib/portfolio';
 const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted'];
 const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
+import { ImmersiveHero, ImmersiveRooms } from '@/components/immersive/ImmersiveHome';
 import SkillMarquee from '@/components/SkillMarquee';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -52,63 +53,8 @@ export default function MainPage() {
       <ViewSwitcher current="editorial" />{' '}
       <main id="top">
         {' '}
-        <section className="de63908b">
-          {' '}
-          <div className="d9fa42da">
-            {' '}
-            <p className="d5bbe148">{'Building AI systems · Arlington, Virginia'}</p>{' '}
-            <h1 className="dbf9d330">
-              {'I build AI systems you can '}
-              <em className="d7adc4f6">{'check.'}</em>
-            </h1>{' '}
-            <p className="da325beb">
-              {
-                'A live world-news globe, security tooling, a local-model coding harness and the agent fleet behind them. Each project here comes with a short demo, the test results and an honest account of what is finished.'
-              }
-            </p>{' '}
-            <p className="dc5c578a hp-roles">
-              {
-                'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'
-              }
-            </p>{' '}
-            <div className="d15895b3">
-              {' '}
-              <a className="d2448b20" href="#work">
-                {'See the work →'}
-              </a>{' '}
-              <a className="d1af1716" href="/Jeffrey-Gomez-resume.pdf">
-                {'Download résumé'}
-              </a>{' '}
-            </div>{' '}
-          </div>{' '}
-          <figure className="hp-feature">
-            <div className="hp-feature-frame">
-              <span className="hp-feature-chrome" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <img
-                src="/assets/perspective-1600.webp"
-                srcSet="/assets/perspective-640.webp 640w, /assets/perspective-1024.webp 1024w, /assets/perspective-1600.webp 1600w"
-                sizes="(max-width: 820px) 92vw, 600px"
-                width={1600}
-                height={1000}
-                decoding="async"
-                fetchPriority="high"
-                className="hp-feature-img"
-                alt="Perspective showing a globe with story clusters over North America and Europe"
-              />
-            </div>
-            <figcaption className="hp-feature-cap">
-              <span className="hp-feature-tag">{'Featured'}</span>
-              <span className="hp-feature-text">{'Perspective · world news on a 3D globe, live on the web'}</span>
-              <a className="hp-feature-link" href="/work/perspective/">
-                {'Case study →'}
-              </a>
-            </figcaption>
-          </figure>{' '}
-        </section>{' '}
+        <ImmersiveHero />{' '}
+        <ImmersiveRooms />{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" aria-label="The one-minute version">
           {' '}

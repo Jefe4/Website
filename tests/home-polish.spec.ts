@@ -8,9 +8,10 @@ test.describe('home, desktop', () => {
 
   test('hero shows one real, legible capture with a caption that links to the case study', async ({ page }) => {
     await page.goto('/');
-    const fig = page.locator('.hp-feature');
+    // Immersive home (10 Dec 2026): the featured capture is now the hero window itself.
+    const fig = page.locator('.ih-hero');
     await expect(fig).toBeVisible();
-    const img = fig.locator('img');
+    const img = fig.locator('.ih-win-hero .ih-bg');
     await expect(img).toHaveAttribute('alt', /Perspective/);
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     expect((await img.boundingBox())!.width).toBeGreaterThan(480);
