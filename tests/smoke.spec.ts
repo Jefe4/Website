@@ -255,7 +255,8 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   const page = await ctx.newPage();
   const bg = () => page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.goto('/');
-  expect(await bg()).toBe('rgb(27, 26, 24)');
+  // Night-shift default home (Jeffrey, 11:57 AM ET 10 Dec 2026): the home page opens in its night palette, #0a0f1c.
+  expect(await bg()).toBe('rgb(10, 15, 28)');
   const button = page.locator('header').getByRole('button', { name: 'Light' });
   await button.click();
   expect(await bg()).toBe('rgb(246, 244, 238)');
@@ -263,9 +264,12 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   await page.goto('/board/');
   expect(await bg()).toBe('rgb(246, 244, 238)');
   await page.goto('/');
-  await page.locator('header').getByRole('button', { name: 'Dark' }).click();
+  // Night-shift default home reopens dark even though the saved choice is light; it does not overwrite that choice.
+  await expect(page.locator('header').getByRole('button', { name: 'Light' })).toBeVisible();
+  expect(await bg()).toBe('rgb(10, 15, 28)');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await page.goto('/work/perspective/');
-  expect(await bg()).toBe('rgb(27, 26, 24)');
+  expect(await bg()).toBe('rgb(246, 244, 238)');
   const filtered = await page.locator('img, .theme-root').evaluateAll((els) => els.filter((e) => getComputedStyle(e).filter !== 'none').length);
   expect(filtered).toBe(0);
   // not applied to the control room or the print sheet

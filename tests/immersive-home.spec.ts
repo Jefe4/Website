@@ -99,12 +99,43 @@ for (const v of ['a', 'b', 'c']) {
   }
 }
 
-test('no variant switch without the query; the default is the cream look', async ({ page }) => {
+test('no variant switch without the query; the default is b, night shift, in the dark theme', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-home', 'a');
+  await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.goto('/?home=z');
-  await expect(page.locator('html')).toHaveAttribute('data-home', 'a');
+  await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
 });
+
+test('night shift opens even with a saved light theme, without saving over it; the header button still switches to light', async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('theme', 'light'); } catch { /* ignore */ } });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+  await page.locator('header').getByRole('button', { name: 'Light' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await page.locator('.ih-hero').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(246, 244, 238)');
+  await page.goto('/projects/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).not.toHaveAttribute('data-home', /.+/);
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test('default night shift (' + scheme + ' OS setting): one night background from header to "Earlier version", axe clean', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await bg('.ih-hero')).toBe('rgb(10, 15, 28)');
+    expect(await bg('.ih-rooms')).toBe('rgb(10, 15, 28)');
+    expect(await bg('.site-earlier')).toBe('rgb(10, 15, 28)');
+    const root = await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).getPropertyValue('--paper').trim());
+    expect(root.toLowerCase()).toBe('#0a0f1c');
+    // Same bar as ui-polish: serious and critical. The 'region' best-practice note on .vs and .site-earlier is pre-existing.
+    const res = await new AxeBuilder({ page }).analyze();
+    expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+  });
+}
 
 test('generated art is decorative, recorded, and never inside a capture frame', async ({ page }) => {
   await page.goto('/');

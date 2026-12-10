@@ -1,5 +1,6 @@
-/* Immersive home (proposal, 10 Dec 2026). Variant a (default) = warm cream editorial; b = "night shift", dark with a
-   cyan glow; c = bold colour blocks. ?home=a|b|c is a reviewer-only switch (script in ImmersiveHome.tsx).
+/* Immersive home (proposal, 10 Dec 2026). Default look = b, "night shift" (dark with a cyan glow), picked by Jeffrey at
+   11:57 AM ET 10 Dec 2026. a = warm cream editorial and c = bold colour blocks stay reachable with ?home=a|c for review.
+   The look is set in <head> (components/RootShell.tsx).
    Captures are never filtered or recoloured; only the page around them changes. */
 @property --ih-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 
@@ -11,10 +12,19 @@
   --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
   position: relative; isolation: isolate; color: var(--ih-ink); background: var(--ih-bg);
 }
+/* Night-shift colours for the default look, unless the visitor's theme is light (saved choice or OS). */
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-hero, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-rooms {
+  --ih-bg: #0a0f1c; --ih-ink: #e8eef7; --ih-ink-2: #b4c0d3; --ih-accent: #6be3ff; --ih-line: #22304a;
+  --ih-win: #05080f; --ih-win-line: rgba(107, 227, 255, 0.45); --ih-chrome: #0b1322; --ih-chrome-ink: #8fd9f0;
+  --ih-shadow: 0 0 0 1px rgba(107, 227, 255, 0.12), 0 0 60px rgba(107, 227, 255, 0.22), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+  --ih-title: #eaf9ff; --ih-title-font: var(--font-sans); --ih-title-weight: 700; --ih-title-ls: -0.035em; --ih-spot: #6be3ff; --ih-word: rgba(107, 227, 255, 0.9);
+}
 .ih-hero { --ih-w: min(100%, calc(68svh * 1.6), 1180px); padding: 28px 32px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; overflow-x: clip; }
 .ih-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; display: none; }
-html:not([data-home]) .ih-backdrop-a, html[data-home='a'] .ih-backdrop-a { display: block; opacity: 0.85; }
-html[data-home='b'] .ih-backdrop-b, html[data-home='c'] .ih-backdrop-c { display: block; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { display: block; opacity: 0.9; }
+html:not([data-home='a']):not([data-home='c'])[data-theme='light'] .ih-backdrop-a { display: block; opacity: 0.85; }
+html[data-home='a'] .ih-backdrop-a { display: block; opacity: 0.85; }
+html[data-home='c'] .ih-backdrop-c { display: block; }
 .ih-eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ih-accent); }
 .ih-hero > .ih-eyebrow { width: var(--ih-w); }
 
@@ -138,7 +148,7 @@ html[data-home='b'] .ih-backdrop-b, html[data-home='c'] .ih-backdrop-c { display
 /* Phones: a taller window that crops the capture's sides around the subject; copy stacks under it. */
 @media (max-width: 820px) {
   .ih-hero { padding: 20px 16px 56px; gap: 16px; }
-  html:not([data-home]) .ih-backdrop-a, html[data-home='a'] .ih-backdrop-a { display: none; } /* phones: plain cream, one request fewer */
+  html[data-home='a'] .ih-backdrop-a { display: none; } /* phones: plain cream, one request fewer */
   .ih-win-hero, .ih-under { width: 100%; }
   .ih-win-hero .ih-view { height: min(64svh, 560px); container-type: size; }
   .ih-win-hero .ih-stage { position: absolute; top: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); }
@@ -164,19 +174,13 @@ html[data-home='b'] .ih-backdrop-b, html[data-home='c'] .ih-backdrop-c { display
   .ih-bench-copy { grid-column: 1; grid-row: 2; }
 }
 
-/* ---------- Variant b: night shift (dark page, cyan glow, sans display type, mono labels) ---------- */
-html[data-home='b'] .ih-hero, html[data-home='b'] .ih-rooms {
-  --ih-bg: #0a0f1c; --ih-ink: #e8eef7; --ih-ink-2: #b4c0d3; --ih-accent: #6be3ff; --ih-line: #22304a;
-  --ih-win: #05080f; --ih-win-line: rgba(107, 227, 255, 0.45); --ih-chrome: #0b1322; --ih-chrome-ink: #8fd9f0;
-  --ih-shadow: 0 0 0 1px rgba(107, 227, 255, 0.12), 0 0 60px rgba(107, 227, 255, 0.22), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
-  --ih-title: #eaf9ff; --ih-title-font: var(--font-sans); --ih-title-weight: 700; --ih-title-ls: -0.035em; --ih-spot: #6be3ff; --ih-word: rgba(107, 227, 255, 0.9);
-}
-html[data-home='b'] .ih-eyebrow, html[data-home='b'] .ih-tag { font-family: var(--font-mono); letter-spacing: 0.04em; }
-html[data-home='b'] .ih-title em { font-style: normal; color: #6be3ff; text-shadow: 0 0 24px rgba(107, 227, 255, 0.7); }
-html[data-home='b'] .ih-cta { background: #6be3ff; color: #05080f; box-shadow: 0 0 24px rgba(107, 227, 255, 0.45); }
-html[data-home='b'] .ih-cta-2 { border-color: #6be3ff; color: #e8eef7; }
-html[data-home='b'] .ih-backdrop-b { opacity: 0.9; }
-html[data-home='b'] #room-mission-control .ih-word { color: rgba(10, 15, 28, 0.88); }
+/* ---------- Default look b: night shift extras (cyan glow, sans display type, mono labels) ---------- */
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-eyebrow, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-tag { font-family: var(--font-mono); letter-spacing: 0.04em; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-title em { font-style: normal; color: #6be3ff; text-shadow: 0 0 24px rgba(107, 227, 255, 0.7); }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta { background: #6be3ff; color: #05080f; box-shadow: 0 0 24px rgba(107, 227, 255, 0.45); }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta-2 { border-color: #6be3ff; color: #e8eef7; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { opacity: 0.9; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) #room-mission-control .ih-word { color: rgba(10, 15, 28, 0.88); }
 
 /* ---------- Variant c: colour blocks (warm white, cobalt, tomato, sunflower; heavy black rules, hard shadows) ---------- */
 html[data-home='c'] .ih-hero, html[data-home='c'] .ih-rooms {
@@ -198,3 +202,29 @@ html[data-home='c'] .ih-tag { color: #1d3be8; }
 html[data-home='c'] .ih-backdrop-c { opacity: 1; }
 html[data-home='c'] #room-mission-control .ih-word { color: #1d3be8; }
 
+/* ---------- Look a (review only, ?home=a): warm cream editorial ---------- */
+html[data-home='a'] .ih-hero, html[data-home='a'] .ih-rooms {
+  --ih-bg: var(--paper); --ih-ink: var(--ink); --ih-ink-2: var(--ink-2); --ih-accent: var(--green); --ih-line: var(--border);
+  --ih-win: #0d1117; --ih-win-line: var(--border); --ih-chrome: #161b22; --ih-chrome-ink: #b8c0cc;
+  --ih-shadow: 0 1px 0 rgba(26, 25, 23, 0.04), 0 40px 80px -30px rgba(26, 25, 23, 0.45);
+  --ih-title: #f6f4ee; --ih-title-font: var(--font-serif); --ih-title-weight: 400; --ih-title-tt: none; --ih-title-ls: -0.02em;
+  --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
+}
+
+/* ---------- Night shift and the rest of the home page ----------
+   The night palette (#0a0f1c) replaces the graphite dark theme on the home page only, so the header, the sections after
+   the rooms, the footer and the "Earlier version" strip share one background with the hero and rooms. A soft cyan glow
+   sits behind the header. Other pages are untouched. */
+html[data-home='b']:not([data-theme='light']) .theme-root {
+  --ink: #e8eef7; --ink-2: #c6d0e0; --ink-3: #a9b6cc; --ink-panel: #c6d0e0; --ink-panel-2: #c6d0e0; --ink-line: #8b9bb8;
+  --line-strong: #6f81a3; --line-dash: #3d4d6e; --rule: #2a3a58; --border: #22304a; --border-soft: #1c2940;
+  --frame: #111a2e; --sand: #131d33; --paper: #0a0f1c; --paper-2: #0d1426; --white: #14203a;
+  --green: #6be3ff; --green-tint: #10243a; --green-tint-2: #122a42;
+  --accent: #6be3ff; --focus: #6be3ff;
+  background:
+    radial-gradient(ellipse 70% 420px at 50% 0, rgba(107, 227, 255, 0.10), rgba(107, 227, 255, 0) 70%),
+    #0a0f1c;
+}
+html[data-home='b']:not([data-theme='light']) body:has(.theme-root) { background: #0a0f1c; }
+html[data-home='b']:not([data-theme='light']) .site-earlier { background: #0a0f1c; color: #a9b6cc; }
+html[data-home='b']:not([data-theme='light']) .site-earlier a { color: #c6d0e0; }
