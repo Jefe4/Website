@@ -1,0 +1,48 @@
+/* The Classic / Liquid design switch (components/DesignSwitch.tsx). Always loaded: the switch shows in both designs.
+   Its Liquid look, and the Liquid design itself, live in public/liquid/ and load only when Liquid is on. */
+
+.ds {
+  position: fixed; left: 16px; bottom: 16px; z-index: 41;
+  display: inline-flex; align-items: center; padding: 4px;
+  border-radius: 999px; font: 500 14px/1 var(--font-sans);
+  background: #F6F4EE; color: #1A1917; border: 1px solid #8F897B;
+  box-shadow: 0 6px 20px rgba(20, 18, 14, 0.18);
+}
+.ds-label { padding: 0 8px 0 10px; color: #5E5B54; }
+.ds-track { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.ds-btn {
+  position: relative; z-index: 1; min-width: 72px; min-height: 40px; padding: 0 14px;
+  font: inherit; color: inherit; background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+  transition: color 0.25s ease;
+}
+/* the pill that marks the current design; it slides (and in Liquid, wobbles) between the two */
+.ds-drop {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 50%;
+  border-radius: 999px; background: #1A1917;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+html[data-design='liquid'] .ds-drop { transform: translateX(100%); }
+html:not([data-design='liquid']) .ds-classic,
+html[data-design='liquid'] .ds-liquid { color: #F6F4EE; }
+.ds-btn:focus-visible { outline: 2px solid #1F4D3F; outline-offset: 2px; box-shadow: 0 0 0 5px #FFFFFF; }
+html[data-theme='dark'] .ds { background: #1B1A18; color: #ECE6D8; border-color: #858072; }
+html[data-theme='dark'] .ds-label { color: #B3AC9C; }
+html[data-theme='dark'] .ds-drop { background: #ECE6D8; }
+html[data-theme='dark']:not([data-design='liquid']) .ds-classic,
+html[data-theme='dark'][data-design='liquid'] .ds-liquid { color: #1B1A18; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .ds { background: #1B1A18; color: #ECE6D8; border-color: #858072; }
+  html:not([data-theme]) .ds-label { color: #B3AC9C; }
+  html:not([data-theme]) .ds-drop { background: #ECE6D8; }
+  html:not([data-theme]):not([data-design='liquid']) .ds-classic,
+  html:not([data-theme])[data-design='liquid'] .ds-liquid { color: #1B1A18; }
+}
+@media (max-width: 480px) {
+  /* narrow phones: the group's aria-label still names it; the visible word "Design" is dropped */
+  .ds-label { display: none; }
+  .ds { left: 12px; bottom: 12px; }
+}
+@media print { .ds { display: none; } }
+body:has(.onepage-root) .ds { display: none; } /* the print sheet keeps its single page */
+
+@media (prefers-reduced-motion: reduce) { .ds-drop { transition: none; } }

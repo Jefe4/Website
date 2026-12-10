@@ -1,0 +1,160 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { execFileSync } from 'node:child_process';
+import { ALL_PAGES, ALL_THEMED } from './routes';
+
+// Liquid design (second, visitor-selectable look). Classic stays the default.
+const html = (page: Page) => page.locator('html');
+const design = (page: Page) => page.evaluate(() => document.documentElement.dataset.design ?? 'classic');
+
+test('public/liquid/liquid.css matches its sources (styles/liquid-design.css + the generated surface map)', () => {
+  expect(() => execFileSync('node', ['scripts/liquid-surfaces.mjs', '--check'])).not.toThrow();
+});
+
+test('the switch is on every page and Classic is the default', async ({ page }) => {
+  for (const route of ['/', '/projects/', '/work/board-lab/', '/es/', '/control-room/']) {
+    await page.goto(route);
+    await expect(page.getByRole('group', { name: 'Site design' })).toBeVisible();
+    expect(await design(page)).toBe('classic');
+    await expect(page.getByRole('button', { name: 'Classic', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  }
+});
+
+test('the switch toggles both ways and remembers the choice', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Liquid', exact: true }).click();
+  await expect(html(page)).toHaveAttribute('data-design', 'liquid');
+  await expect(page.getByRole('button', { name: 'Liquid', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => localStorage.getItem('design'))).toBe('liquid');
+  await page.goto('/projects/');
+  await expect(html(page)).toHaveAttribute('data-design', 'liquid');
+  await expect(page.getByRole('button', { name: 'Liquid', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Classic', exact: true }).click();
+  await expect(html(page)).not.toHaveAttribute('data-design', /.+/);
+  await page.reload();
+  expect(await design(page)).toBe('classic');
+});
+
+test('a saved Liquid choice is applied before first paint (no Classic flash)', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('design', 'liquid');
+    // the first animation frame runs just before the first paint: the Liquid styles must already apply
+    requestAnimationFrame(() => {
+      (window as unknown as { atFrame: string }).atFrame = getComputedStyle(document.documentElement).getPropertyValue('--lq-fill').trim();
+    });
+    // record the design at the moment <body> is first created, before anything can paint
+    const seen = new MutationObserver(() => {
+      if (document.body) { (window as unknown as { atBody: string }).atBody = document.documentElement.dataset.design ?? 'classic'; seen.disconnect(); }
+    });
+    seen.observe(document, { childList: true, subtree: true });
+  });
+  for (const route of ['/', '/projects/', '/work/board-lab/']) {
+    await page.goto(route);
+    expect(await page.evaluate(() => (window as unknown as { atBody: string }).atBody)).toBe('liquid');
+    expect(await page.evaluate(() => (window as unknown as { atFrame: string }).atFrame)).not.toBe('');
+  }
+});
+
+test('Classic visitors never download the Liquid stylesheets', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/liquid/')) asked.push(r.url()); });
+  for (const route of ['/', '/projects/', '/work/board-lab/']) await page.goto(route);
+  expect(asked).toEqual([]);
+  await page.getByRole('button', { name: 'Liquid', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
+  expect(asked.length).toBe(1);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lq-fill').trim())).not.toBe('');
+});
+
+test('?design=liquid and ?design=classic set and remember the design', async ({ page }) => {
+  await page.goto('/work/board-lab/?design=liquid');
+  await expect(html(page)).toHaveAttribute('data-design', 'liquid');
+  await page.goto('/');
+  await expect(html(page)).toHaveAttribute('data-design', 'liquid');
+  await page.goto('/?design=classic');
+  expect(await design(page)).toBe('classic');
+  await page.goto('/projects/');
+  expect(await design(page)).toBe('classic');
+});
+
+test('Liquid draws glass: blurred header, see-through panels, the backdrop behind', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/?design=liquid');
+  const header = page.locator('.theme-root > header').first();
+  expect(await header.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain('blur');
+  expect(await header.evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+  const bg = await header.evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(bg).toMatch(/rgba\(.+, 0\.\d+\)/);
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.theme-root')!, '::before').position)).toBe('fixed');
+});
+
+test('the light follows the pointer on glass, and rests when it leaves', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?design=liquid');
+  const header = page.locator('.theme-root > header').first();
+  const box = (await header.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+  await expect.poll(() => header.evaluate((el) => el.style.getPropertyValue('--mx'))).toMatch(/^2\d(\.\d)?%$/);
+  await page.mouse.move(700, 600);
+  await page.mouse.move(720, 620);
+  await expect.poll(() => header.evaluate((el) => el.style.getPropertyValue('--mx'))).toBe('');
+});
+
+test('reduced motion: no scroll drift, no sliding marker, no pointer light', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?design=liquid');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.theme-root')!, '::before').animationName)).toBe('none');
+  expect(await page.locator('.ds-drop').evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+  const header = page.locator('.theme-root > header').first();
+  const box = (await header.boundingBox())!;
+  await page.mouse.move(box.x + 100, box.y + 20);
+  await page.waitForTimeout(150);
+  expect(await header.evaluate((el) => el.style.getPropertyValue('--mx'))).toBe('');
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test('reduced transparency (' + scheme + '): solid panels, no blur', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }, { name: 'prefers-color-scheme', value: scheme }] });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/projects/?design=liquid');
+    expect(await page.evaluate(() => matchMedia('(prefers-reduced-transparency: reduce)').matches)).toBe(true);
+    for (const sel of ['.theme-root > header', '.ds']) {
+      const el = page.locator(sel).first();
+      expect(await el.evaluate((n) => getComputedStyle(n).backdropFilter)).toBe('none');
+      expect(await el.evaluate((n) => getComputedStyle(n).backgroundColor)).toMatch(/^rgb\(/);
+    }
+  });
+}
+
+// axe in the Liquid design, same pages, widths and themes as tests/a11y.spec.ts runs for Classic.
+// Prompt Builder and Workflow Bench are standalone HTML tools outside the site shell, so they have no design switch.
+const inShell = (r: string) => !r.startsWith('/prompt-builder/') && !r.startsWith('/workflow-bench/');
+const RUNS: { width: number; theme: 'light' | 'dark'; routes: string[] }[] = [
+  { width: 1440, theme: 'light', routes: ALL_PAGES.filter(inShell) },
+  { width: 390, theme: 'light', routes: ALL_PAGES.filter(inShell) },
+  { width: 1440, theme: 'dark', routes: ALL_THEMED.filter(inShell) },
+  { width: 390, theme: 'dark', routes: ALL_THEMED.filter(inShell) },
+];
+for (const { width, theme, routes } of RUNS) {
+  for (const route of routes) {
+    test('axe Liquid ' + route + ' @' + width + ' ' + theme + ': no serious or critical issues', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('design', 'liquid'));
+      await page.emulateMedia({ colorScheme: theme });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      await expect(html(page)).toHaveAttribute('data-design', 'liquid');
+      await page.evaluate(async () => {
+        const step = Math.max(300, Math.floor(window.innerHeight * 0.7));
+        for (let y = 0; y <= document.documentElement.scrollHeight; y += step) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+        window.scrollTo(0, 0);
+      });
+      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity && a.timeline === document.timeline).map((a) => a.finished)));
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+      const bad = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(bad.map((v) => v.impact + ' ' + v.id + ': ' + v.nodes.length + ' node(s) e.g. ' + v.nodes[0]?.target.join(' '))).toEqual([]);
+    });
+  }
+}

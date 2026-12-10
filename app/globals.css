@@ -8,6 +8,7 @@
 @import './home-polish.css';
 @import './mc-office.css';
 @import './immersive.css';
+@import './design-switch.css';
 
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
