@@ -15,7 +15,9 @@ export type StyleCard = {
   key: 'japan' | 'nordic' | 'germany' | 'usa' | 'italy' | 'china'; country: string; name: string; figureLabel: string; figureAlt: string;
   defines: string; concept: string[]; sources: Source[]; caution: string | null;
 };
+export type Teaser = { heading: string; sub: string; note: string; cta: string; ctaSub: string; thumbsLabel: string };
 type McOffice = {
+  teaser: Teaser;
   evolution: { heading: string; sub: string; startNow: StartNow; steps: Step[]; branchNote: string; gapsHeading: string; gaps: string[] };
   styles: { heading: string; sub: string; legend: string; note: string; cards: StyleCard[] };
 };

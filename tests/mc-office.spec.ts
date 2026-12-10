@@ -3,8 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 import data from '../data/mc-office.json';
 import { EXTERNAL_ALLOW } from './routes';
 
-// Mission Control office sections: the design timeline (#evolution) and the six office-style concepts (#world-styles).
-const ROUTE = '/work/mission-control/';
+// Mission Control design history page: the design timeline (#evolution) and the six office-style concepts (#world-styles).
+// The case study itself only carries a short pointer (#office-design) so it stays light.
+const CASE = '/work/mission-control/';
+const ROUTE = '/work/mission-control/office/';
 const steps = data.evolution.steps;
 const cards = data.styles.cards;
 
@@ -159,3 +161,32 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
     expect(bad.map((v) => v.impact + ' ' + v.id + ': ' + v.nodes.length + ' node(s) e.g. ' + v.nodes[0]?.target.join(' '))).toEqual([]);
   });
 }
+
+test('case study: a short pointer to the design history, six labelled thumbnails, no long sections', async ({ page, request }) => {
+  await page.goto(CASE);
+  const sec = page.locator('#office-design');
+  await expect(sec.locator('h2')).toHaveText(data.teaser.heading);
+  await expect(sec).toContainText(data.teaser.note);
+  await expect(page.locator('#evolution, #world-styles')).toHaveCount(0);
+  const thumbs = sec.locator('.mo-thumb');
+  await expect(thumbs).toHaveCount(6);
+  for (let k = 0; k < cards.length; k++) {
+    await expect(thumbs.nth(k)).toHaveAttribute('href', ROUTE + '#mo-card-' + cards[k].key);
+    await expect(thumbs.nth(k)).toContainText(cards[k].country);
+  }
+  await expect(sec.locator('.mo-btn')).toHaveAttribute('href', ROUTE);
+  expect((await request.get(ROUTE)).status()).toBe(200);
+  // every thumbnail link lands on a card that exists on the history page
+  await page.goto(ROUTE);
+  for (const c of cards) await expect(page.locator('#mo-card-' + c.key)).toHaveCount(1);
+});
+
+test('history page: one h1, a link back to the case study, jump links to both sections', async ({ page }) => {
+  await page.goto(ROUTE);
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('header nav a[href="/work/mission-control/"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/work/mission-control/"]')).toHaveCount(1);
+  await expect(page.locator('.mo-jump a')).toHaveCount(2);
+  await expect(page.locator('#evolution')).toBeVisible();
+  await expect(page.locator('#world-styles')).toBeVisible();
+});

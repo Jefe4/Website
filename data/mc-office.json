@@ -491,5 +491,13 @@
         "figureAlt": "Isometric drawing of an office built around an open courtyard with a tree, a stone table and red columns. Desks line the four sides facing the courtyard, and a corner has two folding beds, one with a sleeping worker."
       }
     ]
+  },
+  "teaser": {
+    "heading": "How the office was designed",
+    "sub": "The office has been redrawn several times since the first version on October 30, 2026. A separate page puts the changes in order, with the real pictures and what changed each time. It also shows the same office drawn six ways, in the style of offices from Japan, Scandinavia, Germany, the United States, Italy and China.",
+    "note": "These six drawings are concepts made for this page. None of them is in the app.",
+    "cta": "Read the design history",
+    "ctaSub": "Ten dated steps and six sourced office styles",
+    "thumbsLabel": "The six office styles on the design history page"
   }
 }
