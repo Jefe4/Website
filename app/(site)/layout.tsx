@@ -7,7 +7,7 @@ import '../globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Jeffrey Gomez portfolio home', template: '%s' },
-  description: 'Jeffrey Gomez builds AI systems you can check.',
+  description: 'Jeffrey Gomez: software you can step inside. Interactive software, security tools and hardware.',
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 

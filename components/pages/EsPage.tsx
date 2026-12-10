@@ -24,10 +24,10 @@ export default function EsPage() {
         {' '}
         <section className="d7356d29">
           {' '}
-          <p className="d5bbe148">{'Sistemas de IA · Arlington, Virginia'}</p>{' '}
+          <p className="d5bbe148">{'Software interactivo, herramientas de seguridad y hardware · Arlington, Virginia'}</p>{' '}
           <h1 className="d7b95a41">
-            {'Construyo sistemas de IA que se pueden '}
-            <em className="d7adc4f6">{'comprobar.'}</em>
+            {'Software en el que puedes '}
+            <em className="d7adc4f6">{'entrar.'}</em>
           </h1>{' '}
           <p className="ddc71920">
             {
