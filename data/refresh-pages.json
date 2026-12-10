@@ -1909,8 +1909,8 @@
      "clickable parts, each with a plain explainer, a real size and a note on what the model simplifies"
     ],
     [
-     "19",
-     "pages from textbooks and reference books opened and read for the facts, each one listed in the app"
+     "25",
+     "sources consulted (4 abstract or excerpt only) for the facts, each one listed in the app"
     ],
     [
      "0",
@@ -1924,7 +1924,7 @@
    "paras": [
     "Education only. It teaches cell biology and nothing else. It gives no medical advice, and the footer on every screen says so.",
     "It says what it simplifies. The 3D models are not to scale, the counts are cut down (a few mitochondria instead of hundreds) and the colours are false, picked for clarity. Each part carries its own Simplified note, and a real-sizes chart puts ten true sizes on one scale.",
-    "Facts come from named sources. The facts and numbers come from 19 pages of two open textbooks, OpenStax Biology 2e and OpenStax Microbiology, and the free online book Cell Biology by the Numbers. Those are not my work: I use their facts and numbers, and the explainers are written in new words. A check confirms that every citation points to a page on the list.",
+    "Facts come from named sources. The facts and numbers come from 25 sources consulted (4 abstract or excerpt only), mostly two open textbooks, OpenStax Biology 2e and OpenStax Microbiology, and the free online book Cell Biology by the Numbers. Those are not my work: I use their facts and numbers, and the explainers are written in new words. A check confirms that every citation points to a page on the list.",
     "Everything is made in code, and it runs offline. There are no downloaded 3D models, photos or textures, and the fonts are bundled, so the screenshot check found no outside requests. It is built on free open-source libraries (three.js, React and Vite), which are not my work, and its look takes cues from a public design site, with no code, images or text copied."
    ]
   },
