@@ -3,7 +3,7 @@
 // SHAPES (alpha masks) and, as proposals, hotspot boxes and wording; planes reassemble onto the capture with 0 px difference.
 // Generated decorative art (gen-*.webp, see data/image-provenance.json) is only ever OUTSIDE a capture's frame, is
 // marked decorative (empty alt, aria-hidden) and never appears as evidence.
-import './immersive.css';
+// Styles: app/immersive.css (imported from app/globals.css so the home page needs no extra render-blocking request).
 
 type Plane = { file: string; pct: [number, number, number, number]; cls: string };
 type Spot = { x: number; y: number; label: string; text: string; left?: boolean };
@@ -23,8 +23,10 @@ function Layers({ s, sizes, priority, word, spots }: { s: Scene; sizes: string; 
         const tag = p.file;
         return (
           <div key={tag} className={'ih-l ih-plane ' + p.cls} style={{ left: p.pct[0] + '%', top: p.pct[1] + '%', width: p.pct[2] + '%', height: p.pct[3] + '%' }}>
-            <img src={'/assets/immersive/' + s.base + '-' + tag + '-' + big + '.webp'} srcSet={set(s.base, s.widths, '/assets/immersive/', tag)} sizes={sizes}
-              alt="" aria-hidden="true" decoding="async" loading={priority ? undefined : 'lazy'} />
+            {/* Planes load after the page has painted (hero) or as a room comes near (rooms): until then the capture
+                underneath already shows the very same pixels, so nothing is missing, only the depth. */}
+            <img data-src={'/assets/immersive/' + s.base + '-' + tag + '-' + big + '.webp'} data-srcset={set(s.base, s.widths, '/assets/immersive/', tag)} sizes={sizes}
+              alt="" aria-hidden="true" decoding="async" />
             {spots?.[tag]?.map((h) => (
               <details key={h.label} className={'ih-spot' + (h.left ? ' is-left' : '')} style={{ left: h.x + '%', top: h.y + '%' }}>
                 <summary><span className="ih-spot-dot" aria-hidden="true" /><span className="ih-spot-label">{h.label}</span></summary>
@@ -90,13 +92,14 @@ const ROOMS: { id: string; name: string; word: string; kicker: string; line: str
 // ?home=a|b|c lets a reviewer compare the three proposals on this branch. Not linked anywhere public.
 const VARIANT = "(function(){try{var m=/[?&]home=([abc])(?:&|$)/.exec(location.search);var v=m?m[1]:'a';var d=document.documentElement;d.setAttribute('data-home',v);if(v==='b')d.setAttribute('data-theme','dark');}catch(e){}})();";
 // Pointer depth: moves the cut planes a few pixels with the pointer (hover devices, motion allowed). Nothing else.
+const LOADER = "(function(){function go(i){if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-srcset');}}function hero(){document.querySelectorAll('.ih-win-hero .ih-plane > img').forEach(go);}if(document.readyState==='complete')setTimeout(hero,400);else addEventListener('load',function(){setTimeout(hero,400);});var rooms=document.querySelectorAll('.ih-room');if(!('IntersectionObserver' in window)){rooms.forEach(function(r){r.querySelectorAll('.ih-plane > img').forEach(go);});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.ih-plane > img').forEach(go);io.unobserve(e.target);}});},{rootMargin:'400px 0px'});rooms.forEach(function(r){io.observe(r);});})();";
 const POINTER = "(function(){var q=matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');if(!q.matches)return;var f=0;document.addEventListener('pointermove',function(e){var t=e.target,w=t&&t.closest&&t.closest('.ih-win');if(!w)return;var x=e.clientX,y=e.clientY;cancelAnimationFrame(f);f=requestAnimationFrame(function(){var r=w.getBoundingClientRect();w.style.setProperty('--px',((x-r.left)/r.width-0.5).toFixed(3));w.style.setProperty('--py',((y-r.top)/r.height-0.5).toFixed(3));w.style.setProperty('--sx',Math.round(x-r.left)+'px');w.style.setProperty('--sy',Math.round(y-r.top)+'px');w.classList.add('is-pointer');});},{passive:true});})();";
 
 export function ImmersiveHero() {
   return (
     <section className="ih-hero" aria-labelledby="ih-title">
       <script dangerouslySetInnerHTML={{ __html: VARIANT }} />
-      <img className="ih-backdrop ih-backdrop-a" src="/assets/immersive/gen-cream-1600.webp" srcSet="/assets/immersive/gen-cream-800.webp 800w, /assets/immersive/gen-cream-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" decoding="async" fetchPriority="low" />
+      <img className="ih-backdrop ih-backdrop-a" src="/assets/immersive/gen-cream-1600.webp" srcSet="/assets/immersive/gen-cream-800.webp 800w, /assets/immersive/gen-cream-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" decoding="async" loading="lazy" />
       <img className="ih-backdrop ih-backdrop-b" src="/assets/immersive/gen-night-1600.webp" srcSet="/assets/immersive/gen-night-800.webp 800w, /assets/immersive/gen-night-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" decoding="async" loading="lazy" />
       <img className="ih-backdrop ih-backdrop-c" src="/assets/immersive/gen-block-1600.webp" srcSet="/assets/immersive/gen-block-800.webp 800w, /assets/immersive/gen-block-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" decoding="async" loading="lazy" />
       <p className="ih-eyebrow">{'Interactive software, security tools and hardware · Arlington, Virginia'}</p>
@@ -162,7 +165,7 @@ export function ImmersiveRooms() {
           <p className="ih-note">{'The drone and board above are generated illustrations, not photos of my builds.'}</p>
         </div>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: POINTER }} />
+      <script dangerouslySetInnerHTML={{ __html: LOADER + POINTER }} />
     </section>
   );
 }
