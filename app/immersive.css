@@ -1,5 +1,7 @@
-/* Immersive home (proposal, 10 Dec 2026). Default look = b, "night shift" (dark with a cyan glow), picked by Jeffrey at
-   11:57 AM ET 10 Dec 2026. a = warm cream editorial and c = bold colour blocks stay reachable with ?home=a|c for review.
+/* Immersive home (proposal, 10 Dec 2026). Default look = b, picked by Jeffrey at 11:57 AM ET 10 Dec 2026; a = warm cream
+   editorial and c = bold colour blocks stay reachable with ?home=a|c for review.
+   Live fix 5 (10 Dec, evening): look b now uses the site's own colours and serif headings (charcoal or cream, sage green),
+   so home no longer reads as a different site. The navy and cyan "night shift" palette is gone.
    The look is set in <head> (components/RootShell.tsx).
    Captures are never filtered or recoloured; only the page around them changes. */
 @property --ih-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
@@ -12,25 +14,19 @@
   --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
   position: relative; isolation: isolate; color: var(--ih-ink); background: var(--ih-bg);
 }
-/* Night-shift colours for the default look, unless the visitor's theme is light (saved choice or OS). */
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-hero, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-rooms {
-  --ih-bg: #0a0f1c; --ih-ink: #e8eef7; --ih-ink-2: #b4c0d3; --ih-accent: #6be3ff; --ih-line: #22304a;
-  --ih-win: #05080f; --ih-win-line: rgba(107, 227, 255, 0.45); --ih-chrome: #0b1322; --ih-chrome-ink: #8fd9f0;
-  --ih-shadow: 0 0 0 1px rgba(107, 227, 255, 0.12), 0 0 60px rgba(107, 227, 255, 0.22), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
-  --ih-title: #eaf9ff; --ih-title-font: var(--font-sans); --ih-title-weight: 700; --ih-title-ls: -0.035em; --ih-spot: #6be3ff; --ih-word: rgba(107, 227, 255, 0.9);
-}
 .ih-hero { --ih-w: min(100%, calc(68svh * 1.6), 1180px); padding: 28px 32px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; overflow-x: clip; }
 .ih-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; display: none; }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { display: block; opacity: 0.9; }
 html:not([data-home='a']):not([data-home='c'])[data-theme='light'] .ih-backdrop-a { display: block; opacity: 0.85; }
 html[data-home='a'] .ih-backdrop-a { display: block; opacity: 0.85; }
 html[data-home='c'] .ih-backdrop-c { display: block; }
 .ih-eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ih-accent); }
 .ih-hero > .ih-eyebrow { width: var(--ih-w); }
+/* The hero window and its headline. The headline is in front of every layer (live fix 1), never between them. */
+.ih-scene { position: relative; width: var(--ih-w); container-type: inline-size; }
 
 /* The app window. On wide screens the view takes the capture's own shape, so every layer lines up exactly. */
 .ih-win { --px: 0; --py: 0; position: relative; width: 100%; background: var(--ih-win); border: 1px solid var(--ih-win-line); border-radius: var(--ih-radius); box-shadow: var(--ih-shadow); overflow: hidden; }
-.ih-win-hero { width: var(--ih-w); }
+.ih-win-hero { width: 100%; }
 .ih-chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; background: var(--ih-chrome); }
 .ih-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #3a3f47; display: block; }
 .ih-chrome span { margin-left: 10px; font: 500 12px/1 var(--font-sans); color: var(--ih-chrome-ink); }
@@ -43,17 +39,13 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
 .ih-plane > img:not([src]) { visibility: hidden; }
 .ih-front { z-index: 4; }
 
-/* Nate's signature: the headline sits BETWEEN the capture and the cut-out subject, so the globe rises in front of it. */
-.ih-title { z-index: 2; left: 50%; transform: translateX(-50%); bottom: 60%; width: 94cqw; margin: 0; text-align: center;
+/* Wide screens: the headline floats over the capture's upper half, in front of the globe, the UI layer and the scan.
+   bottom = 60% of the capture's height (0.6 x 62.5cqw) plus the 1 px window border. It never takes pointer events,
+   so the hotspots under it still open. */
+.ih-title { position: absolute; z-index: 7; pointer-events: none; left: 50%; transform: translateX(-50%); bottom: calc(37.5cqw + 1px); width: 94cqw; margin: 0; text-align: center;
   font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt); letter-spacing: var(--ih-title-ls);
   font-size: clamp(30px, 6.4cqw, 80px); line-height: 1.02; color: var(--ih-title); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
 .ih-title em { font-style: italic; color: inherit; }
-.ih-word { z-index: 2; margin: 0; font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt);
-  font-size: 19cqw; line-height: 0.9; letter-spacing: -0.03em; color: var(--ih-word); white-space: nowrap; pointer-events: none; }
-#room-watchtower .ih-word { left: 45%; top: 60%; font-size: 14cqw; }
-#room-mission-control .ih-word { left: 22%; top: 6%; font-size: 15cqw; color: rgba(26, 25, 23, 0.86); }
-#room-novum .ih-word { left: 47%; top: 30%; }
-
 /* Hotspots: native <details>, so they open with a tap, a click, Enter or Space, and read out with a screen reader. */
 .ih-spot { position: absolute; z-index: 6; pointer-events: auto; transform: translate(-50%, -50%); }
 .ih-spot > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 24px; min-height: 24px; border-radius: 999px; }
@@ -101,36 +93,30 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
   -webkit-mask-image: radial-gradient(circle 190px at var(--sx, 50%) var(--sy, 50%), #000 0 60%, transparent 100%), radial-gradient(circle at var(--gx) var(--gy), #000 calc(var(--gr) - 1px), transparent var(--gr));
   mask-image: radial-gradient(circle 190px at var(--sx, 50%) var(--sy, 50%), #000 0 60%, transparent 100%), radial-gradient(circle at var(--gx) var(--gy), #000 calc(var(--gr) - 1px), transparent var(--gr));
   -webkit-mask-composite: source-in; mask-composite: intersect; }
-@media (max-width: 820px) { .ih-scan { --gx: 61.6cqh; --gy: 53.82cqh; --gr: 38.8cqh; } }
 .ih-win.is-pointer .ih-scan { opacity: 1; animation: ih-sweep 2.4s linear infinite; }
 @keyframes ih-sweep { to { --ih-a: 360deg; } }
 
-/* Bench: generated illustrations, clearly labelled, never inside a capture. */
-.ih-bench { position: relative; margin-top: 110px; padding: 48px 0 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: center; min-height: 380px; }
-.ih-obj { width: 300px; height: auto; display: block; }
-.ih-obj-drone { grid-column: 1; grid-row: 1; align-self: start; }
-.ih-obj-board { grid-column: 1; grid-row: 1; align-self: end; width: 220px; margin: 170px 0 0 70px; }
+/* Bench: two real captures (Board Lab and the drone replay viewer), shown whole, never cropped or filtered. */
+.ih-bench { position: relative; margin-top: 96px; padding: 32px 0 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: center; }
+.ih-bench-shots { grid-column: 1; grid-row: 1; display: grid; gap: 14px; }
+.ih-obj { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--ih-line); background: var(--ih-win); }
 .ih-bench-copy { grid-column: 2; grid-row: 1; }
 .ih-links { margin: 16px 0 0; display: flex; gap: 22px; font-size: 16px; }
 
 /* Motion: scroll walks you into the hero; rooms come apart into layers. Pointer adds a few pixels of depth. */
 @media (prefers-reduced-motion: no-preference) {
-  .ih-plane, .ih-word { transition: translate 0.25s ease-out; }
+  .ih-plane { transition: translate 0.25s ease-out; }
   .ih-win.is-pointer .ih-subject:not(.ih-globe) { translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
-  .ih-win.is-pointer .ih-word { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
   .ih-spot-dot::after { animation: ih-ping 2.2s ease-out infinite; }
   @keyframes ih-ping { from { transform: scale(0.7); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
   @supports (animation-timeline: scroll()) {
     .ih-win-hero .ih-bg, .ih-win-hero .ih-front { animation: ih-h-bg linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     .ih-win-hero .ih-subject { animation: ih-h-subj linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-    .ih-win-hero .ih-title { animation: ih-h-title linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .ih-scene > .ih-title { animation: ih-h-title linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     .ih-room .ih-bg, .ih-room .ih-front { animation: ih-r-bg linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
     #room-watchtower .ih-bg, #room-watchtower .ih-front { animation-name: ih-r-bg-globe; }
     .ih-room .ih-subject:not(.ih-globe) { animation: ih-r-subj linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
     .ih-room .ih-globe { animation: ih-r-globe linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
-    .ih-room .ih-word { animation: ih-r-word linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
-    .ih-obj-drone { animation: ih-float-a linear both; animation-timeline: view(); }
-    .ih-obj-board { animation: ih-float-b linear both; animation-timeline: view(); }
   }
 }
 /* Globe layers (10 Dec): the capture and the cut-out globe scale about the SAME point, the sphere centre, and the globe is
@@ -144,9 +130,6 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
 @keyframes ih-r-subj { from { transform: translateY(8%) scale(0.94); } to { transform: translateY(-2%) scale(1.04); } }
 @keyframes ih-r-bg-globe { from { transform: scale(1.06); } to { transform: scale(1); } }
 @keyframes ih-r-globe { from { transform: scale(1.1); } to { transform: scale(1); } }
-@keyframes ih-r-word { from { transform: translateX(-14%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes ih-float-a { from { transform: translateY(40px) rotate(-4deg); } to { transform: translateY(-40px) rotate(3deg); } }
-@keyframes ih-float-b { from { transform: translateY(70px) rotate(5deg); } to { transform: translateY(-30px) rotate(-2deg); } }
 .ih-room .ih-subject:not(.ih-globe) > img { filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45)); }
 @media (prefers-reduced-motion: reduce) { .ih-room .ih-subject > img { filter: none; } }
 
@@ -154,38 +137,28 @@ html[data-home='c'] .ih-backdrop-c { display: block; }
 @media (max-width: 820px) {
   .ih-hero { padding: 20px 16px 56px; gap: 16px; }
   html[data-home='a'] .ih-backdrop-a { display: none; } /* phones: plain cream, one request fewer */
-  .ih-win-hero, .ih-under { width: 100%; }
-  .ih-win-hero .ih-view { height: min(64svh, 560px); container-type: size; }
-  .ih-win-hero .ih-stage { position: absolute; top: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); }
-  .ih-title { z-index: 5; width: 92cqw; bottom: 66.8%; font-size: clamp(30px, 9.6cqw, 44px); }
+  /* Live fix 17-18 (10 Dec): every capture is shown whole and smaller, never cropped to half-words, and the headline sits
+     above the window as plain text. */
+  .ih-scene, .ih-win-hero, .ih-under { width: 100%; }
+  .ih-scene > .ih-title { position: static; transform: none; width: auto; margin: 0 0 14px; text-align: left; color: var(--ih-ink); text-shadow: none;
+    font-size: clamp(34px, 10.4vw, 46px); line-height: 1.04; animation: none; }
+  /* the whole capture shows on phones, so the hero no longer zooms with scroll (it would crop the edges again) */
+  .ih-win-hero .ih-bg, .ih-win-hero .ih-plane { animation: none; }
   .ih-under { grid-template-columns: minmax(0, 1fr); }
   .ih-intro { font-size: 17px; }
   .ih-rooms { padding: 24px 16px 72px; }
-  .ih-room { margin-top: 48px; }
-  .ih-room .ih-view { height: min(58svh, 500px); container-type: size; }
-  .ih-room .ih-stage { position: absolute; top: 0; height: 100%; width: auto; left: 0; }
-  #room-watchtower .ih-stage { left: 0; }
-  #room-mission-control .ih-stage { left: 0; }
-  #room-novum .ih-stage { left: -12%; }
-  .ih-room .ih-word { left: 6cqw; top: auto; bottom: 6%; font-size: 24cqw; }
-  #room-novum .ih-word { left: 18cqw; }
+  .ih-room { margin-top: 36px; contain-intrinsic-size: auto 420px; }
+  .ih-rooms-sub { font-size: 16px; }
+  .ih-chrome { height: 24px; }
   .ih-title em { display: block; }
   .ih-room-cap { grid-template-columns: minmax(0, 1fr); }
   .ih-room-cap > * { grid-column: 1 !important; grid-row: auto !important; }
   .ih-room-link { white-space: normal; }
   .ih-front .ih-spot { display: none; }
-  .ih-bench { grid-template-columns: minmax(0, 1fr); margin-top: 72px; min-height: 0; }
-  .ih-obj-drone { width: 46vw; } .ih-obj-board { width: 36vw; margin: 0 0 0 auto; align-self: start; }
+  .ih-bench { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 48px; padding-top: 16px; }
+  .ih-bench-shots { grid-template-columns: 1fr 1fr; gap: 10px; }
   .ih-bench-copy { grid-column: 1; grid-row: 2; }
 }
-
-/* ---------- Default look b: night shift extras (cyan glow, sans display type, mono labels) ---------- */
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-eyebrow, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-tag { font-family: var(--font-mono); letter-spacing: 0.04em; }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-title em { font-style: normal; color: #6be3ff; text-shadow: 0 0 24px rgba(107, 227, 255, 0.7); }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta { background: #6be3ff; color: #05080f; box-shadow: 0 0 24px rgba(107, 227, 255, 0.45); }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta-2 { border-color: #6be3ff; color: #e8eef7; }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { opacity: 0.9; }
-html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) #room-mission-control .ih-word { color: rgba(10, 15, 28, 0.88); }
 
 /* ---------- Variant c: colour blocks (warm white, cobalt, tomato, sunflower; heavy black rules, hard shadows) ---------- */
 html[data-home='c'] .ih-hero, html[data-home='c'] .ih-rooms {
@@ -205,7 +178,6 @@ html[data-home='c'] .ih-under, html[data-home='c'] .ih-rooms-head, html[data-hom
 html[data-home='c'] .ih-roles { border-left-color: #e5432b; }
 html[data-home='c'] .ih-tag { color: #1d3be8; }
 html[data-home='c'] .ih-backdrop-c { opacity: 1; }
-html[data-home='c'] #room-mission-control .ih-word { color: #1d3be8; }
 
 /* ---------- Look a (review only, ?home=a): warm cream editorial ---------- */
 html[data-home='a'] .ih-hero, html[data-home='a'] .ih-rooms {
@@ -216,20 +188,7 @@ html[data-home='a'] .ih-hero, html[data-home='a'] .ih-rooms {
   --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
 }
 
-/* ---------- Night shift and the rest of the home page ----------
-   The night palette (#0a0f1c) replaces the graphite dark theme on the home page only, so the header, the sections after
-   the rooms, the footer and the "Earlier version" strip share one background with the hero and rooms. A soft cyan glow
-   sits behind the header. Other pages are untouched. */
-html[data-home='b']:not([data-theme='light']) .theme-root {
-  --ink: #e8eef7; --ink-2: #c6d0e0; --ink-3: #a9b6cc; --ink-panel: #c6d0e0; --ink-panel-2: #c6d0e0; --ink-line: #8b9bb8;
-  --line-strong: #6f81a3; --line-dash: #3d4d6e; --rule: #2a3a58; --border: #22304a; --border-soft: #1c2940;
-  --frame: #111a2e; --sand: #131d33; --paper: #0a0f1c; --paper-2: #0d1426; --white: #14203a;
-  --green: #6be3ff; --green-tint: #10243a; --green-tint-2: #122a42;
-  --accent: #6be3ff; --focus: #6be3ff;
-  background:
-    radial-gradient(ellipse 70% 420px at 50% 0, rgba(107, 227, 255, 0.10), rgba(107, 227, 255, 0) 70%),
-    #0a0f1c;
-}
-html[data-home='b']:not([data-theme='light']) body:has(.theme-root) { background: #0a0f1c; }
-html[data-home='b']:not([data-theme='light']) .site-earlier { background: #0a0f1c; color: #a9b6cc; }
-html[data-home='b']:not([data-theme='light']) .site-earlier a { color: #c6d0e0; }
+/* Liquid on the home page (live fix 10): the hero and rooms let the Liquid backdrop through, like every other page,
+   instead of painting their own block, so Liquid home is one look. */
+html[data-design='liquid'] :is(.ih-hero, .ih-rooms) { background: transparent; }
+html[data-design='liquid'] .ih-backdrop { display: none !important; }
