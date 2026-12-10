@@ -1,8 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 
 // Addendum 12: scroll depth cut from one real screenshot (tier 1) and short real clips on project pages.
-const DEPTH: [string, string, number][] = [
-  ['/work/board-lab/', 'board-lab-servo', 3],
+// Fourth item (optional): mask-only planes. Each plane is its own cut-out file (original pixels, model-made shape).
+const CUT = ['board-lab-servo-board', 'board-lab-servo-bench', 'board-lab-servo-panel'];
+const DEPTH: [string, string, number, string[]?][] = [
+  ['/work/board-lab/', 'board-lab-servo', 3, CUT],
   ['/work/cell-explorer/', 'cell-explorer-animal', 4],
   ['/work/gamecast/', 'gamecast-1', 3],
   ['/work/drone/', 'drone-sim-1', 3],
@@ -29,7 +31,7 @@ async function diff(page: Page, a: Buffer, b: Buffer) {
   }, [a.toString('base64'), b.toString('base64')] as const);
 }
 
-for (const [route, image, n] of DEPTH) {
+for (const [route, image, n, cut] of DEPTH) {
   test(`${route}: depth stack uses one real picture, ${n} raised crops, flat at scroll 0`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(route);
@@ -38,9 +40,9 @@ for (const [route, image, n] of DEPTH) {
     const layers = sec.locator('.dp-layer');
     await expect(layers).toHaveCount(n);
     await expect(sec.locator('.dp-base')).toHaveAttribute('src', `/assets/${image}-1440.webp`);
-    for (const l of await layers.all()) {
+    for (const [i, l] of (await layers.all()).entries()) {
       await expect(l).toHaveAttribute('aria-hidden', 'true');
-      await expect(l.locator('img')).toHaveAttribute('src', `/assets/${image}-1440.webp`);
+      await expect(l.locator('img')).toHaveAttribute('src', cut ? `/assets/${cut[i]}.webp` : `/assets/${image}-1440.webp`);
       await expect(l.locator('img')).toHaveAttribute('alt', '');
     }
     // At scroll position 0 every plane sits exactly on the pixels it was cut from.
@@ -54,7 +56,18 @@ for (const [route, image, n] of DEPTH) {
     // Every plane shows the same file the base shows (no extra download).
     await page.waitForFunction(() => [...document.querySelectorAll('#depth img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
     const srcs = await sec.locator('img').evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLImageElement).currentSrc))]);
-    expect(srcs.length).toBe(1);
+    expect(srcs.length).toBe(cut ? n + 1 : 1);
+    if (cut) {
+      // Mask-only planes stay small and stay on the capture: each lifts only a few pixels, none leaves the stage.
+      const lifts = await layers.evaluateAll((els) => els.map((e) => Math.abs(parseFloat(getComputedStyle(e).translate.split(' ')[1] || '0'))));
+      for (const v of lifts) { expect(v).toBeGreaterThan(0); expect(v).toBeLessThanOrEqual(6); }
+      const box = await sec.locator('.dp-stage').boundingBox();
+      for (const l of await layers.all()) {
+        const b = await l.boundingBox();
+        expect(b!.x).toBeGreaterThanOrEqual(box!.x - 1); expect(b!.x + b!.width).toBeLessThanOrEqual(box!.x + box!.width + 1);
+        expect(b!.y).toBeGreaterThanOrEqual(box!.y - 8); expect(b!.y + b!.height).toBeLessThanOrEqual(box!.y + box!.height + 1);
+      }
+    }
   });
 
   test(`${route}: reduced motion shows one static picture that matches the original`, async ({ browser }) => {
@@ -70,8 +83,10 @@ for (const [route, image, n] of DEPTH) {
     await page.addStyleTag({ content: '#depth .dp-layer { visibility: hidden !important; }' });
     const baseOnly = await stage.screenshot();
     const d = await diff(page, withLayers, baseOnly);
-    expect(d.mean).toBeLessThan(1);
-    expect(d.off).toBeLessThan(0.002);
+    // Crops of the same file match to within 1. Mask-only planes are the lossless original on top of the published lossy base,
+    // so they may differ by encoding noise only: a small mean difference, and almost no pixel more than 24 levels off.
+    expect(d.mean).toBeLessThan(cut ? 2 : 1);
+    expect(d.off).toBeLessThan(cut ? 0.02 : 0.002);
     await ctx.close();
   });
 }

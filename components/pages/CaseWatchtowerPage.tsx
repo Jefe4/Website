@@ -50,7 +50,7 @@ export default function CaseWatchtowerPage() {
           <img
             src="/assets/wt-status-1440.webp"
             srcSet="/assets/wt-status-640.webp 640w, /assets/wt-status-1024.webp 1024w, /assets/wt-status-1440.webp 1440w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1440}
             height={900}
             decoding="async"

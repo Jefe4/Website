@@ -1,14 +1,14 @@
 {
- "_note": "Addendum 12: where every new picture and clip came from. Tier 1 depth uses no model: the planes are CSS crops of the same published file. No AI model has touched any picture yet (section 6 has not run).",
+ "_note": "Addendum 12: where every new picture and clip came from. Tier 1 depth uses no model: the planes are CSS crops of the same published file. Exception, Board Lab only (10 Dec 2026): the three raised planes are tier 2 mask-only cut-outs. A model (Nano Banana 3) supplied only the transparency masks; every colour value comes from the original capture. Until 10 Dec 2026 no model-generated pixel was shipped. Since Jeffrey's approval at 11:17 AM ET, 10 Dec 2026 (\"Yes do it\"), the immersive home proposal adds a few items marked \"generated decorative\": backdrops and generic objects made by Nano Banana 3. They sit only outside capture frames, are marked decorative (empty alt, aria-hidden) and are never used as evidence. Real screens stay original pixels.",
  "items": [
   {
-   "file": "public/assets/board-lab-servo-*.webp",
+   "file": "public/assets/board-lab-servo-{640,1024,1440}.webp (base) and public/assets/board-lab-servo-{board,bench,panel}.webp (raised planes)",
    "use": "depth stack, /work/board-lab/",
-   "source": "Board Lab screenshot 07-wire-servo (already published in the sheet)",
-   "tool": "CSS crop of the same file (DepthStack)",
-   "model": null,
-   "date": "2026-12-09",
-   "test": "tests/addendum12.spec.ts: reduced-motion stack matches the base picture; planes flat at scroll 0"
+   "source": "Board Lab screenshot 07-wire-servo (already published in the sheet). Planes cut from the same capture (top 1599x1066 rows, header badge painted out), lossless, at native resolution",
+   "tool": "Raised planes: alpha masks from Nano Banana 3 (mask only, 1 API call, 10 Dec 2026), cleaned and cut by scripts/mask-layers.py; RGB copied pixel for pixel from the original capture. Base: the same capture, scaled. Moved by DepthStack",
+   "model": "gemini-nano-banana-3 (alpha masks only; no model-generated pixels; the model's own background layer and colour layers are not used)",
+   "date": "2026-12-10",
+   "test": "Reassembly test (10 Dec 2026 report): planes stacked over the original equal it exactly; every plane pixel equals the original; OCR of the stack identical to the original. tests/addendum12.spec.ts: planes flat at rest, lift 2 to 4 px mid-scroll, reduced motion matches the base"
   },
   {
    "file": "public/assets/cell-explorer-animal-*.webp",
@@ -54,6 +54,101 @@
    "model": null,
    "date": "2026-12-09",
    "test": "same as above"
+  },
+  {
+   "file": "public/assets/zoom-plane-*.webp",
+   "use": "depth planes, /zoom/ (one per scene, shown only while zooming)",
+   "source": "the six published captures: perspective-1600, wt-security-stats-1440, pt-terminal-poster-1440, novum-1400, mission-control-cropped-1440, quantum-lab-circuit-1440",
+   "tool": "scripts/zoom-cutouts.py: binary alpha from the model's reply, every colour value copied from the published capture, lossless WebP",
+   "model": "gemini-nano-banana-3 (shape only: alpha channel read, model colours never opened), 6 calls, 2026-12-10",
+   "date": "2026-12-10",
+   "test": "tests/home-polish.spec.ts; reassembly over the capture differs in 0 pixels for all six (scripts/zoom-cutouts.py proof, see home-polish-report.md)"
+  },
+  {
+   "file": "public/assets/immersive/gen-night-{800,1600}.webp",
+   "kind": "generated decorative",
+   "use": "home hero backdrop, variant b (?home=b) only",
+   "source": "Generated from a text prompt only (no input image).",
+   "prompt": "Cinematic photograph-style scene at dusk seen from inside a dark, quiet studio: a large floor-to-ceiling window looking out over a generic city skyline at blue hour, deep navy and teal tones with scattered warm amber window lights and soft bokeh, a slim dark empty desk edge along the very bottom, a calm, mostly dark open area in the centre for overlaying content. Absolutely no people, no text, no letters, no signs, no logos, no brands, no screens, no monitors.",
+   "model": "gemini-nano-banana-3 (text-to-image, 2K, 1 call)",
+   "tool": "_captures/immersive/nb-gen.mjs; resized to WebP",
+   "date": "2026-12-10",
+   "approval": "Jeffrey, 11:17 AM ET 10 Dec 2026, \"Yes do it\" (generated decorative art allowed outside real screens)",
+   "markup": "alt=\"\" aria-hidden=\"true\"; never inside a capture frame; not case-study evidence"
+  },
+  {
+   "file": "public/assets/immersive/gen-cream-{800,1600}.webp",
+   "kind": "generated decorative",
+   "use": "home hero backdrop, variant a (default)",
+   "source": "Generated from a text prompt only (no input image).",
+   "prompt": "Editorial still life texture: soft warm morning sunlight casting gentle window-frame and leaf shadows across a plain cream paper wall, very subtle, airy and minimal, warm off-white (#F6F4EE) tones, large empty areas. No objects, no people, no text, no letters, no logos.",
+   "model": "gemini-nano-banana-3 (text-to-image, 2K, 1 call)",
+   "tool": "_captures/immersive/nb-gen.mjs; resized to WebP",
+   "date": "2026-12-10",
+   "approval": "Jeffrey, 11:17 AM ET 10 Dec 2026, \"Yes do it\" (generated decorative art allowed outside real screens)",
+   "markup": "alt=\"\" aria-hidden=\"true\"; never inside a capture frame; not case-study evidence"
+  },
+  {
+   "file": "public/assets/immersive/gen-block-{800,1600}.webp",
+   "kind": "generated decorative",
+   "use": "home hero backdrop, variant c (?home=c) only",
+   "source": "Generated from a text prompt only (no input image).",
+   "prompt": "Bold flat colour-block composition in a Bauhaus poster mood: large overlapping geometric paper-cut shapes (circles, arcs, rectangles) in saturated cobalt blue, tomato red, sunflower yellow and off-black on a warm white ground, crisp soft shadows giving a slight 3D paper depth, generous empty space on the left half. No text, no letters, no numbers, no logos, no people.",
+   "model": "gemini-nano-banana-3 (text-to-image, 2K, 1 call)",
+   "tool": "_captures/immersive/nb-gen.mjs; resized to WebP",
+   "date": "2026-12-10",
+   "approval": "Jeffrey, 11:17 AM ET 10 Dec 2026, \"Yes do it\" (generated decorative art allowed outside real screens)",
+   "markup": "alt=\"\" aria-hidden=\"true\"; never inside a capture frame; not case-study evidence"
+  },
+  {
+   "file": "public/assets/immersive/gen-drone-{360,720}.webp",
+   "kind": "generated decorative",
+   "use": "home \"From the server rack to the bench\" illustration; captioned as generated, not my build",
+   "source": "Generated from a text prompt only (no input image).",
+   "prompt": "A generic small four-rotor quadcopter drone, studio product render, three-quarter top view, matte graphite body with subtle green accent light, isolated and centred on a plain flat pure white background, soft contact shadow. Generic design, no logos, no brand marks, no text, no letters.",
+   "model": "gemini-nano-banana-3 (text-to-image, 2K, 1 call)",
+   "tool": "_captures/immersive/nb-gen.mjs; resized to WebP and the white studio background keyed to transparency",
+   "date": "2026-12-10",
+   "approval": "Jeffrey, 11:17 AM ET 10 Dec 2026, \"Yes do it\" (generated decorative art allowed outside real screens)",
+   "markup": "alt=\"\" aria-hidden=\"true\"; never inside a capture frame; not case-study evidence"
+  },
+  {
+   "file": "public/assets/immersive/gen-board-{360,720}.webp",
+   "kind": "generated decorative",
+   "use": "home \"From the server rack to the bench\" illustration; captioned as generated, not my build",
+   "source": "Generated from a text prompt only (no input image).",
+   "prompt": "A generic small microcontroller development board, green printed circuit board with two rows of gold header pins, a square metal-shielded module and a USB connector, studio product render, three-quarter view, isolated and centred on a plain flat pure white background, soft contact shadow. Generic, no logos, no brand marks, no readable text, no letters.",
+   "model": "gemini-nano-banana-3 (text-to-image, 2K, 1 call)",
+   "tool": "_captures/immersive/nb-gen.mjs; resized to WebP and the white studio background keyed to transparency",
+   "date": "2026-12-10",
+   "approval": "Jeffrey, 11:17 AM ET 10 Dec 2026, \"Yes do it\" (generated decorative art allowed outside real screens)",
+   "markup": "alt=\"\" aria-hidden=\"true\"; never inside a capture frame; not case-study evidence"
+  },
+  {
+   "file": "public/assets/immersive/{perspective-globe,perspective-ui,wt-globe-globe,wt-globe-panel,mission-control-cropped-office,mission-control-cropped-ui,novum-panel}-{sizes}.webp",
+   "kind": "mask-only cut-out (original pixels)",
+   "use": "home immersive hero and rooms (depth planes)",
+   "source": "The same published captures (perspective, wt-globe, mission-control-cropped, novum) at each shipped size",
+   "tool": "Alpha masks from Nano Banana 3 (4 new calls: Perspective top controls, Watchtower globe, Watchtower panel and top bar, Mission Control activity panel and top bar; Perspective globe, Mission Control office and Novum panel reuse the 10 Dec zoom masks). _captures/immersive/cut.py reads only the alpha; every colour value is copied from the shipped capture file of the same size; lossless WebP",
+   "model": "gemini-nano-banana-3 (alpha masks only)",
+   "date": "2026-12-10",
+   "test": "Every opaque plane pixel equals the capture (0 differing px at every size); tests/immersive-home.spec.ts checks the planes line up with the capture at rest"
+  },
+  {
+   "file": "(no file) home hotspots",
+   "kind": "model-proposed boxes and wording, edited",
+   "use": "home hero and room hotspots",
+   "tool": "Nano Banana 3 image understanding (3 calls): bounding boxes, segment list, depth order and alt text for Perspective, Watchtower and Mission Control captures. Boxes checked by eye; the Watchtower globe, Undersea cables and Affects you boxes were off and were placed by hand. Numbers the model read but could not see clearly were dropped. All hotspot wording is a proposal awaiting Jeffrey",
+   "model": "gemini-nano-banana-3 (text output only)",
+   "date": "2026-12-10"
+  },
+  {
+   "file": "public/assets/immersive/perspective-globe-{640,1024,1600}.webp, public/assets/immersive/wt-globe-globe-{640,1024,1440}.webp, public/assets/zoom-plane-perspective.webp",
+   "use": "globe cut-outs on the home hero, the Watchtower room and /zoom/",
+   "source": "Perspective and Watchtower captures already published (same capture files as the bases). Every colour value is copied from the capture file of the same size",
+   "tool": "globe-cleanup, 10 Dec 2026: the sphere is a circle fitted in code (robust least squares on the edge of the earlier Nano Banana mask, rim residual 0.28 px), alpha generated analytically with a 1 px anti-aliased edge by scripts/globe-planes.py; the whole 1.5 px rim stroke is kept; edge markers (Watchtower) and the CRISIS label (Perspective) are added back as whole shapes. No new model calls and no generated pixels",
+   "model": "none (code only). The original mask shape came from gemini-nano-banana-3 on 10 Dec 2026",
+   "date": "2026-12-10"
   }
  ]
 }

@@ -5,6 +5,7 @@ import ClipPlayer from '@/components/showcase/ClipPlayer';
 import NumberedShot from '@/components/showcase/NumberedShot';
 import HowItWorks from '@/components/showcase/HowItWorks';
 import BeforeAfter from '@/components/showcase/BeforeAfter';
+import McOfficeTeaser from '@/components/showcase/McOfficeTeaser';
 import { showcase } from '@/lib/showcase';
 
 const d = showcase.missionControl;
@@ -45,7 +46,7 @@ export default function CaseMissionControlPage() {
           <img
             src="/assets/mission-control-cropped-1440.webp"
             srcSet="/assets/mission-control-cropped-640.webp 640w, /assets/mission-control-cropped-1024.webp 1024w, /assets/mission-control-cropped-1440.webp 1440w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1440}
             height={860}
             decoding="async"
@@ -224,6 +225,7 @@ export default function CaseMissionControlPage() {
           </div>
           <BeforeAfter data={d.beforeAfter} id="ba" />
         </section>{' '}
+        <McOfficeTeaser />{' '}
         <section className="d767a2c8" id="demo">
           {' '}
           <div className="d2d0b1d3">

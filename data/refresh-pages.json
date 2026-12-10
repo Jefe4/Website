@@ -1857,28 +1857,31 @@
    "width": 1440,
    "height": 999,
    "alt": "Board Lab wire view: an ESP32 connected by jumper wires to a servo and a separate supply on a breadboard, beside a panel with the lesson text and a four-step wiring checklist",
-   "caption": "The servo lesson: the row of board cards, the breadboard and the lesson panel lift off the capture they were cut from.",
+   "caption": "The servo lesson: the ESP32 and its wires, the breadboard with the servo and supply, and the lesson panel lift slightly off the capture they were cut from. A model drew only the cut-out shapes; every pixel is from the real capture.",
    "layers": [
     {
-     "x": 25,
-     "y": 152,
-     "w": 1387,
-     "h": 73,
-     "lift": 6
+     "src": "board-lab-servo-board",
+     "x": 223.2,
+     "y": 405.0,
+     "w": 590.4,
+     "h": 239.4,
+     "lift": 3
     },
     {
-     "x": 555,
-     "y": 422,
-     "w": 359,
-     "h": 323,
-     "lift": 17
+     "src": "board-lab-servo-bench",
+     "x": 533.7,
+     "y": 417.6,
+     "w": 382.5,
+     "h": 341.1,
+     "lift": 4
     },
     {
-     "x": 1094,
-     "y": 246,
-     "w": 318,
-     "h": 710,
-     "lift": 10
+     "src": "board-lab-servo-panel",
+     "x": 1085.4,
+     "y": 241.2,
+     "w": 330.3,
+     "h": 718.2,
+     "lift": 2
     }
    ]
   },
@@ -2034,7 +2037,7 @@
     },
     {
      "title": "A source that would not load",
-     "text": "One cell biology textbook, from the NCBI bookshelf, returned a bot check page when it was fetched, so it is not cited anywhere. Only pages that were really opened and read are on the list."
+     "text": "One cell biology textbook, from the NCBI bookshelf, returned a bot check page when it was fetched, so it is not cited anywhere. Every source on the list was opened; four were only an abstract, a database record or an excerpt."
     },
     {
      "title": "Not claiming more than it knows",

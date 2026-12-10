@@ -1,0 +1,162 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import PROV from '../data/image-provenance.json';
+
+// Immersive home (proposal, 10 Dec 2026): real captures cut into depth planes (Nano Banana masks only), the headline
+// tucked between the capture and the subject, hotspots on real UI, three reviewer variants (?home=a|b|c) and a few
+// generated decorative pictures that never sit inside a capture.
+
+const box = async (page: import('@playwright/test').Page, sel: string) => (await page.locator(sel).first().boundingBox())!;
+
+test.describe('desktop, reduced motion (layers at rest)', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+
+  test('hero: the cut planes sit exactly on the capture they came from, and the headline is between them', async ({ page }) => {
+    await page.goto('/');
+    const bg = page.locator('.ih-win-hero .ih-bg');
+    await expect(bg).toHaveAttribute('alt', /Perspective/);
+    await expect.poll(() => bg.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+    const b = await box(page, '.ih-win-hero .ih-bg');
+    const g = await box(page, '.ih-win-hero .ih-subject');
+    expect(Math.abs(g.x - (b.x + b.width * 0.3125))).toBeLessThan(1.5);
+    expect(Math.abs(g.y - (b.y + b.height * 0.325))).toBeLessThan(1.5);
+    expect(Math.abs(g.width - b.width * 0.375)).toBeLessThan(1.5);
+    const z = (sel: string) => page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).zIndex));
+    const [zb, zt, zs, zf] = [await z('.ih-win-hero .ih-bg'), await z('.ih-title'), await z('.ih-win-hero .ih-subject'), await z('.ih-win-hero .ih-front')];
+    expect(zb).toBeLessThan(zt); expect(zt).toBeLessThan(zs); expect(zs).toBeLessThan(zf);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
+    for (const img of await page.locator('.ih-plane > img').all()) {
+      await expect(img).toHaveAttribute('alt', '');
+      await expect(img).toHaveAttribute('aria-hidden', 'true');
+    }
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+
+  test('hotspots open with the keyboard and explain a real element; the room planes line up too', async ({ page }) => {
+    await page.goto('/');
+    const spot = page.locator('.ih-win-hero .ih-spot').first();
+    await spot.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(spot).toHaveAttribute('open', '');
+    await expect(spot.locator('.ih-spot-text')).toBeVisible();
+    await expect(page.locator('.ih-win-hero .ih-spot')).toHaveCount(4);
+    await expect(page.locator('#room-watchtower .ih-spot')).toHaveCount(4);
+    await expect(page.locator('#room-mission-control .ih-spot')).toHaveCount(3);
+    await page.locator('#room-watchtower').scrollIntoViewIfNeeded();
+    const wb = await box(page, '#room-watchtower .ih-bg');
+    const wg = await box(page, '#room-watchtower .ih-subject');
+    expect(Math.abs(wg.x - (wb.x + wb.width * 0.125))).toBeLessThan(1.5);
+    expect(Math.abs(wg.height - wb.height * 0.85)).toBeLessThan(1.5);
+    for (const id of ['room-watchtower', 'room-mission-control', 'room-novum']) {
+      await expect(page.locator('#' + id).getByRole('link', { name: /case study/ })).toHaveAttribute('href', /^\/work\//);
+    }
+  });
+});
+
+test('motion on: scroll walks into the hero, rooms come apart, the Watchtower scan follows the pointer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  expect(await page.locator('.ih-win-hero .ih-subject').evaluate((el) => getComputedStyle(el).animationName)).toBe('ih-h-subj');
+  expect(await page.locator('#room-novum .ih-subject').evaluate((el) => getComputedStyle(el).animationName)).toBe('ih-r-subj');
+  const win = page.locator('#room-watchtower .ih-win');
+  await win.scrollIntoViewIfNeeded();
+  const r = (await win.boundingBox())!;
+  await page.mouse.move(r.x + 200, r.y + 200);
+  await page.mouse.move(r.x + 260, r.y + 240);
+  await expect(win).toHaveClass(/is-pointer/);
+  await expect.poll(() => page.locator('#room-watchtower .ih-scan').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+});
+
+test.describe('phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test('headline on the first screen, no sideways scroll, off-screen hotspots removed, a tap opens a hotspot', async ({ page }) => {
+    await page.goto('/');
+    const h1 = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+    expect(h1.y + h1.height).toBeLessThan(600);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('.ih-front .ih-spot').first()).toBeHidden();
+    const s = page.locator('.ih-win-hero .ih-subject .ih-spot').first();
+    await s.locator('summary').tap();
+    await expect(s.locator('.ih-spot-text')).toBeVisible();
+  });
+});
+
+for (const v of ['a', 'b', 'c']) {
+  for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]] as const) {
+    test('variant ' + v + ' (' + name + '): switches look, passes axe including colour contrast', async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('/?home=' + v);
+      await expect(page.locator('html')).toHaveAttribute('data-home', v);
+      if (v === 'b') await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      // The cream look skips its backdrop on phones (one request fewer on the page that sits at Lighthouse 90).
+      if (v === 'a' && name === 'phone') await expect(page.locator('.ih-backdrop-a')).toBeHidden();
+      else await expect(page.locator('.ih-backdrop-' + v)).toBeVisible();
+      for (const o of ['a', 'b', 'c'].filter((x) => x !== v)) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
+      const res = await new AxeBuilder({ page }).include('.ih-hero').include('.ih-rooms').analyze();
+      expect(res.violations.map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+    });
+  }
+}
+
+test('no variant switch without the query; the default is b, night shift, in the dark theme', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.goto('/?home=z');
+  await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
+});
+
+test('night shift opens even with a saved light theme, without saving over it; the header button still switches to light', async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('theme', 'light'); } catch { /* ignore */ } });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+  await page.locator('header').getByRole('button', { name: 'Light' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await page.locator('.ih-hero').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(246, 244, 238)');
+  await page.goto('/projects/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).not.toHaveAttribute('data-home', /.+/);
+});
+
+for (const scheme of ['light', 'dark'] as const) {
+  test('default night shift (' + scheme + ' OS setting): one night background from header to "Earlier version", axe clean', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await bg('.ih-hero')).toBe('rgb(10, 15, 28)');
+    expect(await bg('.ih-rooms')).toBe('rgb(10, 15, 28)');
+    expect(await bg('.site-earlier')).toBe('rgb(10, 15, 28)');
+    const root = await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).getPropertyValue('--paper').trim());
+    expect(root.toLowerCase()).toBe('#0a0f1c');
+    // Same bar as ui-polish: serious and critical. The 'region' best-practice note on .vs and .site-earlier is pre-existing.
+    const res = await new AxeBuilder({ page }).analyze();
+    expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+  });
+}
+
+test('generated art is decorative, recorded, and never inside a capture frame', async ({ page }) => {
+  await page.goto('/');
+  const gen = page.locator('img[src*="/assets/immersive/gen-"]');
+  expect(await gen.count()).toBe(5);
+  for (const img of await gen.all()) {
+    await expect(img).toHaveAttribute('alt', '');
+    await expect(img).toHaveAttribute('aria-hidden', 'true');
+  }
+  await expect(page.locator('.ih-win img[src*="gen-"]')).toHaveCount(0);
+  const recorded = (PROV as { items: { file: string; kind?: string }[] }).items.filter((i) => i.kind === 'generated decorative').map((i) => i.file).join(' ');
+  for (const n of ['gen-night', 'gen-cream', 'gen-block', 'gen-drone', 'gen-board']) expect(recorded).toContain(n);
+  await expect(page.locator('.ih-bench')).toContainText('generated illustrations, not photos of my builds');
+});
+
+test('the home page makes no request outside this site', async ({ page }) => {
+  const outside: string[] = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url()); });
+  await page.goto('/?home=b');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(500);
+  expect(outside).toEqual([]);
+});
+

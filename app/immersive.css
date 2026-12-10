@@ -1,0 +1,235 @@
+/* Immersive home (proposal, 10 Dec 2026). Default look = b, "night shift" (dark with a cyan glow), picked by Jeffrey at
+   11:57 AM ET 10 Dec 2026. a = warm cream editorial and c = bold colour blocks stay reachable with ?home=a|c for review.
+   The look is set in <head> (components/RootShell.tsx).
+   Captures are never filtered or recoloured; only the page around them changes. */
+@property --ih-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.ih-hero, .ih-rooms {
+  --ih-bg: var(--paper); --ih-ink: var(--ink); --ih-ink-2: var(--ink-2); --ih-accent: var(--green); --ih-line: var(--border);
+  --ih-win: #0d1117; --ih-win-line: var(--border); --ih-chrome: #161b22; --ih-chrome-ink: #b8c0cc;
+  --ih-radius: 16px; --ih-shadow: 0 1px 0 rgba(26, 25, 23, 0.04), 0 40px 80px -30px rgba(26, 25, 23, 0.45);
+  --ih-title: #f6f4ee; --ih-title-font: var(--font-serif); --ih-title-weight: 400; --ih-title-tt: none; --ih-title-ls: -0.02em;
+  --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
+  position: relative; isolation: isolate; color: var(--ih-ink); background: var(--ih-bg);
+}
+/* Night-shift colours for the default look, unless the visitor's theme is light (saved choice or OS). */
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-hero, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-rooms {
+  --ih-bg: #0a0f1c; --ih-ink: #e8eef7; --ih-ink-2: #b4c0d3; --ih-accent: #6be3ff; --ih-line: #22304a;
+  --ih-win: #05080f; --ih-win-line: rgba(107, 227, 255, 0.45); --ih-chrome: #0b1322; --ih-chrome-ink: #8fd9f0;
+  --ih-shadow: 0 0 0 1px rgba(107, 227, 255, 0.12), 0 0 60px rgba(107, 227, 255, 0.22), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+  --ih-title: #eaf9ff; --ih-title-font: var(--font-sans); --ih-title-weight: 700; --ih-title-ls: -0.035em; --ih-spot: #6be3ff; --ih-word: rgba(107, 227, 255, 0.9);
+}
+.ih-hero { --ih-w: min(100%, calc(68svh * 1.6), 1180px); padding: 28px 32px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; overflow-x: clip; }
+.ih-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; display: none; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { display: block; opacity: 0.9; }
+html:not([data-home='a']):not([data-home='c'])[data-theme='light'] .ih-backdrop-a { display: block; opacity: 0.85; }
+html[data-home='a'] .ih-backdrop-a { display: block; opacity: 0.85; }
+html[data-home='c'] .ih-backdrop-c { display: block; }
+.ih-eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ih-accent); }
+.ih-hero > .ih-eyebrow { width: var(--ih-w); }
+
+/* The app window. On wide screens the view takes the capture's own shape, so every layer lines up exactly. */
+.ih-win { --px: 0; --py: 0; position: relative; width: 100%; background: var(--ih-win); border: 1px solid var(--ih-win-line); border-radius: var(--ih-radius); box-shadow: var(--ih-shadow); overflow: hidden; }
+.ih-win-hero { width: var(--ih-w); }
+.ih-chrome { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; background: var(--ih-chrome); }
+.ih-chrome i { width: 9px; height: 9px; border-radius: 50%; background: #3a3f47; display: block; }
+.ih-chrome span { margin-left: 10px; font: 500 12px/1 var(--font-sans); color: var(--ih-chrome-ink); }
+.ih-view { position: relative; overflow: hidden; container-type: inline-size; }
+.ih-stage { position: relative; width: 100%; }
+.ih-l { position: absolute; }
+.ih-bg { inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+.ih-plane { z-index: 3; pointer-events: none; }
+.ih-plane > img { display: block; width: 100%; height: 100%; }
+.ih-plane > img:not([src]) { visibility: hidden; }
+.ih-front { z-index: 4; }
+
+/* Nate's signature: the headline sits BETWEEN the capture and the cut-out subject, so the globe rises in front of it. */
+.ih-title { z-index: 2; left: 50%; transform: translateX(-50%); bottom: 60%; width: 94cqw; margin: 0; text-align: center;
+  font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt); letter-spacing: var(--ih-title-ls);
+  font-size: clamp(30px, 6.4cqw, 80px); line-height: 1.02; color: var(--ih-title); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+.ih-title em { font-style: italic; color: inherit; }
+.ih-word { z-index: 2; margin: 0; font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt);
+  font-size: 19cqw; line-height: 0.9; letter-spacing: -0.03em; color: var(--ih-word); white-space: nowrap; pointer-events: none; }
+#room-watchtower .ih-word { left: 45%; top: 60%; font-size: 14cqw; }
+#room-mission-control .ih-word { left: 22%; top: 6%; font-size: 15cqw; color: rgba(26, 25, 23, 0.86); }
+#room-novum .ih-word { left: 47%; top: 30%; }
+
+/* Hotspots: native <details>, so they open with a tap, a click, Enter or Space, and read out with a screen reader. */
+.ih-spot { position: absolute; z-index: 6; pointer-events: auto; transform: translate(-50%, -50%); }
+.ih-spot > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 24px; min-height: 24px; border-radius: 999px; }
+.ih-spot > summary::-webkit-details-marker { display: none; }
+.ih-spot-dot { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--ih-spot); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.45), 0 0 16px var(--ih-spot); flex: 0 0 auto; }
+.ih-spot-dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--ih-spot); opacity: 0.7; }
+.ih-spot-label { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 5px 9px; border-radius: 6px;
+  background: rgba(10, 12, 16, 0.92); color: #f6f4ee; font: 600 12px/1.2 var(--font-sans); opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.ih-spot:hover .ih-spot-label, .ih-spot[open] .ih-spot-label, .ih-spot > summary:focus-visible .ih-spot-label { opacity: 1; }
+.ih-spot > summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ih-spot-text { position: absolute; left: 22px; top: calc(50% + 18px); width: max-content; max-width: min(240px, 60cqw); margin: 0; padding: 9px 11px; border-radius: 8px;
+  background: rgba(10, 12, 16, 0.95); color: #f6f4ee; font: 400 13px/1.4 var(--font-sans); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+.ih-spot.is-left .ih-spot-label, .ih-spot.is-left .ih-spot-text { left: auto; right: 22px; }
+
+/* Under the hero window */
+.ih-under { width: var(--ih-w); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 40px; align-items: start; }
+.ih-intro { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ih-ink); }
+.ih-roles { margin: 12px 0 0; padding-left: 12px; border-left: 3px solid var(--ih-accent); font-size: 14px; line-height: 1.5; color: var(--ih-ink-2); }
+.ih-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.ih-cta, .ih-cta-2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.ih-cta { background: var(--ih-ink); color: var(--ih-bg); }
+.ih-cta-2 { border: 1px solid var(--ih-ink); color: var(--ih-ink); }
+.ih-cap { margin: 14px 0 0; font-size: 14px; color: var(--ih-ink-2); }
+.ih-cap a, .ih-links a, .ih-room-link { color: var(--ih-ink); font-weight: 600; }
+.ih-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ih-accent); margin-right: 6px; }
+.ih-note { margin: 8px 0 0; font-size: 13px; color: var(--ih-ink-2); }
+
+/* Rooms */
+.ih-rooms { padding: 40px 32px 96px; }
+/* Rooms are below the fold: skip their layout and image loads until they come near. */
+.ih-room, .ih-bench { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+.ih-rooms-head, .ih-room, .ih-bench { max-width: 1080px; margin: 0 auto; }
+.ih-h2 { margin: 8px 0 0; font-family: var(--ih-title-font); font-weight: var(--ih-title-weight); text-transform: var(--ih-title-tt); letter-spacing: var(--ih-title-ls); font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; }
+.ih-rooms-sub { margin: 12px 0 0; max-width: 640px; font-size: 17px; line-height: 1.55; color: var(--ih-ink-2); }
+.ih-room { margin-top: 72px; view-timeline: --ih-room block; }
+.ih-room-cap { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 6px 28px; align-items: baseline; margin-top: 18px; }
+.ih-room-cap .ih-tag { grid-column: 1; }
+.ih-room-name { grid-column: 1; font-family: var(--ih-title-font); font-size: 28px; font-weight: var(--ih-title-weight); line-height: 1.1; }
+.ih-room-line { grid-column: 2; grid-row: 1 / span 2; font-size: 16px; line-height: 1.55; color: var(--ih-ink-2); }
+.ih-room-link { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+.ih-scan { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.3s; mix-blend-mode: screen;
+  /* a 1.6 degree ramp instead of a hard stop, so the sweep's edge is anti-aliased; the sweep is also clipped to the sphere */
+  --gx: 38.51cqw; --gy: 33.64cqw; --gr: 24.25cqw; /* the sphere in the view (settled) */
+  background: conic-gradient(from var(--ih-a) at var(--sx, 50%) var(--sy, 50%), rgba(107, 227, 255, 0) 0deg, rgba(107, 227, 255, 0.42) 1.6deg, rgba(107, 227, 255, 0) 70deg, rgba(107, 227, 255, 0) 360deg);
+  -webkit-mask-image: radial-gradient(circle 190px at var(--sx, 50%) var(--sy, 50%), #000 0 60%, transparent 100%), radial-gradient(circle at var(--gx) var(--gy), #000 calc(var(--gr) - 1px), transparent var(--gr));
+  mask-image: radial-gradient(circle 190px at var(--sx, 50%) var(--sy, 50%), #000 0 60%, transparent 100%), radial-gradient(circle at var(--gx) var(--gy), #000 calc(var(--gr) - 1px), transparent var(--gr));
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+@media (max-width: 820px) { .ih-scan { --gx: 61.6cqh; --gy: 53.82cqh; --gr: 38.8cqh; } }
+.ih-win.is-pointer .ih-scan { opacity: 1; animation: ih-sweep 2.4s linear infinite; }
+@keyframes ih-sweep { to { --ih-a: 360deg; } }
+
+/* Bench: generated illustrations, clearly labelled, never inside a capture. */
+.ih-bench { position: relative; margin-top: 110px; padding: 48px 0 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: center; min-height: 380px; }
+.ih-obj { width: 300px; height: auto; display: block; }
+.ih-obj-drone { grid-column: 1; grid-row: 1; align-self: start; }
+.ih-obj-board { grid-column: 1; grid-row: 1; align-self: end; width: 220px; margin: 170px 0 0 70px; }
+.ih-bench-copy { grid-column: 2; grid-row: 1; }
+.ih-links { margin: 16px 0 0; display: flex; gap: 22px; font-size: 16px; }
+
+/* Motion: scroll walks you into the hero; rooms come apart into layers. Pointer adds a few pixels of depth. */
+@media (prefers-reduced-motion: no-preference) {
+  .ih-plane, .ih-word { transition: translate 0.25s ease-out; }
+  .ih-win.is-pointer .ih-subject:not(.ih-globe) { translate: calc(var(--px) * -14px) calc(var(--py) * -10px); }
+  .ih-win.is-pointer .ih-word { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
+  .ih-spot-dot::after { animation: ih-ping 2.2s ease-out infinite; }
+  @keyframes ih-ping { from { transform: scale(0.7); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
+  @supports (animation-timeline: scroll()) {
+    .ih-win-hero .ih-bg, .ih-win-hero .ih-front { animation: ih-h-bg linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .ih-win-hero .ih-subject { animation: ih-h-subj linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .ih-win-hero .ih-title { animation: ih-h-title linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .ih-room .ih-bg, .ih-room .ih-front { animation: ih-r-bg linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
+    #room-watchtower .ih-bg, #room-watchtower .ih-front { animation-name: ih-r-bg-globe; }
+    .ih-room .ih-subject:not(.ih-globe) { animation: ih-r-subj linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
+    .ih-room .ih-globe { animation: ih-r-globe linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
+    .ih-room .ih-word { animation: ih-r-word linear both; animation-timeline: --ih-room; animation-range: entry 0% cover 50%; }
+    .ih-obj-drone { animation: ih-float-a linear both; animation-timeline: view(); }
+    .ih-obj-board { animation: ih-float-b linear both; animation-timeline: view(); }
+  }
+}
+/* Globe layers (10 Dec): the capture and the cut-out globe scale about the SAME point, the sphere centre, and the globe is
+   never smaller than the capture's own globe (and exactly on it once settled, so it is crisp at rest), so the capture's globe never peeks out as a ghost rim.
+   Numbers (sphere radius R = 289 px of the 1600 px capture): globe travel <= R x (globe scale - capture scale). The pointer no longer nudges
+   the globe: any sideways shift of a layer that sits on an identical copy shows a doubled rim. */
+@keyframes ih-h-bg { to { transform: scale(1.1); } }
+@keyframes ih-h-subj { to { transform: translateY(-5%) scale(1.26); } }
+@keyframes ih-h-title { to { transform: translateX(-50%) translateY(-28%); } }
+@keyframes ih-r-bg { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes ih-r-subj { from { transform: translateY(8%) scale(0.94); } to { transform: translateY(-2%) scale(1.04); } }
+@keyframes ih-r-bg-globe { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes ih-r-globe { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes ih-r-word { from { transform: translateX(-14%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ih-float-a { from { transform: translateY(40px) rotate(-4deg); } to { transform: translateY(-40px) rotate(3deg); } }
+@keyframes ih-float-b { from { transform: translateY(70px) rotate(5deg); } to { transform: translateY(-30px) rotate(-2deg); } }
+.ih-room .ih-subject:not(.ih-globe) > img { filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45)); }
+@media (prefers-reduced-motion: reduce) { .ih-room .ih-subject > img { filter: none; } }
+
+/* Phones: a taller window that crops the capture's sides around the subject; copy stacks under it. */
+@media (max-width: 820px) {
+  .ih-hero { padding: 20px 16px 56px; gap: 16px; }
+  html[data-home='a'] .ih-backdrop-a { display: none; } /* phones: plain cream, one request fewer */
+  .ih-win-hero, .ih-under { width: 100%; }
+  .ih-win-hero .ih-view { height: min(64svh, 560px); container-type: size; }
+  .ih-win-hero .ih-stage { position: absolute; top: 0; left: 50%; height: 100%; width: auto; transform: translateX(-50%); }
+  .ih-title { z-index: 5; width: 92cqw; bottom: 66.8%; font-size: clamp(30px, 9.6cqw, 44px); }
+  .ih-under { grid-template-columns: minmax(0, 1fr); }
+  .ih-intro { font-size: 17px; }
+  .ih-rooms { padding: 24px 16px 72px; }
+  .ih-room { margin-top: 48px; }
+  .ih-room .ih-view { height: min(58svh, 500px); container-type: size; }
+  .ih-room .ih-stage { position: absolute; top: 0; height: 100%; width: auto; left: 0; }
+  #room-watchtower .ih-stage { left: 0; }
+  #room-mission-control .ih-stage { left: 0; }
+  #room-novum .ih-stage { left: -12%; }
+  .ih-room .ih-word { left: 6cqw; top: auto; bottom: 6%; font-size: 24cqw; }
+  #room-novum .ih-word { left: 18cqw; }
+  .ih-title em { display: block; }
+  .ih-room-cap { grid-template-columns: minmax(0, 1fr); }
+  .ih-room-cap > * { grid-column: 1 !important; grid-row: auto !important; }
+  .ih-room-link { white-space: normal; }
+  .ih-front .ih-spot { display: none; }
+  .ih-bench { grid-template-columns: minmax(0, 1fr); margin-top: 72px; min-height: 0; }
+  .ih-obj-drone { width: 46vw; } .ih-obj-board { width: 36vw; margin: 0 0 0 auto; align-self: start; }
+  .ih-bench-copy { grid-column: 1; grid-row: 2; }
+}
+
+/* ---------- Default look b: night shift extras (cyan glow, sans display type, mono labels) ---------- */
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-eyebrow, html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-tag { font-family: var(--font-mono); letter-spacing: 0.04em; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-title em { font-style: normal; color: #6be3ff; text-shadow: 0 0 24px rgba(107, 227, 255, 0.7); }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta { background: #6be3ff; color: #05080f; box-shadow: 0 0 24px rgba(107, 227, 255, 0.45); }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-cta-2 { border-color: #6be3ff; color: #e8eef7; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) .ih-backdrop-b { opacity: 0.9; }
+html:not([data-home='a']):not([data-home='c']):not([data-theme='light']) #room-mission-control .ih-word { color: rgba(10, 15, 28, 0.88); }
+
+/* ---------- Variant c: colour blocks (warm white, cobalt, tomato, sunflower; heavy black rules, hard shadows) ---------- */
+html[data-home='c'] .ih-hero, html[data-home='c'] .ih-rooms {
+  --ih-bg: #fff6e6; --ih-ink: #111111; --ih-ink-2: #2b2b2b; --ih-accent: #1d3be8; --ih-line: #111;
+  --ih-win: #111; --ih-win-line: #111; --ih-chrome: #ffc93c; --ih-chrome-ink: #111; --ih-radius: 4px;
+  --ih-shadow: 12px 12px 0 #111; --ih-title: #ffc93c; --ih-title-font: var(--font-sans); --ih-title-weight: 800; --ih-title-tt: uppercase; --ih-title-ls: -0.04em;
+  --ih-spot: #ff5a3c; --ih-word: #ffc93c;
+}
+html[data-home='c'] .ih-win { border-width: 3px; }
+html[data-home='c'] .ih-title { font-size: clamp(24px, 4.9cqw, 62px); }
+@media (max-width: 820px) { html[data-home='c'] .ih-title { font-size: clamp(24px, 8cqw, 36px); } }
+html[data-home='c'] .ih-chrome i { background: #111; }
+html[data-home='c'] .ih-title em { font-style: normal; color: #fff6e6; }
+html[data-home='c'] .ih-cta { background: #1d3be8; color: #fff; border-radius: 4px; box-shadow: 5px 5px 0 #111; }
+html[data-home='c'] .ih-cta-2 { border: 3px solid #111; border-radius: 4px; background: #ffc93c; color: #111; }
+html[data-home='c'] .ih-under, html[data-home='c'] .ih-rooms-head, html[data-home='c'] .ih-room-cap { background: #fff6e6; border: 3px solid #111; padding: 18px 20px; box-shadow: 8px 8px 0 #e5432b; }
+html[data-home='c'] .ih-roles { border-left-color: #e5432b; }
+html[data-home='c'] .ih-tag { color: #1d3be8; }
+html[data-home='c'] .ih-backdrop-c { opacity: 1; }
+html[data-home='c'] #room-mission-control .ih-word { color: #1d3be8; }
+
+/* ---------- Look a (review only, ?home=a): warm cream editorial ---------- */
+html[data-home='a'] .ih-hero, html[data-home='a'] .ih-rooms {
+  --ih-bg: var(--paper); --ih-ink: var(--ink); --ih-ink-2: var(--ink-2); --ih-accent: var(--green); --ih-line: var(--border);
+  --ih-win: #0d1117; --ih-win-line: var(--border); --ih-chrome: #161b22; --ih-chrome-ink: #b8c0cc;
+  --ih-shadow: 0 1px 0 rgba(26, 25, 23, 0.04), 0 40px 80px -30px rgba(26, 25, 23, 0.45);
+  --ih-title: #f6f4ee; --ih-title-font: var(--font-serif); --ih-title-weight: 400; --ih-title-tt: none; --ih-title-ls: -0.02em;
+  --ih-spot: #f2b544; --ih-word: rgba(246, 244, 238, 0.92);
+}
+
+/* ---------- Night shift and the rest of the home page ----------
+   The night palette (#0a0f1c) replaces the graphite dark theme on the home page only, so the header, the sections after
+   the rooms, the footer and the "Earlier version" strip share one background with the hero and rooms. A soft cyan glow
+   sits behind the header. Other pages are untouched. */
+html[data-home='b']:not([data-theme='light']) .theme-root {
+  --ink: #e8eef7; --ink-2: #c6d0e0; --ink-3: #a9b6cc; --ink-panel: #c6d0e0; --ink-panel-2: #c6d0e0; --ink-line: #8b9bb8;
+  --line-strong: #6f81a3; --line-dash: #3d4d6e; --rule: #2a3a58; --border: #22304a; --border-soft: #1c2940;
+  --frame: #111a2e; --sand: #131d33; --paper: #0a0f1c; --paper-2: #0d1426; --white: #14203a;
+  --green: #6be3ff; --green-tint: #10243a; --green-tint-2: #122a42;
+  --accent: #6be3ff; --focus: #6be3ff;
+  background:
+    radial-gradient(ellipse 70% 420px at 50% 0, rgba(107, 227, 255, 0.10), rgba(107, 227, 255, 0) 70%),
+    #0a0f1c;
+}
+html[data-home='b']:not([data-theme='light']) body:has(.theme-root) { background: #0a0f1c; }
+html[data-home='b']:not([data-theme='light']) .site-earlier { background: #0a0f1c; color: #a9b6cc; }
+html[data-home='b']:not([data-theme='light']) .site-earlier a { color: #c6d0e0; }

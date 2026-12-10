@@ -9,7 +9,7 @@ export default function OnePagePage() {
         {' '}
         <div>
           <h1 className="d5e6d08d">{'Jeffrey Gomez'}</h1>
-          <p className="d541e1a4">{'I build AI systems you can check.'}</p>
+          <p className="d541e1a4">{'Software you can step inside.'}</p>
         </div>{' '}
         <div className="d1a5d140">
           <div>{'Arlington, Virginia'}</div>

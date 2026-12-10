@@ -1,0 +1,67 @@
+/* Mission Control office sections: the design timeline (#evolution) and the six office-style concepts (#world-styles). */
+.mo-h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.mo-h4 { margin: 14px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.mo-text { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.mo-note { margin: 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.mo-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mo-start { display: flex; flex-direction: column; gap: 12px; }
+
+/* timeline */
+.mo-tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 36px; }
+.mo-step { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.mo-when { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mo-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 700; }
+.mo-when time, .mo-undated { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.mo-undated { font-style: italic; }
+.mo-commit { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); background: var(--sand); padding: 2px 8px; border-radius: var(--radius-pill); }
+.mo-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mo-diff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mo-diff li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.mo-tag { display: block; padding: 2px 6px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-align: center; text-transform: uppercase; }
+.mo-new .mo-tag { background: var(--green-tint); color: var(--green); }
+.mo-changed .mo-tag { background: var(--amber-tint); color: var(--amber-ink); }
+.mo-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.mo-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--room-bg); }
+.mo-cap { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.mo-gap { margin: 0; padding: 12px 14px; border: 1px dashed var(--line-dash); border-radius: 10px; background: var(--paper-2); font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.mo-from { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.mo-gaps { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); }
+.mo-gaplist { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+
+/* office styles */
+.mo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.mo-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); overflow: hidden; }
+.mo-scene { position: relative; margin: 0; background: #F2EFE7; border-bottom: 1px solid var(--rule); }
+.mo-svg { display: block; width: 100%; height: auto; aspect-ratio: 496 / 346; }
+.mo-badge { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 10px; border-radius: var(--radius-pill); background: #1A1917; color: #F6F4EE; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; }
+.mo-card-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
+.mo-country { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
+.mo-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.mo-links { font-size: 15px; }
+.mo-links a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.mo-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.mo-caution { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-3); font-style: italic; }
+
+@media (max-width: 900px) {
+  .mo-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .mo-step { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; }
+  .mo-when { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .mo-diff li { grid-template-columns: 76px minmax(0, 1fr); }
+  .mo-h3 { font-size: 23px; }
+}
+
+/* The short pointer on the case study to the design history page. */
+.mo-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.mo-thumb { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper-2); }
+.mo-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 496 / 346; background: #F2EFE7; }
+.mo-thumb-l { display: block; padding: 8px 10px 10px; font-size: 14px; line-height: 1.3; }
+.mo-thumb:hover .mo-thumb-l, .mo-thumb:focus-visible .mo-thumb-l { text-decoration: underline; }
+.mo-cta { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.mo-btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 16px; }
+.mo-btn:hover, .mo-btn:focus-visible { text-decoration: underline; }
+.mo-cta-sub { color: var(--ink-3); font-size: 15px; }
+.mo-jump { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 16px; }
+@media (max-width: 900px) { .mo-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .mo-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
