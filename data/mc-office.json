@@ -1,0 +1,489 @@
+{
+  "evolution": {
+    "heading": "How the office changed",
+    "sub": "Every date below is read from the app's own commit history, in Eastern time. The pictures are the app's own screenshots, cropped only to leave out file paths, and nothing is redrawn. Where a step has no picture, or no date can be found, it says so.",
+    "startNow": {
+      "heading": "The first office and the latest one",
+      "before": "mc-evo-v010",
+      "after": "mc-evo-queue",
+      "width": 1440,
+      "height": 862,
+      "beforeAlt": "The first isometric office from 30 October 2026: dark purple walls, dark floors and six named rooms",
+      "afterAlt": "The office on 8 December 2026: light walls, a room color for each team, a kitchen and break room, a CEO office and a two-row top bar",
+      "caption": "Left, 30 October 2026 (v0.1.0). Right, 8 December 2026. Same app, same six work rooms, a different look."
+    },
+    "steps": [
+      {
+        "n": 0,
+        "title": "The prototype",
+        "date": null,
+        "dateLabel": "Date not in the history",
+        "commit": null,
+        "text": "The office began as a prototype design Page. It decided the six rooms (Engine Room, QA Lab, Research Wing, Media Suite, Ops Corner and Hardware Bay) and which room each agent sits in.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "Six rooms, and a desk for every agent in one of them."
+          }
+        ],
+        "image": null,
+        "gap": "No date and no picture: the prototype is not in the repository. The app's README and its layout file only say the six zones come from it, so none is shown here.",
+        "source": "Mission Control repository: README.md line 40 and src/shared/layout.ts line 1"
+      },
+      {
+        "n": 1,
+        "title": "The v0.1.0 office",
+        "date": "2026-10-30T11:15:13-04:00",
+        "dateLabel": "30 Oct 2026, 11:15 AM ET",
+        "commit": "fe0208d",
+        "text": "The first app drew the office in isometric view with PixiJS, from live status cards. The scaffold commit at 11:01 AM already says version 0.1.0, and there is no git tag, so this is the first commit that draws the office.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "An isometric office of six dark rooms with a desk per agent and a status mark over it."
+          },
+          {
+            "kind": "new",
+            "text": "Click a bot for a short cut-scene and a game-style dialogue with Ask and Tell."
+          },
+          {
+            "kind": "new",
+            "text": "Lighting buttons: Auto, Day, Dusk, Night and Rain."
+          }
+        ],
+        "image": {
+          "key": "v010",
+          "w": 1440,
+          "h": 864,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The first Mission Control office: dark purple walls and dark checkered floors in six rooms, with a dark top bar of colored status counts",
+          "caption": "Committed with fe0208d. It shows the app's test cards (41 of them); the board is stamped 30 Oct, 10:17 AM."
+        },
+        "source": "Mission Control git: f2eccbe (scaffold, 11:01 AM) and fe0208d (11:15 AM). Same day at 11:20 AM, 6292821 gave each bot its own colors and shape."
+      },
+      {
+        "n": 2,
+        "title": "Isometric and top-down, with wider desks",
+        "date": "2026-11-02T08:23:23-05:00",
+        "dateLabel": "2 Nov 2026, 8:23 AM ET",
+        "commit": "44c8445",
+        "text": "Three days later the office could be switched between the isometric view and a flat top-down view, and the desks were spread out.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "An ISO and 2D switch in the top bar, remembered between launches."
+          },
+          {
+            "kind": "changed",
+            "text": "Desks sit four tiles apart and rooms grow to fit, so names stop overlapping."
+          },
+          {
+            "kind": "changed",
+            "text": "Room signs moved to the empty front edge of each room."
+          },
+          {
+            "kind": "new",
+            "text": "An All names switch. Names show on hover or when a bot needs attention (663191b, 30 Oct, 5:26 PM), with a small \"stale\" tag over bots that have gone quiet."
+          }
+        ],
+        "image": {
+          "key": "toggle",
+          "w": 1440,
+          "h": 860,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The dark office after the ISO and 2D switch was added, with small stale tags over many bots",
+          "caption": "Committed with 44c8445, 11 minutes before the next step."
+        },
+        "source": "Mission Control git: 44c8445 (8:23 AM), 663191b (30 Oct, 5:26 PM)"
+      },
+      {
+        "n": 3,
+        "title": "The pastel redesign",
+        "date": "2026-11-02T08:34:32-05:00",
+        "dateLabel": "2 Nov 2026, 8:34 AM ET",
+        "commit": "8f3c619",
+        "text": "Less than twelve minutes after the step above, the whole look flipped from dark to light. Drag the slider to compare the two pictures.",
+        "changes": [
+          {
+            "kind": "changed",
+            "text": "Dark purple walls and floors became cream walls, big windows and a pastel floor with one color for each room."
+          },
+          {
+            "kind": "changed",
+            "text": "The dark top bar became a light one, and room signs became rounded labels with a color dot."
+          },
+          {
+            "kind": "new",
+            "text": "Rugs, a lounge, a coffee bar, soft shadows and a glow on each monitor."
+          },
+          {
+            "kind": "new",
+            "text": "Bots blink, breathe, glance, stretch and sip, each with its own walk (from the commit message; a still picture cannot show it)."
+          }
+        ],
+        "compare": {
+          "before": "mc-evo-toggle",
+          "after": "mc-evo-pastel",
+          "width": 1440,
+          "height": 860,
+          "beforeAlt": "The dark office at 8:23 AM on 2 Nov 2026",
+          "afterAlt": "The light pastel office at 8:34 AM on 2 Nov 2026",
+          "caption": "Before: 8:23 AM, dark. After: 8:34 AM, light, with a color for each room."
+        },
+        "image": null,
+        "source": "Mission Control git: 8f3c619 (8:34 AM)"
+      },
+      {
+        "n": 4,
+        "title": "A kitchen, a break room and the Activity panel",
+        "date": "2026-11-02T09:26:52-05:00",
+        "dateLabel": "2 Nov 2026, 9:26 AM ET",
+        "commit": "5084f9b",
+        "text": "Less than an hour later the office gained places to take a break, and a side panel listing what the agents were doing.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A Kitchen and a Break Room with games, with seeded tournaments and a bracket board (5084f9b)."
+          },
+          {
+            "kind": "new",
+            "text": "An Activity panel on the right listing messages and status changes, with All, Messages, Status and Needs me filters (2fab0a9, 1b26926)."
+          },
+          {
+            "kind": "new",
+            "text": "A full-screen whiteboard and a chat composer with chat history (1b26926)."
+          },
+          {
+            "kind": "new",
+            "text": "Unread bubbles over bots with a new message."
+          }
+        ],
+        "image": {
+          "key": "sidebar",
+          "w": 1440,
+          "h": 860,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The pastel office with a kitchen at the left, a large break room at the bottom and the Activity panel open on the right",
+          "caption": "Committed with 1b26926. The message text in the panel is placeholder text from the app's own test cards."
+        },
+        "source": "Mission Control git: 5084f9b, 2fab0a9 and 1b26926, all at 9:26:52 AM"
+      },
+      {
+        "n": 5,
+        "title": "A CEO office and reception",
+        "date": "2026-11-02T13:27:58-05:00",
+        "dateLabel": "2 Nov 2026, 1:27 PM ET",
+        "commit": "e2baf01",
+        "text": "In the afternoon the right edge of the office got a glass-walled executive office, with the chief agent moved to a reception desk outside the door. Ten minutes earlier a Quick cycle button had been added.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A CEO office with a desk and nameplate, a couch, a skyline window and a wall screen of the fleet (e2baf01)."
+          },
+          {
+            "kind": "new",
+            "text": "A Reception area for the chief agent (e2baf01)."
+          },
+          {
+            "kind": "new",
+            "text": "A Quick cycle button that steps through the bots that need you, in order (4df4880, 1:17 PM)."
+          }
+        ],
+        "image": null,
+        "gap": "No picture of its own: the repository has no screenshot from this commit. The CEO office and reception are visible at the right edge of the 8 Dec picture in step 7.",
+        "source": "Mission Control git: e2baf01 (1:27 PM), 4df4880 (1:17 PM)"
+      },
+      {
+        "n": 6,
+        "title": "The Chats panel",
+        "date": "2026-11-02T16:11:15-05:00",
+        "dateLabel": "2 Nov 2026, 4:11 PM ET",
+        "commit": "ff88733",
+        "text": "Chats added a messaging window inside the app, styled like a desktop messaging app, with a list of every agent's conversation.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A chat list and a chat window for every agent (ChatPanel, ChatWindow)."
+          },
+          {
+            "kind": "new",
+            "text": "Pop-up notices when an agent replies (useToasts)."
+          }
+        ],
+        "image": {
+          "key": "chat",
+          "w": 1440,
+          "h": 736,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "A chat composer open over the break room, with a sample question to an agent and a placeholder reply",
+          "caption": "Nearest picture: the chat composer from 9:26 AM the same morning (commit 1b26926), nearly seven hours before this commit. Its message text is labelled \"demo fixture\" in the app. The Chats panel as it looks today is left out of this page, because its list shows real agent messages."
+        },
+        "interlude": "From 3 November to 7 December the log holds only fixes, on 12 and 15 November. One of them, 273dada, made the header, Chats and Activity share one \"needs me\" count.",
+        "source": "Mission Control git: ff88733 (4:11 PM); 273dada (12 Nov, 11:31 PM)"
+      },
+      {
+        "n": 7,
+        "title": "The Novum queue view",
+        "date": "2026-12-08T09:35:37-05:00",
+        "dateLabel": "8 Dec 2026, 9:35 AM ET",
+        "commit": "c1da493",
+        "text": "A top-bar button opens a second screen that shows jobs handed to Novum, my local coding tool. The office was not redrawn in this step (no office file changed), but this is the first picture I have after the 2 Nov work, so it shows how far the office had grown.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A Novum queue button in the top bar, and a new-task form (c1da493, 10ab61c, 6920b16)."
+          },
+          {
+            "kind": "changed",
+            "text": "Compared with step 4: a CEO office and Reception at the right edge, the Activity panel folded into a small button, and a second top-bar row (Chats, Quick cycle, Needs me)."
+          },
+          {
+            "kind": "changed",
+            "text": "45 cards and 47 bots on the board, up from the 41 test cards in step 1."
+          }
+        ],
+        "image": {
+          "key": "queue",
+          "w": 1440,
+          "h": 860,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The office with a CEO office and reception at the lower right, a kitchen and break room at the left, and a Novum queue button in the top bar",
+          "caption": "Saved 8 Dec at 9:37 AM in the Novum queue hand-off folder (not committed to the repository). It shows the last saved board, from 7 Dec."
+        },
+        "source": "Mission Control git: c1da493 (9:35 AM), 10ab61c (9:37 AM), 6920b16 (9:48 AM); picture file time 9:37 AM"
+      },
+      {
+        "n": 8,
+        "title": "Machine colors",
+        "date": "2026-12-09T13:38:23-05:00",
+        "dateLabel": "9 Dec 2026, 1:38 PM ET",
+        "commit": "0ea150b",
+        "text": "Each of my computers got its own color, name and shape, so a message or a job always shows which machine it belongs to.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A \"this app\" pill and a Machines legend: Mac (blue diamond), box (orange square), PC (pink triangle) and unknown (gray circle)."
+          },
+          {
+            "kind": "new",
+            "text": "Colors from a colorblind-safe palette, each paired with a shape and a name so color is never the only clue."
+          },
+          {
+            "kind": "new",
+            "text": "A redaction layer and automatic reconnect, which do not show in a picture (0ea150b)."
+          }
+        ],
+        "image": {
+          "key": "machines",
+          "w": 1440,
+          "h": 112,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The top bar with a blue Mac pill, the status counts, and a Machines legend of Mac, box, PC and unknown machine",
+          "caption": "Top bar only, cropped from the 9 Dec picture (file time 1:35 PM, three minutes before the commit). The Chats list beside it holds real agent messages, so it is left out."
+        },
+        "source": "Mission Control git: 0ea150b and 2112f63, both at 1:38:23 PM; src/shared/machines.ts"
+      },
+      {
+        "n": 9,
+        "title": "The sample-data demo",
+        "date": "2026-12-10T08:06:42-05:00",
+        "dateLabel": "10 Dec 2026, 8:06 AM ET",
+        "commit": "be53163",
+        "text": "The latest step is a single web page that re-creates the office with invented agents and invented machines, so it can be shared without showing anyone's real work.",
+        "changes": [
+          {
+            "kind": "new",
+            "text": "A \"Demo · sample data\" pill; every name, number and message is made up."
+          },
+          {
+            "kind": "changed",
+            "text": "The office is redrawn larger, with walls on both back sides, and each agent stands in a ring in its machine's color."
+          },
+          {
+            "kind": "new",
+            "text": "Demo buttons: Chats, Queue, Event, Reconnect preview, Motion and Reset demo."
+          }
+        ],
+        "image": {
+          "key": "demo",
+          "w": 1440,
+          "h": 820,
+          "sizes": [
+            640,
+            1024,
+            1440
+          ],
+          "alt": "The sample-data demo: a small isometric office of made-up agents with colored rings, and a chat panel open on the right",
+          "caption": "Sample data. The agents (Forge, Scribe, Lookout and others) and their machines do not exist. This is the demo page, not the Mac app."
+        },
+        "source": "Mission Control git: be53163 (8:06 AM), branch demo/claude-explore; picture file time 8:05 AM"
+      }
+    ],
+    "branchNote": "None of this history has been pushed anywhere: the repository has no remote. The commits form one line: the first commit on main, then feature/v1, feature/novum-queue, feature/machine-safety and demo/claude-explore. Steps 7 to 9 are on the later branches.",
+    "gapsHeading": "What I could not confirm",
+    "gaps": [
+      "The prototype Page has no date and no picture in the repository.",
+      "There is no git tag for v0.1.0. I used the first commit that draws the office and the version in package.json.",
+      "The CEO office (step 5) and the finished Chats panel (step 6) have no picture of their own from the day they were built.",
+      "The pictures for steps 7, 8 and 9 come from saved files, not from commits, so their times are file times."
+    ]
+  },
+  "styles": {
+    "heading": "Same office, six ways",
+    "sub": "Six real office styles from six countries, drawn as concepts of how the Mission Control office could look. None of these is in the app. Each picture was drawn in code for this page, not taken from the app and not made by an AI image tool.",
+    "legend": "In every drawing a red ! marks a blocked agent and a yellow ? marks one waiting on me, the same marks the app uses.",
+    "note": "The app has one look today. Its own design notes (10 Dec) propose a theme system, and nothing here is built. These concepts change the floor plan, not just the colors.",
+    "cards": [
+      {
+        "key": "japan",
+        "country": "Japan",
+        "name": "Ōbeya and island desks",
+        "figureLabel": "Concept",
+        "defines": "One big room with no partitions. A team's desks are pushed together into an island, facing each other, and the section head sits at the end of the row where the whole group is in view. Private offices are rare below executive level, so confidential talks happen in booked meeting rooms. Since remote work spread, many firms have moved to unassigned \"free address\" seating with lockers.",
+        "concept": [
+          "Each room is a team island: agents face each other with nothing between them.",
+          "The lead agent of a room sits crosswise at the end of the island and looks down the row.",
+          "A wall of lockers for free-address seating, and a glass meeting room with a red booked light."
+        ],
+        "sources": [
+          {
+            "label": "Japan Culture Navi: shimagata desuku, the open office facing each other",
+            "url": "https://www.haradaeigo.com/japanese-culture/en/island-desks"
+          }
+        ],
+        "caution": "A single source, from a site that teaches Japanese workplace culture."
+      },
+      {
+        "key": "nordic",
+        "country": "Scandinavia",
+        "name": "Daylight, pale wood and round tables",
+        "figureLabel": "Concept",
+        "defines": "Calm and uncluttered: simple lines, natural materials such as wood, wool and stone, plants, and as much daylight as the windows allow. Layouts tend to be less hierarchical, with round tables that remove the head of the table, flexible open spaces and comfortable breakout areas for informal talks.",
+        "concept": [
+          "A pale wood floor and daylight from both walls, in place of a dark office.",
+          "One long shared table and a round coffee table instead of a desk for every agent.",
+          "Standing desks along a window wall, and a wool rug with a sofa as the quiet corner."
+        ],
+        "sources": [
+          {
+            "label": "OP Group: Scandinavian interior design, the Nordic advantage in modern workplaces",
+            "url": "https://officeprinciples.com/insights/scandinavian-interior-design-modern-workplace-benefits"
+          }
+        ],
+        "caution": "Written by an office fit-out company, so read it as a design brief, not a study."
+      },
+      {
+        "key": "germany",
+        "country": "Germany",
+        "name": "Bürolandschaft, the office landscape",
+        "figureLabel": "Concept",
+        "defines": "In 1958 the brothers Wolfgang and Eberhard Schnelle founded the Quickborner consultancy outside Hamburg and planned offices as open floors with irregular geometry and organic circulation patterns, instead of strict rows of desks. Ordinary desks sat in loose clusters, with curved screens and large potted plants as the only dividers, and an informal break room was part of the plan. The aim was an egalitarian floor where all staff sit together.",
+        "concept": [
+          "No walls between teams: desk groups sit at different angles, set apart by curved screens and big plants.",
+          "A winding path of lighter carpet shows how people move through the floor.",
+          "An informal coffee table at the edge in place of a separate break room."
+        ],
+        "sources": [
+          {
+            "label": "Wikipedia: Office landscape (Bürolandschaft)",
+            "url": "https://en.wikipedia.org/wiki/Office_landscape"
+          }
+        ],
+        "caution": "An encyclopedia summary that itself leans on the book Cubed."
+      },
+      {
+        "key": "usa",
+        "country": "United States",
+        "name": "From Action Office to the cubicle",
+        "figureLabel": "Concept",
+        "defines": "Herman Miller launched Robert Propst's Action Office in 1964 to free office workers. It was colorful and flexible, but it did not sell. Action Office II, a workstation of three movable angled walls, took off once rivals made their own versions, and cheap panel systems turned into the cubicle farm. Propst said later that some organizations \"can take the same kind of equipment and create hellholes\". By the mid-1970s the sea of cubicles had largely replaced the office landscape.",
+        "concept": [
+          "Every agent gets a three-sided panel desk with a tackboard and a monitor.",
+          "A glass-fronted corner office for the lead agent.",
+          "A few cubicles stand empty, the way a paused agent is away from its desk."
+        ],
+        "sources": [
+          {
+            "label": "WIRED: The Cubicle You Call Hell Was Designed to Set You Free (Nikil Saval)",
+            "url": "https://www.wired.com/2014/04/how-offices-accidentally-became-hellish-cubicle-farms/"
+          },
+          {
+            "label": "Wikipedia: Office landscape (Bürolandschaft)",
+            "url": "https://en.wikipedia.org/wiki/Office_landscape"
+          }
+        ],
+        "caution": null
+      },
+      {
+        "key": "italy",
+        "country": "Italy",
+        "name": "Olivetti and design as a company philosophy",
+        "figureLabel": "Concept",
+        "defines": "The typewriter maker Olivetti, based in Ivrea in Piedmont, made design a corporate philosophy that reached from the shape of a space bar to the color scheme of a poster. It worked with architects and designers such as Figini and Pollini, Gae Aulenti, Carlo Scarpa and Le Corbusier, and had its own Synthesis office-furniture series. UNESCO lists Ivrea as an industrial city of the 20th century, with administration and social-service buildings designed mostly between the 1930s and the 1960s.",
+        "concept": [
+          "Color-block desks in red, yellow and teal, in the spirit of Olivetti's bold product colors.",
+          "An espresso bar along one wall and a round table for the coffee break.",
+          "The arched windows and the speckled terrazzo floor are my own nod to Mediterranean interiors. The sources do not describe them."
+        ],
+        "sources": [
+          {
+            "label": "Wikipedia: Olivetti",
+            "url": "https://en.wikipedia.org/wiki/Olivetti"
+          },
+          {
+            "label": "UNESCO World Heritage Centre: Ivrea, industrial city of the 20th century",
+            "url": "https://whc.unesco.org/en/list/1538"
+          }
+        ],
+        "caution": "Neither source describes the inside of an Olivetti office, so the concept borrows the design attitude, not a floor plan."
+      },
+      {
+        "key": "china",
+        "country": "China",
+        "name": "The courtyard plan and the lunch nap",
+        "figureLabel": "Concept",
+        "defines": "The siheyuan is a courtyard enclosed by buildings on all four sides. It dates back to the Han dynasty, became popular under the Ming and Qing, and served as the layout for homes, temples, family businesses and government offices. In many Chinese workplaces a lunchtime nap is accepted: staff rest on their desks or on folding beds, often around 12 to 2 PM.",
+        "concept": [
+          "Rooms face inward onto a courtyard with a tree, rather than onto a wall.",
+          "A covered walkway of red columns frames the courtyard.",
+          "A nap corner with folding beds, where a sleeping agent is shown resting rather than as an error."
+        ],
+        "sources": [
+          {
+            "label": "Wikipedia: Siheyuan",
+            "url": "https://en.wikipedia.org/wiki/Siheyuan"
+          },
+          {
+            "label": "Refer China: From Office Desks to Public Parks, the Chinese Love Their Naps",
+            "url": "https://www.referchina.com/2019/08/from-office-desks-to-public-parks_96.html"
+          }
+        ],
+        "caution": "The nap source is a short blog post; napping habits vary by company."
+      }
+    ]
+  }
+}

@@ -31,6 +31,15 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/github\.com\/corrancho\/npm-security-mcp$/,
   /^https:\/\/releasealert\.dev\/$/,
   /^https:\/\/github\.com\/mvanhorn\/last30days-skill$/,
+  // Mission Control office styles: the sources cited for the six world office styles (exact URLs only).
+  /^https:\/\/www\.haradaeigo\.com\/japanese-culture\/en\/island-desks$/,
+  /^https:\/\/officeprinciples\.com\/insights\/scandinavian-interior-design-modern-workplace-benefits$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Office_landscape$/,
+  /^https:\/\/www\.wired\.com\/2014\/04\/how-offices-accidentally-became-hellish-cubicle-farms\/$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Olivetti$/,
+  /^https:\/\/whc\.unesco\.org\/en\/list\/1538$/,
+  /^https:\/\/en\.wikipedia\.org\/wiki\/Siheyuan$/,
+  /^https:\/\/www\.referchina\.com\/2019\/08\/from-office-desks-to-public-parks_96\.html$/,
   /^mailto:jefebot0@gmail\.com(\?.*)?$/,
 ];
 
