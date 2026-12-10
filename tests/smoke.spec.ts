@@ -56,14 +56,14 @@ test('threat demo: Play, Next step, Reset, keyboard, stops at 5', async ({ page 
 test('control room: filter dims to 22% and units open one at a time', async ({ page }) => {
   await page.goto('/control-room/');
   const status = page.getByRole('status');
-  await expect(status).toHaveText('showing 38 of 38 units');
+  await expect(status).toHaveText('showing 39 of 39 units');
   const units = page.locator('button[aria-expanded]');
-  await expect(units).toHaveCount(38);
+  await expect(units).toHaveCount(39);
   await expect(units.first()).toHaveAttribute('aria-expanded', 'true');
   const live = page.getByRole('button', { name: /^Live/ });
   await live.click();
   await expect(live).toHaveAttribute('aria-pressed', 'true');
-  await expect(status).toHaveText('showing 5 of 38 units');
+  await expect(status).toHaveText('showing 5 of 39 units');
   const novum = page.getByRole('button', { name: /^U03 Novum Working build/ });
   const dimmed = () => novum.evaluate((el) => {
     let n: HTMLElement | null = el as HTMLElement;
@@ -72,7 +72,7 @@ test('control room: filter dims to 22% and units open one at a time', async ({ p
   });
   await expect.poll(dimmed).toBe('0.22');
   await page.getByRole('button', { name: /^All/ }).click();
-  await expect(status).toHaveText('showing 38 of 38 units');
+  await expect(status).toHaveText('showing 39 of 39 units');
   // keyboard: open Novum, first unit closes
   await novum.focus();
   await page.keyboard.press('Enter');

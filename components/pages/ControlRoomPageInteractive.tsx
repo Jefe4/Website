@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'38'}</span>
+            <span className="de8abef0">{'39'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'12'}</span>
+            <span className="de8abef0">{'13'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -668,7 +668,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 02 · 9 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 02 · 10 UNITS'}</p>
               <h2 className="dc177ba4">{'AI tools and automation'}</h2>
               <p className="d68bd2b2">{'Smaller tools that keep the bigger projects running.'}</p>
             </div>{' '}
@@ -701,6 +701,34 @@ export default function ControlRoomPageInteractive() {
                   {
                     'Python collectors and 39 behaviour and health rules, plus YARA, OSV and indicator feeds, a Mac program inspector and a decoder for hidden addresses; an Electron menu-bar app with a health score, Trust/Ignore, and a quarantine that only moves a file after a typed confirmation. 185 Python tests and 18 app tests.'
                   }
+                </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o38}
+                aria-expanded={v.x38}
+                style={{ background: v.b38 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U39'}</span>
+                <span className="d53fd7c2" aria-hidden="true"></span> <span className="db2e8cdc">{'Swarm Scan'}</span>{' '}
+                <span className="db6e8d27">{'Prototype'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m38}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p38 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {"A free, local multi-agent security scanner for my own apps on localhost, with a live Electron visualizer that replays each run. It finds and reports problems and never exploits them. So far it has been tested on a practice demo app, not yet on a real app."}
+                </p>{' '}
+                <p className="df2fed54">
+                  <span className="dd77edda">{'under the hood › '}</span>
+                  {"Six agent roles: Orchestrator, HyperDirector, Surface Inspector, Scenario Proposer, Scenario Validator and Issue Validator. Findings move from suspected to confirmed, needs review or rejected. A rules-based validator, with no AI, confirms each one by repeating a safe request and comparing the response with a normal baseline, and each finding carries evidence and a confidence score. Leads from the agents are merged and de-duplicated before they are checked. The HyperDirector plans each task in 3 to 7 steps, stops agents that loop, and enforces request and time budgets. A default-deny allowlist limits it to chosen localhost ports, and responses from the scanned app are treated as untrusted data, which guards against prompt injection. Every run is saved as a JSONL event log, which the visualizer replays at up to 1300x, with each agent dot labeled by its role. It runs on local models only, with no paid cloud services. 23 of 23 tests pass. On a practice demo app it confirmed 9 findings, each listed once. Known gaps: a single pass, a fixed plan catalog and no logged-in testing. The code is in a private repository."}
                 </p>{' '}
               </div>{' '}
             </div>

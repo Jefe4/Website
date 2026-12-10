@@ -179,6 +179,15 @@
    ]
   },
   {
+   "n": 39,
+   "group": "AI tools and automation",
+   "name": "Swarm Scan",
+   "status": "Prototype",
+   "plain": "A free, local multi-agent security scanner for my own apps on localhost, with a live Electron visualizer that replays each run. It finds and reports problems and never exploits them. So far it has been tested on a practice demo app, not yet on a real app.",
+   "tech": "Six agent roles: Orchestrator, HyperDirector, Surface Inspector, Scenario Proposer, Scenario Validator and Issue Validator. Findings move from suspected to confirmed, needs review or rejected. A rules-based validator, with no AI, confirms each one by repeating a safe request and comparing the response with a normal baseline, and each finding carries evidence and a confidence score. Leads from the agents are merged and de-duplicated before they are checked. The HyperDirector plans each task in 3 to 7 steps, stops agents that loop, and enforces request and time budgets. A default-deny allowlist limits it to chosen localhost ports, and responses from the scanned app are treated as untrusted data, which guards against prompt injection. Every run is saved as a JSONL event log, which the visualizer replays at up to 1300x, with each agent dot labeled by its role. It runs on local models only, with no paid cloud services. 23 of 23 tests pass. On a practice demo app it confirmed 9 findings, each listed once. Known gaps: a single pass, a fixed plan catalog and no logged-in testing. The code is in a private repository.",
+   "links": []
+  },
+  {
    "n": 10,
    "group": "AI tools and automation",
    "name": "Local Ops Router",

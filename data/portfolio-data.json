@@ -976,6 +976,66 @@
    }
   },
   {
+   "name": "Swarm Scan",
+   "field": "Security",
+   "status": "Prototype",
+   "plain": "A free, local multi-agent security scanner for my own apps on localhost, with a live Electron visualizer that replays each run. It finds and reports problems and never exploits them. So far it has been tested on a practice demo app, not yet on a real app.",
+   "tech": "Six agent roles: Orchestrator, HyperDirector, Surface Inspector, Scenario Proposer, Scenario Validator and Issue Validator. Findings move from suspected to confirmed, needs review or rejected. A rules-based validator, with no AI, confirms each one by repeating a safe request and comparing the response with a normal baseline, and each finding carries evidence and a confidence score. Leads from the agents are merged and de-duplicated before they are checked. The HyperDirector plans each task in 3 to 7 steps, stops agents that loop, and enforces request and time budgets. A default-deny allowlist limits it to chosen localhost ports, and responses from the scanned app are treated as untrusted data, which guards against prompt injection. Every run is saved as a JSONL event log, which the visualizer replays at up to 1300x, with each agent dot labeled by its role. It runs on local models only, with no paid cloud services. 23 of 23 tests pass. On a practice demo app it confirmed 9 findings, each listed once. Known gaps: a single pass, a fixed plan catalog and no logged-in testing. The code is in a private repository.",
+   "skills": [
+    "Agent design",
+    "Local models",
+    "Electron",
+    "Security testing"
+   ],
+   "features": [
+    {
+     "text": "Six agent roles, from the Orchestrator and HyperDirector to the Issue Validator",
+     "state": "done"
+    },
+    {
+     "text": "Rules-based validator, with no AI, that confirms each finding by repeating a safe request",
+     "state": "done"
+    },
+    {
+     "text": "Each finding carries evidence and a confidence score",
+     "state": "done"
+    },
+    {
+     "text": "Leads merged and de-duplicated before they are checked",
+     "state": "done"
+    },
+    {
+     "text": "Default-deny allowlist of localhost ports, with scanned responses treated as untrusted data",
+     "state": "done"
+    },
+    {
+     "text": "Live Electron visualizer that replays a saved run at up to 1300x",
+     "state": "done"
+    },
+    {
+     "text": "Run against a real app I own",
+     "state": "planned"
+    },
+    {
+     "text": "More than one pass, a flexible plan catalog and logged-in testing",
+     "state": "planned"
+    }
+   ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [
+    "swarm scan"
+   ],
+   "notes": {
+    "limits": "It finds and reports only, and never exploits. It scans only my own apps on localhost, from a default-deny allowlist of ports. It has not been run against a real app yet. Known gaps: a single pass, a fixed plan catalog and no logged-in testing. The code is in a private repository.",
+    "parts": "Six agent roles (Orchestrator, HyperDirector, Surface Inspector, Scenario Proposer, Scenario Validator and Issue Validator), a rules-based validator, a default-deny allowlist of localhost ports, a JSONL event log for every run and a live Electron visualizer.",
+    "why": "It runs on local models only, with no paid cloud services. Confirming a finding is left to rules rather than AI: the validator repeats a safe request and compares the response with a normal baseline.",
+    "testing": "23 of 23 tests pass. On a practice demo app it confirmed 9 findings, each listed once."
+   }
+  },
+  {
    "name": "Publish Kit",
    "field": "Security",
    "status": "Working build",

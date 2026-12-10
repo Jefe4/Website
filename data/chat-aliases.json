@@ -53,6 +53,9 @@
  "Swarm": [
   "swarm defense"
  ],
+ "Swarm Scan": [
+  "swarm scan"
+ ],
  "Publish Kit": [
   "prepublish"
  ],

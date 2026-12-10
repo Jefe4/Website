@@ -11,8 +11,8 @@ test('/projects: six field sections in order, each heading shows its count; Feat
   const fieldHeads = heads.filter((h) => FIELDS.some((f) => h.startsWith(f)));
   expect(fieldHeads).toEqual(FIELDS.map((f) => `${f}${count(f)}`));
   expect(heads).not.toContain('Featured');
-  await expect(page.getByText('Showing 38 of 38')).toBeVisible();
-  expect(await page.locator('article').count()).toBe(38);
+  await expect(page.getByText('Showing 39 of 39')).toBeVisible();
+  expect(await page.locator('article').count()).toBe(39);
 });
 
 test('/projects: Embedded opens with its note exactly as written', async ({ page }) => {
@@ -29,21 +29,21 @@ test('/projects: chips are real buttons with aria-pressed; one per row, All clea
   await field.getByRole('button', { name: /^Security/ }).click();
   await expect(field.getByRole('button', { name: /^Security/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(field.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByText(`Showing ${count('Security')} of 38`)).toBeVisible();
+  await expect(page.getByText(`Showing ${count('Security')} of 39`)).toBeVisible();
   await field.getByRole('button', { name: /^Apps and tools/ }).click();
   await expect(field.getByRole('button', { name: /^Security/ })).toHaveAttribute('aria-pressed', 'false');
   await expect(field.getByRole('button', { name: /^Apps and tools/ })).toHaveAttribute('aria-pressed', 'true');
   // sections with no match are hidden
   await expect(page.locator('main h2').filter({ hasText: 'Security' })).toHaveCount(0);
   await field.getByRole('button', { name: /^All/ }).click();
-  await expect(page.getByText('Showing 38 of 38')).toBeVisible();
+  await expect(page.getByText('Showing 39 of 39')).toBeVisible();
   // a status row and a skill row combine with the field row
   await page.getByRole('group', { name: 'Status' }).getByRole('button', { name: /^Live/ }).click();
   const live = portfolio.projects.filter((p) => p.status === 'Live').length;
-  await expect(page.getByText(`Showing ${live} of 38`)).toBeVisible();
+  await expect(page.getByText(`Showing ${live} of 39`)).toBeVisible();
   await page.getByRole('group', { name: 'Skill' }).getByRole('button', { name: /^Python/ }).click();
   const both = portfolio.projects.filter((p) => p.status === 'Live' && p.skills.includes('Python')).length;
-  await expect(page.getByText(`Showing ${both} of 38`)).toBeVisible();
+  await expect(page.getByText(`Showing ${both} of 39`)).toBeVisible();
 });
 
 test('/projects: ten skill chips by project count, the rest behind More', async ({ page }) => {
@@ -62,13 +62,13 @@ test('/projects: ten skill chips by project count, the rest behind More', async 
 
 test('/projects: filters read and write the address', async ({ page }) => {
   await page.goto('/projects/?field=embedded');
-  await expect(page.getByText(`Showing ${count('Embedded engineering')} of 38`)).toBeVisible();
+  await expect(page.getByText(`Showing ${count('Embedded engineering')} of 39`)).toBeVisible();
   await expect(page.getByRole('group', { name: 'Field' }).getByRole('button', { name: /^Embedded engineering/ })).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/projects/?skill=Python');
   const py = portfolio.projects.filter((p) => p.skills.includes('Python')).length;
-  await expect(page.getByText(`Showing ${py} of 38`)).toBeVisible();
+  await expect(page.getByText(`Showing ${py} of 39`)).toBeVisible();
   await page.goto('/projects/?status=Live');
-  await expect(page.getByText('Showing 5 of 38')).toBeVisible();
+  await expect(page.getByText('Showing 5 of 39')).toBeVisible();
   await page.getByRole('group', { name: 'Status' }).getByRole('button', { name: /^Working build/ }).click();
   await expect(page).toHaveURL(/\?status=Working(%20|\+)build$/);
   await page.getByRole('group', { name: 'Field' }).getByRole('button', { name: /^Security/ }).click();
@@ -84,7 +84,7 @@ test('/projects: with JavaScript off the whole list shows', async ({ browser, ba
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await ctx.newPage();
   await page.goto('/projects/');
-  expect(await page.locator('article').count()).toBe(38);
+  expect(await page.locator('article').count()).toBe(39);
   await ctx.close();
 });
 
