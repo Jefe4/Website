@@ -89,7 +89,9 @@ for (const v of ['a', 'b', 'c']) {
       await page.goto('/?home=' + v);
       await expect(page.locator('html')).toHaveAttribute('data-home', v);
       if (v === 'b') await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      await expect(page.locator('.ih-backdrop-' + v)).toBeVisible();
+      // The cream look skips its backdrop on phones (one request fewer on the page that sits at Lighthouse 90).
+      if (v === 'a' && name === 'phone') await expect(page.locator('.ih-backdrop-a')).toBeHidden();
+      else await expect(page.locator('.ih-backdrop-' + v)).toBeVisible();
       for (const o of ['a', 'b', 'c'].filter((x) => x !== v)) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
       const res = await new AxeBuilder({ page }).include('.ih-hero').include('.ih-rooms').analyze();
       expect(res.violations.map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
