@@ -42,7 +42,7 @@ export default function CasePerspectivePage() {
           <img
             src="/assets/perspective-1600.webp"
             srcSet="/assets/perspective-640.webp 640w, /assets/perspective-1024.webp 1024w, /assets/perspective-1600.webp 1600w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1600}
             height={1000}
             decoding="async"

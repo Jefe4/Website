@@ -38,7 +38,7 @@ export default function CaseNovumPage() {
           <img
             src="/assets/novum-1400.webp"
             srcSet="/assets/novum-640.webp 640w, /assets/novum-1024.webp 1024w, /assets/novum-1400.webp 1400w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1400}
             height={900}
             decoding="async"

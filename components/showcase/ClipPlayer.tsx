@@ -73,7 +73,7 @@ export default function ClipPlayer({ data, id }: { data: Run; id: string }) {
   const ch = data.chapters[idx];
   const label = playing ? 'Pause' : ended ? 'Play again' : 'Play';
   return (
-    <div className="sc-clip" id={id}>
+    <div className={data.width < 900 ? 'sc-clip sc-clip--small' : 'sc-clip'} id={id}>
       <div className="sc-clip-frame" style={{ aspectRatio: `${data.width} / ${data.height}` }}>
         {data.chapters.map((c, i) => (
           <div className="sc-clip-layer" key={c.clip} hidden={i !== idx}>

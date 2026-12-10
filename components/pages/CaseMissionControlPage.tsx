@@ -45,7 +45,7 @@ export default function CaseMissionControlPage() {
           <img
             src="/assets/mission-control-cropped-1440.webp"
             srcSet="/assets/mission-control-cropped-640.webp 640w, /assets/mission-control-cropped-1024.webp 1024w, /assets/mission-control-cropped-1440.webp 1440w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1440}
             height={860}
             decoding="async"

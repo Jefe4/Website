@@ -54,6 +54,15 @@
    "model": null,
    "date": "2026-12-09",
    "test": "same as above"
+  },
+  {
+   "file": "public/assets/zoom-plane-*.webp",
+   "use": "depth planes, /zoom/ (one per scene, shown only while zooming)",
+   "source": "the six published captures: perspective-1600, wt-security-stats-1440, pt-terminal-poster-1440, novum-1400, mission-control-cropped-1440, quantum-lab-circuit-1440",
+   "tool": "scripts/zoom-cutouts.py: binary alpha from the model's reply, every colour value copied from the published capture, lossless WebP",
+   "model": "gemini-nano-banana-3 (shape only: alpha channel read, model colours never opened), 6 calls, 2026-12-10",
+   "date": "2026-12-10",
+   "test": "tests/home-polish.spec.ts; reassembly over the capture differs in 0 pixels for all six (scripts/zoom-cutouts.py proof, see home-polish-report.md)"
   }
  ]
 }

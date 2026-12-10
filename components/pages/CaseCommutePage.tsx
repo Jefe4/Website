@@ -38,7 +38,7 @@ export default function CaseCommutePage() {
           <img
             src="/assets/commute-compare-1360.webp"
             srcSet="/assets/commute-compare-640.webp 640w, /assets/commute-compare-1024.webp 1024w, /assets/commute-compare-1360.webp 1360w"
-            sizes="(max-width: 820px) 100vw, 800px"
+            sizes="(max-width: 1200px) 100vw, 1136px"
             width={1360}
             height={860}
             decoding="async"
