@@ -11,12 +11,12 @@ test('public/liquid/liquid.css matches its sources (styles/liquid-design.css + t
   expect(() => execFileSync('node', ['scripts/liquid-surfaces.mjs', '--check'])).not.toThrow();
 });
 
-test('the switch is on every page and Classic is the default', async ({ page }) => {
+test('the switch is on every page and Standard (stored as classic) is the default', async ({ page }) => {
   for (const route of ['/', '/projects/', '/work/board-lab/', '/es/', '/control-room/']) {
     await page.goto(route);
     await expect(page.getByRole('group', { name: 'Site design' })).toBeVisible();
     expect(await design(page)).toBe('classic');
-    await expect(page.getByRole('button', { name: 'Classic', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Standard', exact: true })).toHaveAttribute('aria-pressed', 'true');
   }
 });
 
@@ -29,7 +29,7 @@ test('the switch toggles both ways and remembers the choice', async ({ page }) =
   await page.goto('/projects/');
   await expect(html(page)).toHaveAttribute('data-design', 'liquid');
   await expect(page.getByRole('button', { name: 'Liquid', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: 'Classic', exact: true }).click();
+  await page.getByRole('button', { name: 'Standard', exact: true }).click();
   await expect(html(page)).not.toHaveAttribute('data-design', /.+/);
   await page.reload();
   expect(await design(page)).toBe('classic');
@@ -158,3 +158,54 @@ for (const { width, theme, routes } of RUNS) {
     });
   }
 }
+
+// Live fixes, 10 Dec 2026 (review round 1, A1, A2, A3, A5).
+for (const theme of ['light', 'dark'] as const) {
+  test('Liquid ' + theme + ': the clip Pause/Play button keeps its solid fill and readable text (contrast at least 4.5)', async ({ page }) => {
+    await page.addInitScript((t) => { localStorage.setItem('design', 'liquid'); localStorage.setItem('theme', t); }, theme);
+    await page.goto('/work/board-lab/');
+    await page.getByRole('heading', { name: 'In motion' }).scrollIntoViewIfNeeded();
+    const btn = page.locator('.sc-btn-dark').first();
+    await expect(btn).toBeVisible();
+    const ratio = await btn.evaluate((el) => {
+      const rgb = (s: string) => (s.match(/[\d.]+/g) || []).map(Number);
+      const lum = (c: number[]) => { const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+      const cs = getComputedStyle(el); const bg = rgb(cs.backgroundColor); const fg = rgb(cs.color);
+      if (bg.length === 4 && bg[3] < 1) return 0; // a see-through fill is the bug
+      const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test('Liquid header: no SVG ripple, docked at the top with no gap, fill at least 0.7', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => { localStorage.setItem('design', 'liquid'); localStorage.setItem('theme', 'dark'); });
+  await page.goto('/work/board-lab/');
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await page.waitForTimeout(200);
+  const h = await page.locator('.theme-root > header').evaluate((el) => { const cs = getComputedStyle(el); return { top: el.getBoundingClientRect().top, bf: cs.backdropFilter, bg: cs.backgroundColor }; });
+  expect(h.top).toBe(0);
+  expect(h.bf).not.toContain('url(');
+  expect(Number((h.bg.match(/[\d.]+/g) || [])[3])).toBeGreaterThanOrEqual(0.7);
+  await expect(page.locator('#lq-refract')).toHaveCount(0);
+});
+
+test('the switch sits in the header from 900 px up and covers no text; on phones it is compact', async ({ page }) => {
+  for (const [route, design] of [['/work/board-lab/', 'liquid'], ['/', 'classic'], ['/projects/', 'liquid']] as const) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.addInitScript((d) => localStorage.setItem('design', d), design);
+    await page.goto(route);
+    const ds = (await page.locator('.ds').boundingBox())!;
+    const hd = (await page.locator('.theme-root > header').boundingBox())!;
+    expect(ds.y).toBeGreaterThanOrEqual(hd.y);
+    expect(ds.y + ds.height).toBeLessThanOrEqual(hd.y + hd.height);
+    const search = (await page.locator('.theme-root > header .sb-button').boundingBox())!;
+    expect(ds.x + ds.width).toBeLessThanOrEqual(search.x);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/work/board-lab/');
+  const ds = (await page.locator('.ds').boundingBox())!;
+  expect(ds.width).toBeLessThan(170);
+  expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom))).toBe(76);
+});

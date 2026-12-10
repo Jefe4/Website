@@ -187,13 +187,15 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   const m = page.locator('main');
   for (const t of [
     'A workbench for learning hardware',
-    'Version 1.1 is installed on my Mac; there is no public repository and no live site.',
+    'Version 1.3 is installed on my Mac; there is no public repository and no live site.',
+    'Version 1.2, 9 December 2026',
+    'Version 1.3, 9 December 2026',
     'boards and a breadboard, modelled in code, each board with a clickable pin map',
     'The rules it keeps',
     'It is one offline file. No account, no server, no analytics.',
     'Wire: sensors and a drone track',
     'How it grew',
-    'Two working sessions, four weeks apart.',
+    'Four versions, 11 November to 9 December 2026.',
     'Problems along the way',
     'A servo that kept moving with the power cut',
     'Next is the real bench:',
@@ -206,8 +208,8 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
 
   // "How it grew" rows open on select
   const rows = page.locator('#since details.rf-item');
-  await expect(rows).toHaveCount(3);
-  for (let i = 0; i < 3; i++) {
+  await expect(rows).toHaveCount(5); // 1.0, 1.1, 1.2, 1.3 and the Mac install (live fix 14, 10 Dec 2026)
+  for (let i = 0; i < 5; i++) {
     const row = rows.nth(i);
     await row.scrollIntoViewIfNeeded();
     await expect(row).not.toHaveAttribute('open', '');
@@ -231,7 +233,7 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   const card = page.locator('article[data-project="Board Lab"]');
   await expect(card).toHaveCount(1);
   await expect(card).toContainText('Nine boards and a breadboard, modelled in code');
-  await expect(card).toContainText('Version 1.1.');
+  await expect(card).toContainText('Version 1.3.');
   await expect(card.locator('a[href="/work/board-lab/"]')).toHaveCount(1);
   const cover = card.locator('img.sc-thumb');
   await expect(cover).toHaveCount(1);

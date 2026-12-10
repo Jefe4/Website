@@ -255,8 +255,8 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   const page = await ctx.newPage();
   const bg = () => page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.goto('/');
-  // Night-shift default home (Jeffrey, 11:57 AM ET 10 Dec 2026): the home page opens in its night palette, #0a0f1c.
-  expect(await bg()).toBe('rgb(10, 15, 28)');
+  // Home uses the site's own dark palette since live fix 5 (10 Dec 2026), the same as every other page.
+  expect(await bg()).toBe('rgb(27, 26, 24)');
   const button = page.locator('header').getByRole('button', { name: 'Light' });
   await button.click();
   expect(await bg()).toBe('rgb(246, 244, 238)');
@@ -264,9 +264,9 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   await page.goto('/board/');
   expect(await bg()).toBe('rgb(246, 244, 238)');
   await page.goto('/');
-  // Night-shift default home reopens dark even though the saved choice is light; it does not overwrite that choice.
-  await expect(page.locator('header').getByRole('button', { name: 'Light' })).toBeVisible();
-  expect(await bg()).toBe('rgb(10, 15, 28)');
+  // Live fix 4 (10 Dec 2026): the saved Light choice now sticks on home too.
+  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  expect(await bg()).toBe('rgb(246, 244, 238)');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await page.goto('/work/perspective/');
   expect(await bg()).toBe('rgb(246, 244, 238)');
@@ -283,7 +283,7 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
 test('home has the "What I am working on" strip with its date', async ({ page }) => {
   await page.goto('/');
   const now = page.getByRole('region', { name: 'What I am working on now' });
-  await expect(now).toContainText('Now · updated 3 December 2026');
+  await expect(now).toContainText('Now · updated 10 December 2026');
   await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');
 });
 

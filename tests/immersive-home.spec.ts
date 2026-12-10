@@ -11,7 +11,7 @@ const box = async (page: import('@playwright/test').Page, sel: string) => (await
 test.describe('desktop, reduced motion (layers at rest)', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 
-  test('hero: the cut planes sit exactly on the capture they came from, and the headline is between them', async ({ page }) => {
+  test('hero: the cut planes sit exactly on the capture they came from, and the headline is in front of every layer', async ({ page }) => {
     await page.goto('/');
     const bg = page.locator('.ih-win-hero .ih-bg');
     await expect(bg).toHaveAttribute('alt', /Perspective/);
@@ -22,8 +22,12 @@ test.describe('desktop, reduced motion (layers at rest)', () => {
     expect(Math.abs(g.y - (b.y + b.height * 0.325))).toBeLessThan(1.5);
     expect(Math.abs(g.width - b.width * 0.375)).toBeLessThan(1.5);
     const z = (sel: string) => page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).zIndex));
-    const [zb, zt, zs, zf] = [await z('.ih-win-hero .ih-bg'), await z('.ih-title'), await z('.ih-win-hero .ih-subject'), await z('.ih-win-hero .ih-front')];
-    expect(zb).toBeLessThan(zt); expect(zt).toBeLessThan(zs); expect(zs).toBeLessThan(zf);
+    // Live fix 1 (10 Dec): the headline is outside the window, in front of it, so the globe can never cover "can".
+    const [zb, zs, zf] = [await z('.ih-win-hero .ih-bg'), await z('.ih-win-hero .ih-subject'), await z('.ih-win-hero .ih-front')];
+    expect(zb).toBeLessThan(zs); expect(zs).toBeLessThan(zf);
+    expect(await page.locator('.ih-win .ih-title').count()).toBe(0);
+    expect(await z('.ih-scene > .ih-title')).toBeGreaterThan(zf);
+
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
     for (const img of await page.locator('.ih-plane > img').all()) {
       await expect(img).toHaveAttribute('alt', '');
@@ -58,7 +62,11 @@ test('motion on: scroll walks into the hero, rooms come apart, the Watchtower sc
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   expect(await page.locator('.ih-win-hero .ih-subject').evaluate((el) => getComputedStyle(el).animationName)).toBe('ih-h-subj');
-  expect(await page.locator('#room-novum .ih-subject').evaluate((el) => getComputedStyle(el).animationName)).toBe('ih-r-subj');
+  expect(await page.locator('#room-watchtower .ih-globe').evaluate((el) => getComputedStyle(el).animationName)).toBe('ih-r-globe');
+  // Live fix 2 and 3 (10 Dec): no giant words inside captures; Novum and the Mission Control office have no lifted copy of themselves.
+  await expect(page.locator('.ih-word')).toHaveCount(0);
+  await expect(page.locator('#room-novum .ih-plane')).toHaveCount(0);
+  await expect(page.locator('#room-mission-control .ih-subject')).toHaveCount(0);
   const win = page.locator('#room-watchtower .ih-win');
   await win.scrollIntoViewIfNeeded();
   const r = (await win.boundingBox())!;
@@ -90,16 +98,17 @@ for (const v of ['a', 'b', 'c']) {
       await expect(page.locator('html')).toHaveAttribute('data-home', v);
       if (v === 'b') await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       // The cream look skips its backdrop on phones (one request fewer on the page that sits at Lighthouse 90).
-      if (v === 'a' && name === 'phone') await expect(page.locator('.ih-backdrop-a')).toBeHidden();
+      // Look b in dark has no backdrop at all since live fix 5: just the site's own background.
+      if (v === 'b' || (v === 'a' && name === 'phone')) await expect(page.locator('.ih-backdrop-a')).toBeHidden();
       else await expect(page.locator('.ih-backdrop-' + v)).toBeVisible();
-      for (const o of ['a', 'b', 'c'].filter((x) => x !== v)) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
+      for (const o of ['a', 'c'].filter((x) => x !== v)) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
       const res = await new AxeBuilder({ page }).include('.ih-hero').include('.ih-rooms').analyze();
       expect(res.violations.map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
     });
   }
 }
 
-test('no variant switch without the query; the default is b, night shift, in the dark theme', async ({ page }) => {
+test('no variant switch without the query; the default is b, in the dark theme when nothing is saved', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -107,31 +116,33 @@ test('no variant switch without the query; the default is b, night shift, in the
   await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
 });
 
-test('night shift opens even with a saved light theme, without saving over it; the header button still switches to light', async ({ page }) => {
-  await page.addInitScript(() => { try { localStorage.setItem('theme', 'light'); } catch { /* ignore */ } });
+test('live fix 4: a saved Light theme sticks on home across reloads, and the header button still switches it', async ({ page }) => {
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('theme', 'light'); sessionStorage.setItem('seeded', '1'); } } catch { /* ignore */ } });
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
-  await page.locator('header').getByRole('button', { name: 'Light' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.locator('.ih-hero').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(246, 244, 238)');
-  await page.goto('/projects/');
+  await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.locator('header').getByRole('button', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.goto('/projects/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).not.toHaveAttribute('data-home', /.+/);
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test('default night shift (' + scheme + ' OS setting): one night background from header to "Earlier version", axe clean', async ({ page }) => {
+  test('live fix 5 (' + scheme + ' OS setting): home uses the site palette and serif headings, one background to "Earlier version", axe clean', async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(await bg('.ih-hero')).toBe('rgb(10, 15, 28)');
-    expect(await bg('.ih-rooms')).toBe('rgb(10, 15, 28)');
-    expect(await bg('.site-earlier')).toBe('rgb(10, 15, 28)');
-    const root = await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).getPropertyValue('--paper').trim());
-    expect(root.toLowerCase()).toBe('#0a0f1c');
-    // Same bar as ui-polish: serious and critical. The 'region' best-practice note on .vs and .site-earlier is pre-existing.
+    const site = await bg('.theme-root');
+    expect(site).toBe('rgb(27, 26, 24)');
+    expect(await bg('.ih-hero')).toBe(site);
+    expect(await bg('.ih-rooms')).toBe(site);
+    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Newsreader|serif/i);
     const res = await new AxeBuilder({ page }).analyze();
     expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
   });
@@ -140,7 +151,7 @@ for (const scheme of ['light', 'dark'] as const) {
 test('generated art is decorative, recorded, and never inside a capture frame', async ({ page }) => {
   await page.goto('/');
   const gen = page.locator('img[src*="/assets/immersive/gen-"]');
-  expect(await gen.count()).toBe(5);
+  expect(await gen.count()).toBe(2); // the cream (a) and colour-block (c) backdrops only, since live fixes 5 and 12
   for (const img of await gen.all()) {
     await expect(img).toHaveAttribute('alt', '');
     await expect(img).toHaveAttribute('aria-hidden', 'true');
@@ -148,7 +159,11 @@ test('generated art is decorative, recorded, and never inside a capture frame', 
   await expect(page.locator('.ih-win img[src*="gen-"]')).toHaveCount(0);
   const recorded = (PROV as { items: { file: string; kind?: string }[] }).items.filter((i) => i.kind === 'generated decorative').map((i) => i.file).join(' ');
   for (const n of ['gen-night', 'gen-cream', 'gen-block', 'gen-drone', 'gen-board']) expect(recorded).toContain(n);
-  await expect(page.locator('.ih-bench')).toContainText('generated illustrations, not photos of my builds');
+  // Live fix 12: the bench shows two real captures with real alt text, and no generated drone or board.
+  await expect(page.locator('img[src*="gen-drone"], img[src*="gen-board"], img[src*="gen-night"]')).toHaveCount(0);
+  const real = page.locator('.ih-bench-shots img');
+  await expect(real).toHaveCount(2);
+  for (const img of await real.all()) await expect(img).toHaveAttribute('alt', /Board Lab|drone replay viewer/);
 });
 
 test('the home page makes no request outside this site', async ({ page }) => {
