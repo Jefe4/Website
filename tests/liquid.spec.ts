@@ -109,11 +109,13 @@ for (const scheme of ['light', 'dark'] as const) {
 }
 
 // axe in the Liquid design, same pages, widths and themes as tests/a11y.spec.ts runs for Classic.
+// Prompt Builder and Workflow Bench are standalone HTML tools outside the site shell, so they have no design switch.
+const inShell = (r: string) => !r.startsWith('/prompt-builder/') && !r.startsWith('/workflow-bench/');
 const RUNS: { width: number; theme: 'light' | 'dark'; routes: string[] }[] = [
-  { width: 1440, theme: 'light', routes: ALL_PAGES },
-  { width: 390, theme: 'light', routes: ALL_PAGES },
-  { width: 1440, theme: 'dark', routes: ALL_THEMED },
-  { width: 390, theme: 'dark', routes: ALL_THEMED },
+  { width: 1440, theme: 'light', routes: ALL_PAGES.filter(inShell) },
+  { width: 390, theme: 'light', routes: ALL_PAGES.filter(inShell) },
+  { width: 1440, theme: 'dark', routes: ALL_THEMED.filter(inShell) },
+  { width: 390, theme: 'dark', routes: ALL_THEMED.filter(inShell) },
 ];
 for (const { width, theme, routes } of RUNS) {
   for (const route of routes) {

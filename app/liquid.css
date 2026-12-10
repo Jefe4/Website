@@ -125,7 +125,12 @@ html[data-design='liquid'] :is(.ch-chat, .ch-dialog, .sb-dialog, .ch-menu) {
   background-color: var(--lq-fill-bar);
 }
 html[data-design='liquid'] .ch-fab { -webkit-backdrop-filter: var(--lq-blur); backdrop-filter: var(--lq-blur); }
+/* the "Earlier version" strip sits outside .theme-root, so it picks its own colours for each theme */
 html[data-design='liquid'] .site-earlier { background: transparent; }
+html[data-design='liquid'][data-theme='dark'] .site-earlier, html[data-design='liquid'][data-theme='dark'] .site-earlier a { color: #ECE6D8; }
+@media (prefers-color-scheme: dark) {
+  html[data-design='liquid']:not([data-theme]) .site-earlier, html[data-design='liquid']:not([data-theme]) .site-earlier a { color: #ECE6D8; }
+}
 html[data-design='liquid'] :is(footer) { border-radius: var(--lq-radius) var(--lq-radius) 0 0; }
 
 /* ---------- the Classic / Liquid switch (both designs) ---------- */
