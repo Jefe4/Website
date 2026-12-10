@@ -9,13 +9,13 @@ const anim = (page: import('@playwright/test').Page, sel: string) =>
 test.describe('motion on', () => {
   test.use({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
 
-  test('home: hero entrance, glow, floating cards and the marquee are animated', async ({ page }) => {
+  test('home: hero entrance, glow, featured capture and the marquee are animated', async ({ page }) => {
     await page.goto('/');
     expect(await anim(page, '.d9fa42da > :nth-child(3)')).toBe('hp-rise');
     expect(await anim(page, '.dbf9d330 .d7adc4f6')).toBe('hp-underline');
     expect(await anim(page, '.mq-track')).toBe('mq-scroll');
     expect(await page.locator('.de63908b').evaluate((el) => getComputedStyle(el, '::before').animationName)).toBe('hp-drift-a');
-    expect(await page.locator('.d09ac255 > .d0cc9068').evaluate((el) => getComputedStyle(el).animationName)).toContain('hp-float');
+    expect(await anim(page, '.hp-feature')).toBe('hp-rise-t');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('I build AI systems you can check.');
   });
 
@@ -55,7 +55,7 @@ test.describe('prefers-reduced-motion: reduce', () => {
     await page.goto('/');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    for (const sel of ['.d9fa42da > :nth-child(3)', '.dbf9d330 .d7adc4f6', '.mq-track', '.d09ac255 > .d0cc9068', '.dd2838ca', '.d37e7acc .d905a013']) {
+    for (const sel of ['.d9fa42da > :nth-child(3)', '.dbf9d330 .d7adc4f6', '.mq-track', '.hp-feature', '.dd2838ca', '.d37e7acc .d905a013']) {
       expect(await anim(page, sel), sel).toBe('none');
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).transitionDuration), sel).toMatch(/^0s(, 0s)*$/);
     }

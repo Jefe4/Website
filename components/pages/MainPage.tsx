@@ -56,7 +56,7 @@ export default function MainPage() {
           {' '}
           <div className="d9fa42da">
             {' '}
-            <p className="d5bbe148">{'Building AI systems · Arlington, Virginia'}</p>{' '}
+            <p className="d5bbe148">{'Jeffrey Gomez · Building AI systems · Arlington, Virginia'}</p>{' '}
             <h1 className="dbf9d330">
               {'I build AI systems you can '}
               <em className="d7adc4f6">{'check.'}</em>
@@ -66,7 +66,7 @@ export default function MainPage() {
                 'A live world-news globe, security tooling, a local-model coding harness and the agent fleet behind them. Each project here comes with a short demo, the test results and an honest account of what is finished.'
               }
             </p>{' '}
-            <p className="dc5c578a">
+            <p className="dc5c578a hp-roles">
               {
                 'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'
               }
@@ -81,27 +81,33 @@ export default function MainPage() {
               </a>{' '}
             </div>{' '}
           </div>{' '}
-          <div className="d09ac255" aria-hidden="true">
-            {' '}
-            <div className="d27b235e"></div> <div className="d586f422"></div>{' '}
-            <div className="d0cc9068">
-              {' '}
-              <div className="dbb502b0">
-                <img
-                  src="/assets/perspective-1600.webp"
-                  srcSet="/assets/perspective-640.webp 640w, /assets/perspective-1024.webp 1024w, /assets/perspective-1600.webp 1600w"
-                  sizes="(max-width: 820px) 100vw, 800px"
-                  width={1600}
-                  height={1000}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="dc9943b5"
-                  alt="Perspective showing a globe with story clusters over North America and Europe"
-                />
-              </div>{' '}
-              <div className="da75aaea">{'Perspective'}</div>{' '}
-            </div>{' '}
-          </div>{' '}
+          <figure className="hp-feature">
+            <div className="hp-feature-frame">
+              <span className="hp-feature-chrome" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <img
+                src="/assets/perspective-1600.webp"
+                srcSet="/assets/perspective-640.webp 640w, /assets/perspective-1024.webp 1024w, /assets/perspective-1600.webp 1600w"
+                sizes="(max-width: 820px) 92vw, 600px"
+                width={1600}
+                height={1000}
+                decoding="async"
+                fetchPriority="high"
+                className="hp-feature-img"
+                alt="Perspective showing a globe with story clusters over North America and Europe"
+              />
+            </div>
+            <figcaption className="hp-feature-cap">
+              <span className="hp-feature-tag">{'Featured'}</span>
+              <span className="hp-feature-text">{'Perspective · world news on a 3D globe, live on the web'}</span>
+              <a className="hp-feature-link" href="/work/perspective/">
+                {'Case study →'}
+              </a>
+            </figcaption>
+          </figure>{' '}
         </section>{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" aria-label="The one-minute version">
@@ -207,6 +213,10 @@ export default function MainPage() {
             <a className="d59433b8" href="#p7">
               <span className="dce25a5e">{'07'}</span>
               {' Prompt Builder'}
+            </a>{' '}
+            <a className="d59433b8" href="#p8">
+              <span className="dce25a5e">{'08'}</span>
+              {' Commute'}
             </a>{' '}
             <a className="d59433b8" href="#more">
               {'More projects'}

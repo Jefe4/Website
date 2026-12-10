@@ -5,6 +5,7 @@
 @import './refresh.css';
 @import './search.css';
 @import './chat.css';
+@import './home-polish.css';
 
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }

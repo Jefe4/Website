@@ -139,85 +139,17 @@ export default function BoardPage() {
           <article className="d95ba43b">
             {' '}
             <div className="de0f1b89">
-              <svg
-                className="db81cc42"
-                viewBox="0 0 320 200"
-                preserveAspectRatio="xMidYMid slice"
-                role="img"
-                aria-label="Illustration of PenTesting: a list of test probes and a shield"
-              >
-                <rect width="320" height="200" style={{ fill: 'var(--paper-2)' }}></rect>
-                <rect x="14" y="18" width="70" height="8" rx="4" style={{ fill: 'var(--ink)' }}></rect>
-                <circle
-                  cx="26"
-                  cy="50"
-                  r="7"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></circle>
-                <rect x="42" y="46" width="84" height="5" rx="2.5" style={{ fill: 'var(--line-strong)' }}></rect>
-                <rect x="42" y="55" width="60" height="3" rx="1.5" style={{ fill: 'var(--rule)' }}></rect>
-                <circle
-                  cx="26"
-                  cy="76"
-                  r="7"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></circle>
-                <rect x="42" y="72" width="66" height="5" rx="2.5" style={{ fill: 'var(--line-strong)' }}></rect>
-                <rect x="42" y="81" width="42" height="3" rx="1.5" style={{ fill: 'var(--rule)' }}></rect>
-                <circle
-                  cx="26"
-                  cy="102"
-                  r="7"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--amber-tint)', stroke: 'var(--amber)' }}
-                ></circle>
-                <rect x="42" y="98" width="92" height="5" rx="2.5" style={{ fill: 'var(--line-strong)' }}></rect>
-                <rect x="42" y="107" width="68" height="3" rx="1.5" style={{ fill: 'var(--rule)' }}></rect>
-                <circle
-                  cx="26"
-                  cy="128"
-                  r="7"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></circle>
-                <rect x="42" y="124" width="72" height="5" rx="2.5" style={{ fill: 'var(--line-strong)' }}></rect>
-                <rect x="42" y="133" width="48" height="3" rx="1.5" style={{ fill: 'var(--rule)' }}></rect>
-                <circle
-                  cx="26"
-                  cy="154"
-                  r="7"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></circle>
-                <rect x="42" y="150" width="80" height="5" rx="2.5" style={{ fill: 'var(--line-strong)' }}></rect>
-                <rect x="42" y="159" width="56" height="3" rx="1.5" style={{ fill: 'var(--rule)' }}></rect>
-                <path
-                  d="M246 44 L290 58 V104 C290 134 268 152 246 162 C224 152 202 134 202 104 V58 Z"
-                  strokeWidth="2.5"
-                  strokeLinejoin="round"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></path>
-                <polyline
-                  points="226,104 240,118 268,86"
-                  fill="none"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ stroke: 'var(--green)' }}
-                ></polyline>
-                <text
-                  x="312"
-                  y="192"
-                  textAnchor="end"
-                  fontFamily="var(--font-sans)"
-                  fontSize="8"
-                  style={{ fill: 'var(--ink-3)' }}
-                >
-                  {'Illustration'}
-                </text>
-              </svg>
+              <img
+                src="/assets/pt-terminal-poster-1440.webp"
+                srcSet="/assets/pt-terminal-poster-640.webp 640w, /assets/pt-terminal-poster-1024.webp 1024w, /assets/pt-terminal-poster-1440.webp 1440w"
+                sizes="(max-width: 820px) 100vw, 400px"
+                width={1440}
+                height={833}
+                decoding="async"
+                loading="lazy"
+                className="dc9943b5"
+                alt="A recorded PenTesting run against a practice server on my own computer, shown as a terminal transcript"
+              />
             </div>{' '}
             <p className="d22be336">{'05 · In progress'}</p> <h2 className="db2e16ee">{'PenTesting'}</h2>{' '}
             <p className="dc6be730">{'Find and report, never exploit'}</p>{' '}
@@ -228,146 +160,17 @@ export default function BoardPage() {
           <article className="d95ba43b">
             {' '}
             <div className="de0f1b89">
-              <svg
-                className="db81cc42"
-                viewBox="0 0 320 200"
-                preserveAspectRatio="xMidYMid slice"
-                role="img"
-                aria-label="Illustration of Quantum lab: a circuit with gates"
-              >
-                <rect width="320" height="200" style={{ fill: 'var(--paper-2)' }}></rect>
-                <rect x="14" y="18" width="76" height="8" rx="4" style={{ fill: 'var(--ink)' }}></rect>
-                <line
-                  x1="24"
-                  y1="60"
-                  x2="296"
-                  y2="60"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--line-strong)' }}
-                ></line>
-                <line
-                  x1="24"
-                  y1="100"
-                  x2="296"
-                  y2="100"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--line-strong)' }}
-                ></line>
-                <line
-                  x1="24"
-                  y1="140"
-                  x2="296"
-                  y2="140"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--line-strong)' }}
-                ></line>
-                <rect
-                  x="47"
-                  y="47"
-                  width="26"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                ></rect>
-                <rect x="54" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                <rect
-                  x="47"
-                  y="127"
-                  width="26"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                ></rect>
-                <rect x="54" y="138" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                <line x1="110" y1="60" x2="110" y2="100" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
-                <circle cx="110" cy="60" r="5" style={{ fill: 'var(--green)' }}></circle>
-                <circle
-                  cx="110"
-                  cy="100"
-                  r="10"
-                  strokeWidth="2"
-                  style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
-                ></circle>
-                <line x1="170" y1="100" x2="170" y2="140" strokeWidth="2" style={{ stroke: 'var(--green)' }}></line>
-                <circle cx="170" cy="100" r="5" style={{ fill: 'var(--green)' }}></circle>
-                <circle
-                  cx="170"
-                  cy="140"
-                  r="10"
-                  strokeWidth="2"
-                  style={{ fill: 'var(--paper-2)', stroke: 'var(--green)' }}
-                ></circle>
-                <rect
-                  x="207"
-                  y="47"
-                  width="26"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--white)', stroke: 'var(--ink)' }}
-                ></rect>
-                <rect x="214" y="58" width="12" height="4" rx="2" style={{ fill: 'var(--ink)' }}></rect>
-                <rect
-                  x="258"
-                  y="47"
-                  width="30"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></rect>
-                <path
-                  d="M264 66 A9 9 0 0 1 282 66"
-                  fill="none"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--green)' }}
-                ></path>
-                <line x1="273" y1="66" x2="280" y2="54" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                <rect
-                  x="258"
-                  y="87"
-                  width="30"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></rect>
-                <path
-                  d="M264 106 A9 9 0 0 1 282 106"
-                  fill="none"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--green)' }}
-                ></path>
-                <line x1="273" y1="106" x2="280" y2="94" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                <rect
-                  x="258"
-                  y="127"
-                  width="30"
-                  height="26"
-                  rx="5"
-                  strokeWidth="1.5"
-                  style={{ fill: 'var(--green-tint)', stroke: 'var(--green)' }}
-                ></rect>
-                <path
-                  d="M264 146 A9 9 0 0 1 282 146"
-                  fill="none"
-                  strokeWidth="1.5"
-                  style={{ stroke: 'var(--green)' }}
-                ></path>
-                <line x1="273" y1="146" x2="280" y2="134" strokeWidth="1.5" style={{ stroke: 'var(--green)' }}></line>
-                <text
-                  x="312"
-                  y="192"
-                  textAnchor="end"
-                  fontFamily="var(--font-sans)"
-                  fontSize="8"
-                  style={{ fill: 'var(--ink-3)' }}
-                >
-                  {'Illustration'}
-                </text>
-              </svg>
+              <img
+                src="/assets/quantum-lab-circuit-1440.webp"
+                srcSet="/assets/quantum-lab-circuit-640.webp 640w, /assets/quantum-lab-circuit-1024.webp 1024w, /assets/quantum-lab-circuit-1440.webp 1440w"
+                sizes="(max-width: 820px) 100vw, 400px"
+                width={1440}
+                height={900}
+                decoding="async"
+                loading="lazy"
+                className="dc9943b5"
+                alt="Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT"
+              />
             </div>{' '}
             <p className="d22be336">{'06 · Working build'}</p> <h2 className="db2e16ee">{'Quantum lab'}</h2>{' '}
             <p className="dc6be730">{'82 guided labs in the browser, live on the web'}</p>{' '}

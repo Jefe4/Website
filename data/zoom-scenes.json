@@ -1,0 +1,140 @@
+[
+ {
+  "name": "Perspective",
+  "label": "01 of 06 · Live on the web",
+  "tagline": "World news on a 3D globe",
+  "href": "/work/perspective/",
+  "image": "perspective",
+  "widths": [
+   640,
+   1024,
+   1600
+  ],
+  "width": 1600,
+  "height": 1000,
+  "alt": "Perspective showing a globe with story clusters over North America and Europe",
+  "corner": "tr",
+  "plane": {
+   "file": "zoom-plane-perspective.webp",
+   "x": 508,
+   "y": 341,
+   "w": 584,
+   "h": 584
+  }
+ },
+ {
+  "name": "Watchtower",
+  "label": "02 of 06 · Live on the web",
+  "tagline": "Is something I depend on down or exposed?",
+  "href": "/work/watchtower/",
+  "image": "wt-security-stats",
+  "widths": [
+   640,
+   1024,
+   1440
+  ],
+  "width": 1440,
+  "height": 900,
+  "alt": "Security screen with counts of critical and actively exploited vulnerabilities and a filtered list",
+  "corner": "br",
+  "plane": {
+   "file": "zoom-plane-watchtower.webp",
+   "x": 14,
+   "y": 102,
+   "w": 1397,
+   "h": 82
+  }
+ },
+ {
+  "name": "PenTesting",
+  "label": "03 of 06 · In progress",
+  "tagline": "Find and report, never exploit",
+  "href": "/work/pentesting/",
+  "image": "pt-terminal-poster",
+  "widths": [
+   640,
+   1024,
+   1440
+  ],
+  "width": 1440,
+  "height": 833,
+  "alt": "A recorded PenTesting run against a practice server on my own computer, shown as a terminal transcript",
+  "corner": "br",
+  "plane": {
+   "file": "zoom-plane-pentesting.webp",
+   "x": 32,
+   "y": 104,
+   "w": 1251,
+   "h": 103
+  }
+ },
+ {
+  "name": "Novum",
+  "label": "04 of 06 · Working build",
+  "tagline": "A coding harness on local models",
+  "href": "/work/novum/",
+  "image": "novum",
+  "widths": [
+   640,
+   1024,
+   1400
+  ],
+  "width": 1400,
+  "height": 900,
+  "alt": "Novum build screen with a task card, progress notes and a terminal panel",
+  "corner": "tr",
+  "plane": {
+   "file": "zoom-plane-novum.webp",
+   "x": 247,
+   "y": 50,
+   "w": 532,
+   "h": 561
+  }
+ },
+ {
+  "name": "Mission Control",
+  "label": "05 of 06 · Working build",
+  "tagline": "The agent fleet as a studio office",
+  "href": "/work/mission-control/",
+  "image": "mission-control-cropped",
+  "widths": [
+   640,
+   1024,
+   1440
+  ],
+  "width": 1440,
+  "height": 860,
+  "alt": "Mission Control showing the agent fleet as an isometric pixel-art office",
+  "corner": "tr",
+  "plane": {
+   "file": "zoom-plane-mission-control.webp",
+   "x": 24,
+   "y": 208,
+   "w": 1074,
+   "h": 589
+  }
+ },
+ {
+  "name": "Quantum lab",
+  "label": "06 of 06 · Working build",
+  "tagline": "82 guided labs in the browser, live on the web",
+  "href": "/work/quantum-lab/",
+  "image": "quantum-lab-circuit",
+  "widths": [
+   640,
+   1024,
+   1440
+  ],
+  "width": 1440,
+  "height": 900,
+  "alt": "Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT",
+  "corner": "tr",
+  "plane": {
+   "file": "zoom-plane-quantum-lab.webp",
+   "x": 281,
+   "y": 645,
+   "w": 1122,
+   "h": 191
+  }
+ }
+]
