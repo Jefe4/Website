@@ -2034,7 +2034,7 @@
     },
     {
      "title": "A source that would not load",
-     "text": "One cell biology textbook, from the NCBI bookshelf, returned a bot check page when it was fetched, so it is not cited anywhere. Only pages that were really opened and read are on the list."
+     "text": "One cell biology textbook, from the NCBI bookshelf, returned a bot check page when it was fetched, so it is not cited anywhere. Every source on the list was opened; four were only an abstract, a database record or an excerpt."
     },
     {
      "title": "Not claiming more than it knows",
