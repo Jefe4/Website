@@ -9,12 +9,31 @@
 // app/liquid.css). Moving away lets the light ease back to its resting glint on the top rim.
 // Off when the visitor asks for reduced motion.
 import { useEffect, useState } from 'react';
+import { LIQUID_SHEETS } from '@/lib/design';
 
 type Design = 'classic' | 'liquid';
 const KEY = 'design';
 
 function readDesign(): Design {
   return document.documentElement.dataset.design === 'liquid' ? 'liquid' : 'classic';
+}
+
+// Adds the Liquid stylesheets (once) and resolves when they have loaded, so switching never
+// shows a half-styled page. On a failed load it resolves anyway and the page stays usable.
+function loadLiquid(): Promise<void> {
+  return Promise.all(LIQUID_SHEETS.map((href) => new Promise<void>((done) => {
+    let link = document.querySelector<HTMLLinkElement>('link[data-lq][href="' + href + '"]');
+    if (link && link.sheet) return done();
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.setAttribute('data-lq', '');
+      document.head.appendChild(link);
+    }
+    link.addEventListener('load', () => done(), { once: true });
+    link.addEventListener('error', () => done(), { once: true });
+  }))).then(() => undefined);
 }
 
 // A glass panel is anything whose painted background includes the Liquid sheen.
@@ -25,7 +44,11 @@ function isGlass(el: Element): boolean {
 export default function DesignSwitch() {
   const [design, setDesign] = useState<Design>('classic');
 
-  useEffect(() => { setDesign(readDesign()); }, []);
+  useEffect(() => {
+    setDesign(readDesign());
+    // data-refract marks Chromium, the one engine that draws SVG filters inside backdrop-filter
+    if ('userAgentData' in navigator) document.documentElement.dataset.refract = '';
+  }, []);
 
   useEffect(() => {
     if (design !== 'liquid') return;
@@ -71,11 +94,11 @@ export default function DesignSwitch() {
     };
   }, [design]);
 
-  const choose = (next: Design) => {
+  const choose = async (next: Design) => {
     const root = document.documentElement;
-    if (next === 'liquid') root.dataset.design = 'liquid';
-    else delete root.dataset.design;
     try { localStorage.setItem(KEY, next); } catch { /* storage blocked: still switch for this page */ }
+    if (next === 'liquid') { await loadLiquid(); root.dataset.design = 'liquid'; }
+    else delete root.dataset.design;
     setDesign(next);
   };
 
@@ -91,6 +114,15 @@ export default function DesignSwitch() {
           {'Liquid'}
         </button>
       </span>
+      {design === 'liquid' ? (
+        // the gentle ripple seen through the glass header and this switch (Chromium only, see public/liquid/liquid.css)
+        <svg aria-hidden="true" focusable="false" width="0" height="0" style={{ position: 'absolute' }}>
+          <filter id="lq-refract" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves={1} seed={7} result="ripple" />
+            <feDisplacementMap in="SourceGraphic" in2="ripple" scale={10} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+      ) : null}
     </div>
   );
 }

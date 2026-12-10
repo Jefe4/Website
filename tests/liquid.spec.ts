@@ -1,10 +1,15 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { execFileSync } from 'node:child_process';
 import { ALL_PAGES, ALL_THEMED } from './routes';
 
 // Liquid design (second, visitor-selectable look). Classic stays the default.
 const html = (page: Page) => page.locator('html');
 const design = (page: Page) => page.evaluate(() => document.documentElement.dataset.design ?? 'classic');
+
+test('public/liquid/liquid.css matches its sources (styles/liquid-design.css + the generated surface map)', () => {
+  expect(() => execFileSync('node', ['scripts/liquid-surfaces.mjs', '--check'])).not.toThrow();
+});
 
 test('the switch is on every page and Classic is the default', async ({ page }) => {
   for (const route of ['/', '/projects/', '/work/board-lab/', '/es/', '/control-room/']) {
@@ -33,6 +38,10 @@ test('the switch toggles both ways and remembers the choice', async ({ page }) =
 test('a saved Liquid choice is applied before first paint (no Classic flash)', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('design', 'liquid');
+    // the first animation frame runs just before the first paint: the Liquid styles must already apply
+    requestAnimationFrame(() => {
+      (window as unknown as { atFrame: string }).atFrame = getComputedStyle(document.documentElement).getPropertyValue('--lq-fill').trim();
+    });
     // record the design at the moment <body> is first created, before anything can paint
     const seen = new MutationObserver(() => {
       if (document.body) { (window as unknown as { atBody: string }).atBody = document.documentElement.dataset.design ?? 'classic'; seen.disconnect(); }
@@ -42,7 +51,19 @@ test('a saved Liquid choice is applied before first paint (no Classic flash)', a
   for (const route of ['/', '/projects/', '/work/board-lab/']) {
     await page.goto(route);
     expect(await page.evaluate(() => (window as unknown as { atBody: string }).atBody)).toBe('liquid');
+    expect(await page.evaluate(() => (window as unknown as { atFrame: string }).atFrame)).not.toBe('');
   }
+});
+
+test('Classic visitors never download the Liquid stylesheets', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/liquid/')) asked.push(r.url()); });
+  for (const route of ['/', '/projects/', '/work/board-lab/']) await page.goto(route);
+  expect(asked).toEqual([]);
+  await page.getByRole('button', { name: 'Liquid', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
+  expect(asked.length).toBe(1);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lq-fill').trim())).not.toBe('');
 });
 
 test('?design=liquid and ?design=classic set and remember the design', async ({ page }) => {
