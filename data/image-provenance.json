@@ -1,14 +1,14 @@
 {
- "_note": "Addendum 12: where every new picture and clip came from. Tier 1 depth uses no model: the planes are CSS crops of the same published file. No AI model has touched any picture yet (section 6 has not run).",
+ "_note": "Addendum 12: where every new picture and clip came from. Tier 1 depth uses no model: the planes are CSS crops of the same published file. Exception, Board Lab only (10 Dec 2026): the three raised planes are tier 2 mask-only cut-outs. A model (Nano Banana 3) supplied only the transparency masks; every colour value comes from the original capture. No model-generated pixel is shipped.",
  "items": [
   {
-   "file": "public/assets/board-lab-servo-*.webp",
+   "file": "public/assets/board-lab-servo-{640,1024,1440}.webp (base) and public/assets/board-lab-servo-{board,bench,panel}.webp (raised planes)",
    "use": "depth stack, /work/board-lab/",
-   "source": "Board Lab screenshot 07-wire-servo (already published in the sheet)",
-   "tool": "CSS crop of the same file (DepthStack)",
-   "model": null,
-   "date": "2026-12-09",
-   "test": "tests/addendum12.spec.ts: reduced-motion stack matches the base picture; planes flat at scroll 0"
+   "source": "Board Lab screenshot 07-wire-servo (already published in the sheet). Planes cut from the same capture (top 1599x1066 rows, header badge painted out), lossless, at native resolution",
+   "tool": "Raised planes: alpha masks from Nano Banana 3 (mask only, 1 API call, 10 Dec 2026), cleaned and cut by scripts/mask-layers.py; RGB copied pixel for pixel from the original capture. Base: the same capture, scaled. Moved by DepthStack",
+   "model": "gemini-nano-banana-3 (alpha masks only; no model-generated pixels; the model's own background layer and colour layers are not used)",
+   "date": "2026-12-10",
+   "test": "Reassembly test (10 Dec 2026 report): planes stacked over the original equal it exactly; every plane pixel equals the original; OCR of the stack identical to the original. tests/addendum12.spec.ts: planes flat at rest, lift 2 to 4 px mid-scroll, reduced motion matches the base"
   },
   {
    "file": "public/assets/cell-explorer-animal-*.webp",
