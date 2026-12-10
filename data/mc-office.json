@@ -375,7 +375,8 @@
             "url": "https://www.haradaeigo.com/japanese-culture/en/island-desks"
           }
         ],
-        "caution": "A single source, from a site that teaches Japanese workplace culture."
+        "caution": "A single source, from a site that teaches Japanese workplace culture.",
+        "figureAlt": "Isometric drawing of one open room. Two islands of facing desks with no partitions, a section head at the end of each, lockers along one wall and a small booked meeting room in a corner."
       },
       {
         "key": "nordic",
@@ -394,7 +395,8 @@
             "url": "https://officeprinciples.com/insights/scandinavian-interior-design-modern-workplace-benefits"
           }
         ],
-        "caution": "Written by an office fit-out company, so read it as a design brief, not a study."
+        "caution": "Written by an office fit-out company, so read it as a design brief, not a study.",
+        "figureAlt": "Isometric drawing of a bright room with pale wood floor, windows on both walls, a long shared table with pendant lamps, standing desks, a wool rug with a sofa and a round table for coffee."
       },
       {
         "key": "germany",
@@ -413,7 +415,8 @@
             "url": "https://en.wikipedia.org/wiki/Office_landscape"
           }
         ],
-        "caution": "An encyclopedia summary that itself leans on the book Cubed."
+        "caution": "An encyclopedia summary that itself leans on the book Cubed.",
+        "figureAlt": "Isometric drawing of an open floor with no walls between desks. Desk groups sit at different angles, separated by curved screens and large potted plants, with a curving path of lighter carpet and an informal break table."
       },
       {
         "key": "usa",
@@ -436,7 +439,8 @@
             "url": "https://en.wikipedia.org/wiki/Office_landscape"
           }
         ],
-        "caution": null
+        "caution": null,
+        "figureAlt": "Isometric drawing of an office floor. Two rows of three cubicles with fabric panels and L-shaped desks, a few empty, a glass-fronted corner office, a water cooler and a printer."
       },
       {
         "key": "italy",
@@ -459,7 +463,8 @@
             "url": "https://whc.unesco.org/en/list/1538"
           }
         ],
-        "caution": "Neither source describes the inside of an Olivetti office, so the concept borrows the design attitude, not a floor plan."
+        "caution": "Neither source describes the inside of an Olivetti office, so the concept borrows the design attitude, not a floor plan.",
+        "figureAlt": "Isometric drawing of a warm room with a speckled terrazzo floor and three arched windows. Color-block desks in red, yellow and teal, an espresso bar along one wall, a round teal table with stools under a white globe lamp, and a curved green sofa on a round rug."
       },
       {
         "key": "china",
@@ -482,7 +487,8 @@
             "url": "https://www.referchina.com/2019/08/from-office-desks-to-public-parks_96.html"
           }
         ],
-        "caution": "The nap source is a short blog post; napping habits vary by company."
+        "caution": "The nap source is a short blog post; napping habits vary by company.",
+        "figureAlt": "Isometric drawing of an office built around an open courtyard with a tree, a stone table and red columns. Desks line the four sides facing the courtyard, and a corner has two folding beds, one with a sleeping worker."
       }
     ]
   }

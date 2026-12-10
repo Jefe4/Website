@@ -12,7 +12,7 @@ export type Step = {
 export type StartNow = { heading: string; before: string; after: string; width: number; height: number; beforeAlt: string; afterAlt: string; caption: string };
 export type Source = { label: string; url: string };
 export type StyleCard = {
-  key: 'japan' | 'nordic' | 'germany' | 'usa' | 'italy' | 'china'; country: string; name: string; figureLabel: string;
+  key: 'japan' | 'nordic' | 'germany' | 'usa' | 'italy' | 'china'; country: string; name: string; figureLabel: string; figureAlt: string;
   defines: string; concept: string[]; sources: Source[]; caution: string | null;
 };
 type McOffice = {

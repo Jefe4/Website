@@ -75,7 +75,7 @@ test('timeline: the two sliders compare real pictures and move by keyboard and b
   }
 });
 
-test('styles: six concepts, each a code-drawn svg labelled as a concept, with sourced text', async ({ page }) => {
+test('styles: six concepts, each a code-drawn svg labelled as a concept, with sourced text', async ({ page, request }) => {
   await page.goto(ROUTE);
   const arts = page.locator('#world-styles article.mo-card');
   await expect(arts).toHaveCount(6);
@@ -84,12 +84,20 @@ test('styles: six concepts, each a code-drawn svg labelled as a concept, with so
     const a = page.locator('#mo-card-' + c.key).locator('xpath=ancestor::article');
     await expect(a.locator('h3')).toHaveText(c.name);
     await expect(a.locator('.mo-badge')).toContainText('not in the app');
-    const svg = a.locator('svg.mo-svg');
-    await expect(svg).toHaveAttribute('role', 'img');
-    const labelled = await svg.getAttribute('aria-labelledby');
-    for (const id of labelled!.split(' ')) expect(((await a.locator('[id="' + id + '"]').textContent()) ?? '').length).toBeGreaterThan(20);
-    expect(await svg.locator('polygon, path, circle, line').count()).toBeGreaterThan(80);
-    await expect(a.locator('.mo-scene img, .mo-scene image')).toHaveCount(0); // drawn in code, no picture files
+    const img = a.locator('.mo-scene img.mo-svg');
+    await expect(img).toHaveCount(1);
+    await expect(img).toHaveAttribute('src', '/office-concepts/' + c.key + '.svg');
+    expect(((await img.getAttribute('alt')) ?? '').length).toBeGreaterThan(60);
+    await expect(img).toHaveAttribute('alt', c.figureAlt);
+    const res = await request.get('/office-concepts/' + c.key + '.svg'); // the drawing is code-made, saved as a file at build time
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/svg+xml');
+    const svg = await res.text();
+    expect((svg.match(/<(polygon|path|circle|line)\b/g) ?? []).length).toBeGreaterThan(80);
+    expect(svg).not.toMatch(/<image\b|data:image|href="http/);
+    expect(svg).toContain('viewBox="-226 -90 496 346"');
+    await expect(img).toHaveAttribute('width', '496');
+    await expect(img).toHaveAttribute('height', '346');
     await expect(a.locator('.mo-text')).toContainText(c.defines.slice(0, 40));
     await expect(a.locator('.mo-list').first().locator('li')).toHaveCount(c.concept.length);
     const links = a.locator('.mo-links a');
@@ -102,12 +110,10 @@ test('styles: six concepts, each a code-drawn svg labelled as a concept, with so
   }
 });
 
-test('styles: the concepts are different scenes (no two drawings are the same)', async ({ page }) => {
-  await page.goto(ROUTE);
-  const marks = await page.locator('#world-styles svg.mo-svg').evaluateAll((els) => els.map((e) => e.innerHTML.length));
-  expect(new Set(marks).size).toBe(6);
-  const fills = await page.locator('#world-styles svg.mo-svg').evaluateAll((els) => els.map((e) => new Set([...e.querySelectorAll('polygon')].map((p) => p.getAttribute('fill'))).size));
-  for (const n of fills) expect(n).toBeGreaterThan(15);
+test('styles: the concepts are different scenes (no two drawings are the same)', async ({ request }) => {
+  const svgs = await Promise.all(cards.map(async (c) => (await request.get('/office-concepts/' + c.key + '.svg')).text()));
+  expect(new Set(svgs).size).toBe(6);
+  for (const s of svgs) expect(new Set(s.match(/<polygon[^>]*fill="#[0-9A-Fa-f]{3,6}"/g)).size).toBeGreaterThan(15);
 });
 
 test('the new sections add no outside request and no banned word', async ({ page }) => {
@@ -135,11 +141,11 @@ for (const width of [1440, 390]) {
 
 test('reduced motion: the sleeper marks hold still; with motion allowed they fade', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(ROUTE);
-  await expect(page.locator('#world-styles .mo-zz')).toHaveCount(1);
+  await page.goto('/office-concepts/china.svg'); // the drawing opened on its own, so its own style rules apply
+  await expect(page.locator('.mo-zz')).toHaveCount(1);
   expect(await page.locator('.mo-zz').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  expect(await page.locator('.mo-zz').evaluate((e) => getComputedStyle(e).animationName)).toBe('mo-zz');
+  expect(await page.locator('.mo-zz').evaluate((e) => getComputedStyle(e).animationName)).toBe('z');
 });
 
 for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, theme: 'light' }, { width: 1440, theme: 'dark' }, { width: 390, theme: 'dark' }] as const) {

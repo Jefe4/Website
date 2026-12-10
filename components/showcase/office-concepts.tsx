@@ -227,7 +227,7 @@ function italy(id: string): ReactNode {
   s.box(0.5, 3.0, 0.5, 0.7, 5, sh('#c9ccd0'), 12.6, 0.2);
   s.cyl(0.9, 2.2, 0.1, 2.2, sh('#ffffff'), 12.6, 0.2);
   s.person(1.9, 3.3, 'i-', pp('#C8372D', 3), { mark: 'ask' });
-  // sculptural desks in bold colour blocks
+  // sculptural desks in bold color blocks
   const blocks: [number, number, string, string][] = [[3.4, 1.4, '#C8372D', '#2b2b30'], [6.6, 1.4, '#E0A93B', '#2b2b30'], [9.4, 3.4, '#2E8F8C', '#2b2b30']];
   blocks.forEach(([i, j, c], k) => {
     const alongI = k < 2;
@@ -262,7 +262,7 @@ function italy(id: string): ReactNode {
   s.plant(1.0, 9.0, '#C77B4E', '#5c9a5e', 1.1);
   s.ball(1.0, 9.0, 21, 1.2, '#F0C043', 0.2, false);
   s.ball(1.3, 8.8, 17, 1.2, '#F0C043', 0.2, false);
-  return s.render(W, 'Italian concept: bold colour, round tables and arched windows', 'Isometric drawing of a warm room with a speckled terrazzo floor and three arched windows. Colour-block desks in red, yellow and teal, an espresso bar along one wall, a round teal table with stools under a white globe lamp, and a curved green sofa on a round rug.', id);
+  return s.render(W, 'Italian concept: bold color, round tables and arched windows', 'Isometric drawing of a warm room with a speckled terrazzo floor and three arched windows. Color-block desks in red, yellow and teal, an espresso bar along one wall, a round teal table with stools under a white globe lamp, and a curved green sofa on a round rug.', id);
 }
 
 function china(id: string): ReactNode {

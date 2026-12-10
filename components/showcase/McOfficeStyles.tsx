@@ -1,7 +1,7 @@
 // "Same office, six ways": six real office styles, each with a sourced description and an original, code-drawn
 // isometric concept of the Mission Control office in that style. The drawings are concepts, not app screens.
+// Each drawing is an SVG file written at build time from components/showcase/office-concepts.tsx (see lib/office-svg.ts).
 import { mcOffice } from '@/lib/mc-office';
-import { CONCEPTS } from '@/components/showcase/office-concepts';
 
 export default function McOfficeStyles() {
   const s = mcOffice.styles;
@@ -17,7 +17,7 @@ export default function McOfficeStyles() {
           <article className="mo-card" key={c.key} aria-labelledby={'mo-card-' + c.key}>
             <figure className="mo-scene">
               <span className="mo-badge">{c.figureLabel} · not in the app</span>
-              {CONCEPTS[c.key]('mo-svg-' + c.key)}
+              <img className="mo-svg" src={'/office-concepts/' + c.key + '.svg'} alt={c.figureAlt} width={496} height={346} loading="lazy" decoding="async" />
               <figcaption className="mo-sr">Concept drawing made in code for this page. It is not a screenshot and not part of the app.</figcaption>
             </figure>
             <div className="mo-card-body">

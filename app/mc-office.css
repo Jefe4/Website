@@ -32,7 +32,7 @@
 .mo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .mo-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-2); overflow: hidden; }
 .mo-scene { position: relative; margin: 0; background: #F2EFE7; border-bottom: 1px solid var(--rule); }
-.mo-svg { display: block; width: 100%; height: auto; }
+.mo-svg { display: block; width: 100%; height: auto; aspect-ratio: 496 / 346; }
 .mo-badge { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 10px; border-radius: var(--radius-pill); background: #1A1917; color: #F6F4EE; font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; }
 .mo-card-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; }
 .mo-country { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); }
@@ -41,13 +41,6 @@
 .mo-links a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .mo-links a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 .mo-caution { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-3); font-style: italic; }
-
-/* The little z marks over the sleeper only move when the visitor allows motion. */
-.mo-zz { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .mo-zz { animation: mo-zz 3.4s ease-in-out infinite; }
-}
-@keyframes mo-zz { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
 @media (max-width: 900px) {
   .mo-cards { grid-template-columns: minmax(0, 1fr); }
