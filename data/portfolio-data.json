@@ -1525,7 +1525,7 @@
    "field": "Apps and tools",
    "status": "Prototype",
    "plain": "An offline 3D model of six kinds of cell, made for learning: click a part to read what it does, how big it really is and what the model simplifies, and play a short process. Research and education only.",
-   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 19 listed sources, mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 9 data checks passed in version 1.1 on 9 December 2026. Version 1.1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.",
+   "tech": "TypeScript, React, three.js (through react-three-fiber) and Vite. Six cells built entirely from code: animal, plant, bacterium, neuron, red blood cell and macrophage, with 54 clickable parts and six short process sequences, from protein synthesis to a nerve signal. The facts come from 25 sources consulted (4 abstract or excerpt only), mostly OpenStax textbooks. It runs offline, works from the keyboard and respects the reduced-motion setting. 9 data checks passed in version 1.1 on 9 December 2026. Version 1.1. Personal project, 2026. Prototype with no public repository; the app itself opens on this site at /work/cell-explorer/app/. Research and education only, not medical advice.",
    "skills": [
     "TypeScript",
     "React",
@@ -1572,7 +1572,7 @@
    ],
    "notes": {
     "limits": "Personal project, 2026. A prototype with no public repository; the app is hosted on this site as a static page that makes no outside requests. A teaching model, not to scale, and not medical advice. It has not been tried yet on my Mac or PC, and the pictures came from a software renderer.",
-    "parts": "A 3D explorer with six cells, 54 clickable parts, six short process sequences, a real-sizes chart and an About and sources panel that lists 19 sources.",
+    "parts": "A 3D explorer with six cells, 54 clickable parts, six short process sequences, a real-sizes chart and an About and sources panel that lists 25 sources consulted (4 abstract or excerpt only).",
     "why": "TypeScript, React and three.js (through react-three-fiber) for the 3D scene, built with Vite. Every shape is drawn in code, so there are no downloaded models or textures and nothing is fetched while it runs.",
     "testing": "9 data checks (Vitest) on the cell data, the source list and the red-cell profile, all passing in version 1.1 on 9 December 2026, plus a keyboard walk-through and a screenshot run that reported no outside network requests. No automated accessibility audit yet."
    }
