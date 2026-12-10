@@ -106,7 +106,7 @@ export default function MainPage() {
           <div className="d1f4cd19">
             {' '}
             <div className="d4cac97b">
-              <p className="d2240b9e">{'Now · updated 3 December 2026'}</p>
+              <p className="d2240b9e">{'Now · updated 10 December 2026'}</p>
               <h2 className="d8ee136a">{'What I am working on.'}</h2>
               <a className="d6787293" href="/story/">
                 {'The bigger picture →'}
@@ -115,7 +115,7 @@ export default function MainPage() {
             <div className="d905a013">
               <p className="dc147a45">{'Back to hardware'}</p>
               <p className="d3f1bf2f">
-                {'Firmware and a safety state machine for a treat dispenser, and a drone project in simulation.'}
+                {'Firmware and a safety state machine for a treat dispenser, a drone project in simulation, and Board Lab, my offline workbench for learning the hardware first.'}
               </p>
             </div>{' '}
             <div className="d905a013">

@@ -1699,7 +1699,7 @@
   "note": {
    "heading": "A workbench for learning hardware",
    "text": "Board Lab is an offline app for learning embedded hardware before touching the real thing. It shows boards in 3D, lets me practise soldering on screen, and walks through wiring lessons that refuse an unsafe circuit. I built it for my own return to hardware: the lessons are the ones my dispenser and drone projects need.",
-   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed or run. Version 1.1 is installed on my Mac; there is no public repository and no live site."
+   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed to a board. Version 1.3 is installed on my Mac; there is no public repository and no live site."
   },
   "evidence": {
    "items": [
@@ -1766,7 +1766,7 @@
   },
   "updates": {
    "heading": "How it grew",
-   "sub": "Two working sessions, four weeks apart. Select a row to read it.",
+   "sub": "Four versions, 11 November to 9 December 2026. Select a row to read it.",
    "items": [
     {
      "title": "Version 1.0, 11 November 2026",
@@ -1777,8 +1777,16 @@
      "text": "Two more boards (ESP32-CAM and Pico 2), eight more lessons, the Kit tab and the desktop app. The test count went from 12 to 34, and a second browser check drives every new lesson, including the mistakes each one should refuse."
     },
     {
-     "title": "On my Mac, 8 December 2026",
-     "text": "The Mac app was built for Apple Silicon and installed the same day. It opened, stayed up and quit cleanly. It is unsigned, so it is for my own use, not for distribution."
+    "title": "Version 1.2, 9 December 2026",
+    "text": "An Enclosure tab: design a case for the treat dispenser, with a fit check that flags parts that collide, a centre-of-gravity and tip-over estimate, and STL export. Sizes that are not published are marked approximate. The test count went from 34 to 65."
+   },
+   {
+    "title": "Version 1.3, 9 December 2026",
+    "text": "Six project tracks with progress saved in the browser, a 5,240-byte gesture model that runs inside the app and gives the same answers as the reference, a flash and memory budget check, and an offline robot-arm simulation. The test count went to 97. The matching firmware was compiled and run in an emulator, never flashed to a board."
+   },
+   {
+     "title": "On my Mac, 8 and 9 December 2026",
+     "text": "The Mac app was built for Apple Silicon and installed the same day as each version. It opened, stayed up and quit cleanly. It is unsigned, so it is for my own use, not for distribution."
     }
    ]
   },
@@ -1844,9 +1852,9 @@
   "outcomes": {
    "heading": "Where it stands",
    "items": [
-    "Working and installed on my Mac as version 1.1. Local only: no public repository and no live site.",
+    "Working and installed on my Mac as version 1.3. Local only: no public repository and no live site.",
     "It is a teaching simulation, not a circuit solver: it checks a guided set of connections, and lesson code is reference text that is never run.",
-    "The models are recognisable studies, not engineering drawings, and progress is not saved between sessions.",
+    "The models are recognisable studies, not engineering drawings. Since 1.3, track progress is saved on this computer only, with no account.",
     "Next is the real bench: the same lessons with a real ESP32, a real servo and a real e-stop, each step only with my go-ahead."
    ]
   },
@@ -1887,11 +1895,11 @@
   },
   "clip": {
    "heading": "In motion",
-   "sub": "A real screen recording of the app, 8 seconds, no sound. It plays while it is on screen.",
+   "sub": "A real recording of the app running, 8 seconds, no sound. It plays while it is on screen.",
    "clip": "board-lab-servo-clip",
    "width": 1280,
    "height": 604,
-   "alt": "Screen recording of the Board Lab bench: an ESP32 wired to a servo on a breadboard with a separate supply; the servo horn swings as the target angle changes and the PWM reading above updates",
+   "alt": "Recording of the Board Lab bench: an ESP32 wired to a servo on a breadboard with a separate supply; the servo horn swings as the target angle changes and the PWM reading above updates",
    "caption": "The servo lesson: the angle is set to 160°, then 20°, then back to 90°, and the horn follows each time."
   }
  },
@@ -2100,11 +2108,11 @@
   },
   "clip": {
    "heading": "In motion",
-   "sub": "A real screen recording of the app, 8 seconds, no sound. It plays while it is on screen.",
+   "sub": "A real recording of the app running, 8 seconds, no sound. It plays while it is on screen.",
    "clip": "cell-explorer-macrophage-clip",
    "width": 1280,
    "height": 768,
-   "alt": "Screen recording of the Cell Explorer macrophage at step 2 of 5 of phagocytosis: long pseudopods reach toward an orange rod-shaped bacterium, beside the parts list and the step panel",
+   "alt": "Recording of the Cell Explorer macrophage at step 2 of 5 of phagocytosis: long pseudopods reach toward an orange rod-shaped bacterium, beside the parts list and the step panel",
    "caption": "Macrophage, step 2 of phagocytosis: pseudopods reach out and wrap around the bacterium."
   }
  },

@@ -46,7 +46,7 @@ export default function EsPage() {
         <section className="dd5f4ca6">
           <div className="d620e22a">
             <p className="d2240b9e">{'Proyectos destacados'}</p>
-            <h2 className="d70dd705">{'Los siete que mostraría primero.'}</h2>
+            <h2 className="d70dd705">{'Los ocho que mostraría primero.'}</h2>
           </div>
           <div className="d7492db2">
             <article className="d1c14708">
