@@ -1,29 +1,35 @@
-/* Space home (branch space-home, 11 Dec 2026; r4: the globe is an atmospheric backdrop behind the headline). My own CSS.
+/* Space home (branch layered-scenes, 11 Dec 2026; Phase 1 of the layered-scenes brief). My own CSS.
+   Stack, back to front: far layer (generated nebula), code-drawn stars, headline, code-drawn globe, near layer (generated dust).
    Two designs read the same tokens, so the Standard | Liquid switch changes the whole hero at once:
-   Standard = "Observatory" (serif headline, sage, a smaller, quieter globe)
-   Liquid   = "Glass" (bold sans headline, ice blue, a larger globe, stronger nebula colour).
-   The hero is space in both light and dark site themes; the page below it follows the theme as before.
-   Layout: stacked by default (phones, reduced motion, no script): headline, then the globe below it.
-   Pinned stage only on wide screens with motion allowed and script on (html[data-sh-js] is set by an inline script
-   before the hero is parsed): the globe sits behind the headline, turns and grows as you scroll, then both fade. */
+   Standard = serif headline, "step inside." in italic, nebula at about 70%, smaller, slower moves.
+   Liquid   = bold sans headline, nebula at full strength, bigger depth, pointer tilt on desktop.
+   The hero is space in both light and dark site themes. In the light theme its top and bottom edges fade over 64 px.
+   Layout: stacked by default (phones, reduced motion, no script). Pinned stage only on wide screens with motion allowed and
+   script on (html[data-sh-js] is set by an inline script before the hero is parsed).
+   Scroll variables, set by lib/space/engine.ts from the track progress --sh-p:
+   --sh-fp far, --sh-hp headline (1 at 25%), --sh-gp globe (1 at 70%), --sh-np near (1 at 30%), --sh-out hand off (72% to 100%). */
 
 .sh-hero {
   --sh-bg: #05070b; --sh-ink: #ece6d8; --sh-ink-2: #c4beb0; --sh-ink-3: #a39d90; --sh-accent: #8cc3ae;
-  --sh-head: var(--font-serif); --sh-head-w: 400; --sh-head-ls: -0.01em; --sh-title-size: clamp(40px, 6.2vw, 96px);
-  --sh-neb-a: 0.2; --sh-neb-1: #1e2f5c; --sh-neb-2: #3a2050; --sh-neb-3: #123f3c;
-  --sh-globe: min(64vh, 40vw); --sh-globe-y: 50%; --sh-zoom: 0.6; --sh-dim: 0.5;
+  --sh-head: var(--font-serif); --sh-head-w: 400; --sh-head-ls: -0.01em; --sh-title-size: clamp(44px, 9vw, 168px);
+  --sh-l2-style: italic;
+  --sh-far-a: 0.7; --sh-near-a: 0.75;
+  --sh-far-z: 0.08; --sh-far-up: 2.5%; --sh-near-z: 0.55; --sh-globe-z: 0.5;
+  /* Rest: the globe sits low; its top edge meets only the bottom of the second headline line. */
+  --sh-globe: min(62vh, 46vw); --sh-low: 43vh; --sh-phone-globe: min(96vw, 460px); --sh-phone-up: 0px;
   /* globe colours, read by the canvas */
   --sh-ocean-0: #10202c; --sh-ocean-1: #05090e; --sh-land: #1c332d; --sh-coast: #8cc3ae; --sh-grid: rgba(140, 195, 174, 0.10);
   --sh-rim: rgba(140, 195, 174, 0.5); --sh-glow: rgba(140, 195, 174, 0.16);
-  --sh-p: 0; --sh-out: 0;
+  --sh-p: 0; --sh-fp: 0; --sh-hp: 0; --sh-gp: 0; --sh-np: 0; --sh-out: 0; --sh-tx: 0px; --sh-ty: 0px;
   position: relative; isolation: isolate; background: var(--sh-bg); color: var(--sh-ink); font-family: var(--font-sans); overflow-x: clip;
 }
 html[data-design='liquid'] .sh-hero {
   --sh-ink-2: #d3dbe6; --sh-ink-3: #aab6c6; --sh-accent: #a8dcff;
   /* Space Grotesk is not self-hosted in this repo yet: the closest self-hosted face (Inter, bold) stands in. */
-  --sh-head: var(--font-sans); --sh-head-w: 600; --sh-head-ls: -0.035em; --sh-title-size: clamp(40px, 6.6vw, 104px);
-  --sh-neb-a: 0.85; --sh-neb-1: #1b2a63; --sh-neb-2: #3d1d5c; --sh-neb-3: #0c3c4c;
-  --sh-globe: min(84vh, 56vw); --sh-globe-y: 52%; --sh-zoom: 0.75; --sh-dim: 0.62;
+  --sh-head: var(--font-sans); --sh-head-w: 600; --sh-head-ls: -0.035em; --sh-l2-style: normal;
+  --sh-far-a: 1; --sh-near-a: 1;
+  --sh-far-z: 0.12; --sh-far-up: 4%; --sh-near-z: 0.8; --sh-globe-z: 0.6;
+  --sh-globe: min(68vh, 52vw); --sh-low: 46vh;
   --sh-ocean-0: #132a45; --sh-ocean-1: #050b16; --sh-land: #1a3152; --sh-coast: #a8dcff; --sh-grid: rgba(168, 220, 255, 0.10);
   --sh-rim: rgba(168, 220, 255, 0.6); --sh-glow: rgba(120, 190, 255, 0.24);
 }
@@ -32,62 +38,89 @@ html[data-design='liquid'] .sh-hero {
 .sh-hero .sh-skip { position: absolute; left: 16px; top: 12px; z-index: 30; padding: 8px 12px; background: #ece6d8; color: #05070b; border-radius: 4px; font: 600 14px/1.2 var(--font-sans); text-decoration: none; }
 .sh-hero .sh-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sh-hero a:focus-visible { outline: 2px solid var(--sh-accent); outline-offset: 2px; }
-.sh-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+/* Layers. Each picture covers the stage; the holders are oversized a little so scale and tilt never show an edge. */
+.sh-far, .sh-near { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sh-far { z-index: 0; }
+.sh-near { z-index: 4; }
+.sh-layer-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease; }
+[data-loaded] > .sh-layer-img, noscript > .sh-layer-img { opacity: 1; }
+.sh-far .sh-layer-img { opacity: 0; }
+.sh-far[data-loaded] > .sh-layer-img { opacity: var(--sh-far-a); }
+.sh-far noscript > .sh-layer-img { opacity: var(--sh-far-a); }
+/* The near layer is shipped as dust premultiplied on black, so it is drawn with "screen": black adds nothing. */
+.sh-near { mix-blend-mode: screen; } /* on the holder, not the img: the holder is transformed, which would isolate a blend set on the img */
+.sh-near[data-loaded] > .sh-layer-img { opacity: var(--sh-near-a); }
+
+.sh-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .sh-stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Nebula: plain colour only, and not in the first paint (they fade in once the globe script is ready). */
-.sh-neb { position: absolute; inset: -12%; opacity: 0; transition: opacity 1.4s ease; will-change: transform; }
-[data-sh-root][data-ready] .sh-neb { opacity: var(--sh-neb-a); }
-.sh-neb-far { background: radial-gradient(48% 42% at 24% 30%, var(--sh-neb-1), transparent 72%); transform: translate3d(0, calc(var(--sh-p) * -40px), 0); }
-.sh-neb-mid { background: radial-gradient(40% 36% at 78% 64%, var(--sh-neb-2), transparent 72%); transform: translate3d(0, calc(var(--sh-p) * -110px), 0); }
-.sh-neb-near { background: radial-gradient(30% 26% at 58% 18%, var(--sh-neb-3), transparent 74%); transform: translate3d(0, calc(var(--sh-p) * -200px), 0); }
 
 .sh-eyebrow { margin: 0 0 14px; font: 600 13px/1.3 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sh-accent); }
 .sh-title { margin: 0; font-family: var(--sh-head); font-weight: var(--sh-head-w); letter-spacing: var(--sh-head-ls); font-size: var(--sh-title-size); line-height: 1.02; color: #f6f4ee; text-shadow: 0 2px 28px rgba(0, 0, 0, 0.85), 0 0 60px rgba(0, 0, 0, 0.6); }
-.sh-title em { font-style: normal; color: inherit; }
+.sh-title .sh-l1, .sh-title .sh-l2 { display: block; }
+.sh-title .sh-l2 { font-style: var(--sh-l2-style); color: inherit; }
 .sh-hint { margin: 22px 0 0; font: 500 13px/1 var(--font-sans); color: var(--sh-ink-3); letter-spacing: 0.04em; }
 
-/* Without script there is no canvas, so there is no globe and no hint; the headline stands on the starless sky. */
+/* Without script there is no canvas, so there is no globe and no hint; the far layer is a plain background behind the headline. */
 html:not([data-sh-js]) .sh-globe-box, html:not([data-sh-js]) .sh-hint { display: none; }
 
-/* ---------- stacked (default): the headline in front, the globe behind it ---------- */
-/* On phones the headline must sit on the first screen, so the stacked stage starts near the top instead of centring. */
-.sh-stage { position: relative; padding: 110px 20px 120px; display: grid; justify-items: center; align-content: start; min-height: min(78svh, 720px); }
-.sh-sky { bottom: auto; height: min(100svh, 900px); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.sh-arrive { position: relative; z-index: 2; text-align: center; max-width: 980px; pointer-events: none; }
-/* Stacked: the globe shares the headline's grid cell, so it sits centred behind the words. */
-.sh-globe-box { grid-area: 1 / 1; align-self: center; justify-self: center; position: relative; left: auto; top: auto; z-index: 1; width: min(92vw, 520px); transform: none; opacity: var(--sh-dim); }
-.sh-arrive { grid-area: 1 / 1; align-self: center; }
-html[data-sh-js] .sh-globe-box { aspect-ratio: 1; }
+/* Light theme: the hero stays dark; its top and bottom edges fade over 64 px into the light page. */
+html[data-theme='light'] .sh-stage { -webkit-mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 64px), transparent); }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .sh-stage { -webkit-mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 64px), transparent); }
+}
+
+/* ---------- stacked (default): phones and reduced motion ---------- */
+/* Headline on top; the globe sits low under it, its top edge meeting only the bottom of the second line. */
+.sh-stage { position: relative; padding: 0; display: grid; grid-template-rows: auto auto; justify-items: center; align-content: start; min-height: min(100svh, 900px); overflow: hidden; }
+.sh-arrive { grid-row: 1; position: relative; z-index: 2; text-align: center; max-width: none; padding: 120px 20px 0; pointer-events: none; }
+.sh-title .sh-l1, .sh-title .sh-l2 { white-space: nowrap; }
+.sh-globe-box { grid-row: 2; position: relative; z-index: 3; width: var(--sh-phone-globe); aspect-ratio: 1; margin-top: calc(-0.2 * var(--sh-title-size) * 1.02 + 6px); margin-bottom: -22%; justify-self: center; }
 .sh-globe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
 .sh-globe:active { cursor: grabbing; }
+/* Phones with motion: the far and near layers move a little as the hero scrolls away. The globe does not scale. */
+@media (prefers-reduced-motion: no-preference) {
+  .sh-far { transform: translate3d(0, calc(var(--sh-sp, 0) * -3%), 0) scale(calc(1 + var(--sh-sp, 0) * 0.05)); }
+  .sh-near { transform: translate3d(0, calc(var(--sh-sp, 0) * -7%), 0) scale(calc(1 + var(--sh-sp, 0) * 0.16)); }
+}
+/* Reduced motion: one still frame, layers in place. */
 
 /* ---------- pinned stage ---------- */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   html[data-sh-js] .sh-hero { height: 320vh; }
-  html[data-sh-js] .sh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: block; overflow: hidden; }
-  html[data-sh-js] .sh-sky { height: auto; bottom: 0; -webkit-mask-image: none; mask-image: none; }
-  /* The globe is the backdrop: centred behind the headline, dimmed so the words stay easy to read, growing with the scroll. */
-  html[data-sh-js] .sh-globe-box { position: absolute; left: 50%; top: var(--sh-globe-y); width: var(--sh-globe); z-index: 1;
-    transform: translate(-50%, -50%) scale(calc(1 + var(--sh-p) * var(--sh-zoom))); opacity: calc(var(--sh-dim) * (1 - var(--sh-out))); }
-  html[data-sh-js] .sh-arrive { position: absolute; inset: 0; max-width: none; display: grid; place-content: center; padding: 0 6vw; z-index: 3; pointer-events: none;
-    opacity: calc(1 - var(--sh-out)); transform: translateY(calc(var(--sh-out) * -6vh)) scale(calc(1 + var(--sh-p) * 0.06)); }
-  /* Once the fade is over the headline is switched off completely, shadow included. It stays in the page for screen readers. */
+  html[data-sh-js] .sh-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: block; overflow: hidden; }
+  html[data-sh-js] .sh-arrive { position: absolute; inset: 0; max-width: none; padding: 0 6vw; display: grid; place-content: center; z-index: 2; pointer-events: none; }
+  html[data-sh-js] .sh-globe-box { position: absolute; left: 50%; top: 50%; width: var(--sh-globe); margin: 0; z-index: 3; }
+  /* Far: scale 1 -> 1.12 (Standard 1.08), up 4% (Standard 2.5%), plus the Liquid pointer tilt. */
+  html[data-sh-js] .sh-far { transform: translate3d(var(--sh-tx), calc(var(--sh-fp) * -1 * var(--sh-far-up) + var(--sh-ty)), 0) scale(calc(1 + var(--sh-fp) * var(--sh-far-z))); }
+  /* Headline: scale 1 -> 0.85, opacity 1 -> 0 by 25% of the track. */
+  html[data-sh-js] .sh-arrive { opacity: calc(1 - var(--sh-hp)); transform: scale(calc(1 - 0.15 * var(--sh-hp))); }
+  /* Once faded the headline is switched off completely, shadow included. It stays in the page for screen readers. */
   html[data-sh-js] [data-arrive-gone] .sh-arrive { opacity: 0; clip-path: inset(50%); }
   html[data-sh-js] [data-arrive-gone] .sh-title { text-shadow: none; }
-  html[data-sh-js] .sh-hint { opacity: calc(1 - var(--sh-p) * 4); }
+  html[data-sh-js] .sh-hint { opacity: calc(1 - var(--sh-hp) * 2); }
+  /* Globe: low at rest -> centred, scale 1 -> 1.6 (Standard 1.5). Fades with the hand off at the end of the track. */
+  html[data-sh-js] .sh-globe-box {
+    transform: translate(-50%, -50%) translate3d(calc(var(--sh-tx) * -1.5), calc((1 - var(--sh-gp)) * var(--sh-low) + var(--sh-ty) * -1.5), 0) scale(calc(1 + var(--sh-gp) * var(--sh-globe-z)));
+    opacity: calc(1 - var(--sh-out)); }
+  /* Near: scale 1 -> 1.8 (Standard 1.55), opacity 1 -> 0 by 30% of the track. */
+  html[data-sh-js] .sh-near { transform: translate3d(calc(var(--sh-tx) * -2.5), calc(var(--sh-ty) * -2.5), 0) scale(calc(1 + var(--sh-np) * var(--sh-near-z))); opacity: calc(1 - var(--sh-np)); }
+  html[data-sh-js] [data-near-gone] .sh-near { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sh-neb { transition: none; }
-  .sh-neb-far, .sh-neb-mid, .sh-neb-near { transform: none; }
+  .sh-layer-img { transition: none; }
+  .sh-far, .sh-near, .sh-globe-box, .sh-arrive { transform: none; }
 }
 
-/* ---------- after the hero: the intro, roles line and calls to action ---------- */
+/* ---------- after the hero: the intro, the draft scenes line, roles line and calls to action ---------- */
 .sh-under { max-width: 1100px; margin: 0 auto; padding: 40px 32px 24px; display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: flex-end; }
 .sh-under-copy { flex: 1 1 520px; }
 .sh-intro { margin: 0 0 12px; font-size: 18px; line-height: 1.55; color: var(--ink); max-width: 40em; }
+.sh-scenes-note { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 44em; }
 .sh-roles { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 .sh-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .sh-cta, .sh-cta-2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 var(--font-sans); text-decoration: none; }
 .sh-cta { background: var(--green); color: var(--paper); }
 .sh-cta-2 { border: 1px solid var(--line-strong); color: var(--ink); }
-@media (max-width: 560px) { .sh-under { padding: 32px 20px 16px; } .sh-stage { padding: 96px 16px 110px; } }
+@media (max-width: 560px) { .sh-under { padding: 32px 20px 16px; } .sh-arrive { padding-top: 104px; } .sh-hero { --sh-title-size: clamp(40px, 11.5vw, 56px); } }
+@media (max-width: 899px) { .sh-title .sh-l1, .sh-title .sh-l2 { white-space: nowrap; } }

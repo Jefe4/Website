@@ -1,7 +1,25 @@
 'use client';
-// Space home: loads the globe script and its land outline only after the page has loaded (or on the first scroll or tap),
-// so none of it is in the first paint. Renders nothing itself. My own code (11 Dec 2026; r3: no data feeds are loaded).
+// Space home: loads the globe script, its land outline and the two scene layers only after the page has loaded
+// (or on the first scroll or tap), so none of it is in the first paint and the headline text paints first.
+// Renders nothing itself. My own code (11 Dec 2026; Phase 1: scene layers are added here, after load).
 import { useEffect } from 'react';
+
+const SIZES = [960, 1600, 2560];
+
+// Adds one decorative picture to a layer holder, with srcset so phones get the 960-wide file.
+function addLayer(host: HTMLElement | null, name: 'scene-far' | 'scene-near') {
+  if (!host || host.querySelector('img.sh-layer-img')) return;
+  const img = document.createElement('img');
+  img.className = 'sh-layer-img';
+  img.alt = '';
+  img.decoding = 'async';
+  img.width = 1600; img.height = 900;
+  img.srcset = SIZES.map((w) => '/assets/scenes/' + name + '-' + w + '.webp ' + w + 'w').join(', ');
+  img.sizes = '100vw';
+  img.src = '/assets/scenes/' + name + '-1600.webp';
+  img.addEventListener('load', () => { host.dataset.loaded = ''; }, { once: true });
+  host.append(img);
+}
 
 export default function SpaceBoot() {
   useEffect(() => {
@@ -10,6 +28,8 @@ export default function SpaceBoot() {
     let stop: (() => void) | null = null, dead = false, started = false;
     const go = () => {
       if (started || dead) return; started = true;
+      addLayer(root.querySelector<HTMLElement>('[data-sh-far]'), 'scene-far');
+      addLayer(root.querySelector<HTMLElement>('[data-sh-near]'), 'scene-near');
       Promise.all([import('@/lib/space/engine'), import('@/data/space-home/land.json')])
         .then(([e, land]) => { if (!dead) stop = e.start(root, land.default).stop; })
         .catch(() => { root.dataset.failed = ''; document.documentElement.removeAttribute('data-sh-js'); });

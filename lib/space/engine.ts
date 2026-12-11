@@ -235,15 +235,29 @@ export function start(root: HTMLElement, land: Land): Handle {
     return span > 0 ? clamp(-r.top / span) : 0;
   }
   function onScroll() {
-    if (!pinned) { progress = 0; bright = 1; stage.style.setProperty('--sh-p', '0'); stage.style.setProperty('--sh-out', '0'); return; }
+    if (!pinned) {
+      // Stacked: phones with motion get a little parallax on the far and near layers; reduced motion stays still.
+      progress = 0; bright = 1;
+      const r = root.getBoundingClientRect();
+      const sp = reduce.matches ? 0 : clamp(-r.top / Math.max(1, r.height));
+      stage.style.setProperty('--sh-sp', sp.toFixed(3));
+      for (const v of ['--sh-p', '--sh-fp', '--sh-hp', '--sh-gp', '--sh-np', '--sh-out']) stage.style.setProperty(v, '0');
+      stage.removeAttribute('data-arrive-gone'); stage.removeAttribute('data-near-gone');
+      return;
+    }
     const p = trackFrac(); progress = p;
     let n = 1; for (let i = 1; i < STEPS.length; i++) if (p >= STEPS[i]) n = i + 1;
     if (n !== step) { step = n; stage.dataset.step = String(n); }
-    stage.style.setProperty('--sh-p', p.toFixed(3));
-    // Hand off: from 72% of the track the headline and the globe fade together, reaching nothing exactly as the stage lets go.
-    const out = clamp01((p - 0.72) / 0.28);
-    stage.style.setProperty('--sh-out', out.toFixed(3));
-    stage.toggleAttribute('data-arrive-gone', out >= 0.999);
+    const f = (v: number) => v.toFixed(3);
+    stage.style.setProperty('--sh-p', f(p));
+    stage.style.setProperty('--sh-fp', f(p));                      // far: across the whole track
+    const hp = clamp01(p / 0.25); stage.style.setProperty('--sh-hp', f(hp));   // headline: gone by 25%
+    stage.style.setProperty('--sh-gp', f(clamp01(p / 0.7)));        // globe: risen and grown by 70%
+    const np = clamp01(p / 0.3); stage.style.setProperty('--sh-np', f(np));    // near: gone by 30%
+    // Hand off: from 72% of the track the globe fades, reaching nothing exactly as the stage lets go.
+    stage.style.setProperty('--sh-out', f(clamp01((p - 0.72) / 0.28)));
+    stage.toggleAttribute('data-arrive-gone', hp >= 0.999);
+    stage.toggleAttribute('data-near-gone', np >= 0.999);
     bright = 1;
     kick();
   }
@@ -270,6 +284,24 @@ export function start(root: HTMLElement, land: Land): Handle {
   });
   on<PointerEvent>(globeCv, 'pointerup', () => { dragging = false; });
   on<PointerEvent>(globeCv, 'pointercancel', () => { dragging = false; });
+
+  // Liquid pointer tilt on desktop: a few pixels, eased, off for touch and reduced motion.
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let tx = 0, ty = 0, gx = 0, gy = 0, tiltRaf = 0;
+  const tiltOn = () => pinned && fine.matches && !reduce.matches && document.documentElement.getAttribute('data-design') === 'liquid';
+  function tiltStep() {
+    tiltRaf = 0;
+    gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+    stage.style.setProperty('--sh-tx', gx.toFixed(2) + 'px'); stage.style.setProperty('--sh-ty', gy.toFixed(2) + 'px');
+    if (Math.abs(tx - gx) > 0.05 || Math.abs(ty - gy) > 0.05) tiltRaf = requestAnimationFrame(tiltStep);
+  }
+  function tiltKick() { if (!tiltRaf) tiltRaf = requestAnimationFrame(tiltStep); }
+  on<PointerEvent>(window, 'pointermove', (e) => {
+    if (e.pointerType === 'touch' || !tiltOn()) { if (tx || ty) { tx = 0; ty = 0; tiltKick(); } return; }
+    tx = (e.clientX / innerWidth - 0.5) * -12; ty = (e.clientY / innerHeight - 0.5) * -8;
+    tiltKick();
+  }, { passive: true });
+  offs.push(() => cancelAnimationFrame(tiltRaf));
 
   on(window, 'scroll', onScroll, { passive: true });
   let rz = 0;

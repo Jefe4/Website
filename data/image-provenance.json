@@ -152,6 +152,24 @@
    "tool": "globe-cleanup, 10 Dec 2026: the sphere is a circle fitted in code (robust least squares on the edge of the earlier Nano Banana mask, rim residual 0.28 px), alpha generated analytically with a 1 px anti-aliased edge by scripts/globe-planes.py; the whole 1.5 px rim stroke is kept; edge markers (Watchtower) and the CRISIS label (Perspective) are added back as whole shapes. No new model calls and no generated pixels",
    "model": "none (code only). The original mask shape came from gemini-nano-banana-3 on 10 Dec 2026",
    "date": "2026-12-10"
+  },
+  {
+   "file": "public/assets/scenes/scene-far-{960,1600,2560}.webp",
+   "use": "far layer of the Phase 1 hero scene: nebula and distant stars, behind the headline",
+   "source": "Generated. _captures/scenes/space-1/scene-1_0.jpg (5440x3060, call line 36 of _captures/api-calls.log, 11 Dec 2026 12:05 ET) split by one decomposition call into _captures/scenes/space-1/split-1_0.jpg (far, opaque; call line 37, 12:05 ET). Foreground dust removed and filled in.",
+   "tool": "scripts/scene-gen.mjs (4K, 16:9). scene prompt: \"Deep space, photographic. A soft blue and violet nebula across the frame, dense distant stars. Loose dust and small ice fragments in the near foreground at the four corners only. The centre 60 percent of the frame is calm and empty. No planets, no ships, no text, no people, no logos.\" Checked against the never list: no Earth, planets, maps, screens, devices, rooms, people or text. Layers put back together differ from the original by a mean of 3.12 per channel. Exported to WebP with Pillow. Calls: 2 of the 5 allowed for Phase 1; shared log 37 of 65.",
+   "model": "gemini-nano-banana-3",
+   "approval": "Approved: Jeffrey 2026-12-11 11:43 ET app chat (relayed Claude brief + 'Now build and push live'); Claude-chat yes 11:41 ET",
+   "date": "2026-12-11"
+  },
+  {
+   "file": "public/assets/scenes/scene-near-{960,1600,2560}.webp",
+   "use": "near layer of the Phase 1 hero scene: dust and ice at the corners, in front of the globe",
+   "source": "Generated. _captures/scenes/space-1/split-1_1.png (near, RGBA, same decomposition call, line 37). Shipped premultiplied on black and drawn with mix-blend-mode: screen, because a transparent WebP of the dust was 265-450 KB at 1600.",
+   "tool": "scripts/scene-gen.mjs (4K, 16:9). split prompt: asked for the far layer (dust removed, filled in, opaque) and the near layer (dust and ice only, transparent), registered to the original. Checked against the never list: no Earth, planets, maps, screens, devices, rooms, people or text. Layers put back together differ from the original by a mean of 3.12 per channel. Exported to WebP with Pillow. Calls: 2 of the 5 allowed for Phase 1; shared log 37 of 65.",
+   "model": "gemini-nano-banana-3",
+   "approval": "Approved: Jeffrey 2026-12-11 11:43 ET app chat (relayed Claude brief + 'Now build and push live'); Claude-chat yes 11:41 ET",
+   "date": "2026-12-11"
   }
  ]
 }
