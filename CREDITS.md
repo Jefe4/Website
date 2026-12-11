@@ -20,3 +20,11 @@ my own version. Licences were checked on 7 December 2026 from each project's own
 - GPL, Commons Clause, "no redistribution" and unclear licences are not used as a code source.
 - No new dependencies (`package.json` is unchanged), no analytics, no outside requests, self-hosted fonts only.
 - Every animation is off with `prefers-reduced-motion: reduce` and has a plain finished state.
+
+# Space home (branch space-home, 11 December 2026)
+
+| Piece | Source | Licence | How it was used |
+|---|---|---|---|
+| Globe coastlines (`data/space-home/land.json`) | Natural Earth 1:110m land, via world-atlas 2.0.2 (Mike Bostock), read from the copy Perspective already bundles (`src/components/globe/data/countries-110m.json`) | Natural Earth: public domain. world-atlas: ISC | **Data only.** Decoded, simplified (Douglas-Peucker, 0.3 degree) and delta-encoded by my own script, `scripts/space-land.py` (standard library only). |
+| The globe, the stars, the scroll steps (`lib/space/engine.ts`) | None | n/a | **Own code.** Hand-written orthographic projection on a 2D canvas; no map or animation library. |
+| Ideas for a pinned scroll story, a ticker, a bento grid | The inspiration sites in DESIGN-space-home.md section 5 | See the table above | **Patterns only.** No code read or copied. |

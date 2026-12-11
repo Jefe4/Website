@@ -9,7 +9,7 @@ export type Today = { generatedAt: string; window: string; clusters: Cluster[]; 
 export type Exploited = { id: string; title: string; cves: string[]; sourceName: string; publishedAt: string; url: string };
 export type ExploitedFeed = { generatedAt: string; whatToDo: string; items: Exploited[] };
 export type SpaceData = { sampleDate: string; perspective: Today; watchtower: ExploitedFeed };
-export type Land = { q: number; rings: number[][] };
+export type Land = { q: number; rings: number[][]; holes?: number[][] };
 
 // Topic chips: "Top stories" (no filter) first and "AI" second (Jeffrey's decision 2, 11 Dec 2026). No Markets chip.
 export const TOPICS = ['Top stories', 'AI', 'Tech', 'Science', 'Economy', 'World'] as const;

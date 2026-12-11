@@ -72,8 +72,11 @@ class Stars {
 
 // ---------- The globe: orthographic projection by hand ----------
 type Ring = { lon: Float32Array; lat: Float32Array; n: number; sinLat: Float32Array; cosLat: Float32Array; sinLon: Float32Array; cosLon: Float32Array };
-function ringsOf(land: Land): Ring[] {
-  return land.rings.map((flat) => {
+// One stretch of a ring on the front half: entry crossing (ai, ix, iy), points from..from+len-1, exit crossing (ao, ox, oy).
+type Run = { ai: number; ix: number; iy: number; from: number; len: number; ao: number; ox: number; oy: number };
+const TAU = Math.PI * 2;
+function ringsOf(land: Land, list: number[][]): Ring[] {
+  return list.map((flat) => {
     const n = flat.length / 2; const lon = new Float32Array(n), lat = new Float32Array(n);
     let x = 0, y = 0;
     for (let i = 0; i < n; i++) { x += flat[i * 2]; y += flat[i * 2 + 1]; if (i === 0) { x = flat[0]; y = flat[1]; } lon[i] = (x / land.q) * D2R; lat[i] = (y / land.q) * D2R; }
@@ -97,8 +100,13 @@ type Dot = { c: Cluster; i: number; x: number; y: number; r: number; vis: number
 class Globe {
   ctx: CanvasRenderingContext2D; w = 0; h = 0; dpr = 1; R = 0; cx = 0; cy = 0;
   lam = -40 * D2R; phi = 20 * D2R; // view centre (longitude, latitude)
-  land: Ring[]; grid = graticule(); dots: Dot[] = [];
-  constructor(public cv: HTMLCanvasElement, land: Land) { this.ctx = cv.getContext('2d')!; this.land = ringsOf(land); }
+  land: Ring[]; holes: Ring[]; grid = graticule(); dots: Dot[] = [];
+  bx: Float32Array; by: Float32Array; bz: Float32Array; // projected ring points, reused every frame
+  constructor(public cv: HTMLCanvasElement, land: Land) {
+    this.ctx = cv.getContext('2d')!; this.land = ringsOf(land, land.rings); this.holes = ringsOf(land, land.holes ?? []);
+    const most = [...this.land, ...this.holes].reduce((m, r) => Math.max(m, r.n), 0);
+    this.bx = new Float32Array(most); this.by = new Float32Array(most); this.bz = new Float32Array(most);
+  }
   resize() {
     const r = this.cv.getBoundingClientRect();
     this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -137,22 +145,68 @@ class Globe {
       }
     }
     ctx.stroke();
-    // Land: hidden points are pulled to the rim so a part-visible shape still fills cleanly. Coast: visible edges only.
-    ctx.fillStyle = th.land;
+    // Land, clipped to the visible half by hand: each ring is walked edge by edge; where it goes behind the globe it is cut
+    // at the horizon, and the cut ends are joined along the rim in the ring's own turning direction. Coast: visible edges only.
     const coast = new Path2D();
-    for (const g of this.land) {
-      let any = false, pen = false;
-      ctx.beginPath();
-      for (let i = 0; i < g.n; i++) {
+    const X = this.bx, Y = this.by, Z = this.bz;
+    const cross = (i: number, j: number) => {
+      const t = Z[i] / (Z[i] - Z[j]); const x = X[i] + (X[j] - X[i]) * t, y = Y[i] + (Y[j] - Y[i]) * t; const k = Math.hypot(x, y) || 1;
+      return { x: x / k, y: y / k, a: Math.atan2(-y / k, x / k) };
+    };
+    // Builds one ring's visible shape as the current path. Each stretch of the ring that is on the front half runs from
+    // where it comes over the horizon to where it goes back; from each exit the rim is followed (clockwise on screen) to
+    // the nearest entry still waiting, which may be another stretch of the same ring. Returns false when the ring is hidden.
+    const shape = (g: Ring) => {
+      const n = g.n; let vis = 0;
+      for (let i = 0; i < n; i++) {
         const q = proj(g.sinLat[i], g.cosLat[i], g.sinLon[i], g.cosLon[i]);
-        if (q.z > 0) { any = true; if (pen) coast.lineTo(P.x, P.y); else coast.moveTo(P.x, P.y); pen = true; } else pen = false;
-        let { x, y } = P;
-        if (q.z <= 0) { const k = Math.hypot(q.x, q.y) || 1; x = cx + (R * q.x) / k; y = cy - (R * q.y) / k; }
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        X[i] = q.x; Y[i] = q.y; Z[i] = q.z; if (q.z > 0) vis++;
       }
-      if (!any) continue;
-      ctx.closePath(); ctx.fill();
-    }
+      if (!vis) return false;
+      let pen = false;
+      for (let i = 0; i <= n; i++) { const j = i % n; if (Z[j] > 0) { const sx = cx + R * X[j], sy = cy - R * Y[j]; if (pen) coast.lineTo(sx, sy); else coast.moveTo(sx, sy); pen = true; } else pen = false; }
+      ctx.beginPath();
+      if (vis === n) {
+        for (let i = 0; i < n; i++) { const sx = cx + R * X[i], sy = cy - R * Y[i]; if (i) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); }
+        ctx.closePath(); return true;
+      }
+      const runs: Run[] = [];
+      let k = 0; while (!(Z[k] > 0 && Z[(k - 1 + n) % n] <= 0)) k++;
+      let cur: Run | null = null;
+      for (let s = 0; s < n; s++) {
+        const i = (k - 1 + s + n) % n, j = (i + 1) % n; const vi = Z[i] > 0, vj = Z[j] > 0;
+        if (!vi && vj) { const c = cross(i, j); cur = { ai: c.a, ix: c.x, iy: c.y, from: j, len: 1, ao: 0, ox: 0, oy: 0 }; }
+        else if (vi && vj) { if (cur) cur.len++; }
+        else if (vi && !vj && cur) { const c = cross(i, j); cur.ao = c.a; cur.ox = c.x; cur.oy = c.y; runs.push(cur); cur = null; }
+      }
+      const used = new Uint8Array(runs.length);
+      for (let st = 0; st < runs.length; st++) {
+        if (used[st]) continue;
+        ctx.moveTo(cx + R * runs[st].ix, cy - R * runs[st].iy);
+        let r = st;
+        for (let guard = 0; guard <= runs.length; guard++) {
+          used[r] = 1; const u = runs[r];
+          for (let q = 0; q < u.len; q++) { const p = (u.from + q) % n; ctx.lineTo(cx + R * X[p], cy - R * Y[p]); }
+          ctx.lineTo(cx + R * u.ox, cy - R * u.oy);
+          let best = st, bd = 9;
+          for (let t = 0; t < runs.length; t++) {
+            if (used[t] && t !== st) continue;
+            const d = (((runs[t].ai - u.ao) % TAU) + TAU) % TAU;
+            if (d < bd) { bd = d; best = t; }
+          }
+          ctx.arc(cx, cy, R, u.ao, u.ao + bd, false);
+          if (best === st) break;
+          r = best;
+        }
+        ctx.closePath();
+      }
+      return true;
+    };
+    ctx.fillStyle = th.land;
+    for (const g of this.land) if (shape(g)) ctx.fill();
+    // Lakes and inland seas (the Caspian) are painted back as sea.
+    ctx.fillStyle = sea;
+    for (const g of this.holes) if (shape(g)) ctx.fill();
     ctx.strokeStyle = th.coast; ctx.lineWidth = 0.9; ctx.globalAlpha = (0.3 + 0.7 * b) * 0.8; ctx.stroke(coast);
     ctx.globalAlpha = 1;
     // Rim.

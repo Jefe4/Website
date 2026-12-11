@@ -60,12 +60,14 @@ def area(pts):
 def main(src):
     topo = json.load(open(src))
     arcs = decode_arcs(topo)
-    rings = []
+    rings, holes = [], []
     for geom in topo['objects']['land']['geometries']:
         polys = geom['arcs'] if geom['type'] == 'MultiPolygon' else [geom['arcs']]
         for poly in polys:
-            for ring in poly:
+            for ri, ring in enumerate(poly):
                 pts = ring_points(ring, arcs)
+                # Holes (the Caspian) are turned round so they run like land; the globe paints them as sea.
+                if ri: pts = list(reversed(pts))
                 if area(pts) < MIN_AREA: continue
                 # Split the closing point off before simplifying so the ring stays closed after it.
                 s = simplify(pts, TOL)
@@ -74,10 +76,10 @@ def main(src):
                 flat = [q[0][0], q[0][1]]
                 for (a, b), (c, d) in zip(q, q[1:]):
                     if (c, d) != (a, b): flat += [c - a, d - b]
-                rings.append(flat)
+                (holes if ri else rings).append(flat)
     out = Path('data/space-home/land.json'); out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({'q': Q, 'source': 'Natural Earth 1:110m land (public domain), via world-atlas 2.0.2', 'rings': rings}, separators=(',', ':')))
-    print(len(rings), 'rings', sum(len(r) // 2 for r in rings), 'points', out.stat().st_size, 'bytes')
+    out.write_text(json.dumps({'q': Q, 'source': 'Natural Earth 1:110m land (public domain), via world-atlas 2.0.2', 'rings': rings, 'holes': holes}, separators=(',', ':')))
+    print(len(rings), 'rings', len(holes), 'holes', sum(len(r) // 2 for r in rings), 'points', out.stat().st_size, 'bytes')
 
 if __name__ == '__main__':
     main(sys.argv[1])
