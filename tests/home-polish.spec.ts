@@ -29,18 +29,21 @@ test.describe('home, desktop', () => {
     await expect(page.locator('#p8')).toHaveCount(1);
   });
 
-  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is an index row, title before the thumbnail', async ({ page }) => {
+  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is a two-column mosaic tile, the corner label on its capture and the title under it', async ({ page }) => {
     await page.goto('/');
     {
       const row = page.locator('#p8');
       await row.scrollIntoViewIfNeeded();
-      const pic = (await row.locator('.de0f1b89').boundingBox())!;
-      const title = (await row.getByRole('heading', { name: 'Commute' }).boundingBox())!;
-      const label = (await row.locator('.d2240b9e').boundingBox())!;
-      expect(label.x).toBeLessThan(title.x);
-      expect(title.x + title.width).toBeLessThan(pic.x);
-      expect(pic.width).toBeLessThanOrEqual(121);
-      expect(Math.abs(label.y - title.y)).toBeLessThan(32);
+      // measured in one pass, so a smooth scroll still settling cannot skew one box against another
+      const { pic, title, label, p7, p8 } = await page.evaluate(() => {
+        const r = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        return { pic: r('#p8 .de0f1b89'), title: r('#p8 h3'), label: r('#p8 .d2240b9e'), p7: r('#p7'), p8: r('#p8') };
+      });
+      await expect(row.getByRole('heading', { name: 'Commute' })).toBeVisible();
+      expect(p8.width / p7.width).toBeGreaterThan(1.9);
+      expect(Math.abs(label.x - pic.x)).toBeLessThan(2); expect(Math.abs(label.y - pic.y)).toBeLessThan(2);
+      expect(title.y).toBeGreaterThanOrEqual(pic.y + pic.height - 1);
+      expect(pic.width).toBeGreaterThan(400);
     }
     await page.goto('/?design=liquid');
     const card = page.locator('#p8');

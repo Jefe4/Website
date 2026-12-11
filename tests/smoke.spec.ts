@@ -255,18 +255,19 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   const page = await ctx.newPage();
   const bg = () => page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.goto('/');
-  // Home uses the site's own dark palette since live fix 5 (10 Dec 2026), the same as every other page.
-  expect(await bg()).toBe('rgb(27, 26, 24)');
+  // Home follows the theme like every other page (live fix 5, 10 Dec 2026); since the Standard engineering look (11 Dec 2026)
+  // its bands have their own navy and off-white.
+  expect(await bg()).toBe('rgb(16, 26, 37)');
   const button = page.locator('header').getByRole('button', { name: 'Light' });
   await button.click();
-  expect(await bg()).toBe('rgb(246, 244, 238)');
+  expect(await bg()).toBe('rgb(241, 241, 236)');
   await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
   await page.goto('/board/');
   expect(await bg()).toBe('rgb(246, 244, 238)');
   await page.goto('/');
   // Live fix 4 (10 Dec 2026): the saved Light choice now sticks on home too.
   await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
-  expect(await bg()).toBe('rgb(246, 244, 238)');
+  expect(await bg()).toBe('rgb(241, 241, 236)');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await page.goto('/work/perspective/');
   expect(await bg()).toBe('rgb(246, 244, 238)');

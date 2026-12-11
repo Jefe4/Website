@@ -124,5 +124,5 @@ html[data-theme='light'] .sh-stage { -webkit-mask-image: linear-gradient(transpa
 .sh-cta-2 { border: 1px solid var(--line-strong); color: var(--ink); }
 @media (max-width: 560px) { .sh-under { padding: 32px 20px 16px; } .sh-arrive { padding-top: 104px; } .sh-hero { --sh-title-size: clamp(40px, 11.5vw, 56px); } }
 @media (max-width: 899px) { .sh-title .sh-l1, .sh-title .sh-l2 { white-space: nowrap; } }
-/* Standard-only parts of the hero (column grid, figure caption, contents list): hidden unless standard-print.css shows them. */
-.sh-cols, .sh-fig, .sh-toc { display: none; }
+/* Standard-only parts of the hero (drawing lines, callouts): hidden unless standard-eng.css shows them. */
+.sh-eng, .sh-callouts { display: none; }

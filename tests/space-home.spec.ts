@@ -8,10 +8,10 @@ import { statSync } from 'node:fs';
 // bottom of the second headline line, then rises over the words and grows; the headline is gone by 25% of the track and the near
 // layer by 30%. Phones and reduced motion get the stacked layout; reduced motion is one still frame. No script gets the far layer
 // as a plain background and the headline. The hero names neither Perspective nor Watchtower (r4) and makes no outside request.
-// Standard print (11 Dec 2026): all of the above is now Liquid only. Standard is a flat editorial print page: a masthead band,
-// a large serif headline set left, the globe as an ink line drawing in a side column with a caption, a numbered contents list,
-// no scene pictures (never requested), no stars, no pinning, square corners, no shadows. No script always gets Standard, so
-// no script gets no scene picture either.
+// Standard (11 Dec 2026): all of the above is now Liquid only. Standard is an engineering look with drawing details: a flat navy
+// hero drawn in thin lines (the globe cropped like a planet's edge, orbital arcs, edge rulers, numbered callouts), the headline
+// bottom left in Inter, mono uppercase labels, off-white reading bands in the light theme, no scene pictures (never requested),
+// no stars, no glow, no pinning, square corners, no shadows. No script always gets Standard, so no script gets no scene picture.
 
 async function ready(page: Page) { await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '', { timeout: 15000 }); }
 async function toP(page: Page, f: number) {
@@ -40,8 +40,8 @@ for (const design of ['liquid'] as const) {
         expect(track).toBeGreaterThan(3.1); expect(track).toBeLessThan(3.3);
 
         // Layer order, back to front: far, stars, headline, globe, near.
-        const order = await page.locator('.sh-stage').evaluate((st) => [...st.children].map((c) => c.className.split(' ')[0]).filter((c) => !['sh-cols', 'sh-fig', 'sh-toc'].includes(c)));
-        for (const sel of ['.sh-cols', '.sh-fig', '.sh-toc']) await expect(page.locator(sel), sel + ' is Standard only').toBeHidden();
+        const order = await page.locator('.sh-stage').evaluate((st) => [...st.children].map((c) => (c.getAttribute('class') || '').split(' ')[0]).filter((c) => !['sh-eng', 'sh-callouts'].includes(c)));
+        for (const sel of ['.sh-eng', '.sh-callouts']) await expect(page.locator(sel), sel + ' is Standard only').toBeHidden();
         expect(order).toEqual(['sh-far', 'sh-sky', 'sh-arrive', 'sh-globe-box', 'sh-near']);
         const z = await page.evaluate(() => ['.sh-far', '.sh-sky', '.sh-arrive', '.sh-globe-box', '.sh-near'].map((s) => Number(getComputedStyle(document.querySelector(s)!).zIndex)));
         for (let i = 1; i < z.length; i++) expect(z[i]).toBeGreaterThan(z[i - 1]);
@@ -124,18 +124,18 @@ test.describe('Phase 1: hero images', () => {
 
 test.describe('Standard and Liquid are two designs', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  test('the switch changes the whole format: print page with no scene pictures in Standard, pinned space scene in Liquid, and back', async ({ page }) => {
+  test('the switch changes the whole format: engineering drawing with no scene pictures in Standard, pinned space scene in Liquid, and back', async ({ page }) => {
     const scenes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/assets/scenes/')) scenes.push(r.url()); });
     await page.goto('/?design=classic');
     await ready(page);
     const look = () => page.evaluate(() => {
       const cs = (s: string) => getComputedStyle(document.querySelector(s)!);
-      return { head: cs('.sh-title').fontFamily, weight: cs('.sh-title').fontWeight, italic: cs('.sh-l2').fontStyle, pos: cs('.sh-stage').position, far: cs('.sh-far').display, toc: cs('.sh-toc').display };
+      return { head: cs('.sh-title').fontFamily, weight: cs('.sh-title').fontWeight, italic: cs('.sh-l2').fontStyle, pos: cs('.sh-stage').position, far: cs('.sh-far').display, eng: cs('.sh-eng').display, bg: cs('.sh-hero').backgroundColor };
     });
     const std = await look();
-    expect(std.head).toMatch(/Newsreader/); expect(std.weight).toBe('400'); expect(std.italic).toBe('italic');
-    expect(std.pos).not.toBe('sticky'); expect(std.far).toBe('none'); expect(std.toc).toBe('block');
+    expect(std.head).toMatch(/Inter/); expect(std.weight).toBe('500'); expect(std.italic).toBe('normal');
+    expect(std.pos).not.toBe('sticky'); expect(std.far).toBe('none'); expect(std.eng).toBe('block'); expect(std.bg).toBe('rgb(11, 17, 24)');
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
     await expect(page.locator('.sh-layer-img')).toHaveCount(0);
     await page.locator('.ds').getByRole('button', { name: 'Liquid' }).click();
@@ -145,7 +145,7 @@ test.describe('Standard and Liquid are two designs', () => {
     await expect(page.locator('.sh-far[data-loaded]')).toHaveCount(1);
     const liq = await look();
     expect(liq.head).toMatch(/Inter/); expect(liq.weight).toBe('600'); expect(liq.italic).toBe('normal');
-    expect(liq.pos).toBe('sticky'); expect(liq.toc).toBe('none');
+    expect(liq.pos).toBe('sticky'); expect(liq.eng).toBe('none');
     await expect.poll(async () => Number(await page.locator('.sh-far img').evaluate((e) => getComputedStyle(e).opacity))).toBeGreaterThan(0.95);
     expect(scenes.length).toBeGreaterThan(0);
     await page.locator('.ds').getByRole('button', { name: 'Standard' }).click();
@@ -223,14 +223,14 @@ test.describe('resize', () => {
 
 test.describe('without script', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-  test('shows the printed Standard page: the headline, no scene picture, no globe, no capture of any app, no hint; the skip link works', async ({ page }) => {
+  test('shows the Standard drawing: the headline and line work, no scene picture, no globe, no capture of any app, no hint; the skip link works', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
     await expect(page.locator('.sh-globe-box')).toBeHidden();
     await expect(page.locator('.sh-hint')).toBeHidden();
     expect(await page.locator('.sh-far img, .sh-near img').count()).toBe(0);
-    await expect(page.locator('.sh-fig')).toBeHidden();
-    await expect(page.locator('.sh-toc')).toBeVisible();
+    await expect(page.locator('.sh-eng')).toBeVisible();
+    await expect(page.locator('.sh-co-1')).toBeVisible();
     await expect(page.locator('.sh-near img')).toHaveCount(0);
     await expect(page.locator('.sh-hero img[src*="capture"], .sh-hero .sh-capture')).toHaveCount(0);
     await expect(page.locator('.sh-intro')).toBeVisible();
@@ -241,7 +241,7 @@ test.describe('without script', () => {
 
 test.describe('keyboard', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  test('the skip link can be focused and jumps past the globe; Liquid has no other focusable control in the hero, Standard only its six contents links', async ({ page }) => {
+  test('the skip link can be focused and jumps past the globe; neither design has any other focusable control in the hero', async ({ page }) => {
     await page.goto('/?design=liquid'); await ready(page);
     await page.locator('.sh-skip').focus();
     await expect(page.locator('.sh-skip')).toBeVisible();
@@ -250,12 +250,7 @@ test.describe('keyboard', () => {
     const visibleFocusable = () => page.locator('.sh-hero a, .sh-hero button, .sh-hero [tabindex]').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null || e.classList.contains('sh-skip')).map((e) => e.getAttribute('href')));
     expect(await visibleFocusable()).toEqual(['#after-globe']);
     await page.goto('/?design=classic'); await ready(page);
-    expect(await visibleFocusable()).toEqual(['#after-globe', '#work', '#demo', '#ask', '#experience', '#about', '#contact']);
-    await page.locator('.sh-skip').focus();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('.sh-toc a').first()).toBeFocused();
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#work$/);
+    expect(await visibleFocusable()).toEqual(['#after-globe']);
   });
 });
 
@@ -282,9 +277,7 @@ test.describe('r4: the hero does not present the globe as Perspective or Watchto
     await page.goto('/'); await ready(page);
     for (const sel of ['.sh-part', '.sh-face', '.sh-frame', '.sh-reveal', '.sh-controls', '.sh-turn', '.sh-links', '.sh-capture', '[data-turn]', '[data-face]', '[data-part]']) await expect(page.locator('.sh-hero ' + sel), sel).toHaveCount(0);
     expect(await page.locator('.sh-hero a[href*="perspective"], .sh-hero a[href*="watchtower"], .sh-under a[href*="perspective"], .sh-under a[href*="watchtower"]').count()).toBe(0);
-    // The Standard contents list repeats the header's own link words ("Live demo" among them); it is checked on its own below.
-    await expect(page.locator('.sh-toc a')).toHaveText(['01 Work', '02 Live demo', '03 Ask', '04 Experience', '05 About', '06 Get in touch']);
-    const text = await page.evaluate(() => { const h = document.querySelector('.sh-hero')!.cloneNode(true) as HTMLElement; h.querySelector('.sh-toc')?.remove(); return h.textContent || ''; }) + await page.evaluate(() => '' + ' ' + (document.querySelector('.sh-under')!.textContent || '') + ' ' + Array.from(document.querySelectorAll('.sh-hero [aria-label]:not(.sh-toc), .sh-hero [alt]')).map((e) => (e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('alt') || '')).join(' '));
+    const text = await page.evaluate(() => document.querySelector('.sh-hero')!.textContent || '') + await page.evaluate(() => '' + ' ' + (document.querySelector('.sh-under')!.textContent || '') + ' ' + Array.from(document.querySelectorAll('.sh-hero [aria-label], .sh-hero [alt]')).map((e) => (e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('alt') || '')).join(' '));
     for (const bad of [/perspective/i, /watchtower/i, /two apps/i, /two of my apps/i, /case study/i, /\blive\b/i, /\bsample\b/i, /placeholder/i, /today/i, /headline/i, /Take a look/, /\[[^\]]*\]/]) expect(text, String(bad)).not.toMatch(bad);
     await expect(page.locator('.sh-intro')).toHaveText('The globe above is drawn in code. Every app screen further down is a real capture of something I built, with an honest account of what is finished.');
     expect(await page.locator('#work a[href="/work/perspective/"]').count()).toBeGreaterThan(0);
@@ -317,14 +310,37 @@ test.describe('r4: no outside request, no page error', () => {
   }
 });
 
-// ---------- Standard print (11 Dec 2026) ----------
+// ---------- Standard: engineering look with drawing details (11 Dec 2026) ----------
 const views = [
   ['desktop', { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' as const }],
   ['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }],
   ['reduced motion', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' as const }],
 ] as const;
+const NAVY = 'rgb(11, 17, 24)';
 
-test.describe('Standard print: no scene pictures', () => {
+// Flat: no shadow, no blur, no gradient, square corners, anywhere on the home page. The fine grid is a line pattern (an SVG
+// data image), not a gradient, so it passes.
+const flatIssues = (page: Page) => page.evaluate(() => {
+  const out: string[] = [];
+  for (const el of document.querySelectorAll('.theme-root *, .ds, .ds *')) {
+    for (const pseudo of [null, '::before', '::after'] as const) {
+      const c = getComputedStyle(el, pseudo);
+      if (pseudo && c.content === 'none') continue;
+      const r = (el as HTMLElement).getBoundingClientRect(); if (!pseudo && r.width === 0 && r.height === 0) continue;
+      const issues = [];
+      if (c.boxShadow !== 'none') issues.push('shadow');
+      if (c.textShadow !== 'none') issues.push('text-shadow');
+      if (c.backdropFilter && c.backdropFilter !== 'none') issues.push('backdrop');
+      if (c.filter && /blur/.test(c.filter)) issues.push('blur');
+      if (/gradient/.test(c.backgroundImage)) issues.push('gradient');
+      if (['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].some((k) => parseFloat((c as unknown as Record<string, string>)[k]) > 0)) issues.push('radius');
+      if (issues.length) out.push((el.className || el.tagName) + (pseudo || '') + ': ' + issues.join(','));
+    }
+  }
+  return [...new Set(out)].slice(0, 20);
+});
+
+test.describe('Standard: no scene pictures', () => {
   for (const [name, opts] of views) {
     for (const scheme of ['light', 'dark'] as const) {
       test.describe(name + ', ' + scheme, () => {
@@ -346,103 +362,95 @@ test.describe('Standard print: no scene pictures', () => {
   }
 });
 
-test.describe('Standard print: a magazine front page', () => {
+test.describe('Standard: engineering drawing', () => {
   for (const scheme of ['light', 'dark'] as const) {
     test.describe('desktop, ' + scheme, () => {
       test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', colorScheme: scheme });
-      test('masthead, left serif cover line, captioned ink globe in the side column, numbered contents, visible column grid; flat; axe clean', async ({ page }) => {
+      test('navy hero drawn in lines: the globe cropped like a planet edge, orbital arcs, rulers, numbered callouts, a ruled kicker, the headline bottom left; flat; axe clean', async ({ page }) => {
         await page.goto('/'); await ready(page);
-        const paper = await page.locator('.theme-root').evaluate((e) => getComputedStyle(e).backgroundColor);
-        expect(paper).toBe(scheme === 'light' ? 'rgb(246, 244, 238)' : 'rgb(27, 26, 24)');
-        expect(await page.locator('.sh-hero').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(paper);
+        const bg = (s: string) => page.locator(s).first().evaluate((e) => getComputedStyle(e).backgroundColor);
+        expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(241, 241, 236)' : 'rgb(16, 26, 37)');
+        for (const s of ['.sh-hero', '#work', 'header.ddf8e3cd', 'footer.dc34dde5']) expect(await bg(s), s).toBe(NAVY);
         await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
         const hero = (await page.locator('.sh-hero').boundingBox())!;
-        expect(hero.height).toBeLessThan(900 * 1.2);
-        // masthead band: a heavy rule above, a hairline below
-        const mast = await page.locator('.sh-eyebrow').evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.borderBottomWidth, c.fontVariantCaps]; });
-        expect(mast).toEqual(['4px', '1px', 'all-small-caps']);
-        // the cover line: Newsreader, set left; the figure sits to its right, in the side column
-        const t = (await page.locator('.sh-title').boundingBox())!, g = (await page.locator('.sh-globe-box').boundingBox())!, e = (await page.locator('.sh-eyebrow').boundingBox())!;
-        expect(Math.abs(t.x - e.x)).toBeLessThan(2);
-        expect(g.x).toBeGreaterThan(t.x + 1440 * 0.45);
-        expect(g.width).toBeGreaterThan(240); expect(g.width).toBeLessThan(420);
-        expect(await page.locator('.sh-title').evaluate((e) => [getComputedStyle(e).fontFamily, getComputedStyle(e).textAlign].join('|'))).toMatch(/Newsreader.*\|(left|start)$/);
-        await expect(page.locator('.sh-fig')).toHaveText('The globe is drawn in code.');
-        const fig = (await page.locator('.sh-fig').boundingBox())!;
-        expect(fig.y).toBeGreaterThanOrEqual(g.y + g.height - 1); expect(Math.abs(fig.x - g.x)).toBeLessThan(2);
-        // the contents: six numbered links to the page's own sections
-        const toc = page.getByRole('navigation', { name: 'Contents' });
-        await expect(toc.getByRole('link')).toHaveCount(6);
-        for (const [i, href] of ['#work', '#demo', '#ask', '#experience', '#about', '#contact'].entries()) {
-          await expect(toc.getByRole('link').nth(i)).toHaveAttribute('href', href);
-          await expect(page.locator(href)).toHaveCount(1);
-        }
-        // the column grid is drawn, twelve columns
-        await expect(page.locator('.sh-cols span')).toHaveCount(12);
-        await expect(page.locator('.sh-cols')).toBeVisible();
-        // the globe is an ink line drawing on paper: no glow, and the canvas is mostly paper with ink lines
+        expect(hero.height).toBeGreaterThan(560); expect(hero.height).toBeLessThan(900);
+        // the headline: Inter, medium, tight, set bottom left
+        const t = (await page.locator('.sh-title').boundingBox())!;
+        expect(await page.locator('.sh-title').evaluate((e) => { const c = getComputedStyle(e); return [c.fontFamily.includes('Inter'), c.fontWeight, c.fontStyle, parseFloat(c.letterSpacing) < 0].join(' '); })).toBe('true 500 normal true');
+        expect(t.x).toBeLessThan(100);
+        expect(t.y + t.height).toBeGreaterThan(hero.y + hero.height * 0.7);
+        // the kicker: mono, uppercase, in a ruled box at the top left
+        expect(await page.locator('.sh-eyebrow').evaluate((e) => { const c = getComputedStyle(e); return [c.fontFamily.includes('JetBrains'), c.textTransform, c.borderTopWidth, c.borderLeftWidth].join(' '); })).toBe('true uppercase 1px 1px');
+        // the globe: the canvas fills the hero, the sphere's centre is outside it (lower right), so only its edge shows;
+        // no glow; the top left of the canvas is empty and the bottom right is sphere
         expect(await page.locator('.sh-hero').evaluate((e) => getComputedStyle(e).getPropertyValue('--sh-glow').trim())).toMatch(/^(#0000|#00000000|rgba\(0, 0, 0, 0\)|transparent)$/);
-        const px = await page.locator('.sh-globe').evaluate((c, light) => {
-          const cv = c as HTMLCanvasElement; const x = cv.getContext('2d')!; const d = x.getImageData(0, 0, cv.width, cv.height).data;
-          let paperish = 0, inky = 0, n = 0;
-          for (let i = 0; i < d.length; i += 4 * 37) { if (d[i + 3] < 200) continue; n++; const l = (d[i] + d[i + 1] + d[i + 2]) / 3; if (light ? l > 225 : l < 40) paperish++; else if (light ? l < 120 : l > 150) inky++; }
-          return { paperish: paperish / n, inky: inky / n, n };
-        }, scheme === 'light');
-        expect(px.n).toBeGreaterThan(100);
-        expect(px.paperish, 'the globe is mostly paper').toBeGreaterThan(0.6);
-        expect(px.inky, 'with ink lines').toBeGreaterThan(0.01);
-        // flat: no shadow, no blur, no gradient, square corners, anywhere on the home page
-        const bad = await page.evaluate(() => {
-          const out: string[] = [];
-          for (const el of document.querySelectorAll('.theme-root *, .ds, .ds *')) {
-            for (const pseudo of [null, '::before', '::after'] as const) {
-              const c = getComputedStyle(el, pseudo);
-              if (pseudo && c.content === 'none') continue;
-              const r = (el as HTMLElement).getBoundingClientRect(); if (!pseudo && r.width === 0 && r.height === 0) continue;
-              const issues = [];
-              if (c.boxShadow !== 'none') issues.push('shadow');
-              if (c.textShadow !== 'none') issues.push('text-shadow');
-              if (c.backdropFilter && c.backdropFilter !== 'none') issues.push('backdrop');
-              if (/gradient/.test(c.backgroundImage)) issues.push('gradient');
-              if (['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].some((k) => parseFloat((c as unknown as Record<string, string>)[k]) > 0)) issues.push('radius');
-              if (issues.length) out.push((el.className || el.tagName) + (pseudo || '') + ': ' + issues.join(','));
-            }
-          }
-          return [...new Set(out)].slice(0, 20);
+        const gy = await page.locator('.sh-globe').evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue('--sh-gy')));
+        expect(gy).toBeGreaterThan(1);
+        const px = await page.locator('.sh-globe').evaluate((c) => {
+          const cv = c as HTMLCanvasElement; const x = cv.getContext('2d')!;
+          const a = (fx: number, fy: number) => x.getImageData(Math.floor(cv.width * fx), Math.floor(cv.height * fy), 1, 1).data[3];
+          return { tl: a(0.1, 0.1), br: a(0.95, 0.95), w: cv.getBoundingClientRect().width };
         });
-        expect(bad).toEqual([]);
+        expect(px.tl, 'top left of the canvas is empty').toBe(0);
+        expect(px.br, 'bottom right is the sphere').toBeGreaterThan(200);
+        expect(px.w).toBeGreaterThan(1400);
+        // line work and callouts, decorative only
+        await expect(page.locator('.sh-eng')).toBeVisible();
+        await expect(page.locator('.sh-eng')).toHaveAttribute('aria-hidden', 'true');
+        await expect(page.locator('.sh-eng ellipse')).toHaveCount(3);
+        expect(await page.locator('.sh-eng-ticks line').count()).toBeGreaterThan(60);
+        await expect(page.locator('.sh-callouts')).toHaveAttribute('aria-hidden', 'true');
+        await expect(page.locator('.sh-co')).toHaveCount(2);
+        await expect(page.locator('.sh-co-n')).toHaveText(['01', '02']);
+        await expect(page.locator('.sh-co-t')).toHaveText(['The globe is drawn in code.', 'Arlington, Virginia']);
+        for (const s of ['.sh-co-1', '.sh-co-2']) await expect(page.locator(s)).toBeVisible();
+        expect(await page.locator('.sh-co-1').evaluate((e) => getComputedStyle(e, '::after').borderTopWidth)).toBe('1px');
+        await expect(page.locator('.sh-scenes-gen')).toBeHidden();
+        expect(await flatIssues(page)).toEqual([]);
         expect(await axeHero(page)).toEqual([]);
       });
 
-      test('below the hero: numbered pull-quote heads, Selected work as an indexed list, rules for boxes, a colophon footer; axe clean', async ({ page }) => {
+      test('below the hero: numbered dimension-line heads, a mosaic of real captures, three skill columns, a ruled experience table, a title-block footer; axe clean', async ({ page }) => {
         await page.goto('/'); await ready(page);
         const nums = await page.evaluate(() => [['#work', '.dd0f0a46'], ['#demo', '.dd0f0a46'], ['#ask', '.dd0f0a46'], ['#experience', '.d3eacecf'], ['#about', '.dfbfe816'], ['#contact', '.dfbfe816']].map(([s, h]) => {
-          const el = document.querySelector(s + ' ' + h)!; const c = getComputedStyle(el); return [getComputedStyle(el, '::before').content, c.fontFamily.includes('Newsreader'), c.fontStyle, c.borderTopWidth].join(' ');
+          const el = document.querySelector(s + ' ' + h)!; const c = getComputedStyle(el), a = getComputedStyle(el, '::after');
+          return [getComputedStyle(el, '::before').content, c.fontFamily.includes('Inter'), c.fontWeight, c.borderTopWidth, a.borderLeftWidth, a.borderRightWidth].join(' ');
         }));
-        expect(nums).toEqual(['"01" true italic 4px', '"02" true italic 4px', '"03" true italic 4px', '"04" true italic 4px', '"05" true italic 4px', '"06" true italic 4px']);
-        // the work index: one row per project, label | title | line | thumbnail, a hairline above each row
+        expect(nums).toEqual(['01', '02', '03', '04', '05', '06'].map((n) => '"' + n + '" true 500 1px 1px 1px'));
+        // the mosaic: the first project wide (picture beside text), then a three-column grid with the second and last tiles
+        // two columns wide; each picture is the app's own capture, uncropped in its pixels, with the corner label on it
         const rows = page.locator('#work article');
         await expect(rows).toHaveCount(8);
-        const geo = await rows.evaluateAll((els) => els.map((a) => {
-          const b = (s: string) => a.querySelector(s)!.getBoundingClientRect();
-          const pic = a.querySelector('.d40eaa52, .de0f1b89')!.getBoundingClientRect(), h = a.querySelector('h3')!.getBoundingClientRect();
-          return { label: b('.d2240b9e').x, title: h.x, line: b('.d3f1bf2f').x, pic: pic.x, picW: pic.width, rule: getComputedStyle(a).borderTopWidth, top: a.getBoundingClientRect().top, sameRow: Math.abs(b('.d2240b9e').y - h.y) < 12 };
+        const p1 = await page.locator('#p1').evaluate((a) => { const pic = a.querySelector('.d40eaa52')!.getBoundingClientRect(), h = a.querySelector('h3')!.getBoundingClientRect(); return { pic: pic.x + pic.width, h: h.x }; });
+        expect(p1.h).toBeGreaterThanOrEqual(p1.pic);
+        const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
+        const [w2, w3, w8] = [await w('#p2'), await w('#p3'), await w('#p8')];
+        expect(w2 / w3).toBeGreaterThan(1.9); expect(w8 / w3).toBeGreaterThan(1.9);
+        const tiles = await rows.evaluateAll((els) => els.map((a) => {
+          const pic = a.querySelector('.d40eaa52, .de0f1b89')!.getBoundingClientRect(), lab = a.querySelector('.d2240b9e')!.getBoundingClientRect();
+          const img = a.querySelector('img') as HTMLImageElement | null; const c = getComputedStyle(a);
+          return { onPic: Math.abs(lab.x - pic.x) < 2 && Math.abs(lab.y - pic.y) < 2, mono: getComputedStyle(a.querySelector('.d2240b9e')!).fontFamily.includes('JetBrains'), border: c.borderTopWidth, fit: img ? getComputedStyle(img).objectFit : 'none', natural: img ? img.naturalWidth : 0 };
         }));
-        for (const r of geo) {
-          expect(r.label).toBeLessThan(r.title); expect(r.title).toBeLessThan(r.line); expect(r.line).toBeLessThan(r.pic);
-          expect(r.picW).toBeLessThanOrEqual(121); expect(r.rule).toBe('1px'); expect(r.sameRow).toBe(true);
-        }
-        for (let i = 1; i < geo.length; i++) expect(geo[i].top).toBeGreaterThan(geo[i - 1].top);
+        for (const t of tiles) { expect(t.onPic).toBe(true); expect(t.mono).toBe(true); expect(t.border).toBe('1px'); expect(t.fit).toBe('cover'); expect(t.natural).toBeGreaterThan(200); }
         // the stack and how-built lines stay in the page for screen readers
         expect(await page.locator('#work .db20dc21').first().evaluate((e) => getComputedStyle(e).clipPath)).toBe('inset(50%)');
         expect((await page.locator('#work .db20dc21').first().textContent())!.length).toBeGreaterThan(5);
-        // every case-study and live link is still there
         for (const href of ['/work/perspective/', '/work/watchtower/']) expect(await page.locator('#work a[href="' + href + '"]').count()).toBeGreaterThan(0);
-        // About is set in two text columns; the footer is a colophon under a double rule
-        expect(await page.locator('#about .d5a94a02').evaluate((e) => getComputedStyle(e).columnCount)).toBe('2');
-        const foot = await page.locator('footer.dc34dde5').evaluate((e) => [getComputedStyle(e).borderTopStyle, getComputedStyle(e.querySelector('.dac3d14f')!).fontStyle].join(' '));
-        expect(foot).toBe('double italic');
+        // skills: three columns, a rule above each
+        expect(await page.locator('#experience .pf-skillgroups').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
+        for (const b of await page.locator('#experience .pf-sg').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopWidth))) expect(b).toBe('2px');
+        // experience: a ruled table, title | organisation | date on one line
+        const er = await page.locator('#experience .d96d85e5').first().evaluate((r) => { const b = (s: string) => r.querySelector(s)!.getBoundingClientRect(); return { grid: getComputedStyle(r).display, rule: getComputedStyle(r).borderTopWidth, t: b('.d21a1be8'), o: b('.d291b3e9'), d: b('.dee8035b') }; });
+        expect(er.grid).toBe('grid'); expect(er.rule).toBe('1px');
+        expect(er.t.x).toBeLessThan(er.o.x); expect(er.o.x).toBeLessThan(er.d.x); expect(Math.abs(er.t.y - er.d.y)).toBeLessThan(12);
+        // footer: a title block, ruled cells in mono
+        const foot = await page.locator('footer.dc34dde5 .dac3d14f').evaluate((e) => { const c = getComputedStyle(e); return [c.display, c.fontFamily.includes('JetBrains'), c.textTransform, getComputedStyle(e.firstElementChild!).borderTopWidth].join(' '); });
+        expect(foot).toBe('grid true uppercase 1px');
         await expect(page.locator('footer')).toContainText('Jeffrey Gomez');
+        // square outline buttons with an amber hover
+        const cta = page.locator('.sh-cta-2').first();
+        await cta.hover(); await page.waitForTimeout(250);
+        expect(await cta.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(242, 169, 59)');
         const res = await new AxeBuilder({ page }).analyze();
         expect(res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
       });
@@ -451,15 +459,16 @@ test.describe('Standard print: a magazine front page', () => {
 
   test.describe('phone', () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
-    test('one column: masthead, cover line, figure, caption, contents in that order; index rows with a small thumbnail; nothing scrolls sideways', async ({ page }) => {
+    test('the drawing fits: kicker, callout, headline top to bottom over the planet edge; the mosaic and skills go to one column; nothing scrolls sideways', async ({ page }) => {
       await page.goto('/'); await ready(page);
-      const y = await page.evaluate(() => ['.sh-eyebrow', '.sh-title', '.sh-globe-box', '.sh-fig', '.sh-toc'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+      const y = await page.evaluate(() => ['.sh-eyebrow', '.sh-co-1', '.sh-title'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
       for (let i = 1; i < y.length; i++) expect(y[i]).toBeGreaterThan(y[i - 1]);
-      const g = (await page.locator('.sh-globe-box').boundingBox())!;
-      expect(g.width).toBeLessThanOrEqual(261); expect(g.x + g.width).toBeLessThanOrEqual(390);
-      await expect(page.locator('.sh-cols span:visible')).toHaveCount(4);
-      const pic = (await page.locator('#p2 .de0f1b89').boundingBox())!, h = (await page.locator('#p2 h3').boundingBox())!;
-      expect(pic.width).toBeLessThanOrEqual(89); expect(h.x).toBeLessThan(pic.x);
+      await expect(page.locator('.sh-co-2')).toBeHidden();
+      const t = (await page.locator('.sh-title').boundingBox())!;
+      expect(t.x + t.width).toBeLessThanOrEqual(390);
+      const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
+      expect(Math.abs((await w('#p2')) - (await w('#p3')))).toBeLessThan(2);
+      expect(await page.locator('#experience .pf-skillgroups').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       expect(await axeHero(page)).toEqual([]);
     });
@@ -467,7 +476,7 @@ test.describe('Standard print: a magazine front page', () => {
 
   test.describe('reduced motion', () => {
     test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    test('the ink globe is one still frame and nothing in the hero moves or scales on scroll', async ({ page }) => {
+    test('the globe is one still frame and nothing in the hero drifts on scroll', async ({ page }) => {
       await page.goto('/'); await ready(page); await page.waitForTimeout(500);
       const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
       const box = () => page.evaluate(() => ['.sh-globe-box', '.sh-title'].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(r.width), getComputedStyle(document.querySelector(s)!).transform].join(' '); }));
@@ -475,19 +484,24 @@ test.describe('Standard print: a magazine front page', () => {
       expect(await shot()).toBe(a);
       await page.evaluate(() => window.scrollTo(0, 300)); await page.waitForTimeout(300);
       expect(await box()).toEqual(b0);
+      for (const s of ['.sh-globe-box', '.sh-title']) expect(await page.locator(s).evaluate((e) => getComputedStyle(e).transform), s).toBe('none');
     });
   });
 
   test.describe('motion allowed', () => {
     test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-    test('the globe turns slowly, does not scale on scroll and does not tilt with the pointer', async ({ page }) => {
+    test('the globe turns slowly; on scroll the headline drifts up a little and the planet down a little, without scaling or tilting', async ({ page }) => {
       await page.goto('/'); await ready(page); await page.waitForTimeout(1000);
       const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
       const a = await shot(); await page.waitForTimeout(700); expect(await shot()).not.toBe(a);
       const w0 = await globeWidth(page);
-      await page.evaluate(() => window.scrollTo(0, 400)); await page.waitForTimeout(300);
+      const ty = (s: string) => page.locator(s).evaluate((e) => new DOMMatrixReadOnly(getComputedStyle(e).transform).m42);
+      await page.evaluate(() => window.scrollTo(0, 450)); await page.waitForTimeout(400);
       expect(await globeWidth(page)).toBe(w0);
-      expect(await page.locator('.sh-globe-box').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+      const tTitle = await ty('.sh-title'), tGlobe = await ty('.sh-globe-box');
+      expect(tTitle).toBeLessThan(-5); expect(tTitle).toBeGreaterThan(-60);
+      expect(tGlobe).toBeGreaterThan(3); expect(tGlobe).toBeLessThan(30);
+      expect(await scaleOf(page, '.sh-globe-box')).toBeCloseTo(1, 3);
     });
   });
 });

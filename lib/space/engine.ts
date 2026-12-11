@@ -106,6 +106,12 @@ class Globe {
     this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
     this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
     this.R = Math.min(this.w, this.h) / 2 - 6; this.cx = this.w / 2; this.cy = this.h / 2;
+    // Standard (engineering drawing) crops the globe like a planet's edge: its CSS gives the radius as a share of the
+    // canvas width and the centre as shares of the width and height (the centre may lie outside the canvas). Liquid sets
+    // none of these, so it keeps the centred globe above.
+    const cs = getComputedStyle(this.cv);
+    const gr = parseFloat(cs.getPropertyValue('--sh-gr')), gx = parseFloat(cs.getPropertyValue('--sh-gx')), gy = parseFloat(cs.getPropertyValue('--sh-gy'));
+    if (gr > 0) { this.R = gr * this.w; this.cx = (Number.isFinite(gx) ? gx : 0.5) * this.w; this.cy = (Number.isFinite(gy) ? gy : 0.5) * this.h; }
   }
   // Draws the globe (land, graticule, rim; nothing else). b: brightness 0..1.
   draw(th: Theme, b: number) {

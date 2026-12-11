@@ -31,7 +31,8 @@ test('live fix 4: a saved Light theme sticks on home across reloads, and the hea
   await page.addInitScript(() => { try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('theme', 'light'); sessionStorage.setItem('seeded', '1'); } } catch { /* ignore */ } });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(246, 244, 238)');
+  // Standard home (11 Dec 2026, engineering look) has its own off-white band colour.
+  expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(241, 241, 236)');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.locator('header').getByRole('button', { name: 'Dark' }).click();
@@ -44,15 +45,15 @@ test('live fix 4: a saved Light theme sticks on home across reloads, and the hea
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test('live fix 5 (' + scheme + ' OS setting): the page uses the site palette, the hero is space in both, serif headline, axe clean', async ({ page }) => {
+  test('live fix 5 (' + scheme + ' OS setting): Standard is navy and off-white with an Inter headline, the Liquid hero is space, axe clean', async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(246, 244, 238)' : 'rgb(27, 26, 24)');
-    // Standard print (11 Dec 2026): the Standard hero is printed on the page's own paper; Liquid's hero is still space.
-    expect(await bg('.sh-hero')).toBe(await bg('.theme-root'));
-    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Newsreader|serif/i);
+    // Standard (11 Dec 2026, engineering look): off-white reading bands in light, navy in dark; the hero is flat navy in both.
+    expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(241, 241, 236)' : 'rgb(16, 26, 37)');
+    expect(await bg('.sh-hero')).toBe('rgb(11, 17, 24)');
+    expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Inter/);
     const res = await new AxeBuilder({ page }).analyze();
     expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
     await page.goto('/?design=liquid');
@@ -77,12 +78,13 @@ test('the home page makes no request outside this site', async ({ page }) => {
 });
 
 // Live fix 4 (Jeffrey, 6:24 AM ET 11 Dec 2026): with nothing saved, home follows the system setting like every other page.
-for (const [scheme, bg] of [['light', 'rgb(246, 244, 238)'], ['dark', 'rgb(27, 26, 24)']] as const) {
+// Standard home (11 Dec 2026, engineering look) has its own light and dark band colours; the other pages keep theirs.
+for (const [scheme, bg, homeBg] of [['light', 'rgb(246, 244, 238)', 'rgb(241, 241, 236)'], ['dark', 'rgb(27, 26, 24)', 'rgb(16, 26, 37)']] as const) {
   test('live fix 4: nothing saved and a ' + scheme + ' system setting opens home ' + scheme + ' (as on the other pages)', async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');
     await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
-    expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(bg);
+    expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(homeBg);
     await page.goto('/projects/');
     expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(bg);
     const other = scheme === 'light' ? 'dark' : 'light';

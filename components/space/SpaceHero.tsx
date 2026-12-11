@@ -11,8 +11,24 @@ import SpaceBoot from './SpaceBoot';
 
 // The parts of the hero that render sample or placeholder text. None do. If one is ever added it must be named here,
 // and a production build then stops (lib/space/guard.ts).
-// The contents list in Standard: the page's numbered sections, with the header's own link words.
-const TOC: readonly (readonly [string, string])[] = [['#work', 'Work'], ['#demo', 'Live demo'], ['#ask', 'Ask'], ['#experience', 'Experience'], ['#about', 'About'], ['#contact', 'Get in touch']];
+// Standard (engineering drawing): the line work over the globe, in a 1440 x 900 drawing space stretched to the hero.
+// Orbital arcs share the planet's centre (lower right, off the hero); rulers tick the left and bottom edges; small
+// crosses mark grid nodes. All of it is decoration and hidden from assistive tech.
+const ORBIT = { cx: 1490, cy: 1160 };
+const ARCS = [[1240, 1080, 0], [1420, 1235, 6], [1610, 1400, 0]] as const; // rx, ry, dash
+const onArc = (rx: number, ry: number, deg: number) => {
+  const t = (deg * Math.PI) / 180;
+  const x = ORBIT.cx + rx * Math.cos(t), y = ORBIT.cy + ry * Math.sin(t);
+  return [x, y] as const;
+};
+const MARKS = [onArc(1240, 1080, 214), onArc(1420, 1235, 232), onArc(1610, 1400, 205)];
+const TICKS_Y = Array.from({ length: 31 }, (_, i) => i * 30);
+const TICKS_X = Array.from({ length: 49 }, (_, i) => i * 30);
+const CROSSES = [[360, 240], [720, 120], [1080, 240], [240, 480], [600, 360]] as const;
+// Standard callouts reuse words already on the page: the figure caption and the place from the eyebrow.
+const place = COPY.eyebrow.split(' · ').pop() ?? '';
+const caption = COPY.figCaption;
+const CALLOUTS = [caption, place] as const;
 const SAMPLE_PARTS: readonly string[] = [];
 // Set before the hero is parsed, so the pinned layout is there from the first paint (no shift). Without script the
 // attribute never appears and the hero stays as the plain stacked layout.
@@ -26,8 +42,22 @@ export default function SpaceHero() {
       <section className="sh-hero" id="space" aria-labelledby="sh-title" data-sh-root="">
         <a className="sh-skip" href="#after-globe">{COPY.skip}</a>
         <div className="sh-stage" data-sh-stage="" data-step="1">
-          {/* Standard only: the printed column grid, drawn as twelve hairline columns. Hidden in Liquid. */}
-          <div className="sh-cols" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} />)}</div>
+          {/* Standard only (engineering drawing): orbital arcs, edge rulers and grid crosses, drawn as thin lines. Hidden in Liquid. */}
+          <svg className="sh-eng" aria-hidden="true" focusable="false" viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <g className="sh-eng-arcs">
+              {ARCS.map(([rx, ry, dash]) => <ellipse key={rx} cx={ORBIT.cx} cy={ORBIT.cy} rx={rx} ry={ry} strokeDasharray={dash ? dash + ' ' + dash : undefined} vectorEffect="non-scaling-stroke" />)}
+            </g>
+            <g className="sh-eng-marks">
+              {MARKS.map(([x, y], i) => <rect key={i} x={x - 4} y={y - 4} width="8" height="8" vectorEffect="non-scaling-stroke" />)}
+            </g>
+            <g className="sh-eng-ticks">
+              {TICKS_Y.map((y) => <line key={'y' + y} x1="0" x2={y % 150 ? 10 : 22} y1={y} y2={y} vectorEffect="non-scaling-stroke" />)}
+              {TICKS_X.map((x) => <line key={'x' + x} y1="900" y2={x % 150 ? 890 : 878} x1={x} x2={x} vectorEffect="non-scaling-stroke" />)}
+            </g>
+            <g className="sh-eng-cross">
+              {CROSSES.map(([x, y]) => <path key={x + '-' + y} d={'M' + (x - 7) + ' ' + y + 'H' + (x + 7) + 'M' + x + ' ' + (y - 7) + 'V' + (y + 7)} vectorEffect="non-scaling-stroke" />)}
+            </g>
+          </svg>
           {/* 1. far layer: generated nebula and distant stars */}
           <div className="sh-far" data-sh-far="" aria-hidden="true">
           </div>
@@ -48,15 +78,12 @@ export default function SpaceHero() {
             <canvas className="sh-globe" data-sh-globe="" />
           </div>
 
-          {/* Standard only: the figure caption and the contents list (existing words: the scenes line and the header links). */}
-          <p className="sh-fig">{COPY.figCaption}</p>
-          <nav className="sh-toc" aria-label="Contents">
-            <ol>
-              {TOC.map(([href, label], i) => (
-                <li key={href}><a href={href}><span className="sh-toc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span> {label}</a></li>
-              ))}
-            </ol>
-          </nav>
+          {/* Standard only: numbered callouts with leader lines, reusing words already on the page. Hidden in Liquid. */}
+          <ol className="sh-callouts" aria-hidden="true">
+            {CALLOUTS.map((t, i) => (
+              <li key={i} className={'sh-co sh-co-' + (i + 1)}><span className="sh-co-n">{String(i + 1).padStart(2, '0')}</span>{' '}<span className="sh-co-t">{t}</span></li>
+            ))}
+          </ol>
 
           {/* 5. near layer: generated dust and ice at the corners */}
           <div className="sh-near" data-sh-near="" aria-hidden="true" />
