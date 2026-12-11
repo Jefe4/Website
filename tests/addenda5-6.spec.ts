@@ -57,7 +57,11 @@ test('home and one-page carry the answered values (hybrid, reply time, LinkedIn,
   expect(t).toContain('Hybrid preferred · can start within a few weeks');
   expect(t).toContain('within 24 to 48 hours');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/jeffrey-gomez-961520169/');
-  await expect(page.getByText(/CODE LINK|DEMO LINK|\[/)).toHaveCount(0);
+  // Space home (11 Dec 2026): the hero's dated sample keeps its headlines and CVE lines in brackets on purpose, until the
+  // live feeds are approved. Everything outside that sample must still be free of brackets and empty rows.
+  await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-feed-p', 'sample');
+  const rest = await page.evaluate(() => { const b = document.body.cloneNode(true) as HTMLElement; b.querySelectorAll('[data-sh-root], script, style, noscript').forEach((e) => e.remove()); return b.textContent || ''; });
+  expect(rest).not.toMatch(/CODE LINK|DEMO LINK|\[/);
   await page.goto('/one-page/');
   const o = await page.locator('body').innerText();
   expect(o).toContain('mynameisjeff.info');

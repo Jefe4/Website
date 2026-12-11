@@ -6,16 +6,12 @@ import SCENES from '../data/zoom-scenes.json';
 test.describe('home, desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('hero shows one real, legible capture with a caption that links to the case study', async ({ page }) => {
+  test('hero: a drawn globe, with the Perspective case study one step away (the real capture shows when scripting is off)', async ({ page }) => {
     await page.goto('/');
-    // Immersive home (10 Dec 2026): the featured capture is now the hero window itself.
-    const fig = page.locator('.ih-hero');
-    await expect(fig).toBeVisible();
-    const img = fig.locator('.ih-win-hero .ih-bg');
-    await expect(img).toHaveAttribute('alt', /Perspective/);
-    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
-    expect((await img.boundingBox())!.width).toBeGreaterThan(480);
-    await expect(fig.getByRole('link', { name: 'Case study →' })).toHaveAttribute('href', '/work/perspective/');
+    const hero = page.locator('.sh-hero');
+    await expect(hero).toBeVisible();
+    await expect(hero.locator('canvas.sh-globe')).toHaveAttribute('role', 'img');
+    await expect(hero.getByRole('link', { name: 'Perspective case study →' })).toHaveAttribute('href', '/work/perspective/');
     await expect(page.locator('.d09ac255')).toHaveCount(0);
   });
 

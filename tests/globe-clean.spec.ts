@@ -47,52 +47,5 @@ function circles(spec: (typeof P)[string], bg: Rect, plane: Rect) {
   return { b, p, gap: p.r - b.r - Math.hypot(p.x - b.x, p.y - b.y) };
 }
 
-test.describe('globe planes (layers)', () => {
-  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    test('hero globe always covers the capture globe while scrolling, ' + vp.width + 'px', async ({ page }) => {
-      await page.setViewportSize(vp); await page.goto('/'); await page.waitForTimeout(600);
-      for (const f of [0, 0.15, 0.35, 0.55, 0.7, 0.9]) {
-        await page.evaluate((y) => window.scrollTo(0, y), f * vp.height); await page.waitForTimeout(150);
-        const { bg, plane, front } = await rects(page, '.ih-win-hero', '.ih-globe');
-        const c = circles(P.perspective, bg, plane);
-        expect(c.gap, 'globe covers capture globe at scroll ' + f).toBeGreaterThan(-0.6);
-        if (f === 0) { expect(Math.abs(c.p.x - c.b.x)).toBeLessThan(0.6); expect(Math.abs(c.p.r - c.b.r)).toBeLessThan(0.6); }
-        if (front) { expect(Math.abs(front.l - bg.l)).toBeLessThan(0.6); expect(Math.abs(front.t - bg.t)).toBeLessThan(0.6); expect(Math.abs(front.w - bg.w)).toBeLessThan(0.6); }
-      }
-    });
-    test('Watchtower globe covers the capture globe through the entry, ' + vp.width + 'px', async ({ page }) => {
-      await page.setViewportSize(vp); await page.goto('/'); await page.waitForTimeout(600);
-      const top = await page.evaluate(() => document.getElementById('room-watchtower')!.getBoundingClientRect().top + window.scrollY);
-      for (const off of [-vp.height * 0.95, -vp.height * 0.7, -vp.height * 0.5, -vp.height * 0.3, -60]) {
-        await page.evaluate((y) => window.scrollTo(0, y), top + off); await page.waitForTimeout(200);
-        const { bg, plane, front } = await rects(page, '#room-watchtower', '.ih-globe');
-        const c = circles(P['wt-globe'], bg, plane);
-        expect(c.gap, 'globe covers capture globe at offset ' + off).toBeGreaterThan(-0.6);
-        if (front) { expect(Math.abs(front.l - bg.l)).toBeLessThan(0.6); expect(Math.abs(front.w - bg.w)).toBeLessThan(0.6); }
-      }
-      // settled: the cut-out sits exactly on the capture (crisp, no scaling)
-      await page.evaluate((y) => window.scrollTo(0, y), top - 40); await page.waitForTimeout(300);
-      const { bg, plane } = await rects(page, '#room-watchtower', '.ih-globe');
-      const c = circles(P['wt-globe'], bg, plane);
-      expect(Math.abs(c.p.r - c.b.r)).toBeLessThan(0.6); expect(Math.hypot(c.p.x - c.b.x, c.p.y - c.b.y)).toBeLessThan(0.6);
-    });
-  }
-  test('reduced motion: globes sit exactly on the capture', async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage();
-    await page.goto('/'); await page.waitForTimeout(500);
-    for (const [root, key] of [['.ih-win-hero', 'perspective'], ['#room-watchtower', 'wt-globe']] as const) {
-      await page.evaluate((s) => document.querySelector(s)!.scrollIntoView({ block: 'center' }), root); await page.waitForTimeout(300);
-      const { bg, plane } = await rects(page, root, '.ih-globe'); const c = circles(P[key], bg, plane);
-      expect(Math.hypot(c.p.x - c.b.x, c.p.y - c.b.y)).toBeLessThan(0.6); expect(Math.abs(c.p.r - c.b.r)).toBeLessThan(0.6);
-    }
-    await ctx.close();
-  });
-  test('the radar sweep is clipped to the sphere and the page still passes axe', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('/');
-    const css = await page.evaluate(() => { const e = document.querySelector('#room-watchtower .ih-scan') as HTMLElement; const s = getComputedStyle(e); return { m: s.maskImage || (s as unknown as Record<string, string>).webkitMaskImage, c: s.maskComposite || (s as unknown as Record<string, string>).webkitMaskComposite }; });
-    expect(css.m).toContain('radial-gradient'); expect((css.m.match(/radial-gradient/g) || []).length).toBe(2); expect(css.c).toMatch(/intersect|source-in/);
-    const res = await new AxeBuilder({ page }).analyze();
-    expect(res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
-  });
-});
-
+// Space home (11 Dec 2026): the layered hero window and the Watchtower room these layer tests measured were replaced by the
+// drawn globe (tests/space-home.spec.ts). The plane files above are still shipped for the zoom view and are still checked.

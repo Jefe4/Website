@@ -11,9 +11,9 @@ test.describe('motion on', () => {
 
   test('home: hero entrance, glow, featured capture and the marquee are animated', async ({ page }) => {
     await page.goto('/');
-    // Immersive home (10 Dec 2026): the hero is now the layered Perspective window, scroll-driven.
-    expect(await anim(page, '.ih-win-hero .ih-subject')).toBe('ih-h-subj');
-    expect(await anim(page, '.ih-win-hero .ih-bg')).toBe('ih-h-bg');
+    // Space home (11 Dec 2026): the hero is a drawn globe pinned through five scroll steps; its script starts after load.
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '');
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
     expect(await anim(page, '.mq-track')).toBe('mq-scroll');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Software you can step inside.');
   });
@@ -54,14 +54,14 @@ test.describe('prefers-reduced-motion: reduce', () => {
     await page.goto('/');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    for (const sel of ['.ih-win-hero .ih-subject', '.ih-win-hero .ih-bg', '.ih-room .ih-subject', '.ih-spot-dot', '.mq-track', '.dd2838ca', '.d37e7acc .d905a013']) {
+    for (const sel of ['.sh-arrive', '.sh-title', '.sh-chip', '.mq-track', '.dd2838ca', '.d37e7acc .d905a013']) {
       expect(await anim(page, sel), sel).toBe('none');
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).transitionDuration), sel).toMatch(/^0s(, 0s)*$/);
     }
     await expect(page.locator('.mq-list[aria-hidden="true"]')).toBeHidden();
     await expect(page.getByRole('button', { name: /motion/ })).toBeHidden();
     expect(await page.locator('.mq-list').first().evaluate((el) => getComputedStyle(el).flexWrap)).toBe('wrap');
-    for (const sel of ['.ih-title', '.ih-win-hero .ih-subject', '.dd2838ca', '.d37e7acc .d905a013']) {
+    for (const sel of ['.sh-title', '.sh-face', '.dd2838ca', '.d37e7acc .d905a013']) {
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).opacity), sel).toBe('1');
     }
   });

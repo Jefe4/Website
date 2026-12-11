@@ -4,7 +4,7 @@ import { PROJECTS } from '@/lib/portfolio';
 const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted'];
 const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
-import { ImmersiveHero, ImmersiveRooms } from '@/components/immersive/ImmersiveHome';
+import SpaceHero from '@/components/space/SpaceHero';
 import SkillMarquee from '@/components/SkillMarquee';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -53,8 +53,7 @@ export default function MainPage() {
       <ViewSwitcher current="editorial" />{' '}
       <main id="top">
         {' '}
-        <ImmersiveHero />{' '}
-        <ImmersiveRooms />{' '}
+        <SpaceHero />{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" aria-label="The one-minute version">
           {' '}
