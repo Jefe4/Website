@@ -17,7 +17,7 @@
   --sh-a-x: 3vw; --sh-a-y: 13vh; --sh-a-h: 66vh; --sh-b-x: 3vw; --sh-b-y: 13vh; --sh-b-h: 66vh;
   /* globe colours, read by the canvas */
   --sh-ocean-0: #10202c; --sh-ocean-1: #05090e; --sh-land: #1c332d; --sh-coast: #8cc3ae; --sh-grid: rgba(140, 195, 174, 0.10);
-  --sh-rim: rgba(140, 195, 174, 0.5); --sh-glow: rgba(140, 195, 174, 0.16); --sh-dot: #f2b544; --sh-dot-out: #ff7a6b; --sh-sel: #ffffff;
+  --sh-rim: rgba(140, 195, 174, 0.5); --sh-glow: rgba(140, 195, 174, 0.16);
   --sh-in: 0; --sh-p: 0;
   position: relative; isolation: isolate; background: var(--sh-bg); color: var(--sh-ink); font-family: var(--font-sans); overflow-x: clip;
 }
@@ -60,41 +60,14 @@ html[data-design='liquid'] .sh-hero {
 html:not([data-design='liquid']) .sh-kicker { font-size: 14px; }
 .sh-h2 { margin: 0; font-family: var(--sh-head); font-weight: var(--sh-head-w); letter-spacing: var(--sh-head-ls); font-size: clamp(26px, 3vw, 38px); line-height: 1.1; color: #f6f4ee; }
 .sh-h3 { margin: 0 0 10px; font-family: var(--sh-head); font-weight: var(--sh-head-w); letter-spacing: var(--sh-head-ls); font-size: 22px; line-height: 1.15; color: #f6f4ee; }
-.sh-meta { margin: -4px 0 10px; font-size: 13px; color: var(--sh-ink-2); }
-.sh-hls, .sh-xs, .sh-pls { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
-.sh-hl, .sh-x { display: grid; gap: 2px; font-size: 14px; line-height: 1.35; }
-.sh-hl-t, .sh-x-t { color: var(--sh-ink); }
-.sh-hl-m, .sh-x-m { font-size: 12px; color: var(--sh-ink-3); }
-.sh-empty { margin: 0; font-size: 14px; line-height: 1.45; color: var(--sh-ink-2); }
-.sh-status { margin: 12px 0 0; font-size: 12px; line-height: 1.4; color: var(--sh-ink-3); }
-.sh-mini { margin: 8px 0 0; font-size: 13px; color: var(--sh-ink-2); }
-.sh-down { display: grid; gap: 8px; }
-.sh-down-sum { margin: 0; font-family: var(--sh-head); font-weight: var(--sh-head-w); letter-spacing: var(--sh-head-ls); font-size: 20px; line-height: 1.2; color: #f6f4ee; }
-.sh-down-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.sh-down-row { font-size: 14px; line-height: 1.4; color: var(--sh-ink-2); }
-.sh-down-row strong { font-weight: 600; color: var(--sh-ink); }
-.sh-down .sh-status { margin: 4px 0 0; }
-html:not([data-sh-js]) [data-sh-down-loading] { display: none; }
-.sh-todo { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--sh-ink-2); }
-.sh-todo strong { font-weight: 600; color: var(--sh-ink); }
-.sh-places { margin-top: 14px; border-top: 1px solid var(--sh-panel-line); padding-top: 10px; }
-.sh-places > summary { cursor: pointer; font-size: 13px; color: var(--sh-ink-2); min-height: 24px; }
-.sh-pls { margin-top: 10px; gap: 12px; }
-.sh-pl-b { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 4px 6px; border-radius: var(--sh-chip-r); font-size: 14px; color: var(--sh-ink); min-height: 24px; }
-.sh-pl-b[aria-pressed='true'] { background: rgba(255, 255, 255, 0.08); box-shadow: inset 2px 0 0 var(--sh-accent); }
-.sh-pl-c { color: var(--sh-ink-3); font-size: 12px; }
-.sh-pl-hls { padding-left: 8px; margin-top: 4px; gap: 4px; }
-.sh-pl-hls .sh-hl { font-size: 13px; }
+.sh-turn { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sh-copy { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--sh-ink-2); }
+.sh-links { margin: 0; display: grid; gap: 8px; font-size: 14px; font-weight: 600; }
 
-.sh-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; }
-.sh-chips, .sh-turn { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
-.sh-turn-l { font-size: 12px; color: var(--sh-ink-3); margin-right: 2px; font-variant-caps: var(--sh-label-caps); letter-spacing: var(--sh-label-ls); }
 .sh-chip { appearance: none; cursor: pointer; min-height: 32px; padding: 0 12px; border-radius: var(--sh-chip-r); border: 1px solid var(--sh-panel-line); background: rgba(9, 12, 16, 0.85); color: var(--sh-ink); font: 500 13px/1 var(--font-sans); transition: background var(--sh-dur) var(--sh-ease), transform var(--sh-dur) var(--sh-ease); }
 html[data-design='liquid'] .sh-chip { background: rgba(255, 255, 255, 0.08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .sh-chip:hover { border-color: var(--sh-accent); }
-.sh-chip[aria-pressed='true'] { background: var(--sh-accent); color: var(--sh-accent-ink); border-color: var(--sh-accent); }
 html[data-design='liquid'] .sh-chip:active { transform: scale(0.96); }
-html[data-design='liquid'] .sh-chip[aria-pressed='true'] { background: var(--sh-accent); color: var(--sh-accent-ink); }
 
 /* Panels (stacked: each face is its own panel; pinned: the frames carry the material and the faces cross-fade over them). */
 .sh-face, .sh-frame { box-sizing: border-box; background: var(--sh-panel); border: 1px solid var(--sh-panel-line); border-radius: var(--sh-radius); box-shadow: var(--sh-shadow); -webkit-backdrop-filter: var(--sh-blur); backdrop-filter: var(--sh-blur); }
@@ -108,7 +81,7 @@ html[data-design='liquid'] .sh-face, html[data-design='liquid'] .sh-frame, html[
 .sh-reveal-l { margin: 14px 0 0; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-weight: 600; }
 
 /* Without script: no canvases and no controls (they need script); the real capture shows instead. */
-html:not([data-sh-js]) .sh-globe, html:not([data-sh-js]) .sh-stars, html:not([data-sh-js]) .sh-controls, html:not([data-sh-js]) .sh-hint { display: none; }
+html:not([data-sh-js]) .sh-globe, html:not([data-sh-js]) .sh-stars, html:not([data-sh-js]) .sh-face-b[data-face='p'], html:not([data-sh-js]) .sh-hint { display: none; }
 .sh-capture { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--sh-panel-line); }
 .sh-capture-cap { display: block; margin-top: 10px; font-size: 14px; color: var(--sh-ink-2); text-align: center; }
 
@@ -124,7 +97,7 @@ html[data-sh-js] .sh-globe-box { aspect-ratio: 1; }
 .sh-reveal { position: relative; z-index: 2; width: min(100%, 760px); padding: 26px 20px; border-top: 1px solid var(--sh-panel-line); border-bottom: 1px solid var(--sh-panel-line); }
 @media (min-width: 720px) {
   .sh-part { grid-template-columns: 1fr 1fr; align-items: start; }
-  .sh-part-head, .sh-controls { grid-column: 1 / -1; }
+  .sh-part-head { grid-column: 1 / -1; }
 }
 
 /* ---------- pinned five-step stage ---------- */
@@ -150,16 +123,16 @@ html[data-sh-js] .sh-globe-box { aspect-ratio: 1; }
   html[data-sh-js] .sh-face { background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   html[data-sh-js] .sh-frame-a, html[data-sh-js] .sh-face-a { left: var(--sh-a-x); top: var(--sh-a-y); max-height: var(--sh-a-h); }
   html[data-sh-js] .sh-frame-b, html[data-sh-js] .sh-face-b { right: var(--sh-b-x); top: var(--sh-b-y); max-height: var(--sh-b-h); }
-  html[data-sh-js] .sh-controls { position: absolute; left: 50%; bottom: 3.5vh; width: min(820px, 46vw); transform: translateX(-50%); z-index: 6; }
+  /* r3: the reveal box is wide and sits behind the side panels' buttons until step 5, so it only takes clicks when it is on show. */
+  html[data-sh-js] .sh-reveal { pointer-events: none; }
   html[data-sh-js] .sh-reveal { position: absolute; left: 50%; top: 50%; width: min(680px, 60vw); transform: translate(-50%, -50%); border: 0; z-index: 7; padding: 34px 36px;
     background: var(--sh-panel); border-radius: var(--sh-radius); box-shadow: var(--sh-shadow); -webkit-backdrop-filter: var(--sh-blur); backdrop-filter: var(--sh-blur); outline: 1px solid var(--sh-panel-line); }
 
   /* What each step shows. Standard cuts with short fades; Liquid springs in (tokens above). */
-  html[data-sh-js] .sh-frame, html[data-sh-js] .sh-face, html[data-sh-js] .sh-controls, html[data-sh-js] .sh-reveal { opacity: 0; transition: opacity var(--sh-dur) ease, translate var(--sh-dur) var(--sh-ease), scale var(--sh-dur) var(--sh-ease), height var(--sh-dur) ease; }
+  html[data-sh-js] .sh-frame, html[data-sh-js] .sh-face, html[data-sh-js] .sh-reveal { opacity: 0; transition: opacity var(--sh-dur) ease, translate var(--sh-dur) var(--sh-ease), scale var(--sh-dur) var(--sh-ease), height var(--sh-dur) ease; }
   html[data-sh-js] .sh-frame, html[data-sh-js] .sh-reveal { translate: 0 var(--sh-enter); }
   html[data-sh-js] [data-step='2'] .sh-frame, html[data-sh-js] [data-step='3'] .sh-frame, html[data-sh-js] [data-step='4'] .sh-frame { opacity: 1; translate: 0 0; }
   html[data-sh-js] [data-step='2'] [data-face='p'].sh-face, html[data-sh-js] [data-step='3'] [data-face='p'].sh-face { opacity: 1; pointer-events: auto; }
-  html[data-sh-js] [data-step='3'] .sh-controls { opacity: 1; pointer-events: auto; }
   html[data-sh-js] [data-step='4'] [data-face='w'].sh-face { opacity: 1; pointer-events: auto; }
   /* The shift: the frames stay put and only their contents cross-fade, a little slower than a normal fade. */
   html[data-sh-js] [data-step='4'] .sh-face, html[data-sh-js] [data-step='3'] .sh-face { transition-duration: 600ms; }

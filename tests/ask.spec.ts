@@ -131,8 +131,7 @@ test.describe('Ask about Jeffrey: the page', () => {
       w.__net = [];
       const log = (k: string) => () => { w.__net.push(k); };
       const f = window.fetch.bind(window);
-      // r2: the space home's one outside request (Watchtower's public status, a plain GET sent when the page is scrolled past the hero) is not Ask's.
-      window.fetch = ((...a: Parameters<typeof fetch>) => { if (!String(a[0]).includes('watchtower-web-rust.vercel.app/api/status.json')) log('fetch')(); return f(...a); }) as typeof fetch;
+      window.fetch = ((...a: Parameters<typeof fetch>) => { log('fetch')(); return f(...a); }) as typeof fetch;
       const open = XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open = function (...a: unknown[]) { log('xhr')(); return (open as (...x: unknown[]) => void).apply(this, a); };
       navigator.sendBeacon = () => { log('beacon')(); return true; };
@@ -160,7 +159,7 @@ test.describe('Ask about Jeffrey: the page', () => {
     await a.getByRole('button', { name: 'Ask', exact: true }).click();
     await page.waitForTimeout(600);
 
-    expect(requests.filter((r) => !/^GET https:\/\/watchtower-web-rust\.vercel\.app\/api\/status\.json$/.test(r)), 'network requests while using Ask').toEqual([]);
+    expect(requests, 'network requests while using Ask').toEqual([]);
     expect(await page.evaluate(() => (window as unknown as { __net: string[] }).__net), 'fetch/XHR/beacon/WebSocket calls').toEqual([]);
   });
 

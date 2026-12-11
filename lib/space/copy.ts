@@ -1,63 +1,32 @@
-// Space home: every new visible string in one place (DRAFT, 11 Dec 2026). None of this is approved yet:
-// Jeffrey approves the wording before any push. The headline, eyebrow, intro, roles line and calls to action are the
-// live home's own words, unchanged.
-
-// DRAFT, not used (r2, 11 Dec 2026): proposed wording if the globe's news becomes AI only (Jeffrey, 9:52 AM ET). The hero logic stays as it is.
-//   pHeading   'Today’s news on a globe'                         -> 'Today’s AI news on a globe'
-//   aiTitle    'AI today'                                         -> 'Latest AI stories'  (the whole globe is AI, so "AI today" no longer sets this list apart)
-//   revealText 'The news on the globe was Perspective. ...'       -> 'The AI news on the globe was Perspective. ...'
-//   emptyStories 'No stories in this window.'                     -> 'No AI stories in this window.'
-//   emptyAi    'No AI stories in this window.'                    (same)
-//   chips (TOPICS in data.ts: Top stories, AI, Tech, Science, Economy, World) -> Perspective's own AI topics: All AI, Models & LLMs,
-//   Agents & tooling, Chips & compute, Robotics, Policy & safety, Research & papers (src/topics/aiTopics.ts in Perspective).
-//   A note under the globe: 'Dots sit where the company or place named in the story is, not where the news happened.'
+// Space home: every visible string in one place (11 Dec 2026, r3). The hero shows no live data and makes no outside request,
+// so nothing here claims a feed, a sample or "live". Wording marked r3 was changed on 11 Dec 2026 after Jeffrey removed the
+// live parts of the hero ("Ok remove the live stats portion", 10:45 AM ET); the headline, eyebrow, roles line and calls to
+// action are the live home's own words, unchanged. If a live feed ever comes back, its wording is added here with it.
 export const COPY = {
   eyebrow: 'Interactive software, security tools and hardware · Arlington, Virginia',
   title1: 'Software you can ',
   title2: 'step inside.',
   skip: 'Skip past the globe',
   scrollHint: 'Scroll to step inside',
-  pKicker: 'Perspective · a small live view',
-  pHeading: 'Today’s news on a globe',
-  aiTitle: 'AI today',
-  placeKicker: 'Selected place',
-  stories: (n: number) => (n === 1 ? '1 story' : n + ' stories'),
-  allPlaces: (n: number) => 'All ' + n + ' places on the globe, as a list',
-  topicsLabel: 'Topics',
+  // r3: the two app steps now describe the apps in the site's own words ("world news on a globe", "outages and security news").
+  pKicker: 'Perspective',
+  pHeading: 'World news on a globe',
+  pTitle: 'Perspective',
+  pText: 'A news app built around a 3D globe, with regional maps.',
+  turnTitle: 'Turn the globe',
   turnLabel: 'Turn to',
-  miniNote: 'A small live view. Open the full app.',
   openPerspective: 'Open Perspective →',
-  statusSample: (date: string) => 'Sample from ' + date + '. Headlines are placeholders until the live feed is switched on.',
-  statusFallback: (date: string) => 'Sample from ' + date + '. Live data did not load.',
-  statusLoading: 'Loading today’s data…',
-  statusLiveP: (time: string, n: number) => 'Updated ' + time + ' · ' + n + ' stories · sources named below',
-  statusLiveW: (time: string) => 'Updated ' + time + ' · from Watchtower’s public feed',
-  emptyStories: 'No stories in this window.',
-  emptyAi: 'No AI stories in this window.',
   wKicker: 'Watchtower',
-  wHeading: 'Outages and security flaws',
-  downTitle: 'Down right now',
-  // Down right now: filled from Watchtower's public status feed (DRAFT, 11 Dec 2026, r2). Counts come from the feed, never from this file.
-  downLoading: 'Checking service status…',
-  downSummary: (up: number, total: number) => (up === total ? 'All ' + total + ' services up.' : up + ' of ' + total + ' services up'),
-  downNone: 'Down: none.',
-  downGroup: { outage: 'Down', degraded: 'Degraded', maintenance: 'Maintenance', unknown: 'Unknown' },
-  downMore: (n: number) => ' and ' + n + ' more',
-  downChecked: (time: string) => 'Checked ' + time + ' · from Watchtower’s public status feed',
-  downFail: 'Service status did not load just now.',
-  downNoscript: 'Service status needs scripts.',
-  exploitedTitle: 'Being exploited now',
-  exploitedCountLive: (n: number) => n + ' added to CISA’s exploited list in the last 7 days',
-  exploitedCountSample: (n: number) => n + ' added to CISA’s exploited list in the 7 days before this sample',
-  exploitedEmpty: 'Nothing on the exploited list right now.',
-  todoLabel: 'What to do, for every item above: ',
+  wHeading: 'Outages and security news',
+  wTitle: 'Watchtower',
+  wText: 'A public site for service outages and security news.',
+  moreTitle: 'Take a look',
   openWatchtower: 'Open Watchtower →',
-  revealTitle: 'You just used two of my apps.',
-  revealText: 'The news on the globe was Perspective. The service status and security flaws are Watchtower.',
-  // DRAFT (r2, 11 Dec 2026): replaces the live home's old line, which said every screen on the page is a real capture.
-  intro: 'The globe above is a small live version of two of my apps, drawn in code. Every app screen further down is a real capture of something I built, with an honest account of what is finished.',
+  revealTitle: 'Two apps I built.',
+  revealText: 'Perspective puts world news on a globe. Watchtower tracks outages and security news. Both are public, and each has a case study.',
+  intro: 'The globe above is drawn in code. Every app screen further down is a real capture of something I built, with an honest account of what is finished.',
   revealP: 'Perspective case study →',
   revealW: 'Watchtower case study →',
-  noscript: 'A real capture of Perspective, the app this globe comes from.',
-  globeLabel: 'Globe drawn in code. Every place on it is also in the list below.',
+  noscript: 'A real capture of Perspective, a news app I built around a globe.',
+  globeLabel: 'Globe drawn in code. Drag to turn it.',
 } as const;

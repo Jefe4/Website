@@ -64,17 +64,13 @@ test('generated art stays recorded; the home page itself shows none (its backdro
   for (const n of ['gen-night', 'gen-cream', 'gen-block', 'gen-drone', 'gen-board']) expect(recorded).toContain(n);
 });
 
-// r2 (11 Dec 2026): the one outside request the home may make is Watchtower's public service status (a plain GET), and only
-// once the visitor has scrolled toward the Watchtower panel. Perspective and the exploited feed stay off (LIVE_FEEDS = false).
-test('the home page makes no request outside this site except Watchtower’s public status feed, after scrolling', async ({ page }) => {
+test('the home page makes no request outside this site', async ({ page }) => {
   const outside: string[] = [];
   page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url()); });
   await page.goto('/?home=b');
-  await page.waitForTimeout(800);
-  expect(outside).toEqual([]);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(800);
-  expect([...new Set(outside)].filter((u) => u !== 'https://watchtower-web-rust.vercel.app/api/status.json')).toEqual([]);
+  expect(outside).toEqual([]);
 });
 
 // Live fix 4 (Jeffrey, 6:24 AM ET 11 Dec 2026): with nothing saved, home follows the system setting like every other page.

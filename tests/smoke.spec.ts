@@ -22,9 +22,7 @@ for (const route of ALL_PAGES) {
     await page.waitForLoadState('networkidle');
     await expect(page.locator('h1').first()).toBeVisible();
     expect(errors).toEqual([]);
-    // r2: the only outside request any page may make is Watchtower's public status (a plain GET, home only, after scrolling past the hero).
-    expect(outside.filter((u) => u !== 'https://watchtower-web-rust.vercel.app/api/status.json')).toEqual([]);
-    if (route !== '/') expect(outside).toEqual([]);
+    expect(outside).toEqual([]);
     await expect(page.locator('body')).not.toContainText('{{');
   });
 }

@@ -1,14 +1,11 @@
-// Space home: the stars, the drawn globe and the five scroll steps (branch space-home, 11 Dec 2026).
+// Space home: the stars, the drawn globe and the five scroll steps (branch space-home, 11 Dec 2026; r3: no live data, no news dots).
 // My own code: hand-written orthographic maths on a 2D canvas, no packages. Coastlines are Natural Earth 1:110m land
 // (public domain), prepared by scripts/space-land.py. Loaded only after the page has loaded (components/space/SpaceBoot.tsx),
 // so nothing here is part of the first paint.
 //
 // Modes (decided by CSS, read here): "pinned" (wide screens, motion allowed) keeps one globe on screen while five steps
 // scroll past; "stacked" (phones, reduced motion, or no script) shows the same parts as plain sections.
-import { COPY } from './copy';
-import { REGIONS, TOPICS, WATCHTOWER_ORIGIN, addedWithin, clockET, longDate, matchesTopic, shortDate, storyCount,
-  type Cluster, type Headline, type Land, type SpaceData, type StatusFeed, type Topic } from './data';
-import { LIVE_STATUS, liveEnabled, loadLive, loadStatus, type PartState } from './feeds';
+import { REGIONS, type Land } from './data';
 
 const D2R = Math.PI / 180;
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -18,18 +15,14 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 // Step boundaries as a share of the pinned track's scroll distance.
 const STEPS = [0, 0.12, 0.3, 0.58, 0.8];
 
-type Theme = { ocean0: string; ocean1: string; land: string; coast: string; grid: string; rim: string; glow: string; dot: [number, number, number]; out: [number, number, number]; sel: string };
+type Theme = { ocean0: string; ocean1: string; land: string; coast: string; grid: string; rim: string; glow: string };
 function themeOf(el: Element): Theme {
   const s = getComputedStyle(el);
   const v = (n: string, f: string) => s.getPropertyValue(n).trim() || f;
-  const rgb = (n: string, f: [number, number, number]): [number, number, number] => {
-    const m = /^#?([0-9a-f]{6})$/i.exec(v(n, ''));
-    return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : f;
-  };
   return {
     ocean0: v('--sh-ocean-0', '#0d1a26'), ocean1: v('--sh-ocean-1', '#04080d'), land: v('--sh-land', '#1d3a34'),
     coast: v('--sh-coast', '#8cc3ae'), grid: v('--sh-grid', 'rgba(140,195,174,0.10)'), rim: v('--sh-rim', 'rgba(140,195,174,0.55)'),
-    glow: v('--sh-glow', 'rgba(140,195,174,0.18)'), dot: rgb('--sh-dot', [242, 181, 68]), out: rgb('--sh-dot-out', [255, 122, 107]), sel: v('--sh-sel', '#ffffff'),
+    glow: v('--sh-glow', 'rgba(140,195,174,0.18)'),
   };
 }
 
@@ -95,12 +88,10 @@ function graticule(): Ring[] {
   });
 }
 
-type Dot = { c: Cluster; i: number; x: number; y: number; r: number; vis: number };
-
 class Globe {
   ctx: CanvasRenderingContext2D; w = 0; h = 0; dpr = 1; R = 0; cx = 0; cy = 0;
   lam = -40 * D2R; phi = 20 * D2R; // view centre (longitude, latitude)
-  land: Ring[]; holes: Ring[]; grid = graticule(); dots: Dot[] = [];
+  land: Ring[]; holes: Ring[]; grid = graticule();
   bx: Float32Array; by: Float32Array; bz: Float32Array; // projected ring points, reused every frame
   constructor(public cv: HTMLCanvasElement, land: Land) {
     this.ctx = cv.getContext('2d')!; this.land = ringsOf(land, land.rings); this.holes = ringsOf(land, land.holes ?? []);
@@ -114,8 +105,8 @@ class Globe {
     this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
     this.R = Math.min(this.w, this.h) / 2 - 6; this.cx = this.w / 2; this.cy = this.h / 2;
   }
-  // Draws the globe. b: brightness 0..1. m: shift 0..1 (story dots fade and turn coral, then are gone).
-  draw(th: Theme, clusters: Cluster[], topic: Topic, sel: number, b: number, m: number, t: number) {
+  // Draws the globe (land, graticule, rim; nothing else). b: brightness 0..1.
+  draw(th: Theme, b: number) {
     const { ctx, R, cx, cy, dpr } = this;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.w, this.h);
@@ -211,53 +202,12 @@ class Globe {
     ctx.globalAlpha = 1;
     // Rim.
     ctx.strokeStyle = th.rim; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
-    // Story dots.
-    this.dots = [];
-    // Story dots light up only as the visitor steps in (b rises from 0.2 to 1).
-    const dotA = clamp((b - 0.3) / 0.7) * (1 - m);
-    const k = Math.max(0.7, R / 300);
-    clusters.forEach((c, i) => {
-      const la = c.lat * D2R, lo = c.lon * D2R;
-      const { z } = proj(Math.sin(la), Math.cos(la), Math.sin(lo), Math.cos(lo));
-      if (z <= 0.04) return;
-      const vis = clamp((z - 0.04) / 0.2);
-      const on = matchesTopic(c, topic) ? 1 : 0.18;
-      const r = (2.6 + Math.sqrt(c.count) * 1.55) * k * (1 - 0.35 * m);
-      this.dots.push({ c, i, x: P.x, y: P.y, r, vis: vis * on * dotA });
-      if (dotA <= 0.01) return;
-      const col = [0, 1, 2].map((j) => Math.round(mix(th.dot[j], th.out[j], m))).join(',');
-      const a = vis * on * dotA;
-      const pulse = 0.5 + 0.5 * Math.sin(t / 700 + i);
-      ctx.fillStyle = 'rgba(' + col + ',' + (a * 0.18 * (0.6 + 0.4 * pulse)).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(P.x, P.y, r * (1.9 + 0.5 * pulse), 0, 6.283); ctx.fill();
-      ctx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, 6.283); ctx.fill();
-      if (i === sel) { ctx.strokeStyle = th.sel; ctx.globalAlpha = a; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(P.x, P.y, r + 4, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1; }
-    });
   }
-  hit(x: number, y: number): number {
-    let best = -1, bd = 1e9;
-    for (const d of this.dots) { if (d.vis < 0.3) continue; const dd = Math.hypot(d.x - x, d.y - y); if (dd < Math.max(16, d.r + 8) && dd < bd) { bd = dd; best = d.i; } }
-    return best;
-  }
-}
-
-// ---------- DOM helpers (same markup as the server render) ----------
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e;
-}
-function headlineLi(h: Headline): HTMLLIElement {
-  const li = el('li', 'sh-hl');
-  if (h.url) { const a = el('a', 'sh-hl-t', h.title); a.href = h.url; a.rel = 'noopener noreferrer'; li.append(a); }
-  else li.append(el('span', 'sh-hl-t', h.title));
-  const meta = [h.source, h.publishedAt ? clockET(h.publishedAt) : ''].filter(Boolean).join(' · ');
-  if (meta) li.append(el('span', 'sh-hl-m', meta));
-  return li;
 }
 
 export type Handle = { stop: () => void };
 
-export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle {
+export function start(root: HTMLElement, land: Land): Handle {
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s);
   const $$ = <T extends Element>(s: string) => Array.from(root.querySelectorAll<T>(s));
   const stage = $<HTMLElement>('[data-sh-stage]')!;
@@ -267,121 +217,14 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
   const globe = new Globe(globeCv, land);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let data = sample;
-  let pState: PartState = 'sample', wState: PartState = 'sample';
-  let topic: Topic = 'Top stories';
-  let sel = 0;
-  let step = 1, inP = 0, bright = 0.2, m = 0, mTarget = 0;
+  let step = 1, inP = 0, bright = 0.2;
   let pinned = false, visible = true, raf = 0, last = 0, spin = true;
   let dragging = false, dx0 = 0, dy0 = 0, lam0 = 0, phi0 = 0, moved = false;
   let turn: { from: [number, number]; to: [number, number]; t0: number; dur: number } | null = null;
   let theme = themeOf(stage);
-  let statusAsked = false;
   const offs: (() => void)[] = [];
   const on = <E extends Event>(t: EventTarget, ev: string, fn: (e: E) => void, o?: AddEventListenerOptions) => { t.addEventListener(ev, fn as EventListener, o); offs.push(() => t.removeEventListener(ev, fn as EventListener, o)); };
 
-  // ---- panels ----
-  function renderStatus() {
-    const date = longDate(data.sampleDate);
-    const ps = $<HTMLElement>('[data-sh-status="p"]'), ws = $<HTMLElement>('[data-sh-status="w"]');
-    if (ps) ps.textContent = pState === 'live' ? COPY.statusLiveP(clockET(data.perspective.generatedAt), storyCount(data.perspective)) : pState === 'fallback' ? COPY.statusFallback(date) : COPY.statusSample(date);
-    if (ws) ws.textContent = wState === 'live' ? COPY.statusLiveW(clockET(data.watchtower.generatedAt)) : wState === 'fallback' ? COPY.statusFallback(date) : COPY.statusSample(date);
-    root.dataset.feedP = pState; root.dataset.feedW = wState;
-  }
-  function renderAi() {
-    const ul = $<HTMLUListElement>('[data-sh-ai]'); if (!ul) return;
-    ul.replaceChildren(...(data.perspective.ai.length ? data.perspective.ai.map(headlineLi) : [el('li', 'sh-empty', COPY.emptyAi)]));
-  }
-  function renderPlace() {
-    const cs = data.perspective.clusters;
-    const c = cs[sel];
-    const name = $<HTMLElement>('[data-sh-place-name]'), meta = $<HTMLElement>('[data-sh-place-meta]'), ul = $<HTMLUListElement>('[data-sh-place-top]');
-    if (name) name.textContent = c ? c.place : COPY.emptyStories;
-    if (meta) meta.textContent = c ? COPY.stories(c.count) + (c.topic ? ' · ' + c.topic : '') : '';
-    if (ul) ul.replaceChildren(...(c ? c.top.map(headlineLi) : []));
-    for (const b of $$<HTMLButtonElement>('[data-place]')) b.setAttribute('aria-pressed', String(Number(b.dataset.place) === sel));
-  }
-  function renderPlaces() {
-    const ul = $<HTMLUListElement>('[data-sh-places]'); if (!ul) return;
-    const sum = $<HTMLElement>('[data-sh-places-sum]');
-    if (sum) sum.textContent = COPY.allPlaces(data.perspective.clusters.length);
-    ul.replaceChildren(...data.perspective.clusters.map((c, i) => {
-      const li = el('li', 'sh-pl');
-      const b = el('button', 'sh-pl-b'); b.type = 'button'; b.dataset.place = String(i); b.setAttribute('aria-pressed', String(i === sel));
-      b.append(el('span', 'sh-pl-n', c.place), el('span', 'sh-pl-c', COPY.stories(c.count) + (c.topic ? ' · ' + c.topic : '')));
-      const inner = el('ul', 'sh-hls sh-pl-hls'); inner.append(...c.top.map(headlineLi));
-      li.append(b, inner); return li;
-    }));
-  }
-  function renderExploited() {
-    const w = data.watchtower;
-    const ul = $<HTMLUListElement>('[data-sh-exploited]');
-    if (ul) ul.replaceChildren(...(w.items.length ? w.items.slice(0, 5).map((it) => {
-      const li = el('li', 'sh-x');
-      if (it.url) { const a = el('a', 'sh-x-t', it.title); a.href = it.url; a.rel = 'noopener noreferrer'; li.append(a); } else li.append(el('span', 'sh-x-t', it.title));
-      li.append(el('span', 'sh-x-m', [it.cves.join(', '), it.publishedAt ? 'added ' + shortDate(it.publishedAt) : ''].filter(Boolean).join(' · ')));
-      return li;
-    }) : [el('li', 'sh-empty', COPY.exploitedEmpty)]));
-    const cnt = $<HTMLElement>('[data-sh-count]');
-    if (cnt) cnt.textContent = w.items.length ? (wState === 'live' ? COPY.exploitedCountLive : COPY.exploitedCountSample)(addedWithin(w, 7)) : '';
-    const todo = $<HTMLElement>('[data-sh-todo]');
-    if (todo) { todo.hidden = !w.whatToDo || !w.items.length; const t = todo.querySelector('[data-sh-todo-text]'); if (t) t.textContent = w.whatToDo; }
-  }
-  // "Down right now": every number and name below comes from Watchtower's status feed (see normalizeStatus in data.ts).
-  const GROUPS = ['outage', 'degraded', 'maintenance', 'unknown'] as const;
-  const MAX_NAMES = 8;
-  function renderDown(feed: StatusFeed | null) {
-    const box = $<HTMLElement>('[data-sh-down]'); if (!box) return;
-    const kids: HTMLElement[] = [];
-    if (!feed) {
-      const p = el('p', 'sh-empty', COPY.downFail + ' ');
-      const a = el('a', undefined, COPY.openWatchtower); a.href = WATCHTOWER_ORIGIN; p.append(a);
-      kids.push(p); box.dataset.state = 'failed';
-    } else {
-      box.dataset.state = 'live';
-      kids.push(el('p', 'sh-down-sum', COPY.downSummary(feed.up, feed.total)));
-      const ul = el('ul', 'sh-down-list');
-      for (const g of GROUPS) {
-        const names = feed.services.filter((s) => s.state === g);
-        if (!names.length && g !== 'outage') continue;
-        if (!names.length && feed.up === feed.total) continue;
-        const li = el('li', 'sh-down-row'); li.dataset.group = g;
-        li.append(el('strong', undefined, COPY.downGroup[g] + ': '));
-        if (!names.length) { li.lastElementChild!.textContent = COPY.downNone; ul.append(li); continue; }
-        names.slice(0, MAX_NAMES).forEach((s, i) => {
-          if (i) li.append(document.createTextNode(', '));
-          if (s.url) { const a = el('a', undefined, s.name); a.href = s.url; a.rel = 'noopener noreferrer'; li.append(a); } else li.append(document.createTextNode(s.name));
-        });
-        if (names.length > MAX_NAMES) li.append(document.createTextNode(COPY.downMore(names.length - MAX_NAMES)));
-        ul.append(li);
-      }
-      if (ul.children.length) kids.push(ul);
-      const t = clockET(feed.generatedAt);
-      if (t) kids.push(el('p', 'sh-status', COPY.downChecked(t)));
-    }
-    box.replaceChildren(...kids);
-  }
-  // Fetched in the browser, once, when the visitor scrolls toward the Watchtower panel; never at build time.
-  function askStatus() {
-    if (statusAsked || !LIVE_STATUS) return; statusAsked = true;
-    loadStatus().then(renderDown);
-  }
-  function renderAll() { renderStatus(); renderAi(); renderPlaces(); renderPlace(); renderExploited(); }
-  function setTopic(t: Topic) {
-    topic = t;
-    for (const b of $$<HTMLButtonElement>('[data-topic]')) b.setAttribute('aria-pressed', String(b.dataset.topic === t));
-    // Keep the selection on a place that matches the topic, if there is one.
-    const cs = data.perspective.clusters;
-    if (cs[sel] && !matchesTopic(cs[sel], t)) { const j = cs.findIndex((c) => matchesTopic(c, t)); if (j >= 0) { sel = j; renderPlace(); } }
-    root.dataset.topic = t;
-    kick();
-  }
-  function select(i: number, face = false) {
-    const c = data.perspective.clusters[i]; if (!c) return;
-    sel = i; renderPlace();
-    if (face) turnTo(c.lon, Math.max(-30, Math.min(40, c.lat)));
-    kick();
-  }
   function turnTo(lon: number, lat: number) {
     spin = false;
     const from: [number, number] = [globe.lam, globe.phi];
@@ -407,9 +250,6 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     for (const f of $$<HTMLElement>('.sh-face')) ro.observe(f);
     offs.push(() => ro.disconnect());
   }
-  // Phones and reduced motion: the status is fetched when the Watchtower part is about to come into view.
-  const nearWatchtower = () => { const wp = $<HTMLElement>('[data-part="w"]'); return !!wp && wp.getBoundingClientRect().top < innerHeight + 900; };
-
   // ---- scroll steps (pinned mode only) ----
   function readMode() {
     pinned = getComputedStyle(stage).position === 'sticky';
@@ -421,7 +261,7 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     return span > 0 ? clamp(-r.top / span) : 0;
   }
   function onScroll() {
-    if (!pinned) { bright = 1; inP = 1; mTarget = 0; if (!statusAsked && nearWatchtower()) askStatus(); return; }
+    if (!pinned) { bright = 1; inP = 1; return; }
     const p = trackFrac();
     let s = 1; for (let i = 1; i < STEPS.length; i++) if (p >= STEPS[i]) s = i + 1;
     inP = clamp((p - 0.03) / 0.21);
@@ -429,14 +269,11 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     stage.style.setProperty('--sh-p', p.toFixed(3));
     // Once the headline has faded out it is switched off completely (opacity, blur, shadow), so no ghost is left behind.
     stage.toggleAttribute('data-arrive-gone', inP >= 0.77);
-    if (s >= 2) askStatus();
     if (s !== step) {
       step = s; stage.dataset.step = String(s);
       // Faces that are not on show cannot be reached; frames stay where they are.
       for (const f of $$<HTMLElement>('[data-face="p"]')) f.inert = s >= 4;
       for (const f of $$<HTMLElement>('[data-face="w"]')) f.inert = s < 4;
-      mTarget = s >= 4 ? 1 : 0;
-      if (reduce.matches) m = mTarget;
       sizePanels();
     }
     bright = 0.2 + 0.8 * ease(inP);
@@ -461,32 +298,26 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     const dt = last ? Math.min(64, t - last) : 16; last = t;
     if (turn) { const k = clamp((t - turn.t0) / turn.dur); const e = ease(k); globe.lam = mix(turn.from[0], turn.to[0], e); globe.phi = mix(turn.from[1], turn.to[1], e); if (k >= 1) turn = null; }
     else if (spin && !still && !dragging) globe.lam += dt * 0.0000525; // about 3 degrees a second
-    if (m !== mTarget) { const d = dt / 900; m = m < mTarget ? Math.min(mTarget, m + d) : Math.max(mTarget, m - d); }
     stars.draw(t, still);
-    globe.draw(theme, data.perspective.clusters, topic, sel, bright, ease(m), still ? 0 : t);
-    if (visible && !document.hidden && (!still || turn || m !== mTarget)) raf = requestAnimationFrame(frame);
+    globe.draw(theme, bright);
+    if (visible && !document.hidden && (!still || turn)) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
 
-  // ---- pointer: drag to turn, click a dot to select it ----
+  // ---- pointer: drag to turn ----
   on<PointerEvent>(globeCv, 'pointerdown', (e) => { dragging = true; moved = false; dx0 = e.clientX; dy0 = e.clientY; lam0 = globe.lam; phi0 = globe.phi; turn = null; globeCv.setPointerCapture(e.pointerId); });
   on<PointerEvent>(globeCv, 'pointermove', (e) => {
     if (!dragging) return; const ddx = e.clientX - dx0, ddy = e.clientY - dy0;
     if (Math.abs(ddx) + Math.abs(ddy) > 4) { moved = true; spin = false; }
     if (moved) { globe.lam = lam0 - ddx / globe.R; globe.phi = clamp(phi0 + ddy / globe.R, -1.2, 1.2); kick(); }
   });
-  on<PointerEvent>(globeCv, 'pointerup', (e) => {
-    dragging = false;
-    if (!moved) { const r = globeCv.getBoundingClientRect(); const i = globe.hit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) select(i); }
-  });
+  on<PointerEvent>(globeCv, 'pointerup', () => { dragging = false; });
   on<PointerEvent>(globeCv, 'pointercancel', () => { dragging = false; });
 
   // ---- controls ----
   on<MouseEvent>(root, 'click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'); if (!b || !root.contains(b)) return;
-    if (b.dataset.topic) setTopic(b.dataset.topic as Topic);
-    else if (b.dataset.turn) { const r = REGIONS[Number(b.dataset.turn)]; if (r) turnTo(r.lon, r.lat); }
-    else if (b.dataset.place) select(Number(b.dataset.place), true);
+    if (b.dataset.turn) { const r = REGIONS[Number(b.dataset.turn)]; if (r) turnTo(r.lon, r.lat); }
   });
   on<FocusEvent>(root, 'focusin', onFocus);
   // Liquid: the light in each glass panel follows the pointer.
@@ -520,18 +351,9 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
 
   // ---- go ----
   readMode(); stars.resize(); globe.resize();
-  if (TOPICS.indexOf(topic) < 0) topic = 'Top stories';
-  renderAll();
   onScroll();
   root.dataset.ready = '';
   kick();
-
-  if (liveEnabled()) {
-    root.dataset.feedP = 'loading'; root.dataset.feedW = 'loading';
-    for (const k of ['p', 'w']) { const s = $<HTMLElement>('[data-sh-status="' + k + '"]'); if (s) s.textContent = COPY.statusLoading; }
-    loadLive(sample).then((r) => { data = r.data; pState = r.p; wState = r.w; sel = 0; renderAll(); setTopic(topic); })
-      .catch(() => { pState = wState = 'fallback'; renderAll(); });
-  }
 
   return { stop() { cancelAnimationFrame(raf); offs.forEach((f) => f()); delete root.dataset.ready; } };
 }
