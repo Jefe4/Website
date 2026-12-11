@@ -115,6 +115,13 @@ export function ImmersiveHero() {
             <Layers s={PERSPECTIVE} sizes="(max-width: 820px) 100vw, 1100px" priority spots={HERO_SPOTS} />
           </div>
         </div>
+        {/* Live fix 6 (11 Dec): on phones the three dots on the small globe are hidden, and the same three labels are listed here
+            instead (hidden on wider screens, where the dots stay). Same wording as the hotspots. */}
+        <ul className="ih-spot-list" aria-label="What the three markers on the globe show">
+          {HERO_SPOTS.globe.map((h) => (
+            <li key={h.label}><strong>{h.label}</strong>{' — ' + h.text}</li>
+          ))}
+        </ul>
       </div>
       <div className="ih-under">
         <div className="ih-under-copy">
@@ -127,7 +134,7 @@ export function ImmersiveHero() {
             <a className="ih-cta-2" href="/Jeffrey-Gomez-resume.pdf">{'Download résumé'}</a>
           </div>
           <p className="ih-cap"><span className="ih-tag">{'You are inside'}</span>{' Perspective · world news on a 3D globe, live on the web · '}<a href="/work/perspective/">{'Case study →'}</a></p>
-          <p className="ih-note">{'Tap a glowing dot to see what it does. The layers are cut from my own capture.'}</p>
+          <p className="ih-note"><span className="ih-tap">{'Tap a glowing dot to see what it does. '}</span>{'The layers are cut from my own capture.'}</p>
         </div>
       </div>
     </section>
@@ -171,7 +178,7 @@ export function ImmersiveRooms() {
           <p className="ih-eyebrow">{'Off the screen'}</p>
           <h2 id="ih-bench-title" className="ih-h2">{'From the server rack to the bench.'}</h2>
           <p className="ih-rooms-sub">{'By day I keep datacenter hardware running. On the side: firmware and a safety state machine for a treat dispenser, and a drone flown in simulation.'}</p>
-          <p className="ih-links"><a href="/work/dog-watchdog/">{'Dog Watchdog →'}</a> <a href="/work/drone/">{'Drone →'}</a></p>
+          <p className="ih-links"><a href="/work/board-lab/">{'Board Lab →'}</a> <a href="/work/dog-watchdog/">{'Dog Watchdog →'}</a> <a href="/work/drone/">{'Drone →'}</a></p>
           <p className="ih-note">{'Real captures: Board Lab, my offline hardware workbench, and the drone project’s flight replay viewer.'}</p>
         </div>
       </div>

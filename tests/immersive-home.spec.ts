@@ -83,10 +83,23 @@ test.describe('phone', () => {
     const h1 = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
     expect(h1.y + h1.height).toBeLessThan(600);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    // Live fix 6 (11 Dec): on phones the dots are hidden and the three labels are listed under the capture instead.
     await expect(page.locator('.ih-front .ih-spot').first()).toBeHidden();
-    const s = page.locator('.ih-win-hero .ih-subject .ih-spot').first();
-    await s.locator('summary').tap();
-    await expect(s.locator('.ih-spot-text')).toBeVisible();
+    await expect(page.locator('.ih-win-hero .ih-spot').first()).toBeHidden();
+    const list = page.locator('.ih-spot-list');
+    await expect(list).toBeVisible();
+    await expect(list.locator('li')).toHaveCount(3);
+    await expect(list).toContainText('Crisis · Europe');
+    await expect(list).toContainText('West Coast · 10 stories');
+    await expect(list).toContainText('DMV · 10 stories');
+    await expect(page.locator('.ih-tap')).toBeHidden();
+  });
+  test('on desktop the dots stay and the phone list is hidden', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.ih-spot-list')).toBeHidden();
+    await expect(page.locator('.ih-win-hero .ih-spot').first()).toBeVisible();
+    await expect(page.locator('.ih-tap')).toBeVisible();
   });
 });
 
@@ -96,22 +109,24 @@ for (const v of ['a', 'b', 'c']) {
       await page.setViewportSize(vp);
       await page.goto('/?home=' + v);
       await expect(page.locator('html')).toHaveAttribute('data-home', v);
-      if (v === 'b') await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      // Live fix 4 (11 Dec): nothing saved, so no theme is forced; Playwright's default system setting is light.
+      if (v === 'b') await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
       // The cream look skips its backdrop on phones (one request fewer on the page that sits at Lighthouse 90).
       // Look b in dark has no backdrop at all since live fix 5: just the site's own background.
-      if (v === 'b' || (v === 'a' && name === 'phone')) await expect(page.locator('.ih-backdrop-a')).toBeHidden();
+      // Look b with a light system setting and nothing saved shows the same cream backdrop as a saved Light choice (item 3: backdrops unchanged).
+      if (v === 'b') await expect(page.locator('.ih-backdrop-a')).toBeVisible();
+      else if (v === 'a' && name === 'phone') await expect(page.locator('.ih-backdrop-a')).toBeHidden();
       else await expect(page.locator('.ih-backdrop-' + v)).toBeVisible();
-      for (const o of ['a', 'c'].filter((x) => x !== v)) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
+      for (const o of ['a', 'c'].filter((x) => x !== v && !(v === 'b' && x === 'a'))) await expect(page.locator('.ih-backdrop-' + o)).toBeHidden();
       const res = await new AxeBuilder({ page }).include('.ih-hero').include('.ih-rooms').analyze();
       expect(res.violations.map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
     });
   }
 }
 
-test('no variant switch without the query; the default is b, in the dark theme when nothing is saved', async ({ page }) => {
+test('no variant switch without the query; the default is b', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.goto('/?home=z');
   await expect(page.locator('html')).toHaveAttribute('data-home', 'b');
 });
@@ -139,7 +154,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.goto('/');
     const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
     const site = await bg('.theme-root');
-    expect(site).toBe('rgb(27, 26, 24)');
+    expect(site).toBe(scheme === 'light' ? 'rgb(246, 244, 238)' : 'rgb(27, 26, 24)');
     expect(await bg('.ih-hero')).toBe(site);
     expect(await bg('.ih-rooms')).toBe(site);
     expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Newsreader|serif/i);
@@ -175,3 +190,21 @@ test('the home page makes no request outside this site', async ({ page }) => {
   expect(outside).toEqual([]);
 });
 
+
+// Live fix 4 (Jeffrey, 6:24 AM ET 11 Dec 2026): with nothing saved, home follows the system setting like every other page.
+for (const [scheme, bg] of [['light', 'rgb(246, 244, 238)'], ['dark', 'rgb(27, 26, 24)']] as const) {
+  test('live fix 4: nothing saved and a ' + scheme + ' system setting opens home ' + scheme + ' (as on the other pages)', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+    expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(bg);
+    expect(await page.locator('.ih-hero').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(bg);
+    await page.goto('/projects/');
+    expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(bg);
+    // a saved choice still wins over the system setting
+    const other = scheme === 'light' ? 'dark' : 'light';
+    await page.evaluate((t) => localStorage.setItem('theme', t), other);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', other);
+  });
+}
