@@ -141,6 +141,8 @@ test.describe('Ask about Jeffrey: the page', () => {
     });
     const a = await open(page);
     await page.waitForLoadState('networkidle');
+    await page.waitForSelector('[data-sh-root][data-ready]'); // r2: the globe script loads after the page does; do not count its files as Ask's
+    await page.waitForLoadState('networkidle');
     const requests: string[] = [];
     page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`));
     page.on('websocket', (w) => requests.push(`WS ${w.url()}`));

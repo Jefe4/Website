@@ -138,6 +138,9 @@ test('chat: skill answers link to the filter on /projects, and the link works', 
 test('chat: no network request, nothing stored', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
+  // r2: the space home loads its globe script after the page has loaded; wait for it, so its own files are not counted as the chat's.
+  await page.waitForSelector('[data-sh-root][data-ready]');
+  await page.waitForLoadState('networkidle');
   const requests: string[] = [];
   page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`));
   const a = section(page);
