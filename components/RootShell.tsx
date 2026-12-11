@@ -18,11 +18,11 @@ const THEME_SCRIPT =
   "d=d?(localStorage.setItem('design',d[1]),d[1]):localStorage.getItem('design');" +
   "if(d==='liquid'){" + JSON.stringify(LIQUID_SHEETS) + ".forEach(function(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h;l.setAttribute('blocking','render');l.dataset.lq='';document.head.appendChild(l)});r.dataset.design='liquid'}" +
   "}catch(e){}" +
-  // Immersive home (Jeffrey, 11:57 AM ET 10 Dec 2026): the default home look is b. It marks the home page with data-home.
-  // A visitor with no saved theme sees it dark (not saved, so other pages keep following the system). Live fix 4 (10 Dec):
-  // a saved Light or Dark choice now wins on home too, so the Light button sticks across reloads like on every other page.
+  // Immersive home: this only marks the home page with data-home (the look: b by default). Live fix 4 (Jeffrey, 6:24 AM ET
+  // 11 Dec 2026, replacing his 11:57 AM pick of dark by default): home no longer forces a theme. A saved Light or Dark choice wins
+  // (set above), and with nothing saved home follows the system's light or dark setting, like every other page.
   // ?home=a|c is a reviewer-only switch to the cream and colour-block looks. Runs in <head>, before first paint.
-  "try{var p=location.pathname;if(p==='/'||p==='/index.html'){var m=/[?&]home=([abc])(?:&|$)/.exec(location.search);var d=document.documentElement;var v=m?m[1]:'b';var s=null;try{s=localStorage.getItem('theme')}catch(x){}d.setAttribute('data-home',v);if(v==='b'&&s!=='light'&&s!=='dark')d.setAttribute('data-theme','dark');}}catch(e){}";
+  "try{var p=location.pathname;if(p==='/'||p==='/index.html'){var m=/[?&]home=([abc])(?:&|$)/.exec(location.search);document.documentElement.setAttribute('data-home',m?m[1]:'b');}}catch(e){}";
 
 export default function RootShell({ lang, children }: { lang: 'en' | 'es'; children: React.ReactNode }) {
   return (

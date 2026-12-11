@@ -146,16 +146,16 @@ test('the résumé and email actions point at the real file and address', async 
 test('"Switch light or dark" switches the theme, remembers it and updates the Home toggle', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await go(page, '/');
-  // The default home now opens in night shift (dark), so its toggle offers "Light".
-  await expect(page.locator('header').getByRole('button', { name: 'Light' })).toBeVisible();
+  // Live fix 4 (11 Dec): home follows the system (light here), so its toggle offers "Dark".
+  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
   await page.keyboard.press('Control+k');
   await input(page).fill('dark');
   await expect(options(page).first()).toContainText('Switch light or dark');
   await page.keyboard.press('Enter');
   await expect(box(page)).toBeHidden();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
-  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+  await expect(page.locator('header').getByRole('button', { name: 'Light' })).toBeVisible();
 });
 
 test('focus stays inside the open box (Tab and Shift+Tab)', async ({ page }) => {
