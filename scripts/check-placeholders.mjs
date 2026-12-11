@@ -18,6 +18,16 @@ import { pathToFileURL } from 'node:url';
 
 export const PLACEHOLDER_RE = /\[[A-Z][^\]\[]{2,}\]/g;
 
+// r2 (11 Dec 2026): the space home hero ships a dated sample whose placeholders are lowercase and bracketed
+// ("[sample AI headline 1]", "[source name]"), which the capital-letter rule above never counts. On a production build
+// (the same VERCEL_ENV / VERCEL_GIT_COMMIT_REF test as below) these are counted too, so a hero that still shows
+// sample text blocks the build. Lowercase brackets start right after the "[" (the control-room "[ ok ]" marks start with a space).
+export const LOWER_PLACEHOLDER_RE = /\[[a-z][^\]\[]{2,}\]/g;
+// The hero's own markers: the server markup says "sample" until the script replaces it with live data, and
+// lib/space/feeds.ts says whether live feeds are on at all.
+const SAMPLE_MARK_RE = /data-feed-[pw]="sample"/;
+const LIVE_FEEDS_OFF_RE = /export\s+const\s+LIVE_FEEDS\s*=\s*false\b/;
+
 const SOURCE_ROOTS = [
   ['components', ['.tsx', '.ts', '.jsx', '.js']],
   ['data', ['.json']],
@@ -54,6 +64,28 @@ function visibleText(html) {
 
 function findIn(text) {
   return text.match(PLACEHOLDER_RE) || [];
+}
+
+// Production-only extras for the space home hero. Returned as rows like the ones scan() returns.
+export function heroSampleRows(root = process.cwd()) {
+  const rows = [];
+  const outDir = join(root, 'out');
+  if (existsSync(outDir)) {
+    for (const file of walk(outDir).filter((f) => extname(f).toLowerCase() === '.html')) {
+      const html = readFileSync(file, 'utf8');
+      for (const text of visibleText(html).match(LOWER_PLACEHOLDER_RE) || []) {
+        rows.push({ where: 'out', file: relative(root, file), text });
+      }
+      if (SAMPLE_MARK_RE.test(html)) {
+        rows.push({ where: 'out', file: relative(root, file), text: 'hero marked as showing sample data (data-feed-*="sample")' });
+      }
+    }
+  }
+  const feeds = join(root, 'lib/space/feeds.ts');
+  if (existsSync(feeds) && LIVE_FEEDS_OFF_RE.test(readFileSync(feeds, 'utf8'))) {
+    rows.push({ where: 'source', file: 'lib/space/feeds.ts', text: 'LIVE_FEEDS is false (the hero would show the sample)' });
+  }
+  return rows;
 }
 
 export function scan(root = process.cwd()) {
@@ -102,7 +134,10 @@ function printTally(label, t) {
 }
 
 export function run(root = process.cwd(), env = process.env) {
+  const protectedBuild =
+    env.VERCEL_GIT_COMMIT_REF === 'main' || env.VERCEL_ENV === 'production';
   const found = scan(root);
+  if (protectedBuild) found.push(...heroSampleRows(root));
   const built = tally(found, 'out');
   const source = tally(found, 'source');
   const lines = [
@@ -110,8 +145,6 @@ export function run(root = process.cwd(), env = process.env) {
     ...printTally('Source copy', source),
   ];
   const remaining = Math.max(built.count, source.count);
-  const protectedBuild =
-    env.VERCEL_GIT_COMMIT_REF === 'main' || env.VERCEL_ENV === 'production';
   if (!existsSync(join(root, 'out'))) {
     lines.push('Note: out/ is missing, so built pages were not scanned.');
   }

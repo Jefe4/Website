@@ -6,6 +6,7 @@
 import sampleJson from '@/data/space-home/sample-2026-12-11.json';
 import { COPY } from '@/lib/space/copy';
 import { REGIONS, TOPICS, addedWithin, clockET, longDate, prepare, shortDate, type Headline } from '@/lib/space/data';
+import { assertNoSampleInProduction } from '@/lib/space/guard';
 import SpaceBoot from './SpaceBoot';
 
 const DATA = prepare(sampleJson);
@@ -26,6 +27,8 @@ function Hl({ h }: { h: Headline }) {
 }
 
 export default function SpaceHero() {
+  // A production build stops here while the hero would still show the sample (lib/space/guard.ts).
+  assertNoSampleInProduction();
   const p = DATA.perspective, w = DATA.watchtower;
   const first = p.clusters[0];
   const date = longDate(DATA.sampleDate);
@@ -122,7 +125,10 @@ export default function SpaceHero() {
             </div>
             <div className="sh-face sh-face-a" data-face="w">
               <h3 className="sh-h3">{COPY.downTitle}</h3>
-              <p className="sh-empty" data-sh-down="">{COPY.downEmpty}</p>
+              <div className="sh-down" data-sh-down="" data-state="loading" aria-live="polite">
+                <p className="sh-empty" data-sh-down-loading="">{COPY.downLoading}</p>
+              </div>
+              <noscript><p className="sh-empty">{COPY.downNoscript + ' '}<a href={WATCHTOWER_APP}>{COPY.openWatchtower}</a></p></noscript>
             </div>
             <div className="sh-face sh-face-b" data-face="w">
               <h3 className="sh-h3">{COPY.exploitedTitle}</h3>
@@ -144,7 +150,7 @@ export default function SpaceHero() {
       </section>
       <div className="sh-under" id="after-globe">
         <div className="sh-under-copy">
-          <p className="sh-intro">{'A live news globe, an outage and security watchtower, a pixel-art office where my software helpers work, and firmware for real hardware. Every screen on this page is a real capture of something I built, with a demo and an honest account of what is finished.'}</p>
+          <p className="sh-intro">{COPY.intro}</p>
           <p className="sh-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'}</p>
         </div>
         <div className="sh-ctas">

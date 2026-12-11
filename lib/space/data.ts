@@ -8,6 +8,10 @@ export type Cluster = { place: string; lat: number; lon: number; count: number; 
 export type Today = { generatedAt: string; window: string; clusters: Cluster[]; ai: Headline[] };
 export type Exploited = { id: string; title: string; cves: string[]; sourceName: string; publishedAt: string; url: string };
 export type ExploitedFeed = { generatedAt: string; whatToDo: string; items: Exploited[] };
+// Watchtower's public status feed (/api/status.json, checked 11 Dec 2026): one result per service with a state.
+export type ServiceState = 'operational' | 'degraded' | 'maintenance' | 'outage' | 'unknown';
+export type Service = { name: string; state: ServiceState; url: string };
+export type StatusFeed = { generatedAt: string; total: number; up: number; services: Service[] };
 export type SpaceData = { sampleDate: string; perspective: Today; watchtower: ExploitedFeed };
 export type Land = { q: number; rings: number[][]; holes?: number[][] };
 
@@ -81,6 +85,23 @@ export function normalizeExploited(v: unknown): ExploitedFeed | null {
   }
   items.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
   return { generatedAt: str(o.generatedAt, 40), whatToDo, items };
+}
+
+const STATES: ServiceState[] = ['operational', 'degraded', 'maintenance', 'outage', 'unknown'];
+// Checks Watchtower's status feed. Every count is worked out here from the per-service rows, so nothing is hard-coded and
+// the numbers always agree with the names shown. "Up" means state "operational"; degraded and maintenance are named, not counted as up.
+export function normalizeStatus(v: unknown): StatusFeed | null {
+  const o = obj(v); if (!o || !Array.isArray(o.results)) return null;
+  const services: Service[] = [];
+  for (const r of arr(o.results)) {
+    const k = obj(r); if (!k) continue;
+    const name = str(k.name, 60); if (!name) continue;
+    const raw = typeof k.state === 'string' ? k.state.toLowerCase() : '';
+    const state: ServiceState = (STATES as string[]).includes(raw) ? (raw as ServiceState) : 'unknown';
+    services.push({ name, state, url: safeUrl(k.href, WATCHTOWER_ORIGIN) });
+  }
+  if (!services.length) return null;
+  return { generatedAt: str(o.generatedAt, 40), total: services.length, up: services.filter((s) => s.state === 'operational').length, services };
 }
 
 // How many items were added in the n days before the feed's own time.

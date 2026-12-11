@@ -4,13 +4,17 @@
 // When it is switched on, the only requests allowed are plain GETs (no custom headers, so no CORS preflight, no cookies)
 // to exactly these two hosts of Jeffrey's own (decision 1, 11 Dec 2026). Anything slow, failing or malformed falls back to
 // the sample with a plain "Live data did not load." label; the page never pretends a sample is live.
-import { normalizeExploited, normalizeToday, type SpaceData, type Today, type ExploitedFeed } from './data';
+import { normalizeExploited, normalizeStatus, normalizeToday, type SpaceData, type Today, type ExploitedFeed, type StatusFeed } from './data';
 
 export const LIVE_FEEDS = false;
 export const FEED_URLS = {
   perspective: 'https://perspective-web-azure.vercel.app/api/today.json',
   watchtower: 'https://watchtower-web-rust.vercel.app/api/feed.json?category=exploited',
 } as const;
+// Watchtower's service status is real data with no sample behind it, so it has its own switch. It is fetched in the browser,
+// and only once the visitor scrolls toward the Watchtower panel (see engine.ts). Same host, plain GET, no custom headers.
+export const LIVE_STATUS = true;
+export const STATUS_URL = 'https://watchtower-web-rust.vercel.app/api/status.json';
 export const FEED_HOSTS = ['perspective-web-azure.vercel.app', 'watchtower-web-rust.vercel.app'] as const;
 export const FEED_TIMEOUT_MS = 4000;
 
@@ -31,6 +35,10 @@ async function getJson(url: string): Promise<unknown> {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.json();
   } finally { clearTimeout(t); }
+}
+
+export async function loadStatus(): Promise<StatusFeed | null> {
+  try { return normalizeStatus(await getJson(STATUS_URL)); } catch { return null; }
 }
 
 export async function loadLive(sample: SpaceData): Promise<Loaded> {

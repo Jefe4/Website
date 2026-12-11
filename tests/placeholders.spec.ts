@@ -18,16 +18,55 @@ function check(extra: Record<string, string | undefined>, cwd = process.cwd()) {
 
 const MAIN_PROD = { VERCEL_GIT_COMMIT_REF: 'main', VERCEL_ENV: 'production' };
 
-test('zero placeholders in the real build, and the production gate passes on main', () => {
+test('preview and local builds pass, and the production gate refuses the space home sample (r2, 11 Dec 2026)', () => {
+  // Test mode = a build with neither VERCEL_ENV=production nor VERCEL_GIT_COMMIT_REF=main. The sample may be there.
   const preview = check({ VERCEL_GIT_COMMIT_REF: 'feat/portfolio-static-2026-11-30', VERCEL_ENV: 'preview' });
   expect(preview.status, preview.out).toBe(0);
   expect(preview.out).toMatch(/Built pages \(out\/\): 0 occurrence/);
   expect(preview.out).toMatch(/Source copy: 0 occurrence/);
 
+  // Production with the hero still on its sample: FAIL, naming the lowercase placeholders, the marker and LIVE_FEEDS.
+  // When the live feeds are on and the sample is no longer in the built home, this expectation goes back to status 0.
   const main = check({ ...MAIN_PROD });
-  expect(main.status, main.out).toBe(0);
-  expect(main.out).toMatch(/OK: main\/production \(none found\)/);
-  expect(main.out).not.toMatch(/WARNING|FAIL/);
+  expect(main.status, main.out).toBe(1);
+  expect(main.out).toMatch(/\[sample AI headline 1\]/);
+  expect(main.out).toMatch(/data-feed-\*="sample"/);
+  expect(main.out).toMatch(/LIVE_FEEDS is false/);
+  expect(main.out).toMatch(/FAIL:/);
+});
+
+test('production guard on a throwaway tree: lowercase hero placeholders, the sample marker and LIVE_FEEDS=false each block; a clean hero passes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ph-hero-'));
+  try {
+    mkdirSync(join(dir, 'out')); mkdirSync(join(dir, 'lib/space'), { recursive: true });
+    const feeds = (on: boolean) => writeFileSync(join(dir, 'lib/space/feeds.ts'), 'export const LIVE_FEEDS = ' + on + ';\n');
+    const page = (body: string) => writeFileSync(join(dir, 'out/index.html'), '<html><body>' + body + '<span>[ ok ]</span></body></html>');
+    // 1 lowercase bracket placeholder only
+    feeds(true); page('<p>[sample headline 1 for Europe]</p>');
+    let r = check({ ...MAIN_PROD }, dir); expect(r.status, r.out).toBe(1); expect(r.out).toMatch(/sample headline 1 for Europe/);
+    expect(check({ VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'x' }, dir).status).toBe(0);
+    // 2 the marker alone
+    page('<section data-feed-p="sample">Hello</section>');
+    r = check({ ...MAIN_PROD }, dir); expect(r.status, r.out).toBe(1); expect(r.out).toMatch(/data-feed-\*="sample"/);
+    // 3 LIVE_FEEDS false alone
+    feeds(false); page('<p>Hello</p>');
+    r = check({ ...MAIN_PROD }, dir); expect(r.status, r.out).toBe(1); expect(r.out).toMatch(/LIVE_FEEDS is false/);
+    // 4 clean: the control-room "[ ok ]" marks are not placeholders
+    feeds(true); page('<p>Hello</p>');
+    r = check({ ...MAIN_PROD }, dir); expect(r.status, r.out).toBe(0); expect(r.out).toMatch(/OK: main\/production \(none found\)/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the build-time guard throws on a production env while LIVE_FEEDS is false, and does nothing in test mode', async () => {
+  const { assertNoSampleInProduction, isProtectedBuild } = await import('../lib/space/guard');
+  const { LIVE_FEEDS } = await import('../lib/space/feeds');
+  expect(isProtectedBuild({ VERCEL_ENV: 'production' })).toBe(true);
+  expect(isProtectedBuild({ VERCEL_GIT_COMMIT_REF: 'main' })).toBe(true);
+  expect(isProtectedBuild({ VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/x' })).toBe(false);
+  expect(() => assertNoSampleInProduction({})).not.toThrow();
+  expect(() => assertNoSampleInProduction({ VERCEL_ENV: 'preview' })).not.toThrow();
+  if (!LIVE_FEEDS) expect(() => assertNoSampleInProduction({ VERCEL_ENV: 'production' })).toThrow(/LIVE_FEEDS is false/);
+  else expect(() => assertNoSampleInProduction({ VERCEL_ENV: 'production' })).not.toThrow();
 });
 
 test('the guard blocks main and production when a placeholder is injected, has no warn switch, and ignores preview', () => {

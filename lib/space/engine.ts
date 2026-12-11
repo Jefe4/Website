@@ -6,9 +6,9 @@
 // Modes (decided by CSS, read here): "pinned" (wide screens, motion allowed) keeps one globe on screen while five steps
 // scroll past; "stacked" (phones, reduced motion, or no script) shows the same parts as plain sections.
 import { COPY } from './copy';
-import { REGIONS, TOPICS, addedWithin, clockET, longDate, matchesTopic, shortDate, storyCount,
-  type Cluster, type Headline, type Land, type SpaceData, type Topic } from './data';
-import { liveEnabled, loadLive, type PartState } from './feeds';
+import { REGIONS, TOPICS, WATCHTOWER_ORIGIN, addedWithin, clockET, longDate, matchesTopic, shortDate, storyCount,
+  type Cluster, type Headline, type Land, type SpaceData, type StatusFeed, type Topic } from './data';
+import { LIVE_STATUS, liveEnabled, loadLive, loadStatus, type PartState } from './feeds';
 
 const D2R = Math.PI / 180;
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -276,6 +276,7 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
   let dragging = false, dx0 = 0, dy0 = 0, lam0 = 0, phi0 = 0, moved = false;
   let turn: { from: [number, number]; to: [number, number]; t0: number; dur: number } | null = null;
   let theme = themeOf(stage);
+  let statusAsked = false;
   const offs: (() => void)[] = [];
   const on = <E extends Event>(t: EventTarget, ev: string, fn: (e: E) => void, o?: AddEventListenerOptions) => { t.addEventListener(ev, fn as EventListener, o); offs.push(() => t.removeEventListener(ev, fn as EventListener, o)); };
 
@@ -326,6 +327,45 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     const todo = $<HTMLElement>('[data-sh-todo]');
     if (todo) { todo.hidden = !w.whatToDo || !w.items.length; const t = todo.querySelector('[data-sh-todo-text]'); if (t) t.textContent = w.whatToDo; }
   }
+  // "Down right now": every number and name below comes from Watchtower's status feed (see normalizeStatus in data.ts).
+  const GROUPS = ['outage', 'degraded', 'maintenance', 'unknown'] as const;
+  const MAX_NAMES = 8;
+  function renderDown(feed: StatusFeed | null) {
+    const box = $<HTMLElement>('[data-sh-down]'); if (!box) return;
+    const kids: HTMLElement[] = [];
+    if (!feed) {
+      const p = el('p', 'sh-empty', COPY.downFail + ' ');
+      const a = el('a', undefined, COPY.openWatchtower); a.href = WATCHTOWER_ORIGIN; p.append(a);
+      kids.push(p); box.dataset.state = 'failed';
+    } else {
+      box.dataset.state = 'live';
+      kids.push(el('p', 'sh-down-sum', COPY.downSummary(feed.up, feed.total)));
+      const ul = el('ul', 'sh-down-list');
+      for (const g of GROUPS) {
+        const names = feed.services.filter((s) => s.state === g);
+        if (!names.length && g !== 'outage') continue;
+        if (!names.length && feed.up === feed.total) continue;
+        const li = el('li', 'sh-down-row'); li.dataset.group = g;
+        li.append(el('strong', undefined, COPY.downGroup[g] + ': '));
+        if (!names.length) { li.lastElementChild!.textContent = COPY.downNone; ul.append(li); continue; }
+        names.slice(0, MAX_NAMES).forEach((s, i) => {
+          if (i) li.append(document.createTextNode(', '));
+          if (s.url) { const a = el('a', undefined, s.name); a.href = s.url; a.rel = 'noopener noreferrer'; li.append(a); } else li.append(document.createTextNode(s.name));
+        });
+        if (names.length > MAX_NAMES) li.append(document.createTextNode(COPY.downMore(names.length - MAX_NAMES)));
+        ul.append(li);
+      }
+      if (ul.children.length) kids.push(ul);
+      const t = clockET(feed.generatedAt);
+      if (t) kids.push(el('p', 'sh-status', COPY.downChecked(t)));
+    }
+    box.replaceChildren(...kids);
+  }
+  // Fetched in the browser, once, when the visitor scrolls toward the Watchtower panel; never at build time.
+  function askStatus() {
+    if (statusAsked || !LIVE_STATUS) return; statusAsked = true;
+    loadStatus().then(renderDown);
+  }
   function renderAll() { renderStatus(); renderAi(); renderPlaces(); renderPlace(); renderExploited(); }
   function setTopic(t: Topic) {
     topic = t;
@@ -351,22 +391,45 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
     kick();
   }
 
+  // ---- panels sized to their content (pinned mode) ----
+  // The two frames carry the panel material and the faces cross-fade over them, so each frame is given the height of the face
+  // that is on show on its side (left: .sh-face-a, right: .sh-face-b), capped by --sh-a-h / --sh-b-h in the CSS.
+  function sizePanels() {
+    if (!pinned) { stage.style.removeProperty('--sh-fh-a'); stage.style.removeProperty('--sh-fh-b'); return; }
+    const kind = step >= 4 ? 'w' : 'p';
+    for (const side of ['a', 'b']) {
+      const f = $<HTMLElement>('.sh-face-' + side + '[data-face="' + kind + '"]');
+      if (f && f.offsetHeight) stage.style.setProperty('--sh-fh-' + side, f.offsetHeight + 'px');
+    }
+  }
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => sizePanels());
+    for (const f of $$<HTMLElement>('.sh-face')) ro.observe(f);
+    offs.push(() => ro.disconnect());
+  }
+  // Phones and reduced motion: the status is fetched when the Watchtower part is about to come into view.
+  const nearWatchtower = () => { const wp = $<HTMLElement>('[data-part="w"]'); return !!wp && wp.getBoundingClientRect().top < innerHeight + 900; };
+
   // ---- scroll steps (pinned mode only) ----
   function readMode() {
     pinned = getComputedStyle(stage).position === 'sticky';
     root.dataset.mode = pinned ? 'pinned' : 'stacked';
+    sizePanels();
   }
   function trackFrac(): number {
     const r = root.getBoundingClientRect(); const span = r.height - innerHeight;
     return span > 0 ? clamp(-r.top / span) : 0;
   }
   function onScroll() {
-    if (!pinned) { bright = 1; inP = 1; mTarget = 0; return; }
+    if (!pinned) { bright = 1; inP = 1; mTarget = 0; if (!statusAsked && nearWatchtower()) askStatus(); return; }
     const p = trackFrac();
     let s = 1; for (let i = 1; i < STEPS.length; i++) if (p >= STEPS[i]) s = i + 1;
     inP = clamp((p - 0.03) / 0.21);
     stage.style.setProperty('--sh-in', inP.toFixed(3));
     stage.style.setProperty('--sh-p', p.toFixed(3));
+    // Once the headline has faded out it is switched off completely (opacity, blur, shadow), so no ghost is left behind.
+    stage.toggleAttribute('data-arrive-gone', inP >= 0.77);
+    if (s >= 2) askStatus();
     if (s !== step) {
       step = s; stage.dataset.step = String(s);
       // Faces that are not on show cannot be reached; frames stay where they are.
@@ -374,6 +437,7 @@ export function start(root: HTMLElement, sample: SpaceData, land: Land): Handle 
       for (const f of $$<HTMLElement>('[data-face="w"]')) f.inert = s < 4;
       mTarget = s >= 4 ? 1 : 0;
       if (reduce.matches) m = mTarget;
+      sizePanels();
     }
     bright = 0.2 + 0.8 * ease(inP);
     kick();

@@ -1,5 +1,5 @@
 {
- "$comment": "Dated sample for the space home (branch space-home, 11 Dec 2026). Shapes follow Perspective's proposed /api/today.json and Watchtower's /api/feed.json?category=exploited. Every headline, source and CVE line is a bracketed placeholder on purpose: no real news is written here. Lower-case brackets so scripts/check-placeholders.mjs (capital-letter rule) reads them as sample text, not unfinished copy.",
+ "$comment": "Dated sample for the space home (branch space-home, 11 Dec 2026). Shapes follow Perspective's proposed /api/today.json and Watchtower's /api/feed.json?category=exploited. Every headline, source and CVE line is a bracketed placeholder on purpose: no real news is written here. Lower-case brackets for local work and tests only: on a production build scripts/check-placeholders.mjs counts them (and lib/space/guard.ts stops the build while LIVE_FEEDS is false), so none of this can be published.",
  "sampleDate": "2026-12-11",
  "perspective": {
   "generatedAt": "2026-12-11T11:00:00.000Z",

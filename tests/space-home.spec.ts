@@ -11,6 +11,23 @@ const P_URL = 'https://perspective-web-azure.vercel.app/api/today.json';
 const W_URL = 'https://watchtower-web-rust.vercel.app/api/feed.json?category=exploited';
 const STEP_AT = [0.04, 0.22, 0.44, 0.69, 0.92];
 
+// r2: Watchtower's public status feed (the shape checked on 11 Dec 2026: counts + results[] with name, state, href).
+// Every test gets a mocked response by default, so none of them depends on the live feed.
+const S_URL = 'https://watchtower-web-rust.vercel.app/api/status.json';
+type Svc = [string, string];
+const MIXED: Svc[] = [['Mock A', 'operational'], ['Mock B', 'operational'], ['Mock C', 'operational'], ['Mock D', 'operational'], ['Mock E', 'operational'], ['Mockdown', 'outage'], ['Mockdeg', 'degraded'], ['Mockmaint', 'maintenance']];
+const statusBody = (list: Svc[]) => ({ generatedAt: '2026-12-11T14:50:24.916Z', cacheSeconds: 60, counts: { total: 9999 }, results: list.map(([name, state]) => ({ id: name, name, group: 'x', state, summary: '', statusUrl: '', href: '/outages/' + name.toLowerCase().replace(/ /g, '-'), checkedAt: '2026-12-11T14:50:23.000Z', incidents: [] })) });
+async function mockStatus(page: Page, mode: 'ok' | 'error' | 'bad' | 'slow' = 'ok', list: Svc[] = MIXED, hits?: string[]) {
+  await page.route(S_URL, async (route) => {
+    hits?.push(route.request().url());
+    if (mode === 'error') return route.fulfill({ status: 503, body: 'no' });
+    if (mode === 'bad') return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"hello":1}' });
+    if (mode === 'slow') await new Promise((r) => setTimeout(r, 6000));
+    return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(statusBody(list)) });
+  });
+}
+test.beforeEach(async ({ page }) => { await mockStatus(page); });
+
 async function ready(page: Page) { await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '', { timeout: 15000 }); }
 async function toStep(page: Page, n: number) {
   await page.evaluate((f) => { const r = document.querySelector('[data-sh-root]')!.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - innerHeight) * f); }, STEP_AT[n - 1]);
@@ -219,3 +236,172 @@ test.describe('feed states (mocked)', () => {
     await expect(page.locator('[data-sh-status="p"]')).toHaveText('Sample from 11 December 2026. Headlines are placeholders until the live feed is switched on.');
   });
 });
+
+// ---------- r2 (11 Dec 2026): A3 headline, A4 intro, A5 Down right now, B6 panel size ----------
+const up = (l: Svc[]) => l.filter((s) => s[1] === 'operational').length;
+
+test.describe('r2: the headline switches off completely', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  for (const design of ['classic', 'liquid']) {
+    test(design + ': drawn at step 1, gone (opacity, blur and shadow) from step 3 on, still in the page for screen readers', async ({ page }) => {
+      await page.goto('/?design=' + design); await ready(page);
+      await toStep(page, 1);
+      expect(await page.locator('.sh-arrive').evaluate((e) => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0.8);
+      for (const n of [3, 4, 5]) {
+        await toStep(page, n);
+        await expect(page.locator('[data-sh-stage]')).toHaveAttribute('data-arrive-gone', '');
+        const s = await page.locator('.sh-arrive').evaluate((e) => { const c = getComputedStyle(e); return { o: c.opacity, f: c.filter, c: c.clipPath, sh: getComputedStyle(e.querySelector('.sh-title')!).textShadow }; });
+        expect(s.o).toBe('0'); expect(s.f).toBe('none'); expect(s.sh).toBe('none'); expect(s.c).not.toBe('none');
+      }
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
+      await toStep(page, 1); // and it comes back on the way up
+      await expect(page.locator('[data-sh-stage]')).not.toHaveAttribute('data-arrive-gone', '');
+      expect(await page.locator('.sh-arrive').evaluate((e) => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0.8);
+    });
+    test(design + ': by the time step 2 is half over the headline is fully faded', async ({ page }) => {
+      await page.goto('/?design=' + design); await ready(page);
+      await page.evaluate(() => { const r = document.querySelector('[data-sh-root]')!.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top + (r.height - innerHeight) * 0.22); });
+      await expect.poll(() => page.locator('.sh-arrive').evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
+    });
+  }
+  test.describe('reduced motion keeps the headline in the stacked layout', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('headline stays drawn and in flow; nothing is switched off', async ({ page }) => {
+      await page.goto('/'); await ready(page);
+      await page.evaluate(() => window.scrollTo(0, 2000));
+      await page.waitForTimeout(300);
+      await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
+      const s = await page.locator('.sh-arrive').evaluate((e) => ({ o: getComputedStyle(e).opacity, c: getComputedStyle(e).clipPath, pos: getComputedStyle(e).position, h: e.getBoundingClientRect().height }));
+      expect(s.o).toBe('1'); expect(s.c).toBe('none'); expect(s.pos).not.toBe('absolute'); expect(s.h).toBeGreaterThan(50);
+    });
+  });
+});
+
+test.describe('r2: wording (DRAFT)', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('intro line and reveal line', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    await expect(page.locator('.sh-intro')).toHaveText('The globe above is a small live version of two of my apps, drawn in code. Every app screen further down is a real capture of something I built, with an honest account of what is finished.');
+    await expect(page.locator('.sh-reveal-t')).toHaveText('The news on the globe was Perspective. The service status and security flaws are Watchtower.');
+    expect(await page.locator('body').innerText()).not.toContain('Every screen on this page');
+  });
+});
+
+test.describe('r2: Down right now from Watchtower’s status feed', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  test('mixed: "N of M services up" from the rows, the ones that are not up named by state, never the feed’s own counts', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    await toStep(page, 4);
+    const box = page.locator('[data-sh-down]');
+    await expect(box).toHaveAttribute('data-state', 'live');
+    await expect(box.locator('.sh-down-sum')).toHaveText(up(MIXED) + ' of ' + MIXED.length + ' services up'); // the mock's counts.total says 9999 and is ignored
+    await expect(box.locator('[data-group="outage"]')).toHaveText('Down: Mockdown');
+    await expect(box.locator('[data-group="degraded"]')).toHaveText('Degraded: Mockdeg');
+    await expect(box.locator('[data-group="maintenance"]')).toHaveText('Maintenance: Mockmaint');
+    await expect(box.locator('[data-group="degraded"] a')).toHaveAttribute('href', 'https://watchtower-web-rust.vercel.app/outages/mockdeg');
+    await expect(box.locator('.sh-status')).toHaveText('Checked 9:50 AM ET · from Watchtower’s public status feed');
+    expect(await axeHero(page)).toEqual([]);
+  });
+  test('all up: says so, no empty rows', async ({ page }) => {
+    const all: Svc[] = [['One', 'operational'], ['Two', 'operational'], ['Three', 'operational']];
+    await page.unroute(S_URL); await mockStatus(page, 'ok', all);
+    await page.goto('/'); await ready(page); await toStep(page, 4);
+    await expect(page.locator('[data-sh-down] .sh-down-sum')).toHaveText('All 3 services up.');
+    await expect(page.locator('[data-sh-down] .sh-down-row')).toHaveCount(0);
+  });
+  test('degraded only: says "Down: none." and names the degraded ones', async ({ page }) => {
+    const l: Svc[] = [['One', 'operational'], ['Two', 'degraded']];
+    await page.unroute(S_URL); await mockStatus(page, 'ok', l);
+    await page.goto('/'); await ready(page); await toStep(page, 4);
+    await expect(page.locator('[data-sh-down] .sh-down-sum')).toHaveText('1 of 2 services up');
+    await expect(page.locator('[data-sh-down] [data-group="outage"]')).toHaveText('Down: none.');
+    await expect(page.locator('[data-sh-down] [data-group="degraded"]')).toHaveText('Degraded: Two');
+  });
+  test('long lists are cut at eight names with "and N more"', async ({ page }) => {
+    const l: Svc[] = Array.from({ length: 12 }, (_, i) => ['Svc' + i, 'outage'] as Svc);
+    await page.unroute(S_URL); await mockStatus(page, 'ok', l);
+    await page.goto('/'); await ready(page); await toStep(page, 4);
+    await expect(page.locator('[data-sh-down] [data-group="outage"]')).toContainText('and 4 more');
+    await expect(page.locator('[data-sh-down] [data-group="outage"] a')).toHaveCount(8);
+  });
+  for (const mode of ['error', 'bad'] as const) {
+    test(mode + ': an honest short line with a link, no box of apologies, no page error', async ({ page }) => {
+      const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+      await page.unroute(S_URL); await mockStatus(page, mode);
+      await page.goto('/'); await ready(page); await toStep(page, 4);
+      const box = page.locator('[data-sh-down]');
+      await expect(box).toHaveAttribute('data-state', 'failed');
+      await expect(box).toHaveText('Service status did not load just now. Open Watchtower →');
+      expect(errors).toEqual([]);
+    });
+  }
+  test('slow: "Checking service status…" shows, then the honest line after the time limit', async ({ page }) => {
+    await page.unroute(S_URL); await mockStatus(page, 'slow');
+    await page.goto('/'); await ready(page); await toStep(page, 4);
+    await expect(page.locator('[data-sh-down]')).toHaveText('Checking service status…');
+    await expect(page.locator('[data-sh-down]')).toHaveAttribute('data-state', 'failed', { timeout: 9000 });
+  });
+  test('nothing is requested until the visitor steps in (step 2), and then only once', async ({ page }) => {
+    const hits: string[] = []; await page.unroute(S_URL); await mockStatus(page, 'ok', MIXED, hits);
+    await page.goto('/'); await ready(page); await page.waitForTimeout(600);
+    expect(hits).toEqual([]);
+    await toStep(page, 2); await expect(page.locator('[data-sh-down]')).toHaveAttribute('data-state', 'live');
+    await toStep(page, 4); await toStep(page, 2); await toStep(page, 4);
+    expect(hits).toHaveLength(1);
+  });
+  test('the request is a plain GET with no custom headers and no cookies (no CORS preflight)', async ({ page }) => {
+    let method = '', hdrs: Record<string, string> = {};
+    await page.unroute(S_URL);
+    await page.route(S_URL, (route) => { method = route.request().method(); hdrs = route.request().headers(); return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(statusBody(MIXED)) }); });
+    await page.goto('/'); await ready(page); await toStep(page, 2);
+    await expect(page.locator('[data-sh-down]')).toHaveAttribute('data-state', 'live');
+    expect(method).toBe('GET'); expect(hdrs['cookie']).toBeUndefined(); expect(hdrs['authorization']).toBeUndefined(); expect(hdrs['content-type']).toBeUndefined();
+  });
+});
+
+for (const [name, opts] of [['phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ['reduced motion', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' as const }]] as const) {
+  test.describe('r2 stacked: ' + name, () => {
+    test.use(opts);
+    test('status is fetched when the Watchtower part is near, and shows in the panel', async ({ page }) => {
+      const hits: string[] = []; await page.unroute(S_URL); await mockStatus(page, 'ok', MIXED, hits);
+      await page.goto('/'); await ready(page); await page.waitForTimeout(500);
+      expect(hits).toEqual([]);
+      await page.locator('.sh-part-w').scrollIntoViewIfNeeded();
+      await expect(page.locator('[data-sh-down] .sh-down-sum')).toHaveText(up(MIXED) + ' of ' + MIXED.length + ' services up');
+      expect(hits).toHaveLength(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    });
+  });
+}
+
+test.describe('r2: without script the status line is not a promise nobody keeps', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+  test('shows one plain line with a link', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-sh-down-loading]')).toBeHidden();
+    await expect(page.locator('.sh-face-a[data-face="w"]')).toContainText('Service status needs scripts.', { useInnerText: true });
+  });
+});
+
+test.describe('r2 B6: Standard and Liquid panels are as tall as their content', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  for (const design of ['classic', 'liquid']) {
+    test(design + ': each frame matches the face on show, within the old cap, at steps 2, 3 and 4', async ({ page }) => {
+      await page.goto('/?design=' + design); await ready(page);
+      for (const [n, kind] of [[2, 'p'], [3, 'p'], [4, 'w']] as const) {
+        await toStep(page, n);
+        for (const side of ['a', 'b']) {
+          await expect.poll(async () => {
+            const f = (await page.locator('.sh-frame-' + side).boundingBox())!.height;
+            const c = (await page.locator('.sh-face-' + side + '[data-face="' + kind + '"]').boundingBox())!.height;
+            return Math.abs(f - c) < 1.5;
+          }, { message: design + ' step ' + n + ' side ' + side }).toBe(true);
+        }
+      }
+      // The Down right now panel (a short list) is much shorter than the old fixed 66vh frame.
+      const old = 0.66 * 900;
+      expect((await page.locator('.sh-frame-a').boundingBox())!.height).toBeLessThan(old * 0.7);
+    });
+  }
+});
+

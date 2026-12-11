@@ -57,9 +57,13 @@ test('home and one-page carry the answered values (hybrid, reply time, LinkedIn,
   expect(t).toContain('Hybrid preferred · can start within a few weeks');
   expect(t).toContain('within 24 to 48 hours');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/jeffrey-gomez-961520169/');
-  // Space home (11 Dec 2026): the hero's dated sample keeps its headlines and CVE lines in brackets on purpose, until the
-  // live feeds are approved. Everything outside that sample must still be free of brackets and empty rows.
+  // Space home (11 Dec 2026, r2): the hero's dated sample keeps lowercase bracketed placeholders for local work and tests only.
+  // The hero is back in the bracket test: the only brackets allowed inside it are the sample's own, and the production
+  // placeholder guard (tests/placeholders.spec.ts) fails a production build while any of them are there.
   await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-feed-p', 'sample');
+  const heroBrackets = await page.evaluate(() => { const h = document.querySelector('[data-sh-root]')!.cloneNode(true) as HTMLElement; h.querySelectorAll('script, style, noscript').forEach((e) => e.remove()); return Array.from(new Set((h.textContent || '').match(/\[[^\]\[]*\]/g) || [])); });
+  const allowed = /^\[(sample[^\]]*|source name)\]$/;
+  expect(heroBrackets.filter((b) => !allowed.test(b)), 'brackets in the hero that are not the sample').toEqual([]);
   const rest = await page.evaluate(() => { const b = document.body.cloneNode(true) as HTMLElement; b.querySelectorAll('[data-sh-root], script, style, noscript').forEach((e) => e.remove()); return b.textContent || ''; });
   expect(rest).not.toMatch(/CODE LINK|DEMO LINK|\[/);
   await page.goto('/one-page/');
