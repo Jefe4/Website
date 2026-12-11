@@ -145,7 +145,8 @@ test('chat: no network request, nothing stored', async ({ page }) => {
   await a.getByLabel('Your question', { exact: true }).press('Enter');
   await a.getByRole('group', { name: 'Suggested questions' }).getByRole('button').first().click();
   await page.waitForTimeout(500);
-  expect(requests.filter((r) => !/\/assets\//.test(r))).toEqual([]);
+  // r2: the space home's one outside request (Watchtower's public status, plain GET) can fire when the page scrolls past the hero; it is not the chat's.
+  expect(requests.filter((r) => !/\/assets\//.test(r) && !/^GET https:\/\/watchtower-web-rust\.vercel\.app\/api\/status\.json$/.test(r))).toEqual([]);
   const stored = await page.evaluate(() => JSON.stringify({ l: { ...localStorage }, s: { ...sessionStorage }, c: document.cookie }));
   expect(stored).not.toMatch(/Rust/);
 });
