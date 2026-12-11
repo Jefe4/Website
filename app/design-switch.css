@@ -60,6 +60,8 @@ html[data-theme='dark'][data-design='liquid'] .ds-liquid { color: #1B1A18; }
 @supports (anchor-name: --ds) and (top: anchor(--ds top)) {
     html:not([data-home]) header .sb-slot { anchor-name: --ds-slot; }
     html:not([data-home]) header .sb-slot::before { content: ''; flex: 0 0 150px; height: 1px; margin-right: 10px; }
+    html:not([data-home]) header .sb-slot { min-width: 231px; } /* spacer 160 + the slot's own 71: the search button arrives after hydration without moving anything */
+    @media (min-width: 561px) { html:not([data-home]) header .sb-slot { min-width: 277px; } }
     html:not([data-home]) body:has(header .sb-slot) .ds { position: absolute; position-anchor: --ds-slot; left: anchor(left); top: anchor(center); bottom: auto;
       translate: 0 -50%; width: 150px; padding: 3px; box-shadow: none; font-size: 13px; }
     html:not([data-home]) body:has(header .sb-slot) .ds-label { display: none; }
@@ -68,6 +70,8 @@ html[data-theme='dark'][data-design='liquid'] .ds-liquid { color: #1B1A18; }
   @media screen and (min-width: 1280px) {
     html[data-home] header .sb-slot { anchor-name: --ds-slot; }
     html[data-home] header .sb-slot::before { content: ''; flex: 0 0 150px; height: 1px; margin-right: 10px; }
+    html[data-home] header .sb-slot { min-width: 231px; } /* spacer 160 + the slot's own 71: the search button arrives after hydration without moving anything */
+    @media (min-width: 561px) { html[data-home] header .sb-slot { min-width: 277px; } }
     html[data-home] body:has(header .sb-slot) .ds { position: absolute; position-anchor: --ds-slot; left: anchor(left); top: anchor(center); bottom: auto;
       translate: 0 -50%; width: 150px; padding: 3px; box-shadow: none; font-size: 13px; }
     html[data-home] body:has(header .sb-slot) .ds-label { display: none; }
