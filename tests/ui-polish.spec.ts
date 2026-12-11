@@ -13,8 +13,12 @@ test.describe('motion on', () => {
     await page.goto('/');
     // Space home (11 Dec 2026): the hero is a drawn globe pinned through five scroll steps; its script starts after load.
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '');
-    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
+    // Standard print (11 Dec 2026): the Standard hero is a flat printed front page, never pinned; Liquid keeps the pinned hero.
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
     expect(await anim(page, '.mq-track')).toBe('mq-scroll');
+    await page.goto('/?design=liquid');
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '');
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Software you can step inside.');
   });
 

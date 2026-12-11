@@ -29,8 +29,20 @@ test.describe('home, desktop', () => {
     await expect(page.locator('#p8')).toHaveCount(1);
   });
 
-  test('the eighth card sits in two columns instead of stretching alone', async ({ page }) => {
+  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is an index row, title before the thumbnail', async ({ page }) => {
     await page.goto('/');
+    {
+      const row = page.locator('#p8');
+      await row.scrollIntoViewIfNeeded();
+      const pic = (await row.locator('.de0f1b89').boundingBox())!;
+      const title = (await row.getByRole('heading', { name: 'Commute' }).boundingBox())!;
+      const label = (await row.locator('.d2240b9e').boundingBox())!;
+      expect(label.x).toBeLessThan(title.x);
+      expect(title.x + title.width).toBeLessThan(pic.x);
+      expect(pic.width).toBeLessThanOrEqual(121);
+      expect(Math.abs(label.y - title.y)).toBeLessThan(32);
+    }
+    await page.goto('/?design=liquid');
     const card = page.locator('#p8');
     await card.scrollIntoViewIfNeeded();
     const pic = (await card.locator('.de0f1b89').boundingBox())!;

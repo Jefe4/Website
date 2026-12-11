@@ -50,10 +50,13 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.goto('/');
     const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(246, 244, 238)' : 'rgb(27, 26, 24)');
-    expect(await bg('.sh-hero')).toBe('rgb(5, 7, 11)');
+    // Standard print (11 Dec 2026): the Standard hero is printed on the page's own paper; Liquid's hero is still space.
+    expect(await bg('.sh-hero')).toBe(await bg('.theme-root'));
     expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Newsreader|serif/i);
     const res = await new AxeBuilder({ page }).analyze();
     expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+    await page.goto('/?design=liquid');
+    expect(await bg('.sh-hero')).toBe('rgb(5, 7, 11)');
   });
 }
 

@@ -1,7 +1,7 @@
 'use client';
 // Space home: loads the globe script, its land outline and the two scene layers only after the page has loaded
 // (or on the first scroll or tap), so none of it is in the first paint and the headline text paints first.
-// Renders nothing itself. My own code (11 Dec 2026; Phase 1: scene layers are added here, after load).
+// Scene pictures load only in Liquid. Renders nothing itself. My own code (11 Dec 2026; Phase 1: scene layers are added here, after load).
 import { useEffect } from 'react';
 
 const SIZES = [960, 1600, 2560];
@@ -28,12 +28,20 @@ export default function SpaceBoot() {
     let stop: (() => void) | null = null, dead = false, started = false;
     const go = () => {
       if (started || dead) return; started = true;
-      addLayer(root.querySelector<HTMLElement>('[data-sh-far]'), 'scene-far');
-      addLayer(root.querySelector<HTMLElement>('[data-sh-near]'), 'scene-near');
+      layers();
       Promise.all([import('@/lib/space/engine'), import('@/data/space-home/land.json')])
         .then(([e, land]) => { if (!dead) stop = e.start(root, land.default).stop; })
         .catch(() => { root.dataset.failed = ''; document.documentElement.removeAttribute('data-sh-js'); });
     };
+    // The scene pictures belong to Liquid only. Standard (the print design) never requests them; if the visitor switches to
+    // Liquid later, they are added then.
+    const layers = () => {
+      if (document.documentElement.getAttribute('data-design') !== 'liquid') return;
+      addLayer(root.querySelector<HTMLElement>('[data-sh-far]'), 'scene-far');
+      addLayer(root.querySelector<HTMLElement>('[data-sh-near]'), 'scene-near');
+    };
+    const mo = new MutationObserver(() => { if (started) layers(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-design'] });
     const soon = () => { const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback; if (ric) ric(go, { timeout: 2000 }); else setTimeout(go, 500); };
     const early = () => go();
     if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon, { once: true });
@@ -41,7 +49,7 @@ export default function SpaceBoot() {
     window.addEventListener('pointerdown', early, { once: true, passive: true });
     window.addEventListener('keydown', early, { once: true });
     return () => {
-      dead = true; if (stop) stop();
+      dead = true; mo.disconnect(); if (stop) stop();
       window.removeEventListener('load', soon); window.removeEventListener('scroll', early); window.removeEventListener('pointerdown', early); window.removeEventListener('keydown', early);
     };
   }, []);

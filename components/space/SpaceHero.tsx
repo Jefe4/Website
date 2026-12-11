@@ -11,6 +11,8 @@ import SpaceBoot from './SpaceBoot';
 
 // The parts of the hero that render sample or placeholder text. None do. If one is ever added it must be named here,
 // and a production build then stops (lib/space/guard.ts).
+// The contents list in Standard: the page's numbered sections, with the header's own link words.
+const TOC: readonly (readonly [string, string])[] = [['#work', 'Work'], ['#demo', 'Live demo'], ['#ask', 'Ask'], ['#experience', 'Experience'], ['#about', 'About'], ['#contact', 'Get in touch']];
 const SAMPLE_PARTS: readonly string[] = [];
 // Set before the hero is parsed, so the pinned layout is there from the first paint (no shift). Without script the
 // attribute never appears and the hero stays as the plain stacked layout.
@@ -24,11 +26,10 @@ export default function SpaceHero() {
       <section className="sh-hero" id="space" aria-labelledby="sh-title" data-sh-root="">
         <a className="sh-skip" href="#after-globe">{COPY.skip}</a>
         <div className="sh-stage" data-sh-stage="" data-step="1">
+          {/* Standard only: the printed column grid, drawn as twelve hairline columns. Hidden in Liquid. */}
+          <div className="sh-cols" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <span key={i} />)}</div>
           {/* 1. far layer: generated nebula and distant stars */}
           <div className="sh-far" data-sh-far="" aria-hidden="true">
-            <noscript>
-              <img className="sh-layer-img" src="/assets/scenes/scene-far-1600.webp" srcSet="/assets/scenes/scene-far-960.webp 960w, /assets/scenes/scene-far-1600.webp 1600w, /assets/scenes/scene-far-2560.webp 2560w" sizes="100vw" width={1600} height={900} alt="" />
-            </noscript>
           </div>
           {/* 2. code-drawn stars */}
           <div className="sh-sky" aria-hidden="true">
@@ -47,6 +48,16 @@ export default function SpaceHero() {
             <canvas className="sh-globe" data-sh-globe="" />
           </div>
 
+          {/* Standard only: the figure caption and the contents list (existing words: the scenes line and the header links). */}
+          <p className="sh-fig">{COPY.figCaption}</p>
+          <nav className="sh-toc" aria-label="Contents">
+            <ol>
+              {TOC.map(([href, label], i) => (
+                <li key={href}><a href={href}><span className="sh-toc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span> {label}</a></li>
+              ))}
+            </ol>
+          </nav>
+
           {/* 5. near layer: generated dust and ice at the corners */}
           <div className="sh-near" data-sh-near="" aria-hidden="true" />
         </div>
@@ -54,7 +65,7 @@ export default function SpaceHero() {
       <div className="sh-under" id="after-globe">
         <div className="sh-under-copy">
           <p className="sh-intro">{COPY.intro}</p>
-          <p className="sh-scenes-note">{COPY.scenesNote}</p>
+          <p className="sh-scenes-note"><span className="sh-scenes-gen">{COPY.scenesGen}</span>{' '}{COPY.scenesTrue}</p>
           <p className="sh-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'}</p>
         </div>
         <div className="sh-ctas">
