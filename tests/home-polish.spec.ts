@@ -6,12 +6,16 @@ import SCENES from '../data/zoom-scenes.json';
 test.describe('home, desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test('hero: a drawn globe, with the Perspective case study one step away (the real capture shows when scripting is off)', async ({ page }) => {
+  test('hero: a drawn globe behind the headline, with no app named in it (r4)', async ({ page }) => {
     await page.goto('/');
     const hero = page.locator('.sh-hero');
     await expect(hero).toBeVisible();
-    await expect(hero.locator('canvas.sh-globe')).toHaveAttribute('role', 'img');
-    await expect(hero.getByRole('link', { name: 'Perspective case study →' })).toHaveAttribute('href', '/work/perspective/');
+    // r4: the globe is a decorative backdrop, hidden from screen readers; the headline is the content.
+    await expect(hero.locator('canvas.sh-globe')).toHaveCount(1);
+    await expect(hero.locator('.sh-globe-box')).toHaveAttribute('aria-hidden', 'true');
+    // r4: the hero no longer presents the globe as any app, so it carries no case-study link; those stay in the work grid.
+    await expect(hero.locator('a[href*="perspective"], a[href*="watchtower"]')).toHaveCount(0);
+    await expect(page.locator('#work a[href="/work/perspective/"]').first()).toHaveAttribute('href', '/work/perspective/');
     await expect(page.locator('.d09ac255')).toHaveCount(0);
   });
 

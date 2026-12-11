@@ -54,14 +54,14 @@ test.describe('prefers-reduced-motion: reduce', () => {
     await page.goto('/');
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    for (const sel of ['.sh-arrive', '.sh-title', '.sh-chip', '.mq-track', '.dd2838ca', '.d37e7acc .d905a013']) {
+    for (const sel of ['.sh-arrive', '.sh-title', '.mq-track', '.dd2838ca', '.d37e7acc .d905a013']) {
       expect(await anim(page, sel), sel).toBe('none');
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).transitionDuration), sel).toMatch(/^0s(, 0s)*$/);
     }
     await expect(page.locator('.mq-list[aria-hidden="true"]')).toBeHidden();
     await expect(page.getByRole('button', { name: /motion/ })).toBeHidden();
     expect(await page.locator('.mq-list').first().evaluate((el) => getComputedStyle(el).flexWrap)).toBe('wrap');
-    for (const sel of ['.sh-title', '.sh-face', '.dd2838ca', '.d37e7acc .d905a013']) {
+    for (const sel of ['.sh-title', '.dd2838ca', '.d37e7acc .d905a013']) {
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).opacity), sel).toBe('1');
     }
   });

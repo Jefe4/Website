@@ -1,19 +1,20 @@
-// Space home: the stars, the drawn globe and the five scroll steps (branch space-home, 11 Dec 2026; r3: no live data, no news dots).
+// Space home: the stars and the drawn globe behind the headline (branch space-home, 11 Dec 2026; r4: an atmospheric backdrop).
 // My own code: hand-written orthographic maths on a 2D canvas, no packages. Coastlines are Natural Earth 1:110m land
 // (public domain), prepared by scripts/space-land.py. Loaded only after the page has loaded (components/space/SpaceBoot.tsx),
 // so nothing here is part of the first paint.
 //
-// Modes (decided by CSS, read here): "pinned" (wide screens, motion allowed) keeps one globe on screen while five steps
-// scroll past; "stacked" (phones, reduced motion, or no script) shows the same parts as plain sections.
-import { REGIONS, type Land } from './data';
+// Modes (decided by CSS, read here): "pinned" (wide screens, motion allowed) keeps the stage on screen while the page
+// scrolls through it: the globe turns and grows behind the headline, then fades as the headline does and hands off to the
+// work below; "stacked" (phones, reduced motion, or no script) shows the headline and the globe as plain sections.
+export type Land = { q: number; rings: number[][]; holes?: number[][] };
 
 const D2R = Math.PI / 180;
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Step boundaries as a share of the pinned track's scroll distance.
-const STEPS = [0, 0.12, 0.3, 0.58, 0.8];
+// Three beats of the pinned scroll, as a share of the track's scroll distance:
+// 1 Arrive (headline in front of the globe), 2 Approach (globe turns and grows), 3 Hand off (headline and globe fade).
+const STEPS = [0, 0.34, 0.7];
+const clamp01 = (v: number) => clamp(v);
 
 type Theme = { ocean0: string; ocean1: string; land: string; coast: string; grid: string; rim: string; glow: string };
 function themeOf(el: Element): Theme {
@@ -99,7 +100,8 @@ class Globe {
     this.bx = new Float32Array(most); this.by = new Float32Array(most); this.bz = new Float32Array(most);
   }
   resize() {
-    const r = this.cv.getBoundingClientRect();
+    // The box is scaled by CSS while it zooms; measure the unscaled size so the drawing is never stretched.
+    const r = { width: this.cv.offsetWidth, height: this.cv.offsetHeight };
     this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
     this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
@@ -209,7 +211,6 @@ export type Handle = { stop: () => void };
 
 export function start(root: HTMLElement, land: Land): Handle {
   const $ = <T extends Element>(s: string) => root.querySelector<T>(s);
-  const $$ = <T extends Element>(s: string) => Array.from(root.querySelectorAll<T>(s));
   const stage = $<HTMLElement>('[data-sh-stage]')!;
   const starsCv = $<HTMLCanvasElement>('[data-sh-stars]')!;
   const globeCv = $<HTMLCanvasElement>('[data-sh-globe]')!;
@@ -217,78 +218,34 @@ export function start(root: HTMLElement, land: Land): Handle {
   const globe = new Globe(globeCv, land);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let step = 1, inP = 0, bright = 0.2;
+  let step = 1, bright = 1, progress = 0;
   let pinned = false, visible = true, raf = 0, last = 0, spin = true;
   let dragging = false, dx0 = 0, dy0 = 0, lam0 = 0, phi0 = 0, moved = false;
-  let turn: { from: [number, number]; to: [number, number]; t0: number; dur: number } | null = null;
   let theme = themeOf(stage);
   const offs: (() => void)[] = [];
   const on = <E extends Event>(t: EventTarget, ev: string, fn: (e: E) => void, o?: AddEventListenerOptions) => { t.addEventListener(ev, fn as EventListener, o); offs.push(() => t.removeEventListener(ev, fn as EventListener, o)); };
 
-  function turnTo(lon: number, lat: number) {
-    spin = false;
-    const from: [number, number] = [globe.lam, globe.phi];
-    let to = lon * D2R; while (to - from[0] > Math.PI) to -= 2 * Math.PI; while (to - from[0] < -Math.PI) to += 2 * Math.PI;
-    if (reduce.matches) { globe.lam = to; globe.phi = lat * D2R; turn = null; }
-    else turn = { from, to: [to, lat * D2R], t0: performance.now(), dur: 1100 };
-    kick();
-  }
-
-  // ---- panels sized to their content (pinned mode) ----
-  // The two frames carry the panel material and the faces cross-fade over them, so each frame is given the height of the face
-  // that is on show on its side (left: .sh-face-a, right: .sh-face-b), capped by --sh-a-h / --sh-b-h in the CSS.
-  function sizePanels() {
-    if (!pinned) { stage.style.removeProperty('--sh-fh-a'); stage.style.removeProperty('--sh-fh-b'); return; }
-    const kind = step >= 4 ? 'w' : 'p';
-    for (const side of ['a', 'b']) {
-      const f = $<HTMLElement>('.sh-face-' + side + '[data-face="' + kind + '"]');
-      if (f && f.offsetHeight) stage.style.setProperty('--sh-fh-' + side, f.offsetHeight + 'px');
-    }
-  }
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => sizePanels());
-    for (const f of $$<HTMLElement>('.sh-face')) ro.observe(f);
-    offs.push(() => ro.disconnect());
-  }
   // ---- scroll steps (pinned mode only) ----
   function readMode() {
     pinned = getComputedStyle(stage).position === 'sticky';
     root.dataset.mode = pinned ? 'pinned' : 'stacked';
-    sizePanels();
   }
   function trackFrac(): number {
     const r = root.getBoundingClientRect(); const span = r.height - innerHeight;
     return span > 0 ? clamp(-r.top / span) : 0;
   }
   function onScroll() {
-    if (!pinned) { bright = 1; inP = 1; return; }
-    const p = trackFrac();
-    let s = 1; for (let i = 1; i < STEPS.length; i++) if (p >= STEPS[i]) s = i + 1;
-    inP = clamp((p - 0.03) / 0.21);
-    stage.style.setProperty('--sh-in', inP.toFixed(3));
+    if (!pinned) { progress = 0; bright = 1; stage.style.setProperty('--sh-p', '0'); stage.style.setProperty('--sh-out', '0'); return; }
+    const p = trackFrac(); progress = p;
+    let n = 1; for (let i = 1; i < STEPS.length; i++) if (p >= STEPS[i]) n = i + 1;
+    if (n !== step) { step = n; stage.dataset.step = String(n); }
     stage.style.setProperty('--sh-p', p.toFixed(3));
-    // Once the headline has faded out it is switched off completely (opacity, blur, shadow), so no ghost is left behind.
-    stage.toggleAttribute('data-arrive-gone', inP >= 0.77);
-    if (s !== step) {
-      step = s; stage.dataset.step = String(s);
-      // Faces that are not on show cannot be reached; frames stay where they are.
-      for (const f of $$<HTMLElement>('[data-face="p"]')) f.inert = s >= 4;
-      for (const f of $$<HTMLElement>('[data-face="w"]')) f.inert = s < 4;
-      sizePanels();
-    }
-    bright = 0.2 + 0.8 * ease(inP);
+    // Hand off: from 72% of the track the headline and the globe fade together, reaching nothing exactly as the stage lets go.
+    const out = clamp01((p - 0.72) / 0.28);
+    stage.style.setProperty('--sh-out', out.toFixed(3));
+    stage.toggleAttribute('data-arrive-gone', out >= 0.999);
+    bright = 1;
     kick();
-  }
-  // Keyboard users who tab into a panel before it is on show are scrolled to the step that shows it.
-  function onFocus(e: FocusEvent) {
-    if (!pinned) return;
-    const t = e.target as HTMLElement; if (!t.matches || !t.matches(':focus-visible')) return;
-    const face = t.closest<HTMLElement>('[data-face]'); if (!face) return;
-    const want = face.dataset.face === 'w' ? 4 : 3;
-    if (step === want) return;
-    const r = root.getBoundingClientRect(); const span = r.height - innerHeight;
-    const target = want === 3 ? (STEPS[2] + STEPS[3]) / 2 : (STEPS[3] + STEPS[4]) / 2;
-    window.scrollTo({ top: window.scrollY + r.top + span * target, behavior: 'instant' as ScrollBehavior });
   }
 
   // ---- frame loop ----
@@ -296,16 +253,16 @@ export function start(root: HTMLElement, land: Land): Handle {
     raf = 0;
     const still = reduce.matches;
     const dt = last ? Math.min(64, t - last) : 16; last = t;
-    if (turn) { const k = clamp((t - turn.t0) / turn.dur); const e = ease(k); globe.lam = mix(turn.from[0], turn.to[0], e); globe.phi = mix(turn.from[1], turn.to[1], e); if (k >= 1) turn = null; }
-    else if (spin && !still && !dragging) globe.lam += dt * 0.0000525; // about 3 degrees a second
+    // Keeps turning, a little faster as the visitor scrolls in (about 3 degrees a second, up to about 7).
+    if (spin && !still && !dragging) globe.lam += dt * (0.0000525 + 0.00007 * progress);
     stars.draw(t, still);
     globe.draw(theme, bright);
-    if (visible && !document.hidden && (!still || turn)) raf = requestAnimationFrame(frame);
+    if (visible && !document.hidden && !still) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
 
   // ---- pointer: drag to turn ----
-  on<PointerEvent>(globeCv, 'pointerdown', (e) => { dragging = true; moved = false; dx0 = e.clientX; dy0 = e.clientY; lam0 = globe.lam; phi0 = globe.phi; turn = null; globeCv.setPointerCapture(e.pointerId); });
+  on<PointerEvent>(globeCv, 'pointerdown', (e) => { dragging = true; moved = false; dx0 = e.clientX; dy0 = e.clientY; lam0 = globe.lam; phi0 = globe.phi; globeCv.setPointerCapture(e.pointerId); });
   on<PointerEvent>(globeCv, 'pointermove', (e) => {
     if (!dragging) return; const ddx = e.clientX - dx0, ddy = e.clientY - dy0;
     if (Math.abs(ddx) + Math.abs(ddy) > 4) { moved = true; spin = false; }
@@ -314,26 +271,6 @@ export function start(root: HTMLElement, land: Land): Handle {
   on<PointerEvent>(globeCv, 'pointerup', () => { dragging = false; });
   on<PointerEvent>(globeCv, 'pointercancel', () => { dragging = false; });
 
-  // ---- controls ----
-  on<MouseEvent>(root, 'click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'); if (!b || !root.contains(b)) return;
-    if (b.dataset.turn) { const r = REGIONS[Number(b.dataset.turn)]; if (r) turnTo(r.lon, r.lat); }
-  });
-  on<FocusEvent>(root, 'focusin', onFocus);
-  // Liquid: the light in each glass panel follows the pointer.
-  let pf = 0, px = 0, py = 0;
-  on<PointerEvent>(stage, 'pointermove', (e) => {
-    if (document.documentElement.dataset.design !== 'liquid' || reduce.matches || e.pointerType !== 'mouse') return;
-    px = e.clientX; py = e.clientY;
-    if (!pf) pf = requestAnimationFrame(() => {
-      pf = 0;
-      for (const f of $$<HTMLElement>('.sh-frame, .sh-reveal')) {
-        const r = f.getBoundingClientRect(); if (!r.width || !r.height) continue;
-        f.style.setProperty('--mx', (((px - r.left) / r.width) * 100).toFixed(1) + '%');
-        f.style.setProperty('--my', (((py - r.top) / r.height) * 100).toFixed(1) + '%');
-      }
-    });
-  }, { passive: true });
   on(window, 'scroll', onScroll, { passive: true });
   let rz = 0;
   on(window, 'resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { readMode(); stars.resize(); globe.resize(); theme = themeOf(stage); onScroll(); kick(); }); });
