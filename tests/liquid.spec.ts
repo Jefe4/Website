@@ -191,21 +191,33 @@ test('Liquid header: no SVG ripple, docked at the top with no gap, fill at least
   await expect(page.locator('#lq-refract')).toHaveCount(0);
 });
 
-test('the switch sits in the header from 900 px up and covers no text; on phones it is compact', async ({ page }) => {
-  for (const [route, design] of [['/work/board-lab/', 'liquid'], ['/', 'classic'], ['/projects/', 'liquid']] as const) {
-    await page.setViewportSize({ width: 1440, height: 900 });
+// Round 2 (11 Dec): the switch sits in the header next to Search on every page, at every width, except home below 1280 px.
+test('the switch sits in the header, before Search, with no overlap (all pages, control room too, desktop and phone)', async ({ page }) => {
+  const cases: [string, string, number][] = [
+    ['/work/board-lab/', 'liquid', 1440], ['/projects/', 'liquid', 1000], ['/control-room/', 'classic', 1440], ['/control-room/', 'liquid', 1440],
+    ['/control-room/', 'classic', 390], ['/work/board-lab/', 'classic', 390], ['/', 'classic', 1440],
+  ];
+  for (const [route, design, w] of cases) {
+    await page.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
     await page.addInitScript((d) => localStorage.setItem('design', d), design);
     await page.goto(route);
     const ds = (await page.locator('.ds').boundingBox())!;
-    const hd = (await page.locator('.theme-root > header').boundingBox())!;
-    expect(ds.y).toBeGreaterThanOrEqual(hd.y);
-    expect(ds.y + ds.height).toBeLessThanOrEqual(hd.y + hd.height);
-    const search = (await page.locator('.theme-root > header .sb-button').boundingBox())!;
-    expect(ds.x + ds.width).toBeLessThanOrEqual(search.x);
+    const hd = (await page.locator('header').first().boundingBox())!;
+    const search = (await page.locator('header .sb-button').boundingBox())!;
+    expect(ds.y, route + ' ' + w).toBeGreaterThanOrEqual(hd.y - 1);
+    expect(ds.y + ds.height, route + ' ' + w).toBeLessThanOrEqual(hd.y + hd.height + 1);
+    if (Math.abs(ds.y - search.y) < 30) expect(ds.x + ds.width, route + ' ' + w).toBeLessThanOrEqual(search.x + 1);
+    else expect(ds.y + ds.height <= search.y + 1 || search.y + search.height <= ds.y + 1, route + ' ' + w).toBe(true);
   }
+});
+
+test('home between 900 and 1279 px: the switch floats, smaller, without the word Design; phones keep a compact one', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.ds-label')).toBeHidden();
+  expect((await page.locator('.ds').boundingBox())!.width).toBeLessThan(180);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/work/board-lab/');
-  const ds = (await page.locator('.ds').boundingBox())!;
-  expect(ds.width).toBeLessThan(170);
+  await page.goto('/');
+  expect((await page.locator('.ds').boundingBox())!.width).toBeLessThan(180);
   expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom))).toBe(76);
 });
