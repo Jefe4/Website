@@ -1,3 +1,4 @@
+// Cap raised from 40 to 65. Approved: Jeffrey 2026-12-11 11:43 ET app chat (relayed Claude brief + 'Now build and push live'); Claude-chat yes 11:41 ET.
 // Home polish (10 Dec 2026): ask Gemini Nano Banana 3 for ONE cut-out SHAPE (transparency mask) of the main subject
 // of a real capture, for the /zoom/ depth plane. Only the alpha of the reply is ever used (scripts/zoom-cutouts.py);
 // every shipped colour value is copied from the original capture. Not shipped: writes only to _captures/ (gitignored).
@@ -12,7 +13,7 @@ import { homedir } from 'node:os';
 const MODEL = 'gemini-nano-banana-3';
 const MAIN = join(homedir(), 'Projects/Website');
 const LOG = join(MAIN, '_captures/api-calls.log');
-const CAP = 40, TASK_CAP = 12, TASK = 'zoom-mask';
+const CAP = 65, TASK_CAP = 12, TASK = 'zoom-mask';
 const [input, aspect, outDir, ...subj] = process.argv.slice(2);
 const subject = subj.join(' ');
 if (!input || !aspect || !outDir || !subject) { console.error('usage: node scripts/zoom-masks.mjs <input.png> <aspect> <outDir> <subject>'); process.exit(2); }

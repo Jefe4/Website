@@ -1,3 +1,4 @@
+// Cap raised from 40 to 65. Approved: Jeffrey 2026-12-11 11:43 ET app chat (relayed Claude brief + 'Now build and push live'); Claude-chat yes 11:41 ET.
 // Addendum 12, section 6 (tier 2): ask Gemini Nano Banana 3 to split ONE real capture into registered layers.
 // Not shipped: lives in scripts/, writes only to _captures/ (gitignored), never to out/ or public/.
 // The key is read from .env.local inside this process only. It is never printed, logged or written anywhere;
@@ -8,7 +9,7 @@ import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } fr
 import { basename } from 'node:path';
 
 const MODEL = 'gemini-nano-banana-3'; // AI Studio docs, models/gemini-nano-banana-3 (Stable), checked 2026-12-09
-const CAP = 40;
+const CAP = 65;
 const LOG = '_captures/api-calls.log';
 const [input, outDir] = process.argv.slice(2);
 if (!input || !outDir) { console.error('usage: node scripts/depth-layers.mjs <input.png> <outDir>'); process.exit(2); }

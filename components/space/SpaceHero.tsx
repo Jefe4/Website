@@ -1,10 +1,10 @@
-// Space home hero (branch space-home, 11 Dec 2026; r4). Server component.
-// r4: the globe is an atmospheric backdrop behind the headline. It is not presented as any particular app: every panel,
-// heading and link that framed it as Perspective or Watchtower is gone (Jeffrey, 11:33 AM ET). On wide screens with motion
-// allowed the stage is pinned while you scroll: the headline sits in front of the globe, the globe keeps turning and
-// grows, then the headline and globe fade and hand off to the work below. Phones, reduced motion and no script get the
-// plain stacked layout. The globe and the stars are drawn after load by lib/space/engine.ts (via SpaceBoot).
-// Styles: app/space-home.css. Wording: lib/space/copy.ts.
+// Space home hero (branch layered-scenes, 11 Dec 2026; Phase 1 of the layered-scenes brief). Server component.
+// Stack, back to front: far layer (generated nebula), code-drawn stars, headline, code-drawn globe, near layer (generated
+// dust and ice at the corners). At rest the globe sits low and only its top edge meets the bottom of the headline's second
+// line; as you scroll the globe rises over the words and grows while the near layer passes the camera.
+// The scene pictures are NOT in this markup: they are added after the page has loaded (SpaceBoot), so nothing but the
+// headline paints first. Without script a <noscript> picture shows the far layer behind the headline.
+// The globe is not presented as any particular app (r4). Styles: app/space-home.css. Wording: lib/space/copy.ts.
 import { COPY } from '@/lib/space/copy';
 import { assertNoSampleInProduction } from '@/lib/space/guard';
 import SpaceBoot from './SpaceBoot';
@@ -24,28 +24,37 @@ export default function SpaceHero() {
       <section className="sh-hero" id="space" aria-labelledby="sh-title" data-sh-root="">
         <a className="sh-skip" href="#after-globe">{COPY.skip}</a>
         <div className="sh-stage" data-sh-stage="" data-step="1">
+          {/* 1. far layer: generated nebula and distant stars */}
+          <div className="sh-far" data-sh-far="" aria-hidden="true">
+            <noscript>
+              <img className="sh-layer-img" src="/assets/scenes/scene-far-1600.webp" srcSet="/assets/scenes/scene-far-960.webp 960w, /assets/scenes/scene-far-1600.webp 1600w, /assets/scenes/scene-far-2560.webp 2560w" sizes="100vw" width={1600} height={900} alt="" />
+            </noscript>
+          </div>
+          {/* 2. code-drawn stars */}
           <div className="sh-sky" aria-hidden="true">
-            {/* Plain colour where the three nebula layers will go (far, middle, near). No generated art yet. */}
-            <div className="sh-neb sh-neb-far" data-nebula="far" />
-            <div className="sh-neb sh-neb-mid" data-nebula="mid" />
-            <div className="sh-neb sh-neb-near" data-nebula="near" />
             <canvas className="sh-stars" data-sh-stars="" />
           </div>
 
+          {/* 3. headline */}
+          <div className="sh-arrive">
+            <p className="sh-eyebrow">{COPY.eyebrow}</p>
+            <h1 id="sh-title" className="sh-title"><span className="sh-l1">{COPY.title1}</span> <em className="sh-l2">{COPY.title2}</em></h1>
+            <p className="sh-hint" aria-hidden="true">{COPY.scrollHint + ' ↓'}</p>
+          </div>
+
+          {/* 4. code-drawn globe */}
           <div className="sh-globe-box" aria-hidden="true">
             <canvas className="sh-globe" data-sh-globe="" />
           </div>
 
-          <div className="sh-arrive">
-            <p className="sh-eyebrow">{COPY.eyebrow}</p>
-            <h1 id="sh-title" className="sh-title">{COPY.title1}<em>{COPY.title2}</em></h1>
-            <p className="sh-hint" aria-hidden="true">{COPY.scrollHint + ' ↓'}</p>
-          </div>
+          {/* 5. near layer: generated dust and ice at the corners */}
+          <div className="sh-near" data-sh-near="" aria-hidden="true" />
         </div>
       </section>
       <div className="sh-under" id="after-globe">
         <div className="sh-under-copy">
           <p className="sh-intro">{COPY.intro}</p>
+          <p className="sh-scenes-note">{COPY.scenesNote}</p>
           <p className="sh-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'}</p>
         </div>
         <div className="sh-ctas">
