@@ -76,7 +76,7 @@ const section = (page: Page) => page.locator('#ask');
 const log = (root: ReturnType<Page['locator']>) => root.getByRole('log', { name: 'Conversation' });
 
 test('home: the Ask section opens on the chat; a second tab keeps the evidence matcher', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   const a = section(page);
   await expect(a.getByRole('tab', { name: 'Ask a question' })).toHaveAttribute('aria-selected', 'true');
   await expect(a.getByRole('tab', { name: 'Match a job description' })).toHaveAttribute('aria-selected', 'false');
@@ -94,7 +94,7 @@ test('home: the Ask section opens on the chat; a second tab keeps the evidence m
 });
 
 test('chat: asking shows the answer with its links, suggestions change, the field takes 200 characters', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   const a = section(page);
   const field = a.getByLabel('Your question', { exact: true });
   await expect(field).toHaveAttribute('maxlength', '200');
@@ -124,7 +124,7 @@ test('chat: asking shows the answer with its links, suggestions change, the fiel
 });
 
 test('chat: skill answers link to the filter on /projects, and the link works', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   const a = section(page);
   await a.getByLabel('Your question', { exact: true }).fill('Where has he used Python?');
   await a.getByLabel('Your question', { exact: true }).press('Enter');
@@ -136,7 +136,7 @@ test('chat: skill answers link to the filter on /projects, and the link works', 
 });
 
 test('chat: no network request, nothing stored', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   await page.waitForLoadState('networkidle');
   // r2: the space home loads its globe script after the page has loaded; wait for it, so its own files are not counted as the chat's.
   await page.waitForSelector('[data-sh-root][data-ready]');
@@ -196,7 +196,7 @@ test('the floating button is on every page except /es and the print sheet', asyn
 
 test('the floating button is hidden under 360 px wide', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 700 });
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   await expect(page.locator('.ch-fab')).toBeHidden();
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(page.locator('.ch-fab')).toBeVisible();
@@ -220,7 +220,7 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
   test(`axe: chat panel and dialog @${width} ${theme}: no serious or critical issues`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
     const a = section(page);
     await a.getByLabel('Your question', { exact: true }).fill('Tell me about Dog Watchdog');
     await a.getByLabel('Your question', { exact: true }).press('Enter');
@@ -239,7 +239,7 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
 test('"Things you can ask": beside the chat at 1440, under it at 390; six topics, aria-pressed, clicking asks', async ({ browser }) => {
   for (const [w, beside] of [[1440, true], [390, false]] as const) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-    await page.goto('/');
+    await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
     const a = page.locator('#ask');
     const menu = a.getByRole('complementary');
     await expect(menu.getByRole('heading', { name: 'Things you can ask' })).toBeVisible();
@@ -278,7 +278,7 @@ test('the floating button: the dialog keeps the panel collapsed behind "Things y
 });
 
 test('one-word questions work in the page: "projects" gets the overview, not a dead end', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   const a = page.locator('#ask');
   await a.getByLabel('Your question', { exact: true }).fill('projects');
   await page.keyboard.press('Enter');

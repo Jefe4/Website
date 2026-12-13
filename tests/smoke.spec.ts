@@ -29,7 +29,7 @@ for (const route of ALL_PAGES) {
 
 test('threat demo: Play, Next step, Reset, keyboard, stops at 5', async ({ page }) => {
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the threat demo is on Liquid's home
   const demo = page.locator('#demo');
   await expect(demo).toContainText('Concept simulation');
   const status = demo.getByText(/^Step \d of 5$/);
@@ -247,7 +247,9 @@ test('/es is served as Spanish', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/');
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click(); // Standard r3: Español is in the Menu on Standard's home
   await expect(page.getByRole('link', { name: 'Español' })).toHaveAttribute('href', '/es/');
+  await expect(page.getByRole('link', { name: 'Español' })).toHaveAttribute('lang', 'es');
 });
 
 test('dark mode: follows the system, the Home button overrides it and is remembered; screenshots are not filtered', async ({ browser }) => {
@@ -258,16 +260,19 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   // Home follows the theme like every other page (live fix 5, 10 Dec 2026); since the Standard engineering look (11 Dec 2026)
   // its bands have their own navy and off-white.
   expect(await bg()).toBe('rgb(16, 26, 37)');
-  const button = page.locator('header').getByRole('button', { name: 'Light' });
+  // Standard r3: on Standard's home the light or dark button is in the menu bar's Menu
+  await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
+  const button = page.locator('.std-bar').getByRole('button', { name: 'Light' });
   await button.click();
   expect(await bg()).toBe('rgb(241, 241, 236)');
-  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  await expect(page.locator('.std-bar').getByRole('button', { name: 'Dark' })).toBeVisible();
   // r2 A3 (13 Dec 2026): the other Standard pages share home's off-white and navy bands.
   await page.goto('/board/');
   expect(await bg()).toBe('rgb(241, 241, 236)');
   await page.goto('/');
   // Live fix 4 (10 Dec 2026): the saved Light choice now sticks on home too.
-  await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('.std-bar').getByRole('button', { name: 'Dark' })).toBeVisible();
   expect(await bg()).toBe('rgb(241, 241, 236)');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await page.goto('/work/perspective/');
@@ -283,7 +288,7 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
 });
 
 test('home has the "What I am working on" strip with its date', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the Now strip is on Liquid's home
   const now = page.getByRole('region', { name: 'What I am working on now' });
   await expect(now).toContainText('Now · updated 10 December 2026');
   await expect(now.getByRole('link', { name: 'The bigger picture →' })).toHaveAttribute('href', '/story/');

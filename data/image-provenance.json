@@ -170,6 +170,26 @@
    "model": "gemini-nano-banana-3",
    "approval": "Approved: Jeffrey 2026-12-11 11:43 ET app chat (relayed Claude brief + 'Now build and push live'); Claude-chat yes 11:41 ET",
    "date": "2026-12-11"
+  },
+  {
+   "file": "public/media/perspective-globe-loop.{webm,mp4}, public/media/perspective-globe-poster-{960,1920}.webp",
+   "kind": "screen recording",
+   "use": "Standard home hero (r3): an 8 second loop of Perspective's Globe turning, darkened 45%, muted, looping, loaded after the page; the poster is its still frame for reduced motion, Save-Data, no script and before the video plays",
+   "source": "Original screen recording of Jeffrey's own app Perspective: its live web build https://perspective-web-azure.vercel.app, Globe tab, captured 2026-12-13 about 10:00 ET (15:00:43Z) in headless Chromium at 1920x1500 CSS px, device scale 1.4, side panels collapsed, zoomed out two wheel steps, the globe turned by dragging from empty space; cropped to 1400x787 CSS px. No Markets, stock or trading view. No AI, no stock footage, nothing from ~/Documents, ~/Desktop or ~/Downloads; no macOS Screen Recording permission used.",
+   "tool": "Playwright element screenshots, 240 frames (30 fps, 8 s); ffmpeg: 0.5 s dip to dark at the loop point, scaled to 1920x1080, H.264 crf 25 (560,561 B) and VP9 crf 36 (443,336 B), audio removed; posters from frame 15 encoded to WebP by Chromium canvas (36,962 B and 12,690 B). Scripts in the gitignored _captures/r3/.",
+   "model": null,
+   "approval": "Requested in Claude's review-standard-eng-r2-baa4f50.md, Part 3 (hero), 2026-12-13; the caption wording is a draft awaiting Jeffrey's approval",
+   "date": "2026-12-13"
+  },
+  {
+   "file": "public/assets/cs-markets-{640,1024,1600}.webp",
+   "kind": "screen capture",
+   "use": "Perspective case study (/work/perspective/), Markets section: quote board, price chart and economic calendar",
+   "source": "Existing real capture of Perspective's Markets screen, unchanged on 2026-12-13; this entry records the approval to keep it",
+   "tool": "unchanged",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-13 09:55 ET app chat ('Keep the Markets screenshot, it's approved')",
+   "date": "2026-12-13"
   }
  ]
 }

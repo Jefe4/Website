@@ -28,6 +28,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem(KEY, next); } catch { /* storage blocked: still switch for this page */ }
     setTheme(next);
+    window.dispatchEvent(new Event('themechange')); // keeps any other theme button's label in step (Standard r3 menu)
   };
   // Label names the theme you switch to, as in the design ("Dark" while light, "Light" while dark).
   return (

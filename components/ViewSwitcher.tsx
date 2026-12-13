@@ -1,7 +1,7 @@
 // "View this site as" switcher, shared by the five view pages.
 // Light variant matches Main/Board/Zoom/Projects; "room" matches the Control room header.
 
-const VIEWS = [
+export const VIEWS = [
   { key: 'control-room', label: 'Control room', href: '/control-room/' },
   { key: 'editorial', label: 'Editorial', href: '/' },
   { key: 'board', label: 'Board', href: '/board/' },

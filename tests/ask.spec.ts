@@ -11,8 +11,9 @@ const NO_MATCH =
   'Nothing in that text matches something I have evidence for. I only answer from what is on this site. Try naming a skill, a tool or a kind of work.';
 const EMPTY = 'Type a question or paste a job description first.';
 
+// Standard r3 (13 Dec 2026): Standard's home is five bands; this section stays on Liquid's home, so it is tested there.
 async function open(page: Page) {
-  await page.goto('/');
+  await page.goto('/?design=liquid');
   await page.locator('#ask').scrollIntoViewIfNeeded();
   // Release 3: the job-description matcher is the second tab of the Ask section
   await page.getByRole('tab', { name: 'Match a job description' }).click();
@@ -164,7 +165,7 @@ test.describe('Ask about Jeffrey: the page', () => {
   });
 
   test('the nav has an Ask link that lands on the section, and the Board view links to it', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?design=liquid'); // Standard r3: Liquid's header keeps the Ask link and the section
     await page.locator('header a[href="#ask"]').first().click();
     await expect(page).toHaveURL(/#ask$/);
     await expect(page.locator('#ask')).toBeInViewport();

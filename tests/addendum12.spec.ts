@@ -137,6 +137,10 @@ for (const [route, clip] of CLIPS) {
 test('home and projects pages gain no clips or depth layers', async ({ page }) => {
   for (const route of ['/', '/projects/']) {
     await page.goto(route);
-    await expect(page.locator('#depth, #clip, .dp-layer, video')).toHaveCount(0);
+    await expect(page.locator('#depth, #clip, .dp-layer')).toHaveCount(0);
+    // Standard r3 (13 Dec 2026): the only video on home is Standard's hero recording of Perspective (logged in
+    // data/image-provenance.json, tested in tests/space-home.spec.ts); /projects/ has none.
+    await expect(page.locator('video:not(.sh-video)')).toHaveCount(0);
+    await expect(page.locator('video')).toHaveCount(route === '/' ? 1 : 0);
   }
 });

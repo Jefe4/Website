@@ -38,7 +38,7 @@ for (const { width, theme } of [{ width: 1440, theme: 'light' }, { width: 390, t
   test(`axe /#ask with an answer showing @${width} ${theme}: no serious or critical issues`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
     await page.getByRole('tab', { name: 'Match a job description' }).click();
     await page.getByRole('button', { name: 'Try a sample job: AI engineer' }).click();
     await expect(page.locator('#ask tbody tr')).toHaveCount(10);

@@ -14,6 +14,8 @@ test('public/liquid/liquid.css matches its sources (styles/liquid-design.css + t
 test('the switch is on every page and Standard (stored as classic) is the default', async ({ page }) => {
   for (const route of ['/', '/projects/', '/work/board-lab/', '/es/', '/control-room/']) {
     await page.goto(route);
+    // Standard r3: on Standard's home the switch is inside the menu bar's Menu
+    if (route === '/') await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
     await expect(page.getByRole('group', { name: 'Site design' })).toBeVisible();
     expect(await design(page)).toBe('classic');
     await expect(page.getByRole('button', { name: 'Standard', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -22,6 +24,7 @@ test('the switch is on every page and Standard (stored as classic) is the defaul
 
 test('the switch toggles both ways and remembers the choice', async ({ page }) => {
   await page.goto('/');
+  await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click(); // Standard r3: on Standard's home the switch is in the Menu
   await page.getByRole('button', { name: 'Liquid', exact: true }).click();
   await expect(html(page)).toHaveAttribute('data-design', 'liquid');
   await expect(page.getByRole('button', { name: 'Liquid', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -195,7 +198,7 @@ test('Liquid header: no SVG ripple, docked at the top with no gap, fill at least
 test('the switch sits in the header, before Search, with no overlap (all pages, control room too, desktop and phone)', async ({ page }) => {
   const cases: [string, string, number][] = [
     ['/work/board-lab/', 'liquid', 1440], ['/projects/', 'liquid', 1000], ['/control-room/', 'classic', 1440], ['/control-room/', 'liquid', 1440],
-    ['/control-room/', 'classic', 390], ['/work/board-lab/', 'classic', 390], ['/', 'classic', 1440],
+    ['/control-room/', 'classic', 390], ['/work/board-lab/', 'classic', 390], ['/', 'liquid', 1440], // Standard r3: Standard's home has the switch in its Menu (tests/space-home.spec.ts)
   ];
   for (const [route, design, w] of cases) {
     await page.setViewportSize({ width: w, height: w < 500 ? 844 : 900 });
@@ -212,6 +215,8 @@ test('the switch sits in the header, before Search, with no overlap (all pages, 
 });
 
 test('home between 900 and 1279 px: the switch floats, smaller, without the word Design; phones keep a compact one', async ({ page }) => {
+  // Standard r3: on Standard's home the switch lives in the Menu (tests/space-home.spec.ts); Liquid's home keeps the floating one
+  await page.addInitScript(() => localStorage.setItem('design', 'liquid'));
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto('/');
   await expect(page.locator('.ds-label')).toBeHidden();

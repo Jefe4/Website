@@ -8,10 +8,10 @@ import { statSync } from 'node:fs';
 // bottom of the second headline line, then rises over the words and grows; the headline is gone by 25% of the track and the near
 // layer by 30%. Phones and reduced motion get the stacked layout; reduced motion is one still frame. No script gets the far layer
 // as a plain background and the headline. The hero names neither Perspective nor Watchtower (r4) and makes no outside request.
-// Standard (11 Dec 2026): all of the above is now Liquid only. Standard is an engineering look with drawing details: a flat navy
-// hero drawn in thin lines (the globe cropped like a planet's edge, orbital arcs, edge rulers, numbered callouts), the headline
-// bottom left in Inter, mono uppercase labels, off-white reading bands in the light theme, no scene pictures (never requested),
-// no stars, no glow, no pinning, square corners, no shadows. No script always gets Standard, so no script gets no scene picture.
+// Standard (r3, 13 Dec 2026): all of the above is Liquid only. Standard's hero is one real screen recording of Perspective's
+// Globe (self-hosted, muted, looping, darkened, loaded after the page; reduced motion, Save-Data and no script get its still
+// frame), the headline bottom left under a mono label, a thin menu bar at the top, and no drawn ornament anywhere. No script
+// always gets Standard, so no script gets no scene picture.
 
 async function ready(page: Page) { await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '', { timeout: 15000 }); }
 async function toP(page: Page, f: number) {
@@ -40,8 +40,8 @@ for (const design of ['liquid'] as const) {
         expect(track).toBeGreaterThan(3.1); expect(track).toBeLessThan(3.3);
 
         // Layer order, back to front: far, stars, headline, globe, near.
-        const order = await page.locator('.sh-stage').evaluate((st) => [...st.children].map((c) => (c.getAttribute('class') || '').split(' ')[0]).filter((c) => !['sh-eng', 'sh-callouts'].includes(c)));
-        for (const sel of ['.sh-eng', '.sh-callouts']) await expect(page.locator(sel), sel + ' is Standard only').toBeHidden();
+        const order = await page.locator('.sh-stage').evaluate((st) => [...st.children].map((c) => (c.getAttribute('class') || '').split(' ')[0]).filter((c) => !['sh-media', 'sh-caption'].includes(c)));
+        for (const sel of ['.sh-media', '.sh-caption']) await expect(page.locator(sel), sel + ' is Standard only').toBeHidden();
         expect(order).toEqual(['sh-far', 'sh-sky', 'sh-arrive', 'sh-globe-box', 'sh-near']);
         const z = await page.evaluate(() => ['.sh-far', '.sh-sky', '.sh-arrive', '.sh-globe-box', '.sh-near'].map((s) => Number(getComputedStyle(document.querySelector(s)!).zIndex)));
         for (let i = 1; i < z.length; i++) expect(z[i]).toBeGreaterThan(z[i - 1]);
@@ -125,21 +125,23 @@ test.describe('Phase 1: hero images', () => {
 
 test.describe('Standard and Liquid are two designs', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  test('the switch changes the whole format: engineering drawing with no scene pictures in Standard, pinned space scene in Liquid, and back', async ({ page }) => {
+  test('the switch changes the whole format: the still frame of the recording and no scene pictures in Standard, pinned space scene in Liquid, and back', async ({ page }) => {
     const scenes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/assets/scenes/')) scenes.push(r.url()); });
     await page.goto('/?design=classic');
     await ready(page);
     const look = () => page.evaluate(() => {
       const cs = (s: string) => getComputedStyle(document.querySelector(s)!);
-      return { head: cs('.sh-title').fontFamily, weight: cs('.sh-title').fontWeight, italic: cs('.sh-l2').fontStyle, pos: cs('.sh-stage').position, far: cs('.sh-far').display, eng: cs('.sh-eng').display, bg: cs('.sh-hero').backgroundColor };
+      return { head: cs('.sh-title').fontFamily, weight: cs('.sh-title').fontWeight, italic: cs('.sh-l2').fontStyle, pos: cs('.sh-stage').position, far: cs('.sh-far').display, eng: cs('.sh-media').display, bg: cs('.sh-hero').backgroundColor };
     });
     const std = await look();
     expect(std.head).toMatch(/Inter/); expect(std.weight).toBe('500'); expect(std.italic).toBe('normal');
     expect(std.pos).not.toBe('sticky'); expect(std.far).toBe('none'); expect(std.eng).toBe('block'); expect(std.bg).toBe('rgb(11, 17, 24)');
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
     await expect(page.locator('.sh-layer-img')).toHaveCount(0);
-    await page.locator('.ds').getByRole('button', { name: 'Liquid' }).click();
+    // Standard r3: on Standard's home the switch is in the menu bar's Menu
+    await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
+    await page.locator('.std-bar').getByRole('button', { name: 'Liquid' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
     await expect(page.locator('.sh-far img.sh-layer-img')).toHaveCount(1);
@@ -224,17 +226,19 @@ test.describe('resize', () => {
 
 test.describe('without script', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-  test('shows the Standard drawing: the headline and line work, no scene picture, no globe, no capture of any app, no hint; the skip link works', async ({ page }) => {
+  test('shows Standard r3: the headline over the still frame of the recording, no video loaded, no scene picture, no globe, no drawing, no hint; the menu bar links and the skip link work', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
     await expect(page.locator('.sh-globe-box')).toBeHidden();
     await expect(page.locator('.sh-hint')).toBeHidden();
     expect(await page.locator('.sh-far img, .sh-near img').count()).toBe(0);
-    await expect(page.locator('.sh-eng')).toBeVisible();
-    await expect(page.locator('.sh-co-1')).toBeVisible();
-    await expect(page.locator('.sh-near img')).toHaveCount(0);
+    await expect(page.locator('.sh-media')).toBeVisible();
+    expect(await page.locator('.sh-media').evaluate((e) => getComputedStyle(e).backgroundImage)).toMatch(/perspective-globe-poster-1920\.webp/);
+    await expect(page.locator('.sh-video source')).toHaveCount(0);
+    await expect(page.locator('.sh-eng, .sh-callouts')).toHaveCount(0);
     await expect(page.locator('.sh-hero img[src*="capture"], .sh-hero .sh-capture')).toHaveCount(0);
-    await expect(page.locator('.sh-intro')).toBeVisible();
+    // the menu bar needs script (it is shown once the page marks itself as home); without it the site header stays
+    await expect(page.getByRole('link', { name: 'Get in touch' }).first()).toBeVisible();
     await expect(page.locator('.sh-skip')).toHaveAttribute('href', '#after-globe');
     await expect(page.locator('#after-globe')).toHaveCount(1);
   });
@@ -257,8 +261,8 @@ test.describe('keyboard', () => {
 
 test.describe('the globe: drag', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  test('it turns on its own until dragged, then stays where it was left', async ({ page }) => {
-    await page.goto('/'); await ready(page); await page.waitForTimeout(1200);
+  test('it turns on its own until dragged, then stays where it was left (Liquid; Standard r3 shows a recording instead)', async ({ page }) => {
+    await page.goto('/?design=liquid'); await ready(page); await page.waitForTimeout(1200);
     const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
     const a = await shot(); await page.waitForTimeout(700); const b = await shot();
     expect(a).not.toBe(b);
@@ -274,15 +278,27 @@ test.describe('the globe: drag', () => {
 
 test.describe('r4: the hero does not present the globe as Perspective or Watchtower', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
-  test('no panel, no reveal, no app name, no app link, no case-study link inside the hero', async ({ page }) => {
-    await page.goto('/'); await ready(page);
+  test('no panel, no reveal, no app name, no app link, no case-study link inside the hero (Liquid)', async ({ page }) => {
+    await page.goto('/?design=liquid'); await ready(page);
     for (const sel of ['.sh-part', '.sh-face', '.sh-frame', '.sh-reveal', '.sh-controls', '.sh-turn', '.sh-links', '.sh-capture', '[data-turn]', '[data-face]', '[data-part]']) await expect(page.locator('.sh-hero ' + sel), sel).toHaveCount(0);
     expect(await page.locator('.sh-hero a[href*="perspective"], .sh-hero a[href*="watchtower"], .sh-under a[href*="perspective"], .sh-under a[href*="watchtower"]').count()).toBe(0);
-    const text = await page.evaluate(() => document.querySelector('.sh-hero')!.textContent || '') + await page.evaluate(() => '' + ' ' + (document.querySelector('.sh-under')!.textContent || '') + ' ' + Array.from(document.querySelectorAll('.sh-hero [aria-label], .sh-hero [alt]')).map((e) => (e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('alt') || '')).join(' '));
+    // Standard r3's caption (display: none in Liquid) is checked in its own test below
+    const text = await page.evaluate(() => { const c = document.querySelector('.sh-hero')!.cloneNode(true) as HTMLElement; c.querySelector('.sh-caption')?.remove(); return c.textContent || ''; }) + await page.evaluate(() => '' + ' ' + (document.querySelector('.sh-under')!.textContent || '') + ' ' + Array.from(document.querySelectorAll('.sh-hero [aria-label], .sh-hero [alt]')).map((e) => (e.getAttribute('aria-label') || '') + ' ' + (e.getAttribute('alt') || '')).join(' '));
     for (const bad of [/perspective/i, /watchtower/i, /two apps/i, /two of my apps/i, /case study/i, /\blive\b/i, /\bsample\b/i, /placeholder/i, /today/i, /headline/i, /Take a look/, /\[[^\]]*\]/]) expect(text, String(bad)).not.toMatch(bad);
     await expect(page.locator('.sh-intro')).toHaveText('The globe above is drawn in code. Every app screen further down is a real capture of something I built, with an honest account of what is finished.');
     expect(await page.locator('#work a[href="/work/perspective/"]').count()).toBeGreaterThan(0);
     expect(await page.locator('#work a[href="/work/watchtower/"]').count()).toBeGreaterThan(0);
+  });
+});
+
+test.describe('r3: the Standard hero names Perspective only in its caption', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('the caption says it is a screen recording of Perspective; no link, no other app name, no case-study wording in the hero', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    await expect(page.locator('.sh-caption')).toHaveText('Screen recording of Perspective, an app I built.');
+    expect(await page.locator('.sh-hero a:not(.sh-skip)').count()).toBe(0);
+    const text = await page.locator('.sh-hero').evaluate((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelector('.sh-caption')?.remove(); return c.textContent || ''; });
+    for (const bad of [/perspective/i, /watchtower/i, /case study/i, /\blive\b/i, /\bsample\b/i, /placeholder/i, /\[[^\]]*\]/]) expect(text, String(bad)).not.toMatch(bad);
   });
 });
 
@@ -363,217 +379,262 @@ test.describe('Standard: no scene pictures', () => {
   }
 });
 
-test.describe('Standard: engineering drawing', () => {
+// ---------- Standard r3 (13 Dec 2026): Claude's review of baa4f50, Part 3 ----------
+// The hero is one real screen recording of Perspective's Globe (data/image-provenance.json), darkened, edge to edge from the
+// top, under a thin menu bar. No drawn ornament anywhere: no rulers, arcs, markers, numbered boxes, grid or title block.
+const POSTER = /\/media\/perspective-globe-poster-(960|1920)\.webp/;
+const MENU = (page: Page) => page.locator('.std-bar').getByRole('button', { name: 'Menu' });
+const r3Sizes = [[1440, 900, false], [1280, 720, false], [1024, 768, false], [900, 700, false], [820, 1180, true], [390, 844, true], [360, 640, true]] as const;
+for (const [w, h, mob] of r3Sizes) {
   for (const scheme of ['light', 'dark'] as const) {
-    test.describe('desktop, ' + scheme, () => {
-      test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', colorScheme: scheme });
-      test('navy hero drawn in lines: the globe cropped like a planet edge, orbital arcs, rulers, numbered callouts, a ruled kicker, the headline bottom left; flat; axe clean', async ({ page }) => {
+    test.describe('Standard r3: the hero at ' + w + 'x' + h + ', ' + scheme, () => {
+      test.use({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce', colorScheme: scheme });
+      test('from the very top under a see-through bar: the still frame darkened, label above the headline bottom left, the caption clear of everything, nothing drawn; axe clean', async ({ page }) => {
         await page.goto('/'); await ready(page);
-        const bg = (s: string) => page.locator(s).first().evaluate((e) => getComputedStyle(e).backgroundColor);
-        expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(241, 241, 236)' : 'rgb(16, 26, 37)');
-        for (const s of ['.sh-hero', '#work', 'header.ddf8e3cd', 'footer.dc34dde5']) expect(await bg(s), s).toBe(NAVY);
-        await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
-        const hero = (await page.locator('.sh-hero').boundingBox())!;
-        expect(hero.height).toBeGreaterThan(560); expect(hero.height).toBeLessThan(900);
-        // the headline: Inter, medium, tight, set bottom left
-        const t = (await page.locator('.sh-title').boundingBox())!;
-        expect(await page.locator('.sh-title').evaluate((e) => { const c = getComputedStyle(e); return [c.fontFamily.includes('Inter'), c.fontWeight, c.fontStyle, parseFloat(c.letterSpacing) < 0].join(' '); })).toBe('true 500 normal true');
-        expect(t.x).toBeLessThan(100);
-        expect(t.y + t.height).toBeGreaterThan(hero.y + hero.height * 0.7);
-        // the kicker: mono, uppercase, in a ruled box at the top left
-        expect(await page.locator('.sh-eyebrow').evaluate((e) => { const c = getComputedStyle(e); return [c.fontFamily.includes('JetBrains'), c.textTransform, c.borderTopWidth, c.borderLeftWidth].join(' '); })).toBe('true uppercase 1px 1px');
-        // the globe: the canvas fills the hero, the sphere's centre is outside it (lower right), so only its edge shows;
-        // no glow; the top left of the canvas is empty and the bottom right is sphere
-        expect(await page.locator('.sh-hero').evaluate((e) => getComputedStyle(e).getPropertyValue('--sh-glow').trim())).toMatch(/^(#0000|#00000000|rgba\(0, 0, 0, 0\)|transparent)$/);
-        const gy = await page.locator('.sh-globe').evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue('--sh-gy')));
-        expect(gy).toBeGreaterThan(1);
-        const px = await page.locator('.sh-globe').evaluate((c) => {
-          const cv = c as HTMLCanvasElement; const x = cv.getContext('2d')!;
-          const a = (fx: number, fy: number) => x.getImageData(Math.floor(cv.width * fx), Math.floor(cv.height * fy), 1, 1).data[3];
-          return { tl: a(0.1, 0.1), br: a(0.95, 0.95), w: cv.getBoundingClientRect().width };
+        const g = await page.evaluate(() => {
+          const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+          const ov = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+          const hero = box('.sh-hero'), bar = box('.std-bar'), t = box('.sh-title'), ey = box('.sh-eyebrow'), cap = box('.sh-caption');
+          const fabEl = document.querySelector('.ch-fab'); const fab = fabEl ? fabEl.getBoundingClientRect() : null;
+          const media = document.querySelector('.sh-media')!;
+          return {
+            heroTop: hero.top + scrollY, heroW: hero.width, heroH: hero.height, barTop: bar.top, barH: bar.height,
+            barBg: getComputedStyle(document.querySelector('.std-bar')!).backgroundColor,
+            tTop: t.top, tBottom: t.bottom, tLeft: t.left, eyBottom: ey.bottom, eyLeft: ey.left,
+            capVisible: cap.width > 0, capHitsText: ov(cap, t) || ov(cap, ey), capHitsFab: fab ? ov(cap, fab) : false, capRight: cap.right, capBottom: cap.bottom,
+            poster: getComputedStyle(media).backgroundImage, shade: getComputedStyle(media, '::after').backgroundColor,
+            drawn: document.querySelectorAll('.sh-eng, .sh-callouts, .sh-co, .sh-hero svg').length,
+            sideways: document.documentElement.scrollWidth - innerWidth, ih: innerHeight, iw: innerWidth,
+          };
         });
-        expect(px.tl, 'top left of the canvas is empty').toBe(0);
-        expect(px.br, 'bottom right is the sphere').toBeGreaterThan(200);
-        expect(px.w).toBeGreaterThan(1400);
-        // line work and callouts, decorative only
-        await expect(page.locator('.sh-eng')).toBeVisible();
-        await expect(page.locator('.sh-eng')).toHaveAttribute('aria-hidden', 'true');
-        await expect(page.locator('.sh-eng ellipse')).toHaveCount(3);
-        expect(await page.locator('.sh-eng-ticks line').count()).toBeGreaterThan(60);
-        await expect(page.locator('.sh-callouts')).toHaveAttribute('aria-hidden', 'true');
-        // r2 A1: numbered balloons only, no words
-        await expect(page.locator('.sh-co')).toHaveCount(2);
-        await expect(page.locator('.sh-co')).toHaveText(['01', '02']);
-        for (const s of ['.sh-co-1', '.sh-co-2']) await expect(page.locator(s)).toBeVisible();
-        expect(await page.locator('.sh-co-1').evaluate((e) => getComputedStyle(e, '::before').borderTopWidth)).toBe('1px');
-        await expect(page.locator('.sh-scenes-gen')).toBeHidden();
-        expect(await flatIssues(page)).toEqual([]);
+        expect(g.heroTop).toBe(0); expect(Math.round(g.heroW)).toBe(w);
+        expect(g.barTop).toBe(0); expect(g.barH).toBeLessThanOrEqual(64); expect(g.barBg).toBe('rgba(0, 0, 0, 0)');
+        expect(g.poster).toMatch(POSTER); expect(g.shade).toBe('rgba(5, 8, 12, 0.45)');
+        expect(g.eyBottom).toBeLessThanOrEqual(g.tTop + 1); expect(Math.abs(g.eyLeft - g.tLeft)).toBeLessThan(2);
+        expect(g.tLeft).toBeLessThanOrEqual(Math.max(72, g.iw * 0.06) + 1); expect(g.tBottom).toBeLessThanOrEqual(Math.min(g.ih, g.heroH));
+        expect(g.tTop).toBeGreaterThan(g.barH);
+        expect(g.capVisible).toBe(true); expect(g.capHitsText).toBe(false); expect(g.capHitsFab).toBe(false);
+        expect(g.capRight).toBeLessThanOrEqual(g.iw); expect(g.capBottom).toBeLessThanOrEqual(g.heroH);
+        await expect(page.locator('.sh-caption')).toHaveText('Screen recording of Perspective, an app I built.');
+        expect(g.drawn).toBe(0); expect(g.sideways).toBeLessThanOrEqual(0);
+        await page.waitForTimeout(800);
+        await expect(page.locator('.sh-video source')).toHaveCount(0);
+        await expect(page.locator('.sh-video')).toBeHidden();
         expect(await axeHero(page)).toEqual([]);
       });
-
-      test('below the hero: numbered dimension-line heads, a mosaic of real captures, three skill columns, a ruled experience table, a title-block footer; axe clean', async ({ page }) => {
-        await page.goto('/'); await ready(page);
-        const nums = await page.evaluate(() => [['#work', '.dd0f0a46'], ['#demo', '.dd0f0a46'], ['#ask', '.dd0f0a46'], ['#experience', '.d3eacecf'], ['#about', '.dfbfe816'], ['#contact', '.dfbfe816']].map(([s, h]) => {
-          const el = document.querySelector(s + ' ' + h)!; const c = getComputedStyle(el), a = getComputedStyle(el, '::after');
-          return [getComputedStyle(el, '::before').content, c.fontFamily.includes('Inter'), c.fontWeight, c.borderTopWidth, a.borderLeftWidth, a.borderRightWidth].join(' ');
-        }));
-        expect(nums).toEqual(['01', '02', '03', '04', '05', '06'].map((n) => '"' + n + '" true 500 1px 1px 1px'));
-        // the mosaic: the first project wide (picture beside text), then a three-column grid with the second and last tiles
-        // two columns wide; each picture is the app's own capture, uncropped in its pixels, with its tag in a strip above it (r2 A5)
-        const rows = page.locator('#work article');
-        await expect(rows).toHaveCount(8);
-        const p1 = await page.locator('#p1').evaluate((a) => { const pic = a.querySelector('.d40eaa52')!.getBoundingClientRect(), h = a.querySelector('h3')!.getBoundingClientRect(); return { pic: pic.x + pic.width, h: h.x }; });
-        expect(p1.h).toBeGreaterThanOrEqual(p1.pic);
-        const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
-        const [w2, w3, w8] = [await w('#p2'), await w('#p3'), await w('#p8')];
-        expect(w2 / w3).toBeGreaterThan(1.9); expect(w8 / w3).toBeGreaterThan(1.9);
-        // the captures load lazily: bring each tile into view and wait for its picture before reading it
-        for (const r of await rows.all()) { await r.scrollIntoViewIfNeeded(); }
-        await page.waitForFunction(() => [...document.querySelectorAll('#work article img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
-        const tiles = await rows.evaluateAll((els) => els.map((a) => {
-          const pic = a.querySelector('.d40eaa52, .de0f1b89')!.getBoundingClientRect(), lab = a.querySelector('.d2240b9e')!.getBoundingClientRect();
-          const img = a.querySelector('img') as HTMLImageElement | null; const c = getComputedStyle(a);
-          return { onPic: Math.abs(lab.x - pic.x) < 2 && lab.bottom <= pic.top + 1 && pic.top - lab.bottom < 2, mono: getComputedStyle(a.querySelector('.d2240b9e')!).fontFamily.includes('JetBrains'), border: c.borderTopWidth, fit: img ? getComputedStyle(img).objectFit : 'none', natural: img ? img.naturalWidth : 0 };
-        }));
-        for (const t of tiles) { expect(t.onPic).toBe(true); expect(t.mono).toBe(true); expect(t.border).toBe('1px'); expect(t.fit).toBe('cover'); expect(t.natural).toBeGreaterThan(200); }
-        // r2 A2 (Jeffrey, 13 Dec 06:31 ET): the stack line and the "How it was built" line show on every tile that has them
-        // (the markup has 7 stack lines, none on #p3, and 7 how-built lines, none on #p8; every tile shows at least one)
-        await expect(page.locator('#work .db20dc21')).toHaveCount(7);
-        expect(await page.locator('#work article').evaluateAll((els) => els.every((a) => a.querySelector('.db20dc21, .dd5526a4')))).toBe(true);
-        for (const e of await page.locator('#work .db20dc21, #work .dd5526a4').all()) {
-          await expect(e).toBeVisible();
-          expect(await e.evaluate((n) => { const r = n.getBoundingClientRect(); const c = getComputedStyle(n); return r.width > 100 && r.height > 10 && c.clipPath === 'none' && parseFloat(c.fontSize) >= 12; })).toBe(true);
-        }
-        expect(await page.locator('#work .dd5526a4').count()).toBeGreaterThanOrEqual(7);
-        await expect(page.locator('#p5')).toContainText('all against test servers on my own computer');
-        await expect(page.locator('#p5 .db20dc21')).toBeVisible();
-        for (const href of ['/work/perspective/', '/work/watchtower/']) expect(await page.locator('#work a[href="' + href + '"]').count()).toBeGreaterThan(0);
-        // skills: three columns, a rule above each
-        expect(await page.locator('#experience .pf-skillgroups').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
-        for (const b of await page.locator('#experience .pf-sg').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopWidth))) expect(b).toBe('2px');
-        // experience: a ruled table, title | organisation | date on one line
-        const er = await page.locator('#experience .d96d85e5').first().evaluate((r) => { const b = (s: string) => r.querySelector(s)!.getBoundingClientRect(); return { grid: getComputedStyle(r).display, rule: getComputedStyle(r).borderTopWidth, t: b('.d21a1be8'), o: b('.d291b3e9'), d: b('.dee8035b') }; });
-        expect(er.grid).toBe('grid'); expect(er.rule).toBe('1px');
-        expect(er.t.x).toBeLessThan(er.o.x); expect(er.o.x).toBeLessThan(er.d.x); expect(Math.abs(er.t.y - er.d.y)).toBeLessThan(12);
-        // footer: a title block, ruled cells in mono
-        const foot = await page.locator('footer.dc34dde5 .dac3d14f').evaluate((e) => { const c = getComputedStyle(e); return [c.display, c.fontFamily.includes('JetBrains'), c.textTransform, getComputedStyle(e.firstElementChild!).borderTopWidth].join(' '); });
-        expect(foot).toBe('grid true uppercase 1px');
-        await expect(page.locator('footer')).toContainText('Jeffrey Gomez');
-        // square outline buttons with an amber hover
-        const cta = page.locator('.sh-cta-2').first();
-        await cta.hover(); await page.waitForTimeout(250);
-        expect(await cta.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(242, 169, 59)');
-        const res = await new AxeBuilder({ page }).analyze();
-        expect(res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
-      });
     });
   }
+}
 
-  test.describe('phone', () => {
-    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
-    test('the drawing fits: kicker above the headline over the planet edge (no balloons on a phone); the mosaic and skills go to one column; nothing scrolls sideways', async ({ page }) => {
-      await page.goto('/'); await ready(page);
-      const y = await page.evaluate(() => ['.sh-eyebrow', '.sh-title'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
-      for (let i = 1; i < y.length; i++) expect(y[i]).toBeGreaterThan(y[i - 1]);
-      await expect(page.locator('.sh-callouts')).toBeHidden();
-      const t = (await page.locator('.sh-title').boundingBox())!;
-      expect(t.x + t.width).toBeLessThanOrEqual(390);
-      const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
-      expect(Math.abs((await w('#p2')) - (await w('#p3')))).toBeLessThan(2);
-      expect(await page.locator('#experience .pf-skillgroups').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(1);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-      expect(await axeHero(page)).toEqual([]);
-    });
-  });
-
-  test.describe('reduced motion', () => {
-    test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-    test('the globe is one still frame and nothing in the hero drifts on scroll', async ({ page }) => {
-      await page.goto('/'); await ready(page); await page.waitForTimeout(500);
-      const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
-      const box = () => page.evaluate(() => ['.sh-globe-box', '.sh-title'].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(r.width), getComputedStyle(document.querySelector(s)!).transform].join(' '); }));
-      const a = await shot(), b0 = await box(); await page.waitForTimeout(900);
-      expect(await shot()).toBe(a);
-      await page.evaluate(() => window.scrollTo(0, 300)); await page.waitForTimeout(300);
-      expect(await box()).toEqual(b0);
-      for (const s of ['.sh-globe-box', '.sh-title']) expect(await page.locator(s).evaluate((e) => getComputedStyle(e).transform), s).toBe('none');
-    });
-  });
-
-  test.describe('motion allowed', () => {
-    test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-    test('the globe turns slowly; on scroll the headline drifts up a little and the planet down a little, without scaling or tilting', async ({ page }) => {
-      await page.goto('/'); await ready(page); await page.waitForTimeout(1000);
-      const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
-      const a = await shot(); await page.waitForTimeout(700); expect(await shot()).not.toBe(a);
-      const w0 = await globeWidth(page);
-      const ty = (s: string) => page.locator(s).evaluate((e) => new DOMMatrixReadOnly(getComputedStyle(e).transform).m42);
-      await page.evaluate(() => window.scrollTo(0, 450)); await page.waitForTimeout(400);
-      expect(await globeWidth(page)).toBe(w0);
-      const tTitle = await ty('.sh-title'), tGlobe = await ty('.sh-globe-box');
-      expect(tTitle).toBeLessThan(-5); expect(tTitle).toBeGreaterThan(-60);
-      expect(tGlobe).toBeGreaterThan(3); expect(tGlobe).toBeLessThan(30);
-      expect(await scaleOf(page, '.sh-globe-box')).toBeCloseTo(1, 3);
-    });
-  });
-});
-
-// ---------- Standard r2 (13 Dec 2026): Claude's review of 2b39e74, items A1-A5 and B6-B8 ----------
-const r2Sizes = [[1440, 900, false], [1280, 720, false], [1100, 700, false], [1024, 768, false], [900, 700, false], [820, 1180, true], [390, 844, true], [360, 640, true]] as const;
-test.describe('Standard r2: the hero at eight sizes', () => {
-  for (const [w, h, mob] of r2Sizes) {
-    for (const scheme of ['light', 'dark'] as const) {
-      test.describe(w + 'x' + h + ', ' + scheme, () => {
-        test.use({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce', colorScheme: scheme });
-        test('B6 the switch never covers the scroll hint; B7 the kicker keeps a right margin; B8 no marker touches the headline; A1 no balloon carries words; A4 "drawn in code" once', async ({ page }) => {
-          await page.goto('/'); await ready(page);
-          const g = await page.evaluate(() => {
-            const vis = (e: Element) => getComputedStyle(e).display !== 'none' && getComputedStyle(e.parentElement!).display !== 'none';
-            const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-            const ov = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-            const hint = box('.sh-hint'), t = box('.sh-title'), ey = box('.sh-eyebrow');
-            const marks = [...document.querySelectorAll('.sh-eng-marks rect')].filter((m) => getComputedStyle(m.parentElement!).display !== 'none').map((m) => m.getBoundingClientRect());
-            const cos = [...document.querySelectorAll('.sh-co')].filter(vis);
-            const words = (document.querySelector('.sh-hero')!.textContent || '') + ' ' + (document.querySelector('.sh-under') as HTMLElement).innerText + ' ' + (document.querySelector('.sh-hero') as HTMLElement).innerText;
-            return {
-              hintDs: ov(hint, box('.ds')), hintFab: ov(hint, box('.ch-fab')), hintInView: hint.bottom <= innerHeight + 1,
-              eyGap: innerWidth - ey.right, eyLeft: ey.left, markOnTitle: marks.some((m) => ov(m, t)), markOnEy: marks.some((m) => ov(m, ey)),
-              coText: cos.map((c) => (c.textContent || '').trim()), coHit: cos.some((c) => { const r = c.getBoundingClientRect(); return ov(r, t) || ov(r, ey) || r.right > innerWidth; }),
-              visibleDrawn: ((document.querySelector('.sh-under') as HTMLElement).innerText.match(/drawn in code/gi) || []).length + ((document.querySelector('.sh-hero') as HTMLElement).innerText.match(/drawn in code/gi) || []).length,
-              words: words.length,
-            };
-          });
-          expect(g.hintDs, 'switch over the hint').toBe(false);
-          expect(g.hintFab, 'chat button over the hint').toBe(false);
-          expect(g.hintInView).toBe(true);
-          expect(g.eyGap, 'kicker right margin').toBeGreaterThanOrEqual(Math.min(20, g.eyLeft) - 1);
-          expect(g.markOnTitle, 'marker on the headline').toBe(false);
-          expect(g.markOnEy, 'marker under the kicker').toBe(false);
-          for (const t of g.coText) expect(t).toMatch(/^\d\d$/);
-          expect(g.coHit).toBe(false);
-          expect(g.visibleDrawn, '"drawn in code" on screen in the hero and the text under it').toBe(1);
-          expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        });
-      });
-    }
-  }
-});
-
-test.describe('Standard r2: A1 balloons start at the fixed orbit markers', () => {
+test.describe('Standard r3: the recording', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  test('two numbered balloons, each leader line starting at a marker on an orbit (not on the turning globe), no words, no pin', async ({ page }) => {
+  test('loads after the page, self-hosted, muted, looping, inline, no controls; fades in over the still frame; pauses off screen; each file at most 900 KB', async ({ page }) => {
+    const media: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('perspective-globe')) media.push(r.url()); });
     await page.goto('/'); await ready(page);
-    const g = await page.evaluate(() => {
-      const m = [...document.querySelectorAll('.sh-eng-marks rect')].map((r) => { const b = r.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
-      const c = [...document.querySelectorAll('.sh-co')].map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y + b.height / 2, getComputedStyle(e, '::after').content, getComputedStyle(e, '::before').borderTopWidth]; });
-      return { m, c };
+    const v = page.locator('.sh-video');
+    await expect(v.locator('source')).toHaveCount(2, { timeout: 10000 });
+    expect(await v.locator('source').evaluateAll((s) => s.map((e) => e.getAttribute('src') + ' ' + e.getAttribute('type')))).toEqual(['/media/perspective-globe-loop.webm video/webm', '/media/perspective-globe-loop.mp4 video/mp4']);
+    expect(await v.evaluate((e) => { const x = e as HTMLVideoElement; return [x.muted, x.loop, x.playsInline, x.controls, x.autoplay].join(); })).toBe('true,true,true,false,false');
+    await expect(page.locator('.sh-media')).toHaveAttribute('data-playing', '', { timeout: 15000 });
+    await expect.poll(() => v.evaluate((e) => (e as HTMLVideoElement).currentTime), { timeout: 10000 }).toBeGreaterThan(0.3);
+    await expect.poll(() => v.evaluate((e) => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0.95);
+    expect(media.every((u) => new URL(u).origin === new URL(page.url()).origin)).toBe(true);
+    for (const f of ['perspective-globe-loop.mp4', 'perspective-globe-loop.webm']) expect(statSync('public/media/' + f).size, f).toBeLessThanOrEqual(900 * 1024);
+    for (const f of ['perspective-globe-poster-1920.webp', 'perspective-globe-poster-960.webp']) expect(statSync('public/media/' + f).size, f).toBeLessThanOrEqual(80 * 1024);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(() => v.evaluate((e) => (e as HTMLVideoElement).paused), { timeout: 5000 }).toBe(true);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => v.evaluate((e) => (e as HTMLVideoElement).paused), { timeout: 5000 }).toBe(false);
+  });
+  test('Save-Data never loads it; Liquid never loads the recording or its still frame; switching to Liquid stops it', async ({ page, context }) => {
+    const media: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('perspective-globe')) media.push(r.url()); });
+    await page.goto('/?design=liquid'); await ready(page); await page.waitForTimeout(1500);
+    expect(media).toEqual([]);
+    await expect(page.locator('.sh-media, .sh-caption')).toHaveCount(2);
+    await expect(page.locator('.sh-media')).toBeHidden(); await expect(page.locator('.sh-caption')).toBeHidden();
+    const saver = await context.newPage();
+    await saver.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+    await saver.goto('/?design=classic'); await ready(saver); await saver.waitForTimeout(1500);
+    await expect(saver.locator('.sh-video source')).toHaveCount(0);
+    await saver.close();
+    await page.goto('/?design=classic'); await ready(page);
+    await expect(page.locator('.sh-media')).toHaveAttribute('data-playing', '', { timeout: 15000 });
+    await MENU(page).click();
+    await page.locator('.std-bar').getByRole('button', { name: 'Liquid' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
+    await expect.poll(() => page.locator('.sh-video').evaluate((e) => (e as HTMLVideoElement).paused)).toBe(true);
+    await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
+  });
+});
+
+test.describe('Standard r3: the menu bar', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('one thin row: the name, Work, Experience, About, Get in touch, then Menu; see-through at the top, solid navy once scrolled', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    const bar = page.locator('.std-bar');
+    await expect(bar.locator('.std-name')).toHaveText('Jeffrey Gomez');
+    const links = bar.getByRole('navigation', { name: 'Main' }).getByRole('link');
+    expect(await links.evaluateAll((a) => a.map((e) => e.textContent + ' ' + e.getAttribute('href')))).toEqual(['Work #work', 'Experience #experience', 'About #who', 'Get in touch #contact']);
+    await expect(MENU(page)).toHaveAttribute('aria-expanded', 'false');
+    const tops = await bar.locator('.std-name, .std-link, .std-menu-btn').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
+    expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(64);
+    expect(await bar.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    await page.evaluate(() => window.scrollTo(0, 900)); 
+    await expect.poll(() => bar.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(NAVY);
+    expect(await bar.evaluate((e) => getComputedStyle(e).position)).toBe('fixed');
+    for (const id of ['work', 'experience', 'who', 'contact']) await expect(page.locator('#' + id)).toHaveCount(1);
+  });
+  test('Menu: opens with focus on its first item, holds Ask, Espanol, Search, light or dark, Standard or Liquid and the five views; Escape closes and returns focus; a click outside closes; axe clean open, in both themes', async ({ page }) => {
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto('/'); await ready(page);
+      const panel = page.locator('.std-panel');
+      await expect(panel).toBeHidden();
+      await MENU(page).click();
+      await expect(MENU(page)).toHaveAttribute('aria-expanded', 'true');
+      await expect(panel).toBeVisible();
+      await expect(panel.getByRole('button', { name: 'Ask' })).toBeFocused();
+      await expect(panel.getByRole('link', { name: /^Espa/ })).toHaveAttribute('href', '/es/');
+      await expect(panel.getByRole('link', { name: /^Espa/ })).toHaveAttribute('lang', 'es');
+      await expect(panel.getByRole('button', { name: 'Search' })).toBeVisible();
+      await expect(panel.getByRole('button', { name: /^(Light|Dark)$/ })).toBeVisible();
+      const design = panel.getByRole('group', { name: 'Site design' });
+      await expect(design.getByRole('button', { name: 'Standard' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(design.getByRole('button', { name: 'Liquid' })).toHaveAttribute('aria-pressed', 'false');
+      expect(await panel.getByRole('list', { name: 'View this site as' }).getByRole('link').count()).toBe(5);
+      const r = await new AxeBuilder({ page }).include('.std-bar').analyze();
+      expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden(); await expect(MENU(page)).toBeFocused(); await expect(MENU(page)).toHaveAttribute('aria-expanded', 'false');
+      await page.keyboard.press('Enter');
+      await expect(panel).toBeVisible();
+      await page.mouse.click(700, 600);
+      await expect(panel).toBeHidden();
+    }
+  });
+  test('by keyboard: Tab reaches the bar first after the skip links; Tab past the last menu item closes the menu', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    await MENU(page).focus(); await page.keyboard.press('Enter');
+    const items = page.locator('.std-panel a:visible, .std-panel button:visible');
+    const n = await items.count(); expect(n).toBeGreaterThan(8);
+    for (let i = 1; i < n; i++) await page.keyboard.press('Tab');
+    await expect(items.nth(n - 1)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.std-panel')).toBeHidden();
+  });
+  test('the items work: Search opens the search box and focus comes back to Menu; Light or Dark switches the theme; Ask opens the chat; Liquid switches the design', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    await MENU(page).click();
+    await page.locator('.std-panel').getByRole('button', { name: 'Search' }).click();
+    const dlg = page.getByRole('dialog').filter({ has: page.getByRole('combobox') });
+    await expect(dlg).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dlg).toBeHidden(); await expect(MENU(page)).toBeFocused();
+    const theme = () => page.locator('html').evaluate((e) => e.getAttribute('data-theme') || e.className);
+    const before = await theme();
+    await MENU(page).click();
+    await page.locator('.std-panel').getByRole('button', { name: /^(Light|Dark)$/ }).click();
+    await expect.poll(theme).not.toBe(before);
+    await page.locator('.std-panel').getByRole('button', { name: 'Ask' }).click();
+    await expect(page.locator('dialog[aria-labelledby="ch-dialog-title"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await MENU(page).click();
+    await page.locator('.std-panel').getByRole('button', { name: 'Liquid' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
+    await expect(page.locator('.std-bar')).toBeHidden();
+    await expect(page.locator('.ds').getByRole('button', { name: 'Liquid' })).toBeFocused();
+  });
+  test('phone: the bar is the name and Menu only; the Menu adds the four links; nothing goes sideways', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    await page.goto('/'); await ready(page);
+    await expect(page.locator('.std-name')).toBeVisible(); await expect(MENU(page)).toBeVisible();
+    await expect(page.locator('.std-links')).toBeHidden();
+    await MENU(page).click();
+    const panel = page.locator('.std-panel');
+    for (const name of ['Work', 'Experience', 'About', 'Get in touch']) await expect(panel.getByRole('link', { name, exact: true })).toBeInViewport();
+    const pb = (await panel.boundingBox())!; expect(pb.x).toBeGreaterThanOrEqual(0); expect(pb.x + pb.width).toBeLessThanOrEqual(390);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await panel.getByRole('link', { name: 'Get in touch' }).click();
+    await expect(panel).toBeHidden();
+    await expect(page).toHaveURL(/#contact$/);
+    await ctx.close();
+  });
+});
+
+test.describe('Standard r3: the home page below the hero', () => {
+  for (const scheme of ['light', 'dark'] as const) {
+    test.describe(scheme, () => {
+      test.use({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
+      test('five bands with 120 to 160 px of space, plain heads, three ruled columns, two columns of whole pictures with name, status and one line, the shared sentence once above them; flat; axe clean', async ({ page }) => {
+        await page.goto('/'); await ready(page);
+        const bands = await page.evaluate(() => [...document.querySelector('main')!.querySelectorAll(':scope > section, :scope > div > section, :scope > nav, :scope > div')]
+          .filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 40 && !e.parentElement!.closest('section'))
+          .map((e) => e.id || (e.className || '').toString().split(' ')[0]));
+        expect(bands.filter((b) => ['space', 'who', 'work', 'experience', 'contact'].includes(b))).toEqual(['space', 'who', 'work', 'experience', 'contact']);
+        expect(bands.filter((b) => !['space', 'who', 'work', 'experience', 'contact'].includes(b))).toEqual([]);
+        for (const sel of ['#demo', '#ask', '#more', '#about', '.mq', '.vs', '.ds']) await expect(page.locator(sel).first(), sel).toBeHidden();
+        for (const id of ['who', 'work', 'experience', 'contact']) {
+          const pad = await page.locator('#' + id).evaluate((e) => [parseFloat(getComputedStyle(e).paddingTop), parseFloat(getComputedStyle(e).paddingBottom)]);
+          for (const p of pad) { expect(p, id).toBeGreaterThanOrEqual(120); expect(p, id).toBeLessThanOrEqual(160); }
+          const head = page.locator('#' + id + ' h2').first();
+          expect(await head.evaluate((e) => [getComputedStyle(e).borderTopWidth, getComputedStyle(e, '::before').content, getComputedStyle(e, '::after').content].join())).toBe('0px,none,none');
+        }
+        const numbered = await page.evaluate(() => [...document.querySelectorAll('.theme-root *')].filter((e) => [':before', ':after'].some((p) => /^"\s*\d{1,2}\s*"$/.test(getComputedStyle(e, p).content))).length);
+        expect(numbered).toBe(0);
+        const grid = await page.evaluate(() => [...document.querySelectorAll('.theme-root, .theme-root *')].filter((e) => /url\(/.test(getComputedStyle(e).backgroundImage) && !e.closest('.sh-media, #work picture')).length);
+        expect(grid).toBe(0);
+        const cols = page.locator('#who .d905a013:visible');
+        await expect(cols).toHaveCount(3);
+        await expect(page.locator('#who').getByText('What I am open to', { exact: true })).toBeVisible();
+        await expect(page.locator('.work-how')).toHaveText('AI helpers build, a separate reviewer checks, and I approve what ships.');
+        await expect(page.locator('.work-how:visible')).toHaveCount(1);
+        const tiles = page.locator('#work :is(.dd2838ca, .dc8222b6)');
+        const n = await tiles.count(); expect(n).toBeGreaterThanOrEqual(6);
+        const xs = new Set<number>();
+        for (let i = 0; i < n; i++) {
+          const t = tiles.nth(i);
+          xs.add(Math.round((await t.boundingBox())!.x));
+          const img = t.locator('img').first();
+          expect(await img.evaluate((e) => getComputedStyle(e).objectFit)).toBe('contain');
+          await expect(t.locator('.d2240b9e')).toBeVisible();
+          await expect(t.locator('.d291b3e9').first()).toBeVisible();
+          await expect(t.locator(':is(.d0238d41, .d2ec1f58)')).toBeVisible();
+          await expect(t.locator('.d3f1bf2f')).toBeVisible();
+          expect(await t.locator('a:visible').count()).toBeLessThanOrEqual(2);
+          const order = await t.evaluate((e) => ['img', '.d2240b9e', ':is(.d0238d41, .d2ec1f58)', '.d3f1bf2f'].map((s) => e.querySelector(s)!.getBoundingClientRect().top));
+          for (let k = 1; k < order.length; k++) expect(order[k]).toBeGreaterThanOrEqual(order[k - 1]);
+        }
+        expect(xs.size).toBe(2);
+        await expect(page.locator('#work #p5')).toContainText('all against test servers on my own computer');
+        await expect(page.locator('#work #p5 .db20dc21')).toBeVisible();
+        expect(await flatIssues(page)).toEqual([]);
+        const r = await new AxeBuilder({ page }).analyze();
+        expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ': ' + v.nodes.slice(0, 3).map((x) => x.target.join(' ')).join(', '))).toEqual([]);
+      });
     });
-    expect(g.c.length).toBe(2); expect(g.m.length).toBe(2);
-    g.c.forEach(([x, y, after, line], i) => {
-      expect(Math.abs((x as number) - g.m[i][0])).toBeLessThan(6); expect(Math.abs((y as number) - g.m[i][1])).toBeLessThan(4);
-      expect(after).toBe('none'); expect(line).toBe('1px');
-    });
-    await expect(page.locator('.sh-co-t')).toHaveCount(0);
+  }
+  test('phone: one column of whole pictures, every band in order, no sideways scroll, axe clean', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto('/'); await ready(page);
+    const xs = await page.locator('#work :is(.dd2838ca, .dc8222b6)').evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().x)))]);
+    expect(xs.length).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const tops = await page.evaluate(() => ['#space', '#who', '#work', '#experience', '#contact'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+    for (let k = 1; k < tops.length; k++) expect(tops[k]).toBeGreaterThan(tops[k - 1]);
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+    await ctx.close();
+  });
+  test('the bands left off Standard home are still on the page for Liquid, and their content stays in the HTML', async ({ page }) => {
+    await page.goto('/?design=liquid'); await ready(page);
+    for (const sel of ['#demo', '#ask', '#more', '#about']) await expect(page.locator(sel), sel).toBeVisible();
+    await expect(page.locator('.work-how')).toBeHidden();
+    await expect(page.locator('.std-bar')).toBeHidden();
   });
 });
 

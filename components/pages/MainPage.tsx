@@ -5,6 +5,8 @@ const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWan
 const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
 import SpaceHero from '@/components/space/SpaceHero';
+import StdBar from '@/components/StdBar';
+import { COPY } from '@/lib/space/copy';
 import SkillMarquee from '@/components/SkillMarquee';
 import MainPageInteractive from './MainPageInteractive';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -51,11 +53,12 @@ export default function MainPage() {
         </nav>{' '}
       </header>{' '}
       <ViewSwitcher current="editorial" />{' '}
+      <StdBar />{' '}
       <main id="top">
         {' '}
         <SpaceHero />{' '}
         <SkillMarquee />{' '}
-        <section className="d37e7acc" aria-label="The one-minute version">
+        <section className="d37e7acc" id="who" aria-label="The one-minute version">
           {' '}
           <div className="d7ffaf21">
             {' '}
@@ -79,7 +82,12 @@ export default function MainPage() {
                 </a>
               </div>
             </div>{' '}
-            <div className="d905a013">
+            {/* Standard r3: the middle column is what I am open to (the roles line from under the hero); Liquid keeps this one. */}
+            <div className="d905a013 std-only">
+              <p className="dc147a45">{'What I am open to'}</p>
+              <p className="d3f1bf2f">{COPY.roles}</p>
+            </div>{' '}
+            <div className="d905a013 std-drop">
               <p className="dc147a45">{'Two things you can open now'}</p>
               <p className="d3f1bf2f">{'A world-news globe and an outage and security dashboard, both live.'}</p>
               <div className="decfe91a">
@@ -100,7 +108,7 @@ export default function MainPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
-        <section className="d37e7acc" aria-label="What I am working on now">
+        <section className="d37e7acc std-drop" aria-label="What I am working on now">
           {' '}
           <div className="d1f4cd19">
             {' '}
@@ -127,7 +135,7 @@ export default function MainPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
-        <nav className="d7da265b" aria-label="Projects">
+        <nav className="d7da265b std-drop" aria-label="Projects">
           {' '}
           <div className="d94b11fb">
             {' '}
@@ -174,6 +182,8 @@ export default function MainPage() {
             {' '}
             <h2 className="dd0f0a46">{'Selected work'}</h2>{' '}
             <p className="dee00c02">{'Eight projects, starting with the most complete.'}</p>{' '}
+            {/* Standard r3: one shared "how it was built" sentence above the grid (the one-minute version's own words); each case study keeps the full lines. */}
+            <p className="work-how std-only">{'AI helpers build, a separate reviewer checks, and I approve what ships.'}</p>{' '}
           </div>{' '}
           <article className="dd2838ca" id="p1">
             {' '}
@@ -490,12 +500,12 @@ export default function MainPage() {
             </article>{' '}
           </div>{' '}
         </section>{' '}
-        <section className="dc6f5614" id="demo">
+        <section className="dc6f5614 std-drop" id="demo">
           {' '}
           <MainPageInteractive />{' '}
         </section>{' '}
         <MainAsk />{' '}
-        <section className="d8fbb231" id="more">
+        <section className="d8fbb231 std-drop" id="more">
           {' '}
           <div className="d8999716">
             {' '}
@@ -527,7 +537,7 @@ export default function MainPage() {
         </section>{' '}
         <section className="d0fc7173" id="experience">
           {' '}
-          <div className="df4fd9c6">
+          <div className="df4fd9c6 std-drop">
             {' '}
             <h2 className="d3eacecf">{'Skills'}</h2>{' '}
             <SkillGroups />
@@ -565,7 +575,7 @@ export default function MainPage() {
             </div>{' '}
           </div>{' '}
         </section>{' '}
-        <section className="dc6f5614" id="about">
+        <section className="dc6f5614 std-drop" id="about">
           {' '}
           <div className="dfb63ef7">
             {' '}

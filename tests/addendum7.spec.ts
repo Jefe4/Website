@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('threat demo uses the current Swarm wording, and Play still stops at step 5', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?design=liquid'); // Standard r3: the threat demo is on Liquid's home
   const demo = page.locator('#demo');
   await expect(demo).toContainText(
     'Watchtower spots a new vulnerability, Swarm checks the flagged machines for signs of it, PenTesting tests a fix, and Novum adds a check for next time.',

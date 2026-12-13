@@ -166,6 +166,7 @@ export default function SearchBox() {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLElement | null>(null); // where focus returns when the box was opened from the Standard menu
   const list = useRef<HTMLUListElement>(null);
   const uid = useId().replace(/:/g, '');
 
@@ -219,7 +220,10 @@ export default function SearchBox() {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // Standard r3: the home page's Menu has a Search item; it asks for the box with this event.
+    const onAsk = () => { opener.current = document.activeElement as HTMLElement | null; if (!open) show(); };
+    window.addEventListener('open-search', onAsk);
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('open-search', onAsk); };
   }, [open, show]);
 
   useEffect(() => {
@@ -304,7 +308,9 @@ export default function SearchBox() {
           aria-label="Search the site"
           onClose={() => {
             setOpen(false);
-            button.current?.focus();
+            const back = opener.current && opener.current.isConnected && opener.current.offsetParent !== null ? opener.current : button.current;
+            opener.current = null;
+            back?.focus();
           }}
           onClick={(e) => {
             if (e.target === dialog.current) dialog.current?.close();

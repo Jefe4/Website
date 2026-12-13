@@ -23,7 +23,7 @@ test.describe('motion on', () => {
   });
 
   test('home: the marquee lists real skills, hides its loop copy from assistive tech, and can be paused', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?design=liquid'); // Standard r3: the marquee is on Liquid's home
     const lists = page.locator('.mq-list');
     await expect(lists).toHaveCount(2);
     await expect(lists.nth(0)).toContainText('Python');

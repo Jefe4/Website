@@ -35,7 +35,9 @@ test('live fix 4: a saved Light theme sticks on home across reloads, and the hea
   expect(await page.locator('.theme-root').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(241, 241, 236)');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.locator('header').getByRole('button', { name: 'Dark' }).click();
+  // Standard r3: on Standard's home the button is in the menu bar's Menu
+  await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
+  await page.locator('.std-bar').getByRole('button', { name: 'Dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

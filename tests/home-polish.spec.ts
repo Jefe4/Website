@@ -24,12 +24,13 @@ test.describe('home, desktop', () => {
     for (const sel of ['.d40eaa52', '.de0f1b89']) {
       expect(await page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderTopStyle), sel).toBe('solid');
     }
+    await page.goto('/?design=liquid'); // Standard r3: the jump list is on Liquid's home
     const jump = page.getByRole('navigation', { name: 'Projects' });
     await expect(jump.getByRole('link', { name: '08 Commute' })).toHaveAttribute('href', '#p8');
     await expect(page.locator('#p8')).toHaveCount(1);
   });
 
-  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is a two-column mosaic tile, its tag in a strip above the capture and the title under it', async ({ page }) => {
+  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard (r3) it is one of two equal columns: whole picture, label, name', async ({ page }) => {
     await page.goto('/');
     {
       const row = page.locator('#p8');
@@ -40,9 +41,10 @@ test.describe('home, desktop', () => {
         return { pic: r('#p8 .de0f1b89'), title: r('#p8 h3'), label: r('#p8 .d2240b9e'), p7: r('#p7'), p8: r('#p8') };
       });
       await expect(row.getByRole('heading', { name: 'Commute' })).toBeVisible();
-      expect(p8.width / p7.width).toBeGreaterThan(1.9);
-      expect(Math.abs(label.x - pic.x)).toBeLessThan(2); expect(label.y + label.height).toBeLessThanOrEqual(pic.y + 1);
-      expect(title.y).toBeGreaterThanOrEqual(pic.y + pic.height - 1);
+      // Standard r3: two equal columns; each tile is the whole picture, then the label, then the name
+      expect(Math.abs(p8.width - p7.width)).toBeLessThan(2);
+      expect(Math.abs(label.x - pic.x)).toBeLessThan(2); expect(label.y).toBeGreaterThanOrEqual(pic.y + pic.height - 1);
+      expect(title.y).toBeGreaterThanOrEqual(label.y + label.height - 1);
       expect(pic.width).toBeGreaterThan(400);
     }
     await page.goto('/?design=liquid');
@@ -62,7 +64,10 @@ test.describe('home, phone', () => {
     const h1 = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
     expect(h1.y + h1.height).toBeLessThan(600);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-    await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Get in touch' })).toBeInViewport();
+    // Standard r3: on a phone the menu bar is the name and Menu; Get in touch is inside the Menu
+    await expect(page.locator('.std-bar').getByRole('button', { name: 'Menu' })).toBeInViewport();
+    await page.locator('.std-bar').getByRole('button', { name: 'Menu' }).click();
+    await expect(page.locator('.std-bar').getByRole('link', { name: 'Get in touch' })).toBeInViewport();
   });
 
   test('"Ask about Jeffrey" is a compact round button with the same name', async ({ page }) => {

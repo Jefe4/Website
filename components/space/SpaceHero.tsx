@@ -11,25 +11,9 @@ import SpaceBoot from './SpaceBoot';
 
 // The parts of the hero that render sample or placeholder text. None do. If one is ever added it must be named here,
 // and a production build then stops (lib/space/guard.ts).
-// Standard (engineering drawing): the line work over the globe, in a 1440 x 900 drawing space stretched to the hero.
-// Orbital arcs share the planet's centre (lower right, off the hero); rulers tick the left and bottom edges; small
-// crosses mark grid nodes. All of it is decoration and hidden from assistive tech.
-const ORBIT = { cx: 1490, cy: 1160 };
-const ARCS = [[1240, 1080, 0], [1420, 1235, 6], [1610, 1400, 0]] as const; // rx, ry, dash
-const onArc = (rx: number, ry: number, deg: number) => {
-  const t = (deg * Math.PI) / 180;
-  const x = ORBIT.cx + rx * Math.cos(t), y = ORBIT.cy + ry * Math.sin(t);
-  return [x, y] as const;
-};
-// Two markers, in the open navy above the headline (r2 B8: a marker at the lower left touched the "w" of "Software").
-const MARKS = [onArc(1240, 1080, 250), onArc(1420, 1235, 228)];
-const TICKS_Y = Array.from({ length: 31 }, (_, i) => i * 30);
-const TICKS_X = Array.from({ length: 49 }, (_, i) => i * 30);
-const CROSSES = [[360, 240], [720, 120], [1080, 240], [240, 480], [600, 360]] as const;
-// Standard callouts are numbered balloons on the drawing, each with a leader line from one of the fixed orbit markers.
-// They carry no words (r2): a place name read as a map pin on a turning globe (A1), and "drawn in code" was said three times (A4).
-// Each balloon's position is its marker's, as a share of the 1440 x 900 drawing space.
-const CALLOUTS = MARKS.map(([x, y]) => ({ left: (x / 1440) * 100, top: (y / 900) * 100 }));
+// Standard (r3, 13 Dec 2026): one real screen recording of Perspective's Globe tab, edge to edge from the top of the page,
+// darkened so the headline reads. Its still first frame is the poster (a CSS background, so Liquid never downloads it);
+// SpaceBoot adds the video only after the page has loaded, and never for reduced motion or Save-Data.
 const SAMPLE_PARTS: readonly string[] = [];
 // Set before the hero is parsed, so the pinned layout is there from the first paint (no shift). Without script the
 // attribute never appears and the hero stays as the plain stacked layout.
@@ -43,22 +27,10 @@ export default function SpaceHero() {
       <section className="sh-hero" id="space" aria-labelledby="sh-title" data-sh-root="">
         <a className="sh-skip" href="#after-globe">{COPY.skip}</a>
         <div className="sh-stage" data-sh-stage="" data-step="1">
-          {/* Standard only (engineering drawing): orbital arcs, edge rulers and grid crosses, drawn as thin lines. Hidden in Liquid. */}
-          <svg className="sh-eng" aria-hidden="true" focusable="false" viewBox="0 0 1440 900" preserveAspectRatio="none">
-            <g className="sh-eng-arcs">
-              {ARCS.map(([rx, ry, dash]) => <ellipse key={rx} cx={ORBIT.cx} cy={ORBIT.cy} rx={rx} ry={ry} strokeDasharray={dash ? dash + ' ' + dash : undefined} vectorEffect="non-scaling-stroke" />)}
-            </g>
-            <g className="sh-eng-marks">
-              {MARKS.map(([x, y], i) => <rect key={i} x={x - 4} y={y - 4} width="8" height="8" vectorEffect="non-scaling-stroke" />)}
-            </g>
-            <g className="sh-eng-ticks">
-              {TICKS_Y.map((y) => <line key={'y' + y} x1="0" x2={y % 150 ? 10 : 22} y1={y} y2={y} vectorEffect="non-scaling-stroke" />)}
-              {TICKS_X.map((x) => <line key={'x' + x} y1="900" y2={x % 150 ? 890 : 878} x1={x} x2={x} vectorEffect="non-scaling-stroke" />)}
-            </g>
-            <g className="sh-eng-cross">
-              {CROSSES.map(([x, y]) => <path key={x + '-' + y} d={'M' + (x - 7) + ' ' + y + 'H' + (x + 7) + 'M' + x + ' ' + (y - 7) + 'V' + (y + 7)} vectorEffect="non-scaling-stroke" />)}
-            </g>
-          </svg>
+          {/* Standard only: the screen recording (decorative; the caption says what it is). Hidden in Liquid. */}
+          <div className="sh-media" data-sh-media="" aria-hidden="true">
+            <video className="sh-video" data-sh-video="" muted loop playsInline preload="none" disablePictureInPicture />
+          </div>
           {/* 1. far layer: generated nebula and distant stars */}
           <div className="sh-far" data-sh-far="" aria-hidden="true">
           </div>
@@ -79,12 +51,8 @@ export default function SpaceHero() {
             <canvas className="sh-globe" data-sh-globe="" />
           </div>
 
-          {/* Standard only: numbered balloons with leader lines from the orbit markers. Hidden in Liquid. */}
-          <ol className="sh-callouts" aria-hidden="true">
-            {CALLOUTS.map((c, i) => (
-              <li key={i} className={'sh-co sh-co-' + (i + 1)} style={{ left: c.left.toFixed(2) + '%', top: c.top.toFixed(2) + '%' }}><span className="sh-co-n">{String(i + 1).padStart(2, '0')}</span></li>
-            ))}
-          </ol>
+          {/* Standard only: what the moving picture is. Hidden in Liquid. */}
+          <p className="sh-caption">{COPY.videoCaption}</p>
 
           {/* 5. near layer: generated dust and ice at the corners */}
           <div className="sh-near" data-sh-near="" aria-hidden="true" />
@@ -94,7 +62,7 @@ export default function SpaceHero() {
         <div className="sh-under-copy">
           <p className="sh-intro">{COPY.intro}</p>
           <p className="sh-scenes-note"><span className="sh-scenes-gen">{COPY.scenesGen}</span>{' '}{COPY.scenesTrue}</p>
-          <p className="sh-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'}</p>
+          <p className="sh-roles">{COPY.roles}</p>
         </div>
         <div className="sh-ctas">
           <a className="sh-cta" href="#work">{'Step inside the work ↓'}</a>

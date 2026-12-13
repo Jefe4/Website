@@ -12,8 +12,11 @@ const options = (page: Page) => box(page).getByRole('option');
 
 // Not on the print sheet, and not on the Spanish page (the box is English only).
 // The Search button appears once the page has hydrated; only then does ⌘K / Ctrl+K have a listener.
+// Standard r3: Standard's home has no Search button in a header (it is in the Menu: tests/space-home.spec.ts), so home is
+// visited as Liquid's home here.
+const home = (route: string) => (route === '/' ? '/?design=liquid' : route);
 const go = async (page: Page, route: string) => {
-  await page.goto(route);
+  await page.goto(home(route));
   await expect(page.locator('header').getByRole('button', { name: 'Search' })).toBeVisible();
   await page.waitForLoadState('networkidle'); // the shortcut is bound after hydration
 };
@@ -22,7 +25,7 @@ const WITH_SEARCH = ROUTES.filter((r) => r !== '/one-page/' && r !== '/es/');
 
 for (const route of WITH_SEARCH) {
   test(`search button sits in the header on ${route}`, async ({ page }) => {
-    await page.goto(route);
+    await page.goto(home(route));
     const btn = page.locator('header').getByRole('button', { name: 'Search' });
     await expect(btn).toBeVisible();
     await expect(btn).toHaveAttribute('aria-haspopup', 'dialog');
@@ -59,7 +62,7 @@ test('Ctrl+K and ⌘K open it, Escape closes it, focus returns to the Search but
 });
 
 test('it lists the pages, all 39 projects and the four actions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(home('/'));
   await page.locator('header').getByRole('button', { name: 'Search' }).click();
   const names = projects.projects.map((p) => p.name);
   expect(names).toHaveLength(39);
@@ -199,7 +202,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme });
       await page.setViewportSize({ width, height: 900 });
       for (const route of ['/', '/control-room/', '/work/mission-control/']) {
-        await page.goto(route);
+        await page.goto(home(route));
         await expect(page.locator('header').getByRole('button', { name: 'Search' })).toBeVisible();
         const head = await new AxeBuilder({ page }).include('header').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         expect(head.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${route} header ${v.id}`)).toEqual([]);
