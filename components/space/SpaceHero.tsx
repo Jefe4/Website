@@ -21,14 +21,15 @@ const onArc = (rx: number, ry: number, deg: number) => {
   const x = ORBIT.cx + rx * Math.cos(t), y = ORBIT.cy + ry * Math.sin(t);
   return [x, y] as const;
 };
-const MARKS = [onArc(1240, 1080, 214), onArc(1420, 1235, 232), onArc(1610, 1400, 205)];
+// Two markers, in the open navy above the headline (r2 B8: a marker at the lower left touched the "w" of "Software").
+const MARKS = [onArc(1240, 1080, 250), onArc(1420, 1235, 228)];
 const TICKS_Y = Array.from({ length: 31 }, (_, i) => i * 30);
 const TICKS_X = Array.from({ length: 49 }, (_, i) => i * 30);
 const CROSSES = [[360, 240], [720, 120], [1080, 240], [240, 480], [600, 360]] as const;
-// Standard callouts reuse words already on the page: the figure caption and the place from the eyebrow.
-const place = COPY.eyebrow.split(' · ').pop() ?? '';
-const caption = COPY.figCaption;
-const CALLOUTS = [caption, place] as const;
+// Standard callouts are numbered balloons on the drawing, each with a leader line from one of the fixed orbit markers.
+// They carry no words (r2): a place name read as a map pin on a turning globe (A1), and "drawn in code" was said three times (A4).
+// Each balloon's position is its marker's, as a share of the 1440 x 900 drawing space.
+const CALLOUTS = MARKS.map(([x, y]) => ({ left: (x / 1440) * 100, top: (y / 900) * 100 }));
 const SAMPLE_PARTS: readonly string[] = [];
 // Set before the hero is parsed, so the pinned layout is there from the first paint (no shift). Without script the
 // attribute never appears and the hero stays as the plain stacked layout.
@@ -78,10 +79,10 @@ export default function SpaceHero() {
             <canvas className="sh-globe" data-sh-globe="" />
           </div>
 
-          {/* Standard only: numbered callouts with leader lines, reusing words already on the page. Hidden in Liquid. */}
+          {/* Standard only: numbered balloons with leader lines from the orbit markers. Hidden in Liquid. */}
           <ol className="sh-callouts" aria-hidden="true">
-            {CALLOUTS.map((t, i) => (
-              <li key={i} className={'sh-co sh-co-' + (i + 1)}><span className="sh-co-n">{String(i + 1).padStart(2, '0')}</span>{' '}<span className="sh-co-t">{t}</span></li>
+            {CALLOUTS.map((c, i) => (
+              <li key={i} className={'sh-co sh-co-' + (i + 1)} style={{ left: c.left.toFixed(2) + '%', top: c.top.toFixed(2) + '%' }}><span className="sh-co-n">{String(i + 1).padStart(2, '0')}</span></li>
             ))}
           </ol>
 

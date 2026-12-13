@@ -103,7 +103,7 @@ html:not([data-design='liquid']) .sh-arrive > * { pointer-events: auto; }
 /* masthead kicker, top left, in a ruled box like a drawing label */
 html:not([data-design='liquid']) .sh-eyebrow {
   position: absolute; z-index: 3; top: 36px; left: clamp(20px, 5vw, 72px); margin: 0; max-width: calc(100% - 2 * clamp(20px, 5vw, 72px));
-  padding: 8px 12px; border: 1px solid var(--line-strong); background: var(--paper);
+  padding: 8px 12px; border: 1px solid var(--line-strong); background: var(--paper); box-sizing: border-box; /* r2 B7: padding inside the width */
   font: 500 12px/1.4 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink);
 }
 /* the headline, bottom left, across the planet's edge */
@@ -130,28 +130,33 @@ html:not([data-design='liquid']) .sh-eng-arcs ellipse { stroke: rgba(232, 237, 2
 html:not([data-design='liquid']) .sh-eng-marks rect { stroke: #F2A93B; }
 html:not([data-design='liquid']) .sh-eng-ticks line { stroke: rgba(232, 237, 242, 0.3); }
 html:not([data-design='liquid']) .sh-eng-cross path { stroke: rgba(232, 237, 242, 0.22); }
-/* numbered callouts with leader lines to the planet */
+/* numbered balloons: each starts at a fixed orbit marker (its left/top come from SpaceHero) and runs a leader line out to a
+   numbered box. No words and no pin on the globe, so nothing reads as a map location (r2 A1). */
 html:not([data-design='liquid']) .sh-callouts { display: block; position: absolute; inset: 0; z-index: 3; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-html:not([data-design='liquid']) .sh-co {
-  position: absolute; display: flex; align-items: center; gap: 10px;
-  font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
-}
-html:not([data-design='liquid']) .sh-co-n { display: inline-block; padding: 3px 6px; border: 1px solid #F2A93B; color: #F2A93B; }
-html:not([data-design='liquid']) .sh-co-t { padding: 3px 0; background: var(--paper); }
-html:not([data-design='liquid']) .sh-co::after { content: ''; display: block; width: var(--lead, 96px); height: 0; border-top: 1px solid rgba(232, 237, 242, 0.45); }
-html:not([data-design='liquid']) .sh-co::before { content: ''; position: absolute; right: calc(-1 * 3px); top: 50%; width: 5px; height: 5px; margin-top: -3px; border: 1px solid var(--ink); background: var(--paper); }
-html:not([data-design='liquid']) .sh-co-1 { right: 18%; top: 30%; --lead: 120px; }
-html:not([data-design='liquid']) .sh-co-2 { right: 8%; top: 54%; --lead: 72px; }
-html:not([data-design='liquid']) .sh-co { flex-direction: row; }
+html:not([data-design='liquid']) .sh-co { position: absolute; display: flex; align-items: center; transform: translateY(-50%); font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; }
+html:not([data-design='liquid']) .sh-co::before { content: ''; display: block; width: var(--lead, 64px); height: 0; margin-left: 6px; border-top: 1px solid rgba(232, 237, 242, 0.45); }
+html:not([data-design='liquid']) .sh-co-n { display: inline-block; padding: 3px 6px; border: 1px solid #F2A93B; background: var(--paper); color: #F2A93B; }
+html:not([data-design='liquid']) .sh-co-2 { --lead: 48px; }
 @media (max-width: 899px) {
   html:not([data-design='liquid']) .sh-stage { min-height: 420px; }
   html:not([data-design='liquid']) .sh-eyebrow { top: 24px; }
   html:not([data-design='liquid']) .sh-title { bottom: 72px; font-size: clamp(34px, 10.4vw, 60px); max-width: calc(100% - 2 * clamp(20px, 5vw, 72px)); }
   html:not([data-design='liquid']) .sh-hint { bottom: 32px; }
   html:not([data-design='liquid']) .sh-globe { --sh-gr: 1.05; --sh-gx: 0.92; --sh-gy: 1.43; }
-  html:not([data-design='liquid']) .sh-co-1 { right: 10%; top: 128px; --lead: 40px; }
-  html:not([data-design='liquid']) .sh-co-2 { display: none; }
+  html:not([data-design='liquid']) .sh-co { --lead: 24px; }
 }
+/* r2 B6: below 1280 px the design switch floats at the bottom left of the window. Small laptops: the headline and hint sit higher.
+   Phones: the hero ends above the switch's band (header about 240 px, switch band about 76 px). */
+@media (min-width: 900px) and (max-width: 1279px) {
+  html:not([data-design='liquid']) .sh-stage { min-height: max(400px, calc(100svh - 300px)); } /* the header takes three or four rows here */
+  html:not([data-design='liquid']) .sh-title { bottom: 144px; font-size: clamp(40px, min(5.6vw, 9svh), 72px); } /* a shorter hero here, so a smaller headline */
+  html:not([data-design='liquid']) .sh-hint { bottom: 92px; }
+}
+@media (max-width: 899px) {
+  html:not([data-design='liquid']) .sh-stage { min-height: 0; height: clamp(320px, calc(100svh - 320px), 420px); }
+}
+/* below 1100 px the kicker and the headline take the room the balloons need; the orbit markers stay */
+@media (max-width: 1099px) { html:not([data-design='liquid']) .sh-callouts, html:not([data-design='liquid']) .sh-eng-marks { display: none; } }
 /* a slight scroll drift: the headline rises a little faster than the planet. Off with reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
@@ -164,6 +169,8 @@ html:not([data-design='liquid']) .sh-co { flex-direction: row; }
 
 /* the text under the hero */
 html:not([data-design='liquid']) .sh-scenes-gen { display: none; }
+/* r2 A4: the scenes note repeats the intro ("drawn in code", "a real capture"); Standard hides it. Liquid keeps it. */
+html:not([data-design='liquid']) .sh-scenes-note { display: none; }
 html[data-home]:not([data-design='liquid']) .sh-under {
   max-width: 1440px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 72px) 40px; box-sizing: border-box; text-align: left;
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 48px; align-items: end; background: transparent;
@@ -214,9 +221,14 @@ html[data-home]:not([data-design='liquid']) #work .d40eaa52 { aspect-ratio: 16 /
 html[data-home]:not([data-design='liquid']) #work .de0f1b89 { border-bottom-width: 1px; }
 html[data-home]:not([data-design='liquid']) #work .de0f1b89 { aspect-ratio: auto; height: clamp(190px, 17vw, 260px); }
 html[data-home]:not([data-design='liquid']) #work .dc9943b5 { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-html[data-home]:not([data-design='liquid']) #work .dac8eb2a { padding: 56px 32px 32px; gap: 14px; }
-/* the corner label: number, field and status in mono, on the image's top left */
-html[data-home]:not([data-design='liquid']) #work .d2240b9e { position: absolute; z-index: 1; top: 0; left: 0; margin: 0; padding: 8px 12px; max-width: calc(100% - 24px); background: var(--paper); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); color: var(--ink-2); }
+html[data-home]:not([data-design='liquid']) #work .dac8eb2a { padding: 32px; gap: 14px; }
+/* the tag (number, field and status, in mono) sits in its own strip above each capture, so it covers none of the app's
+   own pixels (r2 A5). Tiles 2-8 are columns, so the strip just moves first; the wide first tile reserves the strip's height
+   above its picture and text. */
+html[data-home]:not([data-design='liquid']) #work .d2240b9e { position: static; order: -1; margin: 0; padding: 9px 12px; min-height: 36px; box-sizing: border-box; background: var(--paper); border-bottom: 1px solid var(--border); color: var(--ink-2); }
+html[data-home]:not([data-design='liquid']) #work .dc8222b6 > .d2240b9e { margin-bottom: -10px; } /* sits flush on the picture across the tile's 10px flex gap */
+html[data-home]:not([data-design='liquid']) #work .dd2838ca { padding-top: 36px; }
+html[data-home]:not([data-design='liquid']) #work .dd2838ca .d2240b9e { position: absolute; top: 0; left: 0; width: calc(100% * 1.65 / 2.65); height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid var(--border); }
 html[data-home]:not([data-design='liquid']) #work .d2240b9e .d291b3e9 { color: #F2A93B; }
 html[data-home]:not([data-design='liquid']) #work .d0238d41 { margin: 0; font: 500 clamp(30px, 3vw, 44px)/1.05 var(--font-sans); letter-spacing: -0.03em; }
 html[data-home]:not([data-design='liquid']) #work .d8ec315d { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -230,13 +242,18 @@ html[data-home]:not([data-design='liquid']) #work .d3f1bf2f { margin: 0; font-si
 html[data-home]:not([data-design='liquid']) #work .d2f45885 { margin-top: auto; padding: 8px 0 20px; gap: 4px 20px; }
 html[data-home]:not([data-design='liquid']) #work .d535d683 { padding: 6px 0; font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 html[data-home]:not([data-design='liquid']) #work .d535d683:hover { padding-left: 6px; padding-right: 6px; }
-/* the stack and how-built lines stay for screen readers; the tiles show one line per project */
-html[data-home]:not([data-design='liquid']) #work :is(.db20dc21, .dd5526a4) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* r2 A2 (Jeffrey, 13 Dec 2026 06:31 ET: show them): the stack line and the "How it was built" line show on every tile, small,
+   under the description. This one block is the toggle. */
+html[data-home]:not([data-design='liquid']) #work .db20dc21 { display: block; margin: 0; font: 400 12px/1.5 var(--font-mono); letter-spacing: 0.02em; color: var(--ink-3); }
+html[data-home]:not([data-design='liquid']) #work .dd5526a4 { display: block; margin: 0; padding-top: 8px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 @media (max-width: 899px) {
   html[data-home]:not([data-design='liquid']) #work { padding: 64px clamp(20px, 5vw, 72px); }
-  html[data-home]:not([data-design='liquid']) #work .dd2838ca { grid-template-columns: minmax(0, 1fr); }
+  html[data-home]:not([data-design='liquid']) #work .dd2838ca { grid-template-columns: minmax(0, 1fr); display: flex; flex-direction: column; padding-top: 0; gap: 14px; }
+  html[data-home]:not([data-design='liquid']) #work .dd2838ca .dac8eb2a { display: contents; }
+  html[data-home]:not([data-design='liquid']) #work .dd2838ca .dac8eb2a > :not(.d2240b9e) { margin-left: 24px; margin-right: 24px; }
+  html[data-home]:not([data-design='liquid']) #work .dd2838ca .dac8eb2a > :last-child { margin-bottom: 24px; }
+  html[data-home]:not([data-design='liquid']) #work .dd2838ca .d2240b9e { position: static; width: auto; height: auto; white-space: normal; border-right: 0; }
   html[data-home]:not([data-design='liquid']) #work .d40eaa52 { border-right-width: 0; border-bottom-width: 1px; }
-  html[data-home]:not([data-design='liquid']) #work .dac8eb2a { padding: 24px; }
   html[data-home]:not([data-design='liquid']) #work .d8ec315d { grid-template-columns: minmax(0, 1fr); }
   html[data-home]:not([data-design='liquid']) #work .dc8222b6#p2, html[data-home]:not([data-design='liquid']) #work .dc8222b6#p8 { grid-column: auto; }
   html[data-home]:not([data-design='liquid']) #work .de0f1b89 { height: auto; aspect-ratio: 16 / 10; }
@@ -286,5 +303,4 @@ html[data-home]:not([data-design='liquid']) .dac3d14f > * + * { border-left: 0; 
 @media (max-width: 899px) { html[data-home]:not([data-design='liquid']) .dac3d14f { justify-content: stretch; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); } }
 html[data-home]:not([data-design='liquid']) .site-earlier, html[data-home]:not([data-design='liquid']) .site-earlier a { color: var(--ink-2); }
 
-/* the design switch, squared */
-html[data-home]:not([data-design='liquid']) .ds { border-radius: 0; box-shadow: none; }
+/* the design switch: styled for every Standard page in standard-site.css */

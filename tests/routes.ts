@@ -40,7 +40,7 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/whc\.unesco\.org\/en\/list\/1538$/,
   /^https:\/\/en\.wikipedia\.org\/wiki\/Siheyuan$/,
   /^https:\/\/www\.referchina\.com\/2019\/08\/from-office-desks-to-public-parks_96\.html$/,
-  /^mailto:jefebot0@gmail\.com(\?.*)?$/,
+  /^mailto:jeffgomez4010@gmail\.com(\?.*)?$/,
 ];
 
 // Prompt Builder (Addenda 1 and 3) is a copied, unchanged HTML file (not a Next route).

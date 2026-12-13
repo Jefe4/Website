@@ -136,11 +136,11 @@ for (const [route, n] of Object.entries(TOURS)) {
 test('contact is a mailto link with the chosen address', async ({ page }) => {
   await page.goto('/');
   const send = page.locator('#contact').getByRole('link', { name: 'Send message' });
-  await expect(send).toHaveAttribute('href', 'mailto:jefebot0@gmail.com');
+  await expect(send).toHaveAttribute('href', 'mailto:jeffgomez4010@gmail.com');
   await page.locator('#c-name').fill('Ada');
   await page.locator('#c-msg').fill('Hello');
   await send.focus();
-  await expect(send).toHaveAttribute('href', /^mailto:jefebot0@gmail\.com\?subject=Portfolio%20note%20from%20Ada&body=Hello/);
+  await expect(send).toHaveAttribute('href', /^mailto:jeffgomez4010@gmail\.com\?subject=Portfolio%20note%20from%20Ada&body=Hello/);
 });
 
 test('reduced motion turns transitions and animations off', async ({ browser }) => {
@@ -262,15 +262,16 @@ test('dark mode: follows the system, the Home button overrides it and is remembe
   await button.click();
   expect(await bg()).toBe('rgb(241, 241, 236)');
   await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
+  // r2 A3 (13 Dec 2026): the other Standard pages share home's off-white and navy bands.
   await page.goto('/board/');
-  expect(await bg()).toBe('rgb(246, 244, 238)');
+  expect(await bg()).toBe('rgb(241, 241, 236)');
   await page.goto('/');
   // Live fix 4 (10 Dec 2026): the saved Light choice now sticks on home too.
   await expect(page.locator('header').getByRole('button', { name: 'Dark' })).toBeVisible();
   expect(await bg()).toBe('rgb(241, 241, 236)');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await page.goto('/work/perspective/');
-  expect(await bg()).toBe('rgb(246, 244, 238)');
+  expect(await bg()).toBe('rgb(241, 241, 236)');
   const filtered = await page.locator('img, .theme-root').evaluateAll((els) => els.filter((e) => getComputedStyle(e).filter !== 'none').length);
   expect(filtered).toBe(0);
   // not applied to the control room or the print sheet

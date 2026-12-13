@@ -1,0 +1,86 @@
+/* Standard design on every other page (r2 A3, 13 Dec 2026): the case studies, /projects, /board, /zoom, /how-i-work,
+   /story, /es and the Mission Control office get the home page's engineering look, so one click no longer lands on a
+   different site. Off-white reading bands in the light theme and navy in the dark theme, a navy header band (and the view
+   switcher and footer where a page has them), Inter in place of the serif, mono labels, square corners, square outline
+   buttons with an amber hover, one amber accent, no shadows. Tokens only plus a few shared classes: page layouts are
+   unchanged. Not touched: the control room (its own dark room) and the one-page print sheet (no .theme-root). Liquid is
+   untouched (every rule needs Standard). Also here: the design switch in the square mono style on every Standard page. */
+
+/* ---------- bands ---------- */
+html:not([data-design='liquid']):not([data-home]) body:has(.theme-root) { background: #F1F1EC; }
+html:not([data-design='liquid']):not([data-home])[data-theme='dark'] body:has(.theme-root) { background: #101A25; }
+@media (prefers-color-scheme: dark) { html:not([data-design='liquid']):not([data-home]):not([data-theme]) body:has(.theme-root) { background: #101A25; } }
+html:not([data-design='liquid']):not([data-home]) .theme-root { color-scheme: light;
+  --ink: #0B1118; --ink-2: #2C3845; --ink-3: #4A5664; --ink-panel: #2C3845; --ink-panel-2: #2C3845; --ink-line: #5F6B78;
+  --line-strong: #6E7A87; --line-dash: #A7B0BA; --rule: #C6CDD4; --border: #D2D8DE; --border-soft: #DFE3E7;
+  --frame: #E7EAEC; --sand: #E9EBEA; --paper: #F1F1EC; --paper-2: #F6F6F2; --white: #FAFAF7;
+  --green: #0B1118; --green-tint: #E7EAEC; --green-tint-2: #E7EAEC;
+  --blue: #1F3A5F; --blue-tint: #E3ECF5; --rust: #8A4F00; --plum: #3A2F5F;
+  --amber: #8A4F00; --amber-ink: #6B3A0A; --amber-tint: #F6E7CF;
+  --accent: #8A4F00; --focus: #0B1118; --e-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%230B1118' stroke-opacity='.05'/%3E%3C/svg%3E");
+  --font-serif: var(--font-sans); --radius-pill: 0;
+  background-color: var(--paper); background-image: var(--e-grid); color: var(--ink); }
+html:not([data-design='liquid']):not([data-home])[data-theme='dark'] .theme-root { color-scheme: dark;
+  --ink: #E8EDF2; --ink-2: #C5CFD9; --ink-3: #A3B1BF; --ink-panel: #C5CFD9; --ink-panel-2: #C5CFD9; --ink-line: #6F8295;
+  --line-strong: #6F8295; --line-dash: #3D5266; --rule: #2B3E52; --border: #263A4F; --border-soft: #1D3045;
+  --frame: #13253A; --sand: #102033; --paper: #101A25; --paper-2: #13202D; --white: #14263A;
+  --green: #E8EDF2; --green-tint: #13253A; --green-tint-2: #13253A;
+  --blue: #A9C2E3; --blue-tint: #13253A; --rust: #F2A93B; --plum: #C5BBE4;
+  --amber: #F2A93B; --amber-ink: #F6C77E; --amber-tint: #2A2010;
+  --accent: #F2A93B; --focus: #F2A93B; --e-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%23E8EDF2' stroke-opacity='.05'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { html:not([data-design='liquid']):not([data-home]):not([data-theme]) .theme-root { color-scheme: dark;
+  --ink: #E8EDF2; --ink-2: #C5CFD9; --ink-3: #A3B1BF; --ink-panel: #C5CFD9; --ink-panel-2: #C5CFD9; --ink-line: #6F8295;
+  --line-strong: #6F8295; --line-dash: #3D5266; --rule: #2B3E52; --border: #263A4F; --border-soft: #1D3045;
+  --frame: #13253A; --sand: #102033; --paper: #101A25; --paper-2: #13202D; --white: #14263A;
+  --green: #E8EDF2; --green-tint: #13253A; --green-tint-2: #13253A;
+  --blue: #A9C2E3; --blue-tint: #13253A; --rust: #F2A93B; --plum: #C5BBE4;
+  --amber: #F2A93B; --amber-ink: #F6C77E; --amber-tint: #2A2010;
+  --accent: #F2A93B; --focus: #F2A93B; --e-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%23E8EDF2' stroke-opacity='.05'/%3E%3C/svg%3E"); } }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(header.d02cdccc, .vs, footer.dc34dde5) { color-scheme: dark;
+  --ink: #E8EDF2; --ink-2: #C5CFD9; --ink-3: #A3B1BF; --ink-panel: #C5CFD9; --ink-panel-2: #C5CFD9; --ink-line: #6F8295;
+  --line-strong: #6F8295; --line-dash: #3D5266; --rule: #2B3E52; --border: #263A4F; --border-soft: #1D3045;
+  --frame: #13253A; --sand: #102033; --paper: #0B1118; --paper-2: #0E1A26; --white: #0E2238;
+  --green: #E8EDF2; --green-tint: #13253A; --green-tint-2: #13253A;
+  --blue: #A9C2E3; --blue-tint: #13253A; --rust: #F2A93B; --plum: #C5BBE4;
+  --amber: #F2A93B; --amber-ink: #F6C77E; --amber-tint: #2A2010;
+  --accent: #F2A93B; --focus: #F2A93B; --e-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 .5H.5V48' fill='none' stroke='%23E8EDF2' stroke-opacity='.05'/%3E%3C/svg%3E"); background-color: var(--paper); background-image: var(--e-grid); color: var(--ink); }
+
+/* ---------- flat: square corners, no shadows, no blur ---------- */
+html:not([data-design='liquid']):not([data-home]) .theme-root *, html:not([data-design='liquid']):not([data-home]) .theme-root *::before, html:not([data-design='liquid']):not([data-home]) .theme-root *::after {
+  border-radius: 0 !important; box-shadow: none !important; text-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+
+/* ---------- header band, view switcher, footer ---------- */
+html:not([data-design='liquid']):not([data-home]) header.d02cdccc { max-width: none; margin: 0; padding: 16px clamp(20px, 5vw, 72px); box-sizing: border-box; border-bottom: 1px solid var(--border); }
+html:not([data-design='liquid']):not([data-home]) header.d02cdccc :is(.d753be35, .db676de7) { font: 600 18px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+html:not([data-design='liquid']):not([data-home]) header.d02cdccc :is(.d7db103e, .d26f3a5b) { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); border-color: var(--line-strong); }
+html:not([data-design='liquid']):not([data-home]) header.d02cdccc :is(.d7db103e, .d26f3a5b):hover { color: #F2A93B; }
+html:not([data-design='liquid']):not([data-home]) header.d02cdccc .sb-button { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+html:not([data-design='liquid']):not([data-home]) div.vs { max-width: none; margin: 0; padding: 10px clamp(20px, 5vw, 72px); box-sizing: border-box; border-bottom: 1px solid var(--border); -webkit-mask-image: none; mask-image: none; }
+html:not([data-design='liquid']):not([data-home]) .vs-label { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+html:not([data-design='liquid']):not([data-home]) .vs-link { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border-color: var(--line-strong); color: var(--ink); }
+html:not([data-design='liquid']):not([data-home]) .vs-link.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html:not([data-design='liquid']):not([data-home]) footer.dc34dde5 { border-top: 1px solid var(--border); }
+html:not([data-design='liquid']):not([data-home]) footer.dc34dde5 .d535d683 { font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+
+/* ---------- type: Inter headlines (medium, tight), mono kickers ---------- */
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(h1, h2) { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.03em; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(h3, summary) { font-family: var(--font-sans); letter-spacing: -0.015em; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(h1, h2, h3) :is(em, i) { font-style: normal; color: inherit; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(.d2240b9e, .d5bbe148) { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- square outline buttons, amber hover ---------- */
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(.dabc4c9b, .d2448b20, .sc-btn, .ce-open, .d46d7184) { border: 1px solid var(--line-strong); background: transparent; color: var(--ink); text-decoration: none; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(.dabc4c9b, .d2448b20) { font: 500 12px/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 18px; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(.dabc4c9b, .d2448b20, .sc-btn, .ce-open, .d46d7184, .vs-link:not(.is-on), .d26f3a5b):hover { background: #F2A93B; border-color: #F2A93B; color: #0B1118; }
+html:not([data-design='liquid']):not([data-home]) .theme-root :is(a, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- the design switch: square, mono, navy, on every Standard page (r2 B6) ---------- */
+html:not([data-design='liquid']) .ds { border-radius: 0; box-shadow: none; background: #0B1118; color: #E8EDF2; border-color: #6F8295; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+html:not([data-design='liquid']) .ds .ds-btn, html:not([data-design='liquid']) .ds .ds-drop { border-radius: 0; }
+html:not([data-design='liquid']) .ds .ds-drop { background: #E8EDF2; }
+html:not([data-design='liquid']) .ds .ds-label { color: #A3B1BF; }
+html:not([data-design='liquid']) .ds .ds-classic { color: #0B1118; }
+html:not([data-design='liquid']) .ds .ds-liquid { color: #E8EDF2; }
+html:not([data-design='liquid']) .ds .ds-btn:focus-visible { outline-color: #F2A93B; box-shadow: none; }

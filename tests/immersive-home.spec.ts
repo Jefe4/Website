@@ -78,8 +78,8 @@ test('the home page makes no request outside this site', async ({ page }) => {
 });
 
 // Live fix 4 (Jeffrey, 6:24 AM ET 11 Dec 2026): with nothing saved, home follows the system setting like every other page.
-// Standard home (11 Dec 2026, engineering look) has its own light and dark band colours; the other pages keep theirs.
-for (const [scheme, bg, homeBg] of [['light', 'rgb(246, 244, 238)', 'rgb(241, 241, 236)'], ['dark', 'rgb(27, 26, 24)', 'rgb(16, 26, 37)']] as const) {
+// Standard (11 Dec 2026, engineering look) has its own light and dark band colours; since r2 A3 (13 Dec 2026) the other pages share them.
+for (const [scheme, bg, homeBg] of [['light', 'rgb(241, 241, 236)', 'rgb(241, 241, 236)'], ['dark', 'rgb(16, 26, 37)', 'rgb(16, 26, 37)']] as const) {
   test('live fix 4: nothing saved and a ' + scheme + ' system setting opens home ' + scheme + ' (as on the other pages)', async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/');

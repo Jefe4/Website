@@ -29,7 +29,7 @@ test.describe('home, desktop', () => {
     await expect(page.locator('#p8')).toHaveCount(1);
   });
 
-  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is a two-column mosaic tile, the corner label on its capture and the title under it', async ({ page }) => {
+  test('the eighth card sits in two columns instead of stretching alone (Liquid); in Standard it is a two-column mosaic tile, its tag in a strip above the capture and the title under it', async ({ page }) => {
     await page.goto('/');
     {
       const row = page.locator('#p8');
@@ -41,7 +41,7 @@ test.describe('home, desktop', () => {
       });
       await expect(row.getByRole('heading', { name: 'Commute' })).toBeVisible();
       expect(p8.width / p7.width).toBeGreaterThan(1.9);
-      expect(Math.abs(label.x - pic.x)).toBeLessThan(2); expect(Math.abs(label.y - pic.y)).toBeLessThan(2);
+      expect(Math.abs(label.x - pic.x)).toBeLessThan(2); expect(label.y + label.height).toBeLessThanOrEqual(pic.y + 1);
       expect(title.y).toBeGreaterThanOrEqual(pic.y + pic.height - 1);
       expect(pic.width).toBeGreaterThan(400);
     }

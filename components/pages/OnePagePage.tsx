@@ -13,7 +13,7 @@ export default function OnePagePage() {
         </div>{' '}
         <div className="d1a5d140">
           <div>{'Arlington, Virginia'}</div>
-          <div>{'jefebot0@gmail.com'}</div>
+          <div>{'jeffgomez4010@gmail.com'}</div>
           <div>{'github.com/jefe4'}</div>
           <div>{'linkedin.com/in/jeffrey-gomez-961520169'}</div>
           <div>{'mynameisjeff.info'}</div>

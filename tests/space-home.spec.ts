@@ -112,13 +112,14 @@ test.describe('Phase 1: hero images', () => {
     await expect(page.locator('.sh-far')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('.sh-near img')).toHaveAttribute('alt', '');
   });
-  test('the draft line under the hero: whole in Liquid; in Standard, which shows no generated scene, only its two true sentences', async ({ page }) => {
+  test('the draft line under the hero: whole in Liquid; hidden in Standard, which shows no generated scene and whose intro already says the rest (r2 A4)', async ({ page }) => {
     await page.goto('/?design=liquid');
     await expect(page.locator('.sh-scenes-note')).toHaveText('Background scenes are generated. The globe is drawn in code. Every app screen is a real capture.');
     await expect(page.locator('.sh-scenes-gen')).toBeVisible();
     await page.goto('/?design=classic');
     await expect(page.locator('.sh-scenes-gen')).toBeHidden();
-    expect((await page.locator('.sh-scenes-note').innerText()).trim()).toBe('The globe is drawn in code. Every app screen is a real capture.');
+    await expect(page.locator('.sh-scenes-note')).toBeHidden();
+    await expect(page.locator('.sh-scenes-note')).toHaveText('Background scenes are generated. The globe is drawn in code. Every app screen is a real capture.');
   });
 });
 
@@ -400,11 +401,11 @@ test.describe('Standard: engineering drawing', () => {
         await expect(page.locator('.sh-eng ellipse')).toHaveCount(3);
         expect(await page.locator('.sh-eng-ticks line').count()).toBeGreaterThan(60);
         await expect(page.locator('.sh-callouts')).toHaveAttribute('aria-hidden', 'true');
+        // r2 A1: numbered balloons only, no words
         await expect(page.locator('.sh-co')).toHaveCount(2);
-        await expect(page.locator('.sh-co-n')).toHaveText(['01', '02']);
-        await expect(page.locator('.sh-co-t')).toHaveText(['The globe is drawn in code.', 'Arlington, Virginia']);
+        await expect(page.locator('.sh-co')).toHaveText(['01', '02']);
         for (const s of ['.sh-co-1', '.sh-co-2']) await expect(page.locator(s)).toBeVisible();
-        expect(await page.locator('.sh-co-1').evaluate((e) => getComputedStyle(e, '::after').borderTopWidth)).toBe('1px');
+        expect(await page.locator('.sh-co-1').evaluate((e) => getComputedStyle(e, '::before').borderTopWidth)).toBe('1px');
         await expect(page.locator('.sh-scenes-gen')).toBeHidden();
         expect(await flatIssues(page)).toEqual([]);
         expect(await axeHero(page)).toEqual([]);
@@ -418,7 +419,7 @@ test.describe('Standard: engineering drawing', () => {
         }));
         expect(nums).toEqual(['01', '02', '03', '04', '05', '06'].map((n) => '"' + n + '" true 500 1px 1px 1px'));
         // the mosaic: the first project wide (picture beside text), then a three-column grid with the second and last tiles
-        // two columns wide; each picture is the app's own capture, uncropped in its pixels, with the corner label on it
+        // two columns wide; each picture is the app's own capture, uncropped in its pixels, with its tag in a strip above it (r2 A5)
         const rows = page.locator('#work article');
         await expect(rows).toHaveCount(8);
         const p1 = await page.locator('#p1').evaluate((a) => { const pic = a.querySelector('.d40eaa52')!.getBoundingClientRect(), h = a.querySelector('h3')!.getBoundingClientRect(); return { pic: pic.x + pic.width, h: h.x }; });
@@ -426,15 +427,26 @@ test.describe('Standard: engineering drawing', () => {
         const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
         const [w2, w3, w8] = [await w('#p2'), await w('#p3'), await w('#p8')];
         expect(w2 / w3).toBeGreaterThan(1.9); expect(w8 / w3).toBeGreaterThan(1.9);
+        // the captures load lazily: bring each tile into view and wait for its picture before reading it
+        for (const r of await rows.all()) { await r.scrollIntoViewIfNeeded(); }
+        await page.waitForFunction(() => [...document.querySelectorAll('#work article img')].every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
         const tiles = await rows.evaluateAll((els) => els.map((a) => {
           const pic = a.querySelector('.d40eaa52, .de0f1b89')!.getBoundingClientRect(), lab = a.querySelector('.d2240b9e')!.getBoundingClientRect();
           const img = a.querySelector('img') as HTMLImageElement | null; const c = getComputedStyle(a);
-          return { onPic: Math.abs(lab.x - pic.x) < 2 && Math.abs(lab.y - pic.y) < 2, mono: getComputedStyle(a.querySelector('.d2240b9e')!).fontFamily.includes('JetBrains'), border: c.borderTopWidth, fit: img ? getComputedStyle(img).objectFit : 'none', natural: img ? img.naturalWidth : 0 };
+          return { onPic: Math.abs(lab.x - pic.x) < 2 && lab.bottom <= pic.top + 1 && pic.top - lab.bottom < 2, mono: getComputedStyle(a.querySelector('.d2240b9e')!).fontFamily.includes('JetBrains'), border: c.borderTopWidth, fit: img ? getComputedStyle(img).objectFit : 'none', natural: img ? img.naturalWidth : 0 };
         }));
         for (const t of tiles) { expect(t.onPic).toBe(true); expect(t.mono).toBe(true); expect(t.border).toBe('1px'); expect(t.fit).toBe('cover'); expect(t.natural).toBeGreaterThan(200); }
-        // the stack and how-built lines stay in the page for screen readers
-        expect(await page.locator('#work .db20dc21').first().evaluate((e) => getComputedStyle(e).clipPath)).toBe('inset(50%)');
-        expect((await page.locator('#work .db20dc21').first().textContent())!.length).toBeGreaterThan(5);
+        // r2 A2 (Jeffrey, 13 Dec 06:31 ET): the stack line and the "How it was built" line show on every tile that has them
+        // (the markup has 7 stack lines, none on #p3, and 7 how-built lines, none on #p8; every tile shows at least one)
+        await expect(page.locator('#work .db20dc21')).toHaveCount(7);
+        expect(await page.locator('#work article').evaluateAll((els) => els.every((a) => a.querySelector('.db20dc21, .dd5526a4')))).toBe(true);
+        for (const e of await page.locator('#work .db20dc21, #work .dd5526a4').all()) {
+          await expect(e).toBeVisible();
+          expect(await e.evaluate((n) => { const r = n.getBoundingClientRect(); const c = getComputedStyle(n); return r.width > 100 && r.height > 10 && c.clipPath === 'none' && parseFloat(c.fontSize) >= 12; })).toBe(true);
+        }
+        expect(await page.locator('#work .dd5526a4').count()).toBeGreaterThanOrEqual(7);
+        await expect(page.locator('#p5')).toContainText('all against test servers on my own computer');
+        await expect(page.locator('#p5 .db20dc21')).toBeVisible();
         for (const href of ['/work/perspective/', '/work/watchtower/']) expect(await page.locator('#work a[href="' + href + '"]').count()).toBeGreaterThan(0);
         // skills: three columns, a rule above each
         expect(await page.locator('#experience .pf-skillgroups').evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
@@ -459,11 +471,11 @@ test.describe('Standard: engineering drawing', () => {
 
   test.describe('phone', () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
-    test('the drawing fits: kicker, callout, headline top to bottom over the planet edge; the mosaic and skills go to one column; nothing scrolls sideways', async ({ page }) => {
+    test('the drawing fits: kicker above the headline over the planet edge (no balloons on a phone); the mosaic and skills go to one column; nothing scrolls sideways', async ({ page }) => {
       await page.goto('/'); await ready(page);
-      const y = await page.evaluate(() => ['.sh-eyebrow', '.sh-co-1', '.sh-title'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+      const y = await page.evaluate(() => ['.sh-eyebrow', '.sh-title'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
       for (let i = 1; i < y.length; i++) expect(y[i]).toBeGreaterThan(y[i - 1]);
-      await expect(page.locator('.sh-co-2')).toBeHidden();
+      await expect(page.locator('.sh-callouts')).toBeHidden();
       const t = (await page.locator('.sh-title').boundingBox())!;
       expect(t.x + t.width).toBeLessThanOrEqual(390);
       const w = (s: string) => page.locator(s).evaluate((e) => e.getBoundingClientRect().width);
@@ -503,5 +515,106 @@ test.describe('Standard: engineering drawing', () => {
       expect(tGlobe).toBeGreaterThan(3); expect(tGlobe).toBeLessThan(30);
       expect(await scaleOf(page, '.sh-globe-box')).toBeCloseTo(1, 3);
     });
+  });
+});
+
+// ---------- Standard r2 (13 Dec 2026): Claude's review of 2b39e74, items A1-A5 and B6-B8 ----------
+const r2Sizes = [[1440, 900, false], [1280, 720, false], [1100, 700, false], [1024, 768, false], [900, 700, false], [820, 1180, true], [390, 844, true], [360, 640, true]] as const;
+test.describe('Standard r2: the hero at eight sizes', () => {
+  for (const [w, h, mob] of r2Sizes) {
+    for (const scheme of ['light', 'dark'] as const) {
+      test.describe(w + 'x' + h + ', ' + scheme, () => {
+        test.use({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce', colorScheme: scheme });
+        test('B6 the switch never covers the scroll hint; B7 the kicker keeps a right margin; B8 no marker touches the headline; A1 no balloon carries words; A4 "drawn in code" once', async ({ page }) => {
+          await page.goto('/'); await ready(page);
+          const g = await page.evaluate(() => {
+            const vis = (e: Element) => getComputedStyle(e).display !== 'none' && getComputedStyle(e.parentElement!).display !== 'none';
+            const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+            const ov = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+            const hint = box('.sh-hint'), t = box('.sh-title'), ey = box('.sh-eyebrow');
+            const marks = [...document.querySelectorAll('.sh-eng-marks rect')].filter((m) => getComputedStyle(m.parentElement!).display !== 'none').map((m) => m.getBoundingClientRect());
+            const cos = [...document.querySelectorAll('.sh-co')].filter(vis);
+            const words = (document.querySelector('.sh-hero')!.textContent || '') + ' ' + (document.querySelector('.sh-under') as HTMLElement).innerText + ' ' + (document.querySelector('.sh-hero') as HTMLElement).innerText;
+            return {
+              hintDs: ov(hint, box('.ds')), hintFab: ov(hint, box('.ch-fab')), hintInView: hint.bottom <= innerHeight + 1,
+              eyGap: innerWidth - ey.right, eyLeft: ey.left, markOnTitle: marks.some((m) => ov(m, t)), markOnEy: marks.some((m) => ov(m, ey)),
+              coText: cos.map((c) => (c.textContent || '').trim()), coHit: cos.some((c) => { const r = c.getBoundingClientRect(); return ov(r, t) || ov(r, ey) || r.right > innerWidth; }),
+              visibleDrawn: ((document.querySelector('.sh-under') as HTMLElement).innerText.match(/drawn in code/gi) || []).length + ((document.querySelector('.sh-hero') as HTMLElement).innerText.match(/drawn in code/gi) || []).length,
+              words: words.length,
+            };
+          });
+          expect(g.hintDs, 'switch over the hint').toBe(false);
+          expect(g.hintFab, 'chat button over the hint').toBe(false);
+          expect(g.hintInView).toBe(true);
+          expect(g.eyGap, 'kicker right margin').toBeGreaterThanOrEqual(Math.min(20, g.eyLeft) - 1);
+          expect(g.markOnTitle, 'marker on the headline').toBe(false);
+          expect(g.markOnEy, 'marker under the kicker').toBe(false);
+          for (const t of g.coText) expect(t).toMatch(/^\d\d$/);
+          expect(g.coHit).toBe(false);
+          expect(g.visibleDrawn, '"drawn in code" on screen in the hero and the text under it').toBe(1);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        });
+      });
+    }
+  }
+});
+
+test.describe('Standard r2: A1 balloons start at the fixed orbit markers', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  test('two numbered balloons, each leader line starting at a marker on an orbit (not on the turning globe), no words, no pin', async ({ page }) => {
+    await page.goto('/'); await ready(page);
+    const g = await page.evaluate(() => {
+      const m = [...document.querySelectorAll('.sh-eng-marks rect')].map((r) => { const b = r.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+      const c = [...document.querySelectorAll('.sh-co')].map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y + b.height / 2, getComputedStyle(e, '::after').content, getComputedStyle(e, '::before').borderTopWidth]; });
+      return { m, c };
+    });
+    expect(g.c.length).toBe(2); expect(g.m.length).toBe(2);
+    g.c.forEach(([x, y, after, line], i) => {
+      expect(Math.abs((x as number) - g.m[i][0])).toBeLessThan(6); expect(Math.abs((y as number) - g.m[i][1])).toBeLessThan(4);
+      expect(after).toBe('none'); expect(line).toBe('1px');
+    });
+    await expect(page.locator('.sh-co-t')).toHaveCount(0);
+  });
+});
+
+// A3: the other pages carry the Standard look; Liquid does not change.
+const r2Pages = ['/work/perspective/', '/work/mission-control/', '/work/mission-control/office/', '/work/cell-explorer/', '/projects/', '/board/', '/zoom/', '/how-i-work/', '/story/', '/es/'];
+test.describe('Standard r2: A3 the other pages', () => {
+  for (const scheme of ['light', 'dark'] as const) {
+    test.describe(scheme, () => {
+      test.use({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
+      for (const path of r2Pages) {
+        test(path + ': off-white or navy band, a navy header, Inter headline, square corners, no shadows, no green or pill buttons', async ({ page }) => {
+          await page.goto(path);
+          const g = await page.evaluate(() => {
+            const cs = (s: string) => getComputedStyle(document.querySelector(s)!);
+            const bad: string[] = [];
+            for (const el of document.querySelectorAll('.theme-root *')) {
+              const c = getComputedStyle(el); const r = el.getBoundingClientRect(); if (!r.width) continue;
+              if (parseFloat(c.borderTopLeftRadius) > 0) bad.push('radius ' + el.className);
+              if (c.boxShadow !== 'none') bad.push('shadow ' + el.className);
+              if (c.backgroundColor === 'rgb(31, 77, 63)' || c.backgroundColor === 'rgb(140, 195, 174)') bad.push('green ' + el.className);
+              if (/Newsreader/.test(c.fontFamily) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) bad.push('serif ' + el.tagName + '.' + el.className);
+            }
+            return { root: cs('.theme-root').backgroundColor, header: cs('header.d02cdccc').backgroundColor, h1: cs('h1').fontFamily, bad: [...new Set(bad)].slice(0, 10) };
+          });
+          expect(g.root).toBe(scheme === 'light' ? 'rgb(241, 241, 236)' : 'rgb(16, 26, 37)');
+          expect(g.header).toBe('rgb(11, 17, 24)');
+          expect(g.h1).toMatch(/Inter/);
+          expect(g.bad).toEqual([]);
+          const res = await new AxeBuilder({ page }).analyze();
+          expect(res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
+        });
+      }
+    });
+  }
+  test('Liquid keeps its own look on the same pages', async ({ page }) => {
+    for (const path of ['/work/perspective/', '/projects/']) {
+      await page.goto(path + '?design=liquid');
+      await expect(page.locator('html')).toHaveAttribute('data-design', 'liquid');
+      const root = await page.locator('.theme-root').evaluate((e) => getComputedStyle(e).backgroundColor);
+      expect(root).not.toBe('rgb(241, 241, 236)');
+      expect(await page.locator('header.d02cdccc').evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe('rgb(11, 17, 24)');
+    }
   });
 });

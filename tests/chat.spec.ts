@@ -23,7 +23,7 @@ test('the projects part of the chat data is generated from portfolio-data.json',
 });
 
 test('the chat data names no removed project and nothing about trading', () => {
-  expect(JSON.stringify(chatData).toLowerCase()).not.toMatch(/trading|kalshi|polymarket|alpaca|gym app|income plan|strategy graph|jeffgomez|\/users\/|ruta/);
+  expect(JSON.stringify(chatData).toLowerCase()).not.toMatch(/trading|kalshi|polymarket|alpaca|gym app|income plan|strategy graph|jeffgomez(?!4010@gmail\.com)|\/users\/|ruta/);
 });
 
 test.describe('the 79 engine cases from the design handoff v3', () => {
