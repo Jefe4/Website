@@ -1,3 +1,4 @@
+// Globe home (15 Dec 2026): the space hero this test checks moved with the previous home to /previous-home/.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { statSync } from 'node:fs';
@@ -32,7 +33,7 @@ for (const design of ['liquid'] as const) {
       test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference', colorScheme: scheme });
 
       test('rest: globe low, covering at most the bottom fifth of the second line; scroll: globe rises over the words, headline gone by 25%, near layer by 30%; axe clean', async ({ page }) => {
-        await page.goto('/?design=' + design);
+        await page.goto('/previous-home/?design=' + design);
         await ready(page);
         await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
         expect(await page.locator('.sh-stage').evaluate((e) => getComputedStyle(e).position)).toBe('sticky');
@@ -99,7 +100,7 @@ test.describe('Phase 1: hero images', () => {
   test('Liquid: both layers load after the page load, from this site, and the 1600-wide pair is 300 KB or less', async ({ page }) => {
     const scenes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/assets/scenes/')) scenes.push(r.url().split('/').pop()!); });
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     await expect(page.locator('.sh-far img.sh-layer-img')).toHaveCount(1);
     await expect(page.locator('.sh-near img.sh-layer-img')).toHaveCount(1);
     expect(scenes.length).toBe(2);
@@ -113,10 +114,10 @@ test.describe('Phase 1: hero images', () => {
     await expect(page.locator('.sh-near img')).toHaveAttribute('alt', '');
   });
   test('the draft line under the hero: whole in Liquid; hidden in Standard, which shows no generated scene and whose intro already says the rest (r2 A4)', async ({ page }) => {
-    await page.goto('/?design=liquid');
+    await page.goto('/previous-home/?design=liquid');
     await expect(page.locator('.sh-scenes-note')).toHaveText('Background scenes are generated. The globe is drawn in code. Every app screen is a real capture.');
     await expect(page.locator('.sh-scenes-gen')).toBeVisible();
-    await page.goto('/?design=classic');
+    await page.goto('/previous-home/?design=classic');
     await expect(page.locator('.sh-scenes-gen')).toBeHidden();
     await expect(page.locator('.sh-scenes-note')).toBeHidden();
     await expect(page.locator('.sh-scenes-note')).toHaveText('Background scenes are generated. The globe is drawn in code. Every app screen is a real capture.');
@@ -128,7 +129,7 @@ test.describe('Standard and Liquid are two designs', () => {
   test('the switch changes the whole format: the still frame of the recording and no scene pictures in Standard, pinned space scene in Liquid, and back', async ({ page }) => {
     const scenes: string[] = [];
     page.on('request', (r) => { if (r.url().includes('/assets/scenes/')) scenes.push(r.url()); });
-    await page.goto('/?design=classic');
+    await page.goto('/previous-home/?design=classic');
     await ready(page);
     const look = () => page.evaluate(() => {
       const cs = (s: string) => getComputedStyle(document.querySelector(s)!);
@@ -157,12 +158,12 @@ test.describe('Standard and Liquid are two designs', () => {
   });
 
   test('Liquid on desktop: the pointer tilts the layers a few pixels; Standard does not tilt', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     const tx = () => page.locator('.sh-stage').evaluate((e) => getComputedStyle(e).getPropertyValue('--sh-tx').trim());
     await page.mouse.move(1400, 300); await page.waitForTimeout(900);
     await expect.poll(async () => Math.abs(parseFloat(await tx()) || 0)).toBeGreaterThan(2);
     expect(Math.abs(parseFloat(await tx()))).toBeLessThanOrEqual(6.5);
-    await page.goto('/?design=classic'); await ready(page);
+    await page.goto('/previous-home/?design=classic'); await ready(page);
     await page.mouse.move(1400, 300); await page.waitForTimeout(900);
     expect(Math.abs(parseFloat(await tx()) || 0)).toBeLessThan(0.1);
   });
@@ -173,7 +174,7 @@ for (const [name, opts] of [['phone', { viewport: { width: 390, height: 844 }, i
     test.use(opts);
     for (const design of ['liquid']) {
       test(design + ': no pinning; two headline lines with the globe low under them; layers present; ' + (name === 'reduced motion' ? 'one still frame' : 'the globe stays within the screen'), async ({ page }) => {
-        await page.goto('/?design=' + design);
+        await page.goto('/previous-home/?design=' + design);
         await ready(page);
         await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
         expect(await page.locator('.sh-stage').evaluate((e) => getComputedStyle(e).position)).not.toBe('sticky');
@@ -204,7 +205,7 @@ for (const [name, opts] of [['phone', { viewport: { width: 390, height: 844 }, i
 test.describe('resize', () => {
   test.use({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
   test('Liquid, 390 to 1024 wide mid-hero: the layout switches cleanly, one headline, one globe, no panels on top of each other', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
     await page.evaluate(() => window.scrollTo(0, 300));
     await page.setViewportSize({ width: 1024, height: 844 });
@@ -227,7 +228,7 @@ test.describe('resize', () => {
 test.describe('without script', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   test('shows Standard r3: the headline over the still frame of the recording, no video loaded, no scene picture, no globe, no drawing, no hint; the menu bar links and the skip link work', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/previous-home/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software you can step inside.');
     await expect(page.locator('.sh-globe-box')).toBeHidden();
     await expect(page.locator('.sh-hint')).toBeHidden();
@@ -247,14 +248,14 @@ test.describe('without script', () => {
 test.describe('keyboard', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   test('the skip link can be focused and jumps past the globe; neither design has any other focusable control in the hero', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     await page.locator('.sh-skip').focus();
     await expect(page.locator('.sh-skip')).toBeVisible();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#after-globe$/);
     const visibleFocusable = () => page.locator('.sh-hero a, .sh-hero button, .sh-hero [tabindex]').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null || e.classList.contains('sh-skip')).map((e) => e.getAttribute('href')));
     expect(await visibleFocusable()).toEqual(['#after-globe']);
-    await page.goto('/?design=classic'); await ready(page);
+    await page.goto('/previous-home/?design=classic'); await ready(page);
     expect(await visibleFocusable()).toEqual(['#after-globe']);
   });
 });
@@ -262,7 +263,7 @@ test.describe('keyboard', () => {
 test.describe('the globe: drag', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   test('it turns on its own until dragged, then stays where it was left (Liquid; Standard r3 shows a recording instead)', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page); await page.waitForTimeout(1200);
+    await page.goto('/previous-home/?design=liquid'); await ready(page); await page.waitForTimeout(1200);
     const shot = () => page.locator('.sh-globe').evaluate((c) => (c as HTMLCanvasElement).toDataURL());
     const a = await shot(); await page.waitForTimeout(700); const b = await shot();
     expect(a).not.toBe(b);
@@ -279,7 +280,7 @@ test.describe('the globe: drag', () => {
 test.describe('r4: the hero does not present the globe as Perspective or Watchtower', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test('no panel, no reveal, no app name, no app link, no case-study link inside the hero (Liquid)', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     for (const sel of ['.sh-part', '.sh-face', '.sh-frame', '.sh-reveal', '.sh-controls', '.sh-turn', '.sh-links', '.sh-capture', '[data-turn]', '[data-face]', '[data-part]']) await expect(page.locator('.sh-hero ' + sel), sel).toHaveCount(0);
     expect(await page.locator('.sh-hero a[href*="perspective"], .sh-hero a[href*="watchtower"], .sh-under a[href*="perspective"], .sh-under a[href*="watchtower"]').count()).toBe(0);
     // Standard r3's caption (display: none in Liquid) is checked in its own test below
@@ -294,7 +295,7 @@ test.describe('r4: the hero does not present the globe as Perspective or Watchto
 test.describe('r3: the Standard hero names Perspective only in its caption', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test('the caption says it is a screen recording of Perspective; no link, no other app name, no case-study wording in the hero', async ({ page }) => {
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     await expect(page.locator('.sh-caption')).toHaveText('Screen recording of Perspective, an app I built.');
     expect(await page.locator('.sh-hero a:not(.sh-skip)').count()).toBe(0);
     const text = await page.locator('.sh-hero').evaluate((e) => { const c = e.cloneNode(true) as HTMLElement; c.querySelector('.sh-caption')?.remove(); return c.textContent || ''; });
@@ -315,7 +316,7 @@ test.describe('r4: no outside request, no page error', () => {
           const outside: string[] = [];
           page.on('request', (r) => { const u = new URL(r.url()); if (!/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && u.protocol.startsWith('http')) outside.push(r.method() + ' ' + r.url()); });
           const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
-          await page.goto('/?design=' + design); await ready(page);
+          await page.goto('/previous-home/?design=' + design); await ready(page);
           if (name === 'desktop pinned') { for (const f of [0, 0.3, 0.5, 0.8, 1]) { await toP(page, f); await page.waitForTimeout(250); } }
           await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(800);
           await page.waitForLoadState('networkidle');
@@ -365,7 +366,7 @@ test.describe('Standard: no scene pictures', () => {
         test('Standard never requests a scene image, from load to the bottom of the page', async ({ page }) => {
           const scenes: string[] = [];
           page.on('request', (r) => { if (/\/assets\/scenes\//.test(r.url()) || /scene-(far|near)/.test(r.url())) scenes.push(r.url()); });
-          await page.goto('/'); await ready(page);
+          await page.goto('/previous-home/'); await ready(page);
           await page.waitForLoadState('load'); await page.waitForTimeout(400);
           for (const y of [400, 1200, 3000]) { await page.evaluate((y) => window.scrollTo(0, y), y); await page.waitForTimeout(120); }
           await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(500);
@@ -390,7 +391,7 @@ for (const [w, h, mob] of r3Sizes) {
     test.describe('Standard r3: the hero at ' + w + 'x' + h + ', ' + scheme, () => {
       test.use({ viewport: { width: w, height: h }, isMobile: mob, hasTouch: mob, reducedMotion: 'reduce', colorScheme: scheme });
       test('from the very top under a see-through bar: the still frame darkened, label above the headline bottom left, the caption clear of everything, nothing drawn; axe clean', async ({ page }) => {
-        await page.goto('/'); await ready(page);
+        await page.goto('/previous-home/'); await ready(page);
         const g = await page.evaluate(() => {
           const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
           const ov = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -431,7 +432,7 @@ test.describe('Standard r3: the recording', () => {
   test('loads after the page, self-hosted, muted, looping, inline, no controls; fades in over the still frame; pauses off screen; each file at most 900 KB', async ({ page }) => {
     const media: string[] = [];
     page.on('request', (r) => { if (r.url().includes('perspective-globe')) media.push(r.url()); });
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     const v = page.locator('.sh-video');
     await expect(v.locator('source')).toHaveCount(2, { timeout: 10000 });
     expect(await v.locator('source').evaluateAll((s) => s.map((e) => e.getAttribute('src') + ' ' + e.getAttribute('type')))).toEqual(['/media/perspective-globe-loop.webm video/webm', '/media/perspective-globe-loop.mp4 video/mp4']);
@@ -450,16 +451,16 @@ test.describe('Standard r3: the recording', () => {
   test('Save-Data never loads it; Liquid never loads the recording or its still frame; switching to Liquid stops it', async ({ page, context }) => {
     const media: string[] = [];
     page.on('request', (r) => { if (r.url().includes('perspective-globe')) media.push(r.url()); });
-    await page.goto('/?design=liquid'); await ready(page); await page.waitForTimeout(1500);
+    await page.goto('/previous-home/?design=liquid'); await ready(page); await page.waitForTimeout(1500);
     expect(media).toEqual([]);
     await expect(page.locator('.sh-media, .sh-caption')).toHaveCount(2);
     await expect(page.locator('.sh-media')).toBeHidden(); await expect(page.locator('.sh-caption')).toBeHidden();
     const saver = await context.newPage();
     await saver.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
-    await saver.goto('/?design=classic'); await ready(saver); await saver.waitForTimeout(1500);
+    await saver.goto('/previous-home/?design=classic'); await ready(saver); await saver.waitForTimeout(1500);
     await expect(saver.locator('.sh-video source')).toHaveCount(0);
     await saver.close();
-    await page.goto('/?design=classic'); await ready(page);
+    await page.goto('/previous-home/?design=classic'); await ready(page);
     await expect(page.locator('.sh-media')).toHaveAttribute('data-playing', '', { timeout: 15000 });
     await MENU(page).click();
     await page.locator('.std-bar').getByRole('button', { name: 'Liquid' }).click();
@@ -472,7 +473,7 @@ test.describe('Standard r3: the recording', () => {
 test.describe('Standard r3: the menu bar', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
   test('one thin row: the name, Work, Experience, About, Get in touch, then Menu; see-through at the top, solid navy once scrolled', async ({ page }) => {
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     const bar = page.locator('.std-bar');
     await expect(bar.locator('.std-name')).toHaveText('Jeffrey Gomez');
     const links = bar.getByRole('navigation', { name: 'Main' }).getByRole('link');
@@ -490,7 +491,7 @@ test.describe('Standard r3: the menu bar', () => {
   test('Menu: opens with focus on its first item, holds Ask, Espanol, Search, light or dark, Standard or Liquid and the five views; Escape closes and returns focus; a click outside closes; axe clean open, in both themes', async ({ page }) => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto('/'); await ready(page);
+      await page.goto('/previous-home/'); await ready(page);
       const panel = page.locator('.std-panel');
       await expect(panel).toBeHidden();
       await MENU(page).click();
@@ -516,7 +517,7 @@ test.describe('Standard r3: the menu bar', () => {
     }
   });
   test('by keyboard: Tab reaches the bar first after the skip links; Tab past the last menu item closes the menu', async ({ page }) => {
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     await MENU(page).focus(); await page.keyboard.press('Enter');
     const items = page.locator('.std-panel a:visible, .std-panel button:visible');
     const n = await items.count(); expect(n).toBeGreaterThan(8);
@@ -526,7 +527,7 @@ test.describe('Standard r3: the menu bar', () => {
     await expect(page.locator('.std-panel')).toBeHidden();
   });
   test('the items work: Search opens the search box and focus comes back to Menu; Light or Dark switches the theme; Ask opens the chat; Liquid switches the design', async ({ page }) => {
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     await MENU(page).click();
     await page.locator('.std-panel').getByRole('button', { name: 'Search' }).click();
     const dlg = page.getByRole('dialog').filter({ has: page.getByRole('combobox') });
@@ -550,7 +551,7 @@ test.describe('Standard r3: the menu bar', () => {
   test('phone: the bar is the name and Menu only; the Menu adds the four links; nothing goes sideways', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     await expect(page.locator('.std-name')).toBeVisible(); await expect(MENU(page)).toBeVisible();
     await expect(page.locator('.std-links')).toBeHidden();
     await MENU(page).click();
@@ -570,7 +571,7 @@ test.describe('Standard r3: the home page below the hero', () => {
     test.describe(scheme, () => {
       test.use({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
       test('five bands with 120 to 160 px of space, plain heads, three ruled columns, two columns of whole pictures with name, status and one line, the shared sentence once above them; flat; axe clean', async ({ page }) => {
-        await page.goto('/'); await ready(page);
+        await page.goto('/previous-home/'); await ready(page);
         const bands = await page.evaluate(() => [...document.querySelector('main')!.querySelectorAll(':scope > section, :scope > div > section, :scope > nav, :scope > div')]
           .filter((e) => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 40 && !e.parentElement!.closest('section'))
           .map((e) => e.id || (e.className || '').toString().split(' ')[0]));
@@ -620,7 +621,7 @@ test.describe('Standard r3: the home page below the hero', () => {
   test('phone: one column of whole pictures, every band in order, no sideways scroll, axe clean', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    await page.goto('/'); await ready(page);
+    await page.goto('/previous-home/'); await ready(page);
     const xs = await page.locator('#work :is(.dd2838ca, .dc8222b6)').evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().x)))]);
     expect(xs.length).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -631,7 +632,7 @@ test.describe('Standard r3: the home page below the hero', () => {
     await ctx.close();
   });
   test('the bands left off Standard home are still on the page for Liquid, and their content stays in the HTML', async ({ page }) => {
-    await page.goto('/?design=liquid'); await ready(page);
+    await page.goto('/previous-home/?design=liquid'); await ready(page);
     for (const sel of ['#demo', '#ask', '#more', '#about']) await expect(page.locator(sel), sel).toBeVisible();
     await expect(page.locator('.work-how')).toBeHidden();
     await expect(page.locator('.std-bar')).toBeHidden();

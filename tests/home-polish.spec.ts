@@ -7,7 +7,7 @@ test.describe('home, desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('hero: a drawn globe behind the headline, with no app named in it (r4)', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/previous-home/') // globe home: the drawn-globe hero is on /previous-home/;
     const hero = page.locator('.sh-hero');
     await expect(hero).toBeVisible();
     // r4: the globe is a decorative backdrop, hidden from screen readers; the headline is the content.

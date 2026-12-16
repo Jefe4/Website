@@ -1,0 +1,63 @@
+/* Site layer for the globe experience. globe-proto.css is the prototype's own styles (generated, scoped under .ge).
+   Default (no script, no WebGL, Save-Data): the plain résumé alone, in normal flow.
+   html[data-ge-js] (set before first paint by GlobeExperience): the pinned 1000vh scroll stage of the prototype. */
+.ge{position:relative;isolation:isolate;background:var(--desk);color:var(--ink);font-family:var(--ui)}
+.ge #ge-scroller{position:relative}
+.ge #ge-stage{position:relative;background:var(--desk)}
+.ge #ge-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0d1424 0%,#05070d 62%);opacity:0;overflow:hidden}
+.ge #ge-gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+
+/* Only one opening shows: the résumé unless the pre-paint script picked another. */
+.ge .ge-paper[data-opening="terminal"],.ge .ge-paper[data-opening="boarding"]{display:none}
+html[data-ge-opening="terminal"] .ge .ge-paper[data-opening="resume"],
+html[data-ge-opening="boarding"] .ge .ge-paper[data-opening="resume"]{display:none}
+html[data-ge-opening="terminal"] .ge .ge-paper[data-opening="terminal"]{display:block}
+html[data-ge-opening="boarding"] .ge .ge-paper[data-opening="boarding"]{display:grid}
+
+/* The résumé paper fits its real (longer) content. */
+.ge .ge-paper[data-opening="resume"]{height:auto;max-height:94vh}
+.ge .ge-paper[data-opening="resume"] .row{flex-wrap:wrap}
+.ge .ge-paper[data-opening="resume"] ul{margin:2px 0 6px}
+.ge .ge-paper .contact a{color:#1a0dab}
+.ge .ge-pdf{font-weight:700}
+.ge .ge-paper.terminal .ge-pdf-line{margin-top:14px}
+.ge .ge-paper.terminal .ge-pdf{color:#7ee787;border-bottom-color:rgba(126,231,135,.5)}
+.ge .ge-paper.boarding .stub .ge-pdf{display:block;text-align:center;margin:10px 0;border-bottom:0;text-decoration:underline;font-size:13px}
+.ge .ge-note{font-size:12px;color:#8d9bb5;margin-top:6px}
+.ge #ge-cta small a{color:#cbd5e7;text-decoration:underline}
+
+/* Fallback: résumé alone, normal flow, nothing of the globe. */
+html:not([data-ge-js]) .ge #ge-paperWrap{position:relative;inset:auto;padding:3vh 0 6vh;overflow:visible;perspective:none}
+html:not([data-ge-js]) .ge .ge-paper[data-opening="resume"]{max-height:none;height:auto}
+html:not([data-ge-js]) .ge :is(#ge-bg,#ge-gl,#ge-cue,#ge-glow,#ge-iris,.hud,#ge-lens,#ge-cta,#ge-rail,#ge-pins,#ge-cards){display:none}
+
+/* Globe: the prototype's pinned stage. */
+html[data-ge-js] .ge #ge-scroller{height:1000vh}
+html[data-ge-js] .ge #ge-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+
+.ge .ge-skip{position:absolute;left:12px;top:-60px;z-index:40;background:#111;color:#fff;padding:10px 14px;border-radius:8px;font:600 14px/1 var(--ui);text-decoration:none}
+.ge .ge-skip:focus{top:12px}
+.ge #ge-rail button:focus-visible,.ge a:focus-visible,.ge #ge-slider:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ge #ge-iris{display:none}}
+
+/* Standard's menu bar stays over the globe, solid from the top (the opening is not a dark picture), and the stage
+   keeps its top 64px clear of it. */
+html[data-ge-js][data-home]:not([data-design='liquid']) .theme-root #std-bar{background-color:#0B1118;border-bottom-color:#263A4F}
+html[data-ge-js][data-home]:not([data-design='liquid']) .ge #ge-paperWrap{padding-top:64px}
+html[data-ge-js][data-home]:not([data-design='liquid']) .ge #ge-hProj{top:calc(64px + 2.5vh)}
+
+.ge #ge-cta small a{display:inline;background:none;padding:0;border-radius:0;font:inherit;color:#cbd5e7;text-decoration:underline}
+
+/* Phone fixes for the two new openings (the prototype's own layout overflowed at 390px wide). */
+.ge .ge-paper.terminal .ls{display:flex;flex-wrap:wrap;row-gap:4px}
+@media (max-width:640px){
+  .ge .ge-paper.terminal .tc{padding:16px 18px 22px}
+  .ge .ge-paper.boarding .bm{padding:22px 20px;min-width:0}
+  .ge .ge-paper.boarding .bh{gap:12px}
+  .ge .ge-paper.boarding .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
+  .ge .ge-paper.boarding .stub{padding:18px 20px;min-width:0;gap:10px}
+  .ge .ge-paper.boarding .bar{height:40px}
+}
+
+/* Liquid: the home page below is its own layer with a fixed glass background (.theme-root::before); keep the globe above it. */
+html[data-design='liquid'] .ge{z-index:1}

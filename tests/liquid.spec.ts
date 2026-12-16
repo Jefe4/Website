@@ -93,7 +93,7 @@ test('Liquid draws glass: blurred header, see-through panels, the backdrop behin
 
 test('the light follows the pointer on glass, and rests when it leaves', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/?design=liquid');
+  await page.goto('/previous-home/?design=liquid'); // globe home: the glass hero is on /previous-home/
   const header = page.locator('.theme-root > header').first();
   const box = (await header.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);

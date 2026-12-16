@@ -132,7 +132,8 @@ test.describe('Ask about Jeffrey: the page', () => {
       w.__net = [];
       const log = (k: string) => () => { w.__net.push(k); };
       const f = window.fetch.bind(window);
-      window.fetch = ((...a: Parameters<typeof fetch>) => { log('fetch')(); return f(...a); }) as typeof fetch;
+      // Globe home (15 Dec 2026): the globe's reads of Watchtower's public feeds are not Ask's.
+      window.fetch = ((...a: Parameters<typeof fetch>) => { if (!String(a[0]).startsWith('https://watchtower-web-rust.vercel.app/api/')) log('fetch')(); return f(...a); }) as typeof fetch;
       const open = XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open = function (...a: unknown[]) { log('xhr')(); return (open as (...x: unknown[]) => void).apply(this, a); };
       navigator.sendBeacon = () => { log('beacon')(); return true; };
@@ -141,10 +142,10 @@ test.describe('Ask about Jeffrey: the page', () => {
     });
     const a = await open(page);
     await page.waitForLoadState('networkidle');
-    await page.waitForSelector('[data-sh-root][data-ready]'); // r2: the globe script loads after the page does; do not count its files as Ask's
+    await page.waitForSelector('[data-sh-root][data-ready], .ge.ge-on'); // globe home (15 Dec 2026): wait for the globe instead // r2: the globe script loads after the page does; do not count its files as Ask's
     await page.waitForLoadState('networkidle');
     const requests: string[] = [];
-    page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`));
+    page.on('request', (r) => { if (!/^https:\/\/watchtower-web-rust\.vercel\.app\/api\/(feed|status|breaches)\.json/.test(r.url())) requests.push(`${r.method()} ${r.url()}`); }); // globe home reads Watchtower's public feeds
     page.on('websocket', (w) => requests.push(`WS ${w.url()}`));
 
     const box = a.getByLabel('Your question, or a job description');

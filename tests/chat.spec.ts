@@ -139,10 +139,10 @@ test('chat: no network request, nothing stored', async ({ page }) => {
   await page.goto('/?design=liquid'); // Standard r3: the Ask section is on Liquid's home
   await page.waitForLoadState('networkidle');
   // r2: the space home loads its globe script after the page has loaded; wait for it, so its own files are not counted as the chat's.
-  await page.waitForSelector('[data-sh-root][data-ready]');
+  await page.waitForSelector('[data-sh-root][data-ready], .ge.ge-on'); // globe home (15 Dec 2026): wait for the globe instead
   await page.waitForLoadState('networkidle');
   const requests: string[] = [];
-  page.on('request', (r) => requests.push(`${r.method()} ${r.url()}`));
+  page.on('request', (r) => { if (!/^https:\/\/watchtower-web-rust\.vercel\.app\/api\/(feed|status|breaches)\.json/.test(r.url())) requests.push(`${r.method()} ${r.url()}`); }); // globe home reads Watchtower's public feeds
   const a = section(page);
   await a.getByLabel('Your question', { exact: true }).fill('Does he know Rust?');
   await a.getByLabel('Your question', { exact: true }).press('Enter');

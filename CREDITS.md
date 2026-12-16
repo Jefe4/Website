@@ -28,3 +28,17 @@ my own version. Licences were checked on 7 December 2026 from each project's own
 | Globe coastlines (`data/space-home/land.json`) | Natural Earth 1:110m land, via world-atlas 2.0.2 (Mike Bostock), read from the copy Perspective already bundles (`src/components/globe/data/countries-110m.json`) | Natural Earth: public domain. world-atlas: ISC | **Data only.** Decoded, simplified (Douglas-Peucker, 0.3 degree) and delta-encoded by my own script, `scripts/space-land.py` (standard library only). |
 | The globe, the stars, the scroll steps (`lib/space/engine.ts`) | None | n/a | **Own code.** Hand-written orthographic projection on a 2D canvas; no map or animation library. |
 | Ideas for a pinned scroll story, a ticker, a bento grid | The inspiration sites in DESIGN-space-home.md section 5 | See the table above | **Patterns only.** No code read or copied. |
+
+# Globe experience home (branch globe-experience, 15 December 2026)
+
+| Piece | Source | Licence | How it was used |
+|---|---|---|---|
+| Scroll choreography, shaders, lenses, project orbit (`components/globe/engine.ts`, `globe-proto.css`) | The handoff package's `reference-prototype.html`, made for Jeffrey (`~/Projects/_Handoff/globe-experience`) | Jeffrey's own | **Ported** by `components/globe/port.py` (ids prefixed, styles scoped, npm libraries instead of CDN). |
+| Data layer (`lib/globe-data.js`) | Same handoff package | Jeffrey's own | Copied as is. Includes the 15 Dec 2026 headline snapshot (headlines and outlet names only, no article text). |
+| three 0.187.0 | npm `three` | MIT | 3D globe. Loaded only on the home page, after load, by dynamic import. |
+| motion 11.18.2 | npm `motion` | MIT | Iris wipe and card tilt. Same loading as three. |
+| animejs 3.2.2 | npm `animejs` | MIT | Headline reveals and number ticker. Same loading as three. |
+| Instrument Serif | Google Fonts via `next/font` (self-hosted at build time) | OFL 1.1 | Globe headlines and the boarding pass. |
+| Live data | Watchtower's public feeds (feed.json, status.json, breaches.json), CISA KEV via Watchtower, ransomware.live claims via Watchtower | Jeffrey's own app | Read in the browser once the globe is on screen; ransomware entries labelled as unconfirmed claims. |
+
+Approved: Jeffrey 2026-12-15 20:44 ET app chat (three, motion and animejs as new dependencies; site stays a static export).

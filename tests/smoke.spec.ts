@@ -16,11 +16,12 @@ for (const route of ALL_PAGES) {
   test(`loads ${route} with no console errors and no outside requests`, async ({ page }) => {
     const errors = watchErrors(page);
     const outside: string[] = [];
-    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url()); });
+    // Globe home (15 Dec 2026): the globe reads Watchtower's three public feeds on purpose; nothing else may leave the site.
+    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1') && !/^https:\/\/watchtower-web-rust\.vercel\.app\/api\/(feed|status|breaches)\.json/.test(r.url())) outside.push(r.url()); });
     await page.goto(route);
+    await expect(page.locator('h1').first()).toBeVisible(); // checked before scrolling: on home the opening recedes into the globe
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } });
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('h1').first()).toBeVisible();
     expect(errors).toEqual([]);
     expect(outside).toEqual([]);
     await expect(page.locator('body')).not.toContainText('{{');
@@ -176,6 +177,16 @@ test('skip link is the first Tab stop and moves focus to the main content', asyn
   for (const route of ['/', '/control-room/', '/work/novum/', '/es/']) {
     await page.goto(route);
     await page.keyboard.press('Tab');
+    // Globe home (15 Dec 2026): on / the first stop is "Skip past the globe", which lands on the home page below it.
+    if (route === '/') {
+      const g = page.locator('a.ge-skip');
+      await expect(g).toBeFocused();
+      await expect(g).toBeVisible();
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#after-globe$/);
+      await expect(page.locator('#after-globe')).toHaveCount(1);
+      continue;
+    }
     const skip = page.locator('a.skip-link');
     await expect(skip, route).toBeFocused();
     await expect(skip).toBeVisible();

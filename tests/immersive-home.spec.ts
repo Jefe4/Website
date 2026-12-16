@@ -11,7 +11,7 @@ for (const v of ['a', 'b', 'c']) {
   for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]] as const) {
     test('variant ' + v + ' (' + name + '): still marks the page and passes axe including colour contrast', async ({ page }) => {
       await page.setViewportSize(vp);
-      await page.goto('/?home=' + v);
+      await page.goto('/previous-home/?home=' + v); // globe home: the previous hero (data-home looks) is on /previous-home/
       await expect(page.locator('html')).toHaveAttribute('data-home', v);
       if (v === 'b') await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
       const res = await new AxeBuilder({ page }).include('.sh-hero').include('.sh-under').analyze();
@@ -50,7 +50,7 @@ for (const scheme of ['light', 'dark'] as const) {
   test('live fix 5 (' + scheme + ' OS setting): Standard is navy and off-white with an Inter headline, the Liquid hero is space, axe clean', async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto('/previous-home/');
     const bg = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).backgroundColor);
     // Standard (11 Dec 2026, engineering look): off-white reading bands in light, navy in dark; the hero is flat navy in both.
     expect(await bg('.theme-root')).toBe(scheme === 'light' ? 'rgb(241, 241, 236)' : 'rgb(16, 26, 37)');
@@ -58,7 +58,7 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Inter/);
     const res = await new AxeBuilder({ page }).analyze();
     expect(res.violations.filter((x) => x.impact === 'serious' || x.impact === 'critical').map((x) => x.id + ': ' + x.nodes.map((n) => n.target.join(' ')).join(', '))).toEqual([]);
-    await page.goto('/?design=liquid');
+    await page.goto('/previous-home/?design=liquid');
     expect(await bg('.sh-hero')).toBe('rgb(5, 7, 11)');
   });
 }
@@ -72,8 +72,8 @@ test('generated art stays recorded; the home page itself shows none (its backdro
 
 test('the home page makes no request outside this site', async ({ page }) => {
   const outside: string[] = [];
-  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url()); });
-  await page.goto('/?home=b');
+  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1') && !/^https:\/\/watchtower-web-rust\.vercel\.app\/api\/(feed|status|breaches)\.json/.test(r.url())) outside.push(r.url()); });
+  await page.goto('/previous-home/?home=b');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(800);
   expect(outside).toEqual([]);

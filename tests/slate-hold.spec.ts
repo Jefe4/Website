@@ -19,6 +19,8 @@ const ALLOWED = [
   /\\?["']slate(scores?)?\\?["']/gi,
   /\\?["']slate score\\?["']/gi,
   /Ask him about collaboration directly/g,
+  // the real résumé's own line (Akkodis), shown word for word in the globe home's résumé opening (15 Dec 2026)
+  /Work collaboratively within a large, coordinated team/g,
   // the existing job-description matcher's keyword list (team skills), unrelated to Slate
   /\\?["']collaborate\\?["'],\s*\\?["']collaboration\\?["']/g,
   /\\?["']collaborat\\?["']/g,

@@ -10,13 +10,13 @@ test.describe('motion on', () => {
   test.use({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
 
   test('home: hero entrance, glow, featured capture and the marquee are animated', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/previous-home/') // globe home: the hero entrance is on /previous-home/;
     // Space home (11 Dec 2026): the hero is a drawn globe pinned through five scroll steps; its script starts after load.
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '');
     // Standard (11 Dec 2026, engineering look): the Standard hero is a flat drawing, never pinned; Liquid keeps the pinned hero.
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'stacked');
     expect(await anim(page, '.mq-track')).toBe('mq-scroll');
-    await page.goto('/?design=liquid');
+    await page.goto('/previous-home/?design=liquid');
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-ready', '');
     await expect(page.locator('[data-sh-root]')).toHaveAttribute('data-mode', 'pinned');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Software you can step inside.');
@@ -55,7 +55,7 @@ test.describe('prefers-reduced-motion: reduce', () => {
   test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
 
   test('home: no animation or transition is running, the marquee is a plain wrapped list, content is in its final state', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/previous-home/') // globe home: the hero entrance is on /previous-home/;
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     for (const sel of ['.sh-arrive', '.sh-title', '.mq-track', '.dd2838ca', '.d37e7acc .d905a013']) {

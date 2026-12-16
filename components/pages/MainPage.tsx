@@ -14,9 +14,10 @@ import ViewSwitcher from '@/components/ViewSwitcher';
 import { ContactForm, MailtoButton } from '@/components/Contact';
 
 // Generated from design/Main.dc.html by the box-side converter. Copy is verbatim from the design.
-export default function MainPage() {
+// hero=false: the new home (globe experience above it) drops the space hero and marks this page as #after-globe.
+export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
   return (
-    <div className="da4e2742 theme-root">
+    <div className="da4e2742 theme-root" id={hero ? undefined : 'after-globe'}>
       <a className="skip-link" href="#top">
         {'Skip to content'}
       </a>{' '}
@@ -56,7 +57,7 @@ export default function MainPage() {
       <StdBar />{' '}
       <main id="top">
         {' '}
-        <SpaceHero />{' '}
+        {hero ? <SpaceHero /> : null}{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" id="who" aria-label="The one-minute version">
           {' '}

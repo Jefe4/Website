@@ -22,7 +22,7 @@ const THEME_SCRIPT =
   // 11 Dec 2026, replacing his 11:57 AM pick of dark by default): home no longer forces a theme. A saved Light or Dark choice wins
   // (set above), and with nothing saved home follows the system's light or dark setting, like every other page.
   // ?home=a|c is a reviewer-only switch to the cream and colour-block looks. Runs in <head>, before first paint.
-  "try{var p=location.pathname;if(p==='/'||p==='/index.html'){var m=/[?&]home=([abc])(?:&|$)/.exec(location.search);document.documentElement.setAttribute('data-home',m?m[1]:'b');}}catch(e){}";
+  "try{var p=location.pathname;if(p==='/'||p==='/index.html'||p==='/previous-home/'||p==='/previous-home/index.html'){var m=/[?&]home=([abc])(?:&|$)/.exec(location.search);document.documentElement.setAttribute('data-home',m?m[1]:'b');}}catch(e){}";
 
 export default function RootShell({ lang, children }: { lang: 'en' | 'es'; children: React.ReactNode }) {
   return (

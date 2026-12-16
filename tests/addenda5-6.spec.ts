@@ -58,9 +58,9 @@ test('home and one-page carry the answered values (hybrid, reply time, LinkedIn,
   expect(t).toContain('within 24 to 48 hours');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/jeffrey-gomez-961520169/');
   // Space home (11 Dec 2026, r3): the hero shows no sample or live data, so it is in the bracket test with no exceptions at all.
-  const heroBrackets = await page.evaluate(() => { const h = document.querySelector('[data-sh-root]')!.cloneNode(true) as HTMLElement; h.querySelectorAll('script, style, noscript').forEach((e) => e.remove()); return Array.from(new Set((h.textContent || '').match(/\[[^\]\[]*\]/g) || [])); });
+  const heroBrackets = await page.evaluate(() => { const h = document.querySelector('[data-sh-root], .ge')!.cloneNode(true) as HTMLElement; h.querySelectorAll('script, style, noscript').forEach((e) => e.remove()); return Array.from(new Set((h.textContent || '').match(/\[[^\]\[]*\]/g) || [])); });
   expect(heroBrackets, 'brackets in the hero').toEqual([]);
-  const rest = await page.evaluate(() => { const b = document.body.cloneNode(true) as HTMLElement; b.querySelectorAll('[data-sh-root], script, style, noscript').forEach((e) => e.remove()); return b.textContent || ''; });
+  const rest = await page.evaluate(() => { const b = document.body.cloneNode(true) as HTMLElement; b.querySelectorAll('[data-sh-root], .ge, script, style, noscript').forEach((e) => e.remove()); return b.textContent || ''; });
   expect(rest).not.toMatch(/CODE LINK|DEMO LINK|\[/);
   await page.goto('/one-page/');
   const o = await page.locator('body').innerText();
