@@ -258,6 +258,11 @@ function frame(){
  paper.style.transform='rotateX('+(t1*38)+'deg) translateY('+(-t1*14)+'vh) scale('+(1-t1*.28)+')';
  paper.style.opacity=String(1-sstep(.08,.2,sp));
  paperWrap.style.display=sp>.21?'none':'flex';
+ /* Site fix (16 Dec 2026): once the opening has faded, its links leave the Tab order and screen readers. */
+ var geGone=sp>.12;if(paperWrap.inert!==geGone){paperWrap.inert=geGone;if(geGone)paperWrap.setAttribute('aria-hidden','true');else paperWrap.removeAttribute('aria-hidden')}
+ /* Site fix (16 Dec 2026): the rail's buttons are not reachable while the rail is invisible. */
+ var railOff=sstep(.1,.2,sp)<.5;if(rail.inert!==railOff)rail.inert=railOff;
+ [lens,cta].forEach(function(el){var off=!el.classList.contains('live');if(el.inert!==off)el.inert=off});
  bg.style.opacity=String(sstep(.0,.16,sp));
  stage.style.background=sp>.16?'#05070d':'var(--desk)';
  badge.style.color=sp>.08?'#8d9bb5':'#555';badge.style.background=sp>.08?'rgba(255,255,255,.08)':'rgba(255,255,255,.7)';
@@ -308,11 +313,18 @@ function frame(){
 
  /* cards orbit */
  var showC=sstep(.88,.97,sp);var ringR=calcR();updateComets(ts,dock);
- PROJ.forEach(function(p,i){var a=p.a+ts*.12;var v=new THREE.Vector3(Math.cos(a)*ringR,Math.sin(a)*ringR*.3-.35,Math.sin(a)*ringR*.8);var z=v.z;v.project(camera);
+ /* Site fix (16 Dec 2026): on phones the orbit is narrower than the cards, so they overlapped. Phones get a fixed
+    two-column grid instead (last card centred), fading in with the same scroll window. */
+ if(W<700){var gcw=Math.min(164,(W-44)/2),ggx=12,gch=150,gtop=Math.max(118,H*.19);
+  PROJ.forEach(function(p,i){var col=i%2,row=Math.floor(i/2),last=i===PROJ.length-1&&PROJ.length%2===1;
+   var gx=last?(W-gcw)/2:16+col*(gcw+ggx),gy=gtop+row*(gch+10);
+   p.el.style.width=gcw+'px';p.el.style.opacity=String(showC);p.el.style.zIndex='6';
+   p.el.style.transform='translate('+gx+'px,'+gy+'px)';p.el.style.left='0';p.el.style.top='0';if(showC>.05)drawCard(p,ts)})}
+ else {PROJ.forEach(function(p,i){var a=p.a+ts*.12;var v=new THREE.Vector3(Math.cos(a)*ringR,Math.sin(a)*ringR*.3-.35,Math.sin(a)*ringR*.8);var z=v.z;v.project(camera);
   var depth=(z/ringR+1)/2;var cw2=p.el.offsetWidth||210;
   p.el.style.opacity=String(showC*(.45+depth*.55));p.el.style.zIndex=String(Math.round(depth*10)+4);
   var cx0=clamp((v.x*.5+.5)*W,cw2/2+24,W-cw2/2-40),cy0=clamp((-v.y*.5+.5)*H,170,H-150);p.el.style.transform='translate('+(cx0-cw2/2)+'px,'+(cy0-90)+'px) scale('+(.72+depth*.34)+')';
-  p.el.style.left='0';p.el.style.top='0';if(showC>.05)drawCard(p,ts)});
+  p.el.style.left='0';p.el.style.top='0';if(showC>.05)drawCard(p,ts)});}
 
  /* rail */
  var act=0;stops.forEach(function(s,i){if(sp>=s[1]-.04)act=i});for(var r=0;r<railBtns.length;r++)railBtns[r].classList.toggle('on',r===act);

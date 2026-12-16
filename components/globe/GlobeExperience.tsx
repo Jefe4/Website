@@ -22,10 +22,28 @@ const PICK =
   "var sd=(navigator.connection&&navigator.connection.saveData)||(window.matchMedia&&matchMedia('(prefers-reduced-data: reduce)').matches);" +
   "if(gl&&!sd){var o=q?q[1]:navigator.webdriver?'resume':['resume','terminal','pass'][ Math.floor(Math.random()*3)];d.setAttribute('data-ge-opening',o==='pass'?'boarding':o);d.setAttribute('data-ge-js','')}}catch(e){}";
 
+const NOSCRIPT_BAR = [
+  'html:not([data-design=liquid]) .std-bar{display:flex!important;align-items:center;gap:32px;position:fixed;top:0;left:0;right:0;z-index:60;height:64px;padding:0 clamp(20px,5vw,72px);box-sizing:border-box;background-color:#0B1118;color:#E8EDF2;border-bottom:1px solid #263A4F}',
+  'html:not([data-design=liquid]) .std-name{margin-right:auto;font:600 17px/1.2 var(--font-sans);letter-spacing:-.01em;color:#F4F6F8;text-decoration:none}',
+  'html:not([data-design=liquid]) .std-links{display:flex;align-items:center;gap:28px}',
+  'html:not([data-design=liquid]) .std-link{padding:10px 0;font:500 12px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#E8EDF2;text-decoration:none}',
+  'html:not([data-design=liquid]) .std-menu-btn{padding:10px 16px;border:1px solid rgba(232,237,242,.55);background:transparent;color:#E8EDF2;font:500 12px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}',
+  'html:not([data-design=liquid]) .std-panel{display:none}',
+  'html:not([data-design=liquid]) .std-phone-only{display:none}',
+  'html:not([data-design=liquid]) .theme-root header.ddf8e3cd{display:none!important}',
+  'html:not([data-design=liquid]) .ge #ge-paperWrap{padding-top:76px}',
+  '@media (max-width:899px){html:not([data-design=liquid]) .std-bar{height:56px;gap:16px}html:not([data-design=liquid]) .std-links{display:none}html:not([data-design=liquid]) .std-phone-only{display:block}}',
+].join('');
+
 export default function GlobeExperience() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: PICK }} />
+      {/* No JavaScript (16 Dec 2026): the Standard menu bar is only switched on by the head script (html[data-home]), so show it
+          here instead, solid navy, and hide the older header that Standard normally replaces. */}
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: NOSCRIPT_BAR }} />
+      </noscript>
       <section className={'ge ' + serif.variable} aria-label="Résumé and globe">
         <a className="ge-skip" href="#after-globe">Skip past the globe</a>
         <div id="ge-scroller">

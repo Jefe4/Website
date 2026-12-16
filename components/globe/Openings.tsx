@@ -74,9 +74,9 @@ export function TerminalOpening() {
       <div className="tb" aria-hidden="true"><i></i><i></i><i></i><span>jefe — zsh — 80×24</span></div>
       <div className="tc">
         <p className="ln">{P}<span className="cmd" data-t="whoami">whoami</span></p>
-        <p className="ln o">Jefe — software &amp; embedded systems engineer</p>
+        <p className="ln o">Jeffrey Gomez — software &amp; embedded systems engineer</p>
         <p className="ln">{P}<span className="cmd" data-t="cat about.txt">cat about.txt</span></p>
-        <p className="ln o">Computer science degree · embedded-systems background<br />Builds AI-assisted tools and data-rich visualizations<br />Washington, D.C. metro · hybrid · available in a few weeks</p>
+        <p className="ln o">Computer science degree · embedded-systems background<br />Builds software and embedded systems, from desktop apps to data-rich visualizations.<br />Washington, D.C. metro · hybrid · available in a few weeks</p>
         <p className="ln">{P}<span className="cmd" data-t="ls projects/">ls projects/</span></p>
         <p className="ln o ls">
           <a href="/work/perspective/" data-go="0.20">perspective/</a>
