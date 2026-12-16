@@ -28,7 +28,7 @@ test('/projects: the Swarm cover says "Sample scan" on the card and in its alt t
 test('Ruta is gone from the data, the pages, the search list and the chat; Go is no longer a skill', async ({ page }) => {
   const portfolio = require('../data/portfolio-data.json') as { projects: { name: string; skills: string[] }[]; skills: { items: string[]; proof: string[]; group: string }[] };
   expect(portfolio.projects.some((p) => p.name === 'Ruta')).toBe(false);
-  expect(portfolio.projects).toHaveLength(39);
+  expect(portfolio.projects).toHaveLength(40);
   expect(JSON.stringify(require('../data/snippets.json'))).not.toMatch(/Ruta|paths\.go/);
   const langs = portfolio.skills.find((g) => g.group === 'Languages')!;
   expect(langs.items).not.toContain('Go');

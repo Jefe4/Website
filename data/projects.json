@@ -115,6 +115,20 @@
    ]
   },
   {
+   "n": 40,
+   "group": "Featured",
+   "name": "Surveyor",
+   "status": "Working build",
+   "plain": "Surveyor is a security testing tool I built to check software I own.",
+   "tech": "",
+   "links": [
+    {
+     "label": "Project page",
+     "href": "/work/surveyor"
+    }
+   ]
+  },
+  {
    "n": 6,
    "group": "Featured",
    "name": "Quantum lab",

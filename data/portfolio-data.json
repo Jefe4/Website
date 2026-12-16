@@ -926,6 +926,21 @@
    }
   },
   {
+   "name": "Surveyor",
+   "field": "Security",
+   "status": "Working build",
+   "plain": "Surveyor is a security testing tool I built to check software I own.",
+   "tech": "",
+   "skills": [],
+   "features": [],
+   "page": "/work/surveyor",
+   "live": null,
+   "cover": "surveyor-cover",
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
    "name": "Swarm",
    "field": "Security",
    "status": "Prototype",

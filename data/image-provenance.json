@@ -190,6 +190,56 @@
    "model": null,
    "approval": "Approved: Jeffrey 2026-12-13 09:55 ET app chat ('Keep the Markets screenshot, it's approved')",
    "date": "2026-12-13"
+  },
+  {
+   "file": "public/assets/surveyor-perspective-{640,1024,1440}.webp",
+   "kind": "real product screenshot",
+   "use": "/work/surveyor/ hero",
+   "source": "Real product screenshot of the Surveyor dashboard overview for a local copy of the Perspective desktop app (dashboard-overview.png, 1440x1813). Cropped at row 1140 to drop the 'Fix these first' finding titles; the local address in the header subtitle and the charter banner's parenthetical (local address, port and date) painted out with the background colour",
+   "tool": "Crop and paint-out with Pillow; WebP at quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "public/assets/surveyor-overview-{640,1024,1440}.webp",
+   "kind": "real product screenshot",
+   "use": "/work/surveyor/",
+   "source": "Real product screenshot of the Surveyor dashboard overview on a practice demo app (20-overview-best.png, 1280x1180). Local address in the header subtitle painted out with the background colour",
+   "tool": "Crop and paint-out with Pillow; WebP at quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "public/assets/surveyor-findings-{640,1024,1440}.webp",
+   "kind": "real product screenshot",
+   "use": "/work/surveyor/",
+   "source": "Real product screenshot of the Surveyor Findings tab (21-findings-cards.png, 1280x900). Cropped to the top 170 rows, the summary strip with severity counts only, so no finding cards are shown; local address in the header subtitle painted out with the background colour",
+   "tool": "Crop and paint-out with Pillow; WebP at quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "public/assets/surveyor-how-{640,1024,1440}.webp",
+   "kind": "real product screenshot",
+   "use": "/work/surveyor/",
+   "source": "Real product screenshot of the Surveyor How it works tab (22-how-it-works.png, 1280x1572). Local address in the header subtitle and in the footer line painted out with the background colour",
+   "tool": "Crop and paint-out with Pillow; WebP at quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "public/assets/surveyor-cover-{640,1024}.webp",
+   "kind": "real product screenshot",
+   "use": "/projects/ card cover",
+   "source": "16:10 crop (top 900 rows) of the edited Perspective dashboard screenshot above, scaled",
+   "tool": "Crop and paint-out with Pillow; WebP at quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
+   "date": "2026-12-16"
   }
  ]
 }

@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'39'}</span>
+            <span className="de8abef0">{'40'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'16'}</span>
+            <span className="de8abef0">{'17'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -668,7 +668,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 02 · 10 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 02 · 11 UNITS'}</p>
               <h2 className="dc177ba4">{'AI tools and automation'}</h2>
               <p className="d68bd2b2">{'Smaller tools that keep the bigger projects running.'}</p>
             </div>{' '}
@@ -730,6 +730,35 @@ export default function ControlRoomPageInteractive() {
                   <span className="dd77edda">{'under the hood › '}</span>
                   {"Six agent roles: Orchestrator, HyperDirector, Surface Inspector, Scenario Proposer, Scenario Validator and Issue Validator. Findings move from suspected to confirmed, needs review or rejected. A rules-based validator, with no AI, confirms each one by repeating a safe request and comparing the response with a normal baseline, and each finding carries evidence and a confidence score. Leads from the agents are merged and de-duplicated before they are checked. The HyperDirector plans each task in 3 to 7 steps, stops agents that loop, and enforces request and time budgets. A default-deny allowlist limits it to chosen localhost ports, and responses from the scanned app are treated as untrusted data, which guards against prompt injection. Every run is saved as a JSONL event log, which the visualizer replays at up to 1300x, with each agent dot labeled by its role. It runs on local models only, with no paid cloud services. 23 of 23 tests pass. On a practice demo app it confirmed 9 findings, each listed once. Known gaps: a single pass, a fixed plan catalog and no logged-in testing. The code is in a private repository."}
                 </p>{' '}
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o39}
+                aria-expanded={v.x39}
+                style={{ background: v.b39 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U40'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Surveyor'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m39}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p39 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {'Surveyor is a security testing tool I built to check software I own.'}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/surveyor/">
+                    {'Project page →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
             <div className="dd9bbbbd" style={{ opacity: v.f_work }}>

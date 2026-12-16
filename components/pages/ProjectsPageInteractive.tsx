@@ -27,6 +27,7 @@ const COVER_ALT: Record<string, string> = {
   "wt-status": "Watchtower status board with one service in trouble",
   "novum": "Novum build screen with a task card and progress notes",
   "mc-office": "Mission Control office with the activity panel",
+  "surveyor-cover": "Surveyor overview for a local copy of my Perspective desktop app: a green A grade, 93 out of 100, with severity cards showing 0 critical, 0 high and 0 medium",
   "pt-terminal-poster": "Recorded Surveyor run on a practice server",
   "quantum-lab-circuit": "Quantum lab on its light design: lab 2 of 82, Bell state entanglement, step 3 of 5, CNOT, with the lab list on the left and a two-qubit circuit showing H and CNOT",
   "prompt-builder": "Prompt Builder screen",
@@ -114,10 +115,12 @@ function Card({ p, dPlain, dTech, onSkill }: { p: Project; dPlain: string; dTech
           ))}
         </dl>
       ) : null}
-      <p className="dd5526a4" style={{ display: dTech }}>
-        <span className="d49274d6">{'Under the hood: '}</span>
-        {p.tech}
-      </p>
+      {p.tech ? (
+        <p className="dd5526a4" style={{ display: dTech }}>
+          <span className="d49274d6">{'Under the hood: '}</span>
+          {p.tech}
+        </p>
+      ) : null}
       <div className="pf-chips" aria-label={`${p.name}: skills`} role="group">
         {p.skills.slice(0, 5).map((s) => (
           <a
