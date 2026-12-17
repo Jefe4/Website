@@ -1,0 +1,60 @@
+{
+ "_about": "Engineering's five planned data center projects (17 Dec 2026). None is built. Descriptions are DRAFT. When one is finished, move it into data/portfolio-data.json with its real status, skills, page and cover.",
+ "projects": [
+  {
+   "name": "Monitored Linux server",
+   "field": "Engineering (planned)",
+   "status": "In progress",
+   "plain": "A Linux server on my PC with Prometheus and Grafana dashboards and alerts for temperature, disk, memory and the GPU.",
+   "skills": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "planned": true
+  },
+  {
+   "name": "Hardware diagnosis log",
+   "field": "Engineering (planned)",
+   "status": "In progress",
+   "plain": "Memory, drive-health and GPU stress checks on the PC, plus bench faults traced with a multimeter, written up as fault, measurement, cause and fix.",
+   "skills": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "planned": true
+  },
+  {
+   "name": "Home network lab",
+   "field": "Engineering (planned)",
+   "status": "In progress",
+   "plain": "My computers and boards on the home network: DHCP, DNS, HTTP and MQTT traffic captured and explained.",
+   "skills": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "planned": true
+  },
+  {
+   "name": "Board fleet and wipe",
+   "field": "Engineering (planned)",
+   "status": "In progress",
+   "plain": "My ESP32 and Pico boards run as a small fleet, with asset tags, deploy and decommission checklists and a verified flash erase.",
+   "skills": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "planned": true
+  },
+  {
+   "name": "Secure drive erasure",
+   "field": "Engineering (planned)",
+   "status": "In progress",
+   "plain": "Secure erase of a spare drive, checked by reading it back, with a certificate and a media log.",
+   "skills": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "planned": true
+  }
+ ]
+}

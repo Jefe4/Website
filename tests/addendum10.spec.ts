@@ -41,7 +41,8 @@ test.describe('Quantum lab refresh', () => {
     await expect(card.locator('img.sc-thumb')).toHaveAttribute('src', /quantum-lab-circuit-640/);
     await expect(card.locator('img.sc-thumb')).toHaveAttribute('alt', /lab 2 of 82.*CNOT/i);
     await page.goto('/');
-    await expect(page.locator('#work img[src*="quantum-lab-circuit"]')).toHaveAttribute('alt', /lab 2 of 82.*CNOT/i);
+    // 17 Dec 2026: the See all grid in #work also has a (decorative) Quantum lab thumbnail, so look at the featured tile
+    await expect(page.locator('#work article img[src*="quantum-lab-circuit"]')).toHaveAttribute('alt', /lab 2 of 82.*CNOT/i);
   });
 
   test('no outside requests on load of the case page', async ({ page }) => {

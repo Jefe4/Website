@@ -1,0 +1,939 @@
+{
+ "_about": "Skills dashboard and Selected Work explorer (17 Dec 2026). Data-driven: a project is one entry in data/portfolio-data.json (or data/planned-projects.json while planned); a proof is one entry in a skill's evidence list. When a planned project is finished, move it into portfolio-data.json and move its name from the skill's planned list into evidence.",
+ "copy": {
+  "_status": "DRAFT. None of these strings is approved. Jeffrey must approve before any push.",
+  "workIntroAll": "All 40 projects are below. Filter by field or status, or switch to the list view.",
+  "seeAll": "See all 40 projects",
+  "showTop": "Today's top 8 only",
+  "topBadge": "TOP 8",
+  "plannedField": "Engineering (planned)",
+  "plannedBadge": "In progress · planned",
+  "plannedLegend": "Engineering project, not built yet",
+  "plannedThumb": "Planned",
+  "plannedThumbSub": "Engineering project not built yet",
+  "plannedNoProof": "Proof comes when it is finished",
+  "plannedPopover": "Planned with Engineering. Not built yet, so there is no proof to show.",
+  "noPage": "No project page yet",
+  "legendSummary": "What the status badges mean",
+  "searchPlaceholder": "Search projects",
+  "dashHeading": "Skills dashboard",
+  "dashHint": "Each skill shows where I used it, what I learned and how to check it. Hover, click or tap an underlined skill to see the projects that show it.",
+  "where": "Where",
+  "learned": "What I learned",
+  "validate": "How to validate",
+  "coming": "Coming",
+  "jobExperience": "job experience",
+  "job": "Job",
+  "project": "project",
+  "showInWork": "Show in Selected work",
+  "details": "Details",
+  "statSkills": "skills",
+  "statGroups": "groups",
+  "statJobs": "jobs",
+  "statPlanned": "planned projects",
+  "close": "Close",
+  "projectOne": "project",
+  "projectMany": "projects",
+  "count": "Showing {n} of {total} projects",
+  "countPlanned": " + {p} planned (in progress)",
+  "countTop": "Showing today's top 8 of {total}",
+  "fieldLabel": "Field",
+  "statusLabel": "Status",
+  "searchLabel": "Search",
+  "all": "All",
+  "grid": "Grid",
+  "list": "List",
+  "viewLabel": "View",
+  "empty": "No projects match these filters.",
+  "plannedCount": "+ {k} planned"
+ },
+ "selectedWork": {
+  "top": [
+   "Perspective",
+   "Watchtower",
+   "Novum",
+   "Mission Control",
+   "PenTesting",
+   "Quantum lab",
+   "Prompt Builder",
+   "Commute"
+  ],
+  "next": [
+   "Surveyor"
+  ]
+ },
+ "jobs": [
+  "Akkodis, on assignment at Google, Leesburg",
+  "DMV Iron Gym",
+  "Westat"
+ ],
+ "groups": [
+  {
+   "group": "Data center operations",
+   "skills": [
+    {
+     "id": "component",
+     "name": "Server component replacement",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Component-level replacement follows the site repair procedures.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Perform component-level replacement of server parts, following site repair procedures.\""
+      }
+     ],
+     "planned": [
+      "Hardware diagnosis log"
+     ]
+    },
+    {
+     "id": "tickets",
+     "name": "Ticket-driven troubleshooting",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Equipment issues are worked from tickets, following the site procedures.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Troubleshoot equipment issues from tickets by following site procedures.\""
+      }
+     ],
+     "planned": [
+      "Hardware diagnosis log",
+      "Monitored Linux server"
+     ]
+    },
+    {
+     "id": "deploy",
+     "name": "Equipment deployment and testing",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Equipment is installed and tested during deployments.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Install and test equipment during deployments.\""
+      }
+     ],
+     "planned": [
+      "Board fleet and wipe"
+     ]
+    },
+    {
+     "id": "decom",
+     "name": "Decommissioning",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "End-of-life equipment is decommissioned and disassembled.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Decommission and disassemble end-of-life equipment\""
+      }
+     ],
+     "planned": [
+      "Board fleet and wipe",
+      "Secure drive erasure"
+     ]
+    },
+    {
+     "id": "pm",
+     "name": "Preventative maintenance",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg",
+      "DMV Iron Gym"
+     ],
+     "learned": "Maintenance is planned ahead: preventative maintenance on site, and equipment usage and maintenance schedules at the gym.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"perform preventative maintenance\""
+      },
+      {
+       "src": "DMV Iron Gym",
+       "kind": "job",
+       "proof": "Résumé: monitors equipment usage and maintenance schedules"
+      }
+     ],
+     "planned": [
+      "Monitored Linux server"
+     ]
+    },
+    {
+     "id": "racks",
+     "name": "Rack builds",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Racks are assembled, disassembled, populated and depopulated to support ongoing operations.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"assembling, disassembling, populating, and depopulating equipment racks\""
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "shifts",
+     "name": "Non-standard shifts",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Shifts follow what operations need, including non-standard shifts.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Work non-standard shifts as operations require.\""
+      }
+     ],
+     "planned": []
+    }
+   ]
+  },
+  {
+   "group": "Hardware and embedded",
+   "skills": [
+    {
+     "id": "esp32",
+     "name": "ESP32 firmware (C++)",
+     "where": [
+      "Dog Watchdog"
+     ],
+     "learned": "Firmware can enforce its own safety rules, such as refusing a request when no person is present.",
+     "evidence": [
+      {
+       "src": "Dog Watchdog",
+       "kind": "project",
+       "proof": "ESP32 dispenser firmware in C++ (PlatformIO); refuses without a person present, one at a time, hourly limit. Firmware written, not yet run on a built dispenser."
+      }
+     ],
+     "planned": [
+      "Board fleet and wipe"
+     ]
+    },
+    {
+     "id": "statem",
+     "name": "Safety state machines",
+     "where": [
+      "Dog Watchdog"
+     ],
+     "learned": "A state machine with tests decides when a treat may be released.",
+     "evidence": [
+      {
+       "src": "Dog Watchdog",
+       "kind": "project",
+       "proof": "Safety state machine with tests: sit held 3 seconds, confidence 0.6, a person present"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "pcb",
+     "name": "PCB layout design",
+     "where": [
+      "Dog Watchdog"
+     ],
+     "learned": "A circuit-board layout turns a dispenser design into something that could be built.",
+     "evidence": [
+      {
+       "src": "Dog Watchdog",
+       "kind": "project",
+       "proof": "Circuit-board layout for the dispenser: local design, nothing built. Résumé: \"designing custom printed circuit board (PCB) layouts for automated devices.\""
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "boards",
+     "name": "Boards, wiring and soldering (simulated)",
+     "where": [
+      "Board Lab"
+     ],
+     "learned": "Boards and wiring can be learned on a simulated workbench before touching hardware.",
+     "evidence": [
+      {
+       "src": "Board Lab",
+       "kind": "project",
+       "proof": "Nine boards and a breadboard modelled in code with clickable pin maps, a virtual soldering exercise, 18 lessons; 97 Vitest unit tests. Educational simulation, no hardware connected."
+      }
+     ],
+     "planned": [
+      "Hardware diagnosis log"
+     ]
+    },
+    {
+     "id": "devices",
+     "name": "Device control",
+     "where": [
+      "Roku cleanup kit",
+      "Dog Watchdog"
+     ],
+     "learned": "A device check should be dry-run or read-only by default before it changes anything.",
+     "evidence": [
+      {
+       "src": "Roku cleanup kit",
+       "kind": "project",
+       "proof": "30 tests against a fake TV; dry-run by default, read-only check reports whether the TV is reachable"
+      },
+      {
+       "src": "Dog Watchdog",
+       "kind": "project",
+       "proof": "ESP32 local /dispense endpoint drives the servo"
+      }
+     ],
+     "planned": [
+      "Board fleet and wipe"
+     ]
+    },
+    {
+     "id": "sim",
+     "name": "Simulation",
+     "where": [
+      "Drone",
+      "Board Lab"
+     ],
+     "learned": "Simulation lets me test control and hardware ideas before anything is built or flown.",
+     "evidence": [
+      {
+       "src": "Drone",
+       "kind": "project",
+       "proof": "Reinforcement learning in the gym-pybullet-drones simulator; replay viewer; each policy scored over 50 randomized starts per level. Nothing flies for real yet."
+      },
+      {
+       "src": "Board Lab",
+       "kind": "project",
+       "proof": "Simplified circuit simulation in the wiring lessons"
+      }
+     ],
+     "planned": []
+    }
+   ]
+  },
+  {
+   "group": "Networking",
+   "skills": [
+    {
+     "id": "cabling",
+     "name": "Ethernet and fiber optic cabling",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Cabling work keeps strict cleanliness and organization standards.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Install and run ethernet and fiber optic cabling while maintaining stringent cleanliness and organizational standards\""
+      }
+     ],
+     "planned": [
+      "Home network lab"
+     ]
+    },
+    {
+     "id": "tcp",
+     "name": "TCP and network protocols",
+     "where": [
+      "Coursework",
+      "Llave",
+      "Puerta"
+     ],
+     "learned": "Writing a protocol over raw sockets shows what libraries normally hide.",
+     "evidence": [
+      {
+       "src": "Coursework",
+       "kind": "project",
+       "proof": "C++ multi-client TCP chat (résumé lists TCP as coursework)"
+      },
+      {
+       "src": "Llave",
+       "kind": "project",
+       "proof": "RESP2 over raw TCP, one virtual thread per client; 90 tests (30 Oct 2026 run)"
+      },
+      {
+       "src": "Puerta",
+       "kind": "project",
+       "proof": "HTTP/1.1 from raw Java sockets; 170 tests (30 Oct 2026 run)"
+      }
+     ],
+     "planned": [
+      "Home network lab"
+     ]
+    },
+    {
+     "id": "dns",
+     "name": "DNS",
+     "where": [
+      "Roku cleanup kit"
+     ],
+     "learned": "A DNS blocklist can be checked offline so it does not block names a device needs.",
+     "evidence": [
+      {
+       "src": "Roku cleanup kit",
+       "kind": "project",
+       "proof": "Offline check that a DNS blocklist does not block the names the TV needs. Résumé lists DNS under Networking."
+      }
+     ],
+     "planned": [
+      "Home network lab"
+     ]
+    },
+    {
+     "id": "netcheck",
+     "name": "Network reachability checks",
+     "where": [
+      "Roku cleanup kit",
+      "Watchtower"
+     ],
+     "learned": "A status check should say plainly when it does not know.",
+     "evidence": [
+      {
+       "src": "Roku cleanup kit",
+       "kind": "project",
+       "proof": "Read-only check reports whether the TV is reachable, with the fix for each problem"
+      },
+      {
+       "src": "Watchtower",
+       "kind": "project",
+       "proof": "Status board with honest unknowns; \"Down Detector: is it them or me\""
+      }
+     ],
+     "planned": [
+      "Home network lab"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Security and verification",
+   "skills": [
+    {
+     "id": "sectest",
+     "name": "Security testing",
+     "where": [
+      "Surveyor",
+      "PenTesting",
+      "Swarm Scan"
+     ],
+     "learned": "Security testing can find and report problems without ever exploiting them, and only on software I own.",
+     "evidence": [
+      {
+       "src": "Surveyor",
+       "kind": "project",
+       "proof": "239 automated tests; every run passes a scope check and an authorization check; first real review: Perspective desktop app, A (93/100)"
+      },
+      {
+       "src": "PenTesting",
+       "kind": "project",
+       "proof": "105 tests, all against local fixture servers; scope check before any request"
+      },
+      {
+       "src": "Swarm Scan",
+       "kind": "project",
+       "proof": "23 of 23 tests pass; tested on a practice demo app so far"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "downloads",
+     "name": "Download checks",
+     "where": [
+      "Surveyor"
+     ],
+     "learned": "A download can be checked before anything is installed, without running it.",
+     "evidence": [
+      {
+       "src": "Surveyor",
+       "kind": "project",
+       "proof": "Approved sources only, checksum and signature checks, archives inspected without running them"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "secrets",
+     "name": "Secret scanning and release checks",
+     "where": [
+      "Publish Kit",
+      "PenTesting"
+     ],
+     "learned": "A scanner can report a secret without printing it.",
+     "evidence": [
+      {
+       "src": "Publish Kit",
+       "kind": "project",
+       "proof": "Scanner for secrets, private paths and sensitive file names; never prints a secret it finds; eight-point publish checklist"
+      },
+      {
+       "src": "PenTesting",
+       "kind": "project",
+       "proof": "Evidence saved with secrets redacted"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "secmon",
+     "name": "Security monitoring and feeds",
+     "where": [
+      "Watchtower",
+      "Swarm",
+      "Radar"
+     ],
+     "learned": "Security news is most useful when it is matched to the software actually in use.",
+     "evidence": [
+      {
+       "src": "Watchtower",
+       "kind": "project",
+       "proof": "Security feed matched to software you run; live on the web"
+      },
+      {
+       "src": "Swarm",
+       "kind": "project",
+       "proof": "185 Python tests and 18 app tests; 39 behaviour and health rules"
+      },
+      {
+       "src": "Radar",
+       "kind": "project",
+       "proof": "Notices a new release or a security advisory for the tools my projects depend on"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "media",
+     "name": "Secure media handling",
+     "where": [
+      "Akkodis, on assignment at Google, Leesburg"
+     ],
+     "learned": "Drives and other media are handled under the site data security rules.",
+     "evidence": [
+      {
+       "src": "Akkodis, on assignment at Google, Leesburg",
+       "kind": "job",
+       "proof": "Résumé: \"Handle drives and other media under site data security rules.\""
+      }
+     ],
+     "planned": [
+      "Secure drive erasure",
+      "Board fleet and wipe"
+     ]
+    },
+    {
+     "id": "reversing",
+     "name": "Looking inside software",
+     "where": [
+      "Decompiler Desk"
+     ],
+     "learned": "Looking at a binary's sections and disassembly shows how software was built.",
+     "evidence": [
+      {
+       "src": "Decompiler Desk",
+       "kind": "project",
+       "proof": "Parsers for Mach-O, ELF, PE, ESP32 images and asar; 139 tests (30 Nov 2026)"
+      }
+     ],
+     "planned": []
+    }
+   ]
+  },
+  {
+   "group": "Software and apps",
+   "skills": [
+    {
+     "id": "testing",
+     "name": "Automated testing",
+     "where": [
+      "Surveyor",
+      "Quantum lab",
+      "Mission Control",
+      "Automation",
+      "Health"
+     ],
+     "learned": "Each project ships with tests and a number that says whether it works.",
+     "evidence": [
+      {
+       "src": "Surveyor",
+       "kind": "project",
+       "proof": "239 automated tests"
+      },
+      {
+       "src": "Quantum lab",
+       "kind": "project",
+       "proof": "763 Node tests and Playwright"
+      },
+      {
+       "src": "Automation",
+       "kind": "project",
+       "proof": "523 tests across 27 units (24 Oct 2026)"
+      },
+      {
+       "src": "Health",
+       "kind": "project",
+       "proof": "237 Vitest tests and 34 Cargo tests (12 Nov 2026)"
+      },
+      {
+       "src": "Mission Control",
+       "kind": "project",
+       "proof": "161 automated tests"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "desktop",
+     "name": "Desktop apps (Electron)",
+     "where": [
+      "Perspective",
+      "Watchtower",
+      "Novum",
+      "Mission Control",
+      "Commute"
+     ],
+     "learned": "The same app can run as a desktop app and, for some projects, on the web.",
+     "evidence": [
+      {
+       "src": "Perspective",
+       "kind": "project",
+       "proof": "Electron; live on the web, no sign-up"
+      },
+      {
+       "src": "Watchtower",
+       "kind": "project",
+       "proof": "Electron and Next.js; live on the web"
+      },
+      {
+       "src": "Mission Control",
+       "kind": "project",
+       "proof": "Electron and TypeScript; 161 automated tests"
+      },
+      {
+       "src": "Novum",
+       "kind": "project",
+       "proof": "Electron app"
+      },
+      {
+       "src": "Commute",
+       "kind": "project",
+       "proof": "Electron and TypeScript"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "offline",
+     "name": "Offline-first and local-only",
+     "where": [
+      "Grid Down",
+      "Board Lab",
+      "Cell Explorer",
+      "Human OS",
+      "Health"
+     ],
+     "learned": "Apps can keep working, and keep their data, on my own machine.",
+     "evidence": [
+      {
+       "src": "Grid Down",
+       "kind": "project",
+       "proof": "Works with no internet; zero dependencies; 195 tests pass, 1 skipped"
+      },
+      {
+       "src": "Board Lab",
+       "kind": "project",
+       "proof": "Offline desktop and web app, local only"
+      },
+      {
+       "src": "Cell Explorer",
+       "kind": "project",
+       "proof": "Offline 3D model"
+      },
+      {
+       "src": "Human OS",
+       "kind": "project",
+       "proof": "Private, offline-first app"
+      },
+      {
+       "src": "Health",
+       "kind": "project",
+       "proof": "Local-first Mac app"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "web",
+     "name": "Web apps",
+     "where": [
+      "6StarsWanted",
+      "Quantum lab",
+      "Watchtower",
+      "Prompt Builder"
+     ],
+     "learned": "A web app can be opened by anyone without an account.",
+     "evidence": [
+      {
+       "src": "6StarsWanted",
+       "kind": "project",
+       "proof": "Next.js fan site, live on its own domain"
+      },
+      {
+       "src": "Quantum lab",
+       "kind": "project",
+       "proof": "In-browser lab, live"
+      },
+      {
+       "src": "Watchtower",
+       "kind": "project",
+       "proof": "Next.js web version, live"
+      },
+      {
+       "src": "Prompt Builder",
+       "kind": "project",
+       "proof": "One file, no dependencies, runs in any browser"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "agents",
+     "name": "Agent design",
+     "where": [
+      "Mission Control",
+      "Novum",
+      "Automation",
+      "Swarm Scan"
+     ],
+     "learned": "Helpers wait for approval before they act, and a separate reviewer checks the work.",
+     "evidence": [
+      {
+       "src": "Mission Control",
+       "kind": "project",
+       "proof": "Fleet of more than 40 single-purpose agents, run under written approval rules"
+      },
+      {
+       "src": "Novum",
+       "kind": "project",
+       "proof": "A small local model plans and a larger one does the work"
+      },
+      {
+       "src": "Automation",
+       "kind": "project",
+       "proof": "Nothing posts or changes itself; I approve everything"
+      },
+      {
+       "src": "Swarm Scan",
+       "kind": "project",
+       "proof": "Six agent roles"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "localmodels",
+     "name": "Local models",
+     "where": [
+      "Novum",
+      "Local Ops Router",
+      "Grid Down"
+     ],
+     "learned": "Everyday work with models does not have to depend on a paid cloud service.",
+     "evidence": [
+      {
+       "src": "Novum",
+       "kind": "project",
+       "proof": "Local-first Mac desk; must work with no cloud credits"
+      },
+      {
+       "src": "Local Ops Router",
+       "kind": "project",
+       "proof": "Chooses which local model handles a job and switches to a backup"
+      },
+      {
+       "src": "Grid Down",
+       "kind": "project",
+       "proof": "Local model answers checked against the passage each cites"
+      }
+     ],
+     "planned": []
+    }
+   ]
+  },
+  {
+   "group": "Data and visualization",
+   "skills": [
+    {
+     "id": "dataviz",
+     "name": "Data visualization",
+     "where": [
+      "Perspective",
+      "Gamecast",
+      "Cell Explorer"
+     ],
+     "learned": "A 3D view can make a lot of data easier to follow.",
+     "evidence": [
+      {
+       "src": "Perspective",
+       "kind": "project",
+       "proof": "World news on an interactive 3D globe, with regional maps"
+      },
+      {
+       "src": "Gamecast",
+       "kind": "project",
+       "proof": "2D and 3D field view of a live game"
+      },
+      {
+       "src": "Cell Explorer",
+       "kind": "project",
+       "proof": "Offline 3D model of six kinds of cell"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "monitoring",
+     "name": "Monitoring and tracking",
+     "where": [
+      "Supply",
+      "DMV Iron Gym",
+      "Radar"
+     ],
+     "learned": "Tracking disk space, backups or equipment use gives a warning before something runs out or breaks.",
+     "evidence": [
+      {
+       "src": "Supply",
+       "kind": "project",
+       "proof": "Disk, snapshot and backup tracking; warns before space runs out; 166 tests (not re-run since October)"
+      },
+      {
+       "src": "DMV Iron Gym",
+       "kind": "job",
+       "proof": "Monitors equipment usage and maintenance schedules"
+      },
+      {
+       "src": "Radar",
+       "kind": "project",
+       "proof": "Version snapshot of the tools I use; delta mode"
+      }
+     ],
+     "planned": [
+      "Monitored Linux server"
+     ]
+    },
+    {
+     "id": "db",
+     "name": "Databases and SQL",
+     "where": [
+      "Coursework",
+      "Bitácora",
+      "Health",
+      "DMV Iron Gym"
+     ],
+     "learned": "A database should not lose data, even if the power cuts out.",
+     "evidence": [
+      {
+       "src": "Coursework",
+       "kind": "project",
+       "proof": "MySQL game-library schema of 10 tables with two views"
+      },
+      {
+       "src": "Bitácora",
+       "kind": "project",
+       "proof": "Small database that survives a power cut; 83 tests (30 Oct 2026 run)"
+      },
+      {
+       "src": "Health",
+       "kind": "project",
+       "proof": "Uses SQL"
+      },
+      {
+       "src": "DMV Iron Gym",
+       "kind": "job",
+       "proof": "Maintains member databases using Excel and gym management software"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "accuracy",
+     "name": "Data accuracy and verification",
+     "where": [
+      "Westat"
+     ],
+     "learned": "Data has to be formatted and checked for accuracy across text, numbers and images.",
+     "evidence": [
+      {
+       "src": "Westat",
+       "kind": "job",
+       "proof": "Résumé: \"Formatted data, verified accuracy, and troubleshot technical problems across text, numbers, and image formats.\""
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "feeds",
+     "name": "Data feeds and digests",
+     "where": [
+      "Datasets and Models Watch",
+      "Iron Brief",
+      "Health"
+     ],
+     "learned": "A digest is more useful when every item keeps its source.",
+     "evidence": [
+      {
+       "src": "Datasets and Models Watch",
+       "kind": "project",
+       "proof": "Digest of new AI models, datasets and papers"
+      },
+      {
+       "src": "Iron Brief",
+       "kind": "project",
+       "proof": "Weekday digest; paused since 24 October"
+      },
+      {
+       "src": "Health",
+       "kind": "project",
+       "proof": "Weekday discovery digest"
+      }
+     ],
+     "planned": []
+    },
+    {
+     "id": "ops",
+     "name": "Operations tooling",
+     "where": [
+      "DMV Iron Desk",
+      "DMV Iron Gym"
+     ],
+     "learned": "A simple desk for floor maps and work orders supports day-to-day operations.",
+     "evidence": [
+      {
+       "src": "DMV Iron Desk",
+       "kind": "project",
+       "proof": "Floor maps and work orders for the gym's day-to-day operations"
+      },
+      {
+       "src": "DMV Iron Gym",
+       "kind": "job",
+       "proof": "Built the desk the staff use for floor maps and work orders"
+      }
+     ],
+     "planned": []
+    }
+   ]
+  }
+ ]
+}

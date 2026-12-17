@@ -1,4 +1,6 @@
 import SkillGroups from '@/components/SkillGroups';
+import WorkExplorer from '@/components/WorkExplorer';
+import SkillsDashboard from '@/components/SkillsDashboard';
 import { PROJECTS } from '@/lib/portfolio';
 
 const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted'];
@@ -500,6 +502,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
               </div>{' '}
             </article>{' '}
           </div>{' '}
+          <WorkExplorer />{' '}
         </section>{' '}
         <section className="dc6f5614 std-drop" id="demo">
           {' '}
@@ -575,6 +578,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
               <div className="dee8035b">{'Expected Jun 2027'}</div>
             </div>{' '}
           </div>{' '}
+          <SkillsDashboard />{' '}
         </section>{' '}
         <section className="dc6f5614 std-drop" id="about">
           {' '}
