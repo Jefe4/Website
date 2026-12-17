@@ -6,19 +6,21 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 
 for (const path of ['/']) {
   test.describe('Board Lab and home lab section on ' + path, () => {
-    test('sits directly after Experience and its skills dashboard, before About', async ({ page }) => {
+    test('sits directly after #who ("The one-minute version"), before "What I am working on now"', async ({ page }) => {
       await page.goto(path);
-      const order = await page.evaluate(() => [...document.querySelectorAll('main section[id], section[id]')].map((s) => s.id));
-      const i = order.indexOf('experience');
-      expect(i).toBeGreaterThan(-1);
-      expect(order[i + 1]).toBe('embedded');
-      expect(order[i + 2]).toBe('about');
-      const dashboardInside = await page.evaluate(() => {
-        const exp = document.getElementById('experience')!;
+      const placement = await page.evaluate(() => {
+        const who = document.getElementById('who')!;
         const emb = document.getElementById('embedded')!;
-        return !!exp.querySelector('.sd-mount') && (exp.compareDocumentPosition(emb) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 && !exp.contains(emb);
+        const next = emb.nextElementSibling as HTMLElement | null;
+        return {
+          whoLabel: who.getAttribute('aria-label'),
+          followsWho: who.nextElementSibling === emb,
+          nextLabel: next ? next.getAttribute('aria-label') : null,
+          beforeExperience: (emb.compareDocumentPosition(document.getElementById('experience')!) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+          count: document.querySelectorAll('#embedded').length,
+        };
       });
-      expect(dashboardInside).toBe(true);
+      expect(placement).toEqual({ whoLabel: 'The one-minute version', followsWho: true, nextLabel: 'What I am working on now', beforeExperience: true, count: 1 });
       await expect(page.locator('#embedded h2')).toHaveText('Learning the hardware first, then building on it.');
     });
 

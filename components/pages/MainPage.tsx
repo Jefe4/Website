@@ -112,6 +112,8 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
             </div>{' '}
           </div>{' '}
         </section>{' '}
+        {/* Board Lab, embedded projects and home lab (17 Dec 2026; moved 17 Dec 2026): directly under "The one-minute version" (#who). */}
+        {hero ? null : <EmbeddedLab />}{' '}
         <section className="d37e7acc std-drop" aria-label="What I am working on now">
           {' '}
           <div className="d1f4cd19">
@@ -581,8 +583,6 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
           </div>{' '}
           <SkillsDashboard />{' '}
         </section>{' '}
-        {/* Board Lab, embedded projects and home lab (17 Dec 2026): directly after Experience and its skills dashboard. */}
-        {hero ? null : <EmbeddedLab />}{' '}
         <section className="dc6f5614 std-drop" id="about">
           {' '}
           <div className="dfb63ef7">
