@@ -1,6 +1,7 @@
 import SkillGroups from '@/components/SkillGroups';
 import WorkExplorer from '@/components/WorkExplorer';
 import SkillsDashboard from '@/components/SkillsDashboard';
+import EmbeddedLab from '@/components/EmbeddedLab';
 import { PROJECTS } from '@/lib/portfolio';
 
 const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWanted'];
@@ -580,6 +581,8 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
           </div>{' '}
           <SkillsDashboard />{' '}
         </section>{' '}
+        {/* Board Lab, embedded projects and home lab (17 Dec 2026): directly after Experience and its skills dashboard. */}
+        {hero ? null : <EmbeddedLab />}{' '}
         <section className="dc6f5614 std-drop" id="about">
           {' '}
           <div className="dfb63ef7">

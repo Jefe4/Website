@@ -240,6 +240,26 @@
    "model": null,
    "approval": "Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy \"Yes, use it as written\"; screenshots \"Yes, use all four\"; ship \"Later today\".",
    "date": "2026-12-16"
+  },
+  {
+   "file": "public/assets/embedded/boardlab-01-tracks-hub-{640,1024,1600,2400}.webp, boardlab-02-explore-esp32-{...}.webp, boardlab-04-enclosure-dispenser-case-{...}.webp",
+   "kind": "real product screenshot",
+   "use": "home page, Board Lab and home lab section after Experience",
+   "source": "Board Lab 1.4.0 (main a4abccb) captures made by Engineering on 17 Dec 2026, 3200x2000 PNG, localStorage cleared",
+   "tool": "Scaled with Pillow (Lanczos) and saved as WebP quality 82. No model used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-17 14:05 ET Resume chat",
+   "date": "2026-12-17"
+  },
+  {
+   "file": "public/assets/embedded/homelab-{800,1200,1600,2400,3200}.webp",
+   "kind": "hand-built diagram",
+   "use": "home page, home lab diagram in the Board Lab and home lab section",
+   "source": "Engineering's hand-built SVG diagram homelab.svg (17 Dec 2026), not Nano Banana and not generated art. Two labels edited: '[placeholder: no addresses recorded yet]' -> 'Address table comes once the network is mapped.'; 'Always-on Linux server · model to be confirmed' -> 'Always-on Linux server'",
+   "tool": "Rendered from the edited SVG with headless Chrome at 2x (3200x2220), then scaled with Pillow and saved as WebP quality 86. Served as a static image, so the mockup's flow animation is not used",
+   "model": null,
+   "approval": "Approved: Jeffrey 2026-12-17 14:05 ET Resume chat",
+   "date": "2026-12-17"
   }
  ]
 }

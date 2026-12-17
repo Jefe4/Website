@@ -13,6 +13,7 @@
 @import './standard-eng.css';
 @import './standard-site.css';
 @import './skills-dashboard.css';
+@import './embedded-lab.css';
 
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }

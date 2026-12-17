@@ -1,0 +1,101 @@
+/* Board Lab, embedded projects and home lab section (17 Dec 2026), after Experience and its skills dashboard.
+   Adapted from Engineering's section mockup. Every selector is scoped under .emb and every class starts with emb-,
+   so the section neither styles nor is styled by the site's own classes. Colours are the site's theme tokens
+   (app/tokens.css), which already switch with the site's light/dark handling, so there is no prefers-color-scheme here.
+   No animation: the diagram is a static image. */
+.emb {
+  --emb-shadow: 0 24px 60px -28px rgba(26, 25, 23, 0.35), 0 2px 6px rgba(26, 25, 23, 0.06);
+  padding: clamp(56px, 8vw, 112px) clamp(20px, 5vw, 64px);
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.emb *, .emb *::before, .emb *::after { box-sizing: border-box; }
+.emb img { max-width: 100%; height: auto; display: block; }
+.emb .emb-wrap { width: min(1200px, 100%); margin-inline: auto; }
+
+.emb .emb-eyebrow { margin: 0 0 14px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+.emb h2 { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
+.emb .emb-lab h3 { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; color: var(--ink); }
+.emb .emb-lede { margin: 18px 0 0; max-width: 62ch; font-size: clamp(16px, 1.35vw, 19px); color: var(--ink-2); }
+
+.emb .emb-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+.emb .emb-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+.emb .emb-facts li { padding: 14px 12px 0 0; }
+.emb .emb-facts b { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 30px; line-height: 1; }
+.emb .emb-facts span { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+
+/* Captures */
+.emb .emb-shots { margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 20px; }
+.emb figure { margin: 0; }
+.emb .emb-shot { border-radius: 16px; overflow: hidden; background: var(--frame); border: 1px solid var(--border); box-shadow: var(--emb-shadow); height: 100%; }
+.emb .emb-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.emb .emb-side { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.emb .emb-side .emb-shot img { aspect-ratio: auto; height: 100%; object-fit: cover; object-position: 30% 62%; }
+.emb .emb-cap, .emb figcaption { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.emb .emb-cap b { color: var(--ink-2); font-weight: 600; }
+.emb .emb-cap-row { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 20px; }
+
+/* Project cards */
+.emb .emb-cards { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.emb .emb-card { position: relative; display: flex; flex-direction: column; padding: 22px 22px 20px; border-radius: 16px; background: var(--white); border: 1px solid var(--border); }
+.emb .emb-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--ink-3); }
+.emb .emb-card h3 { margin: 14px 0 8px; font-family: var(--font-sans); font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -0.005em; color: var(--ink); }
+.emb .emb-card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.emb .emb-card dl { margin: auto 0 0; padding-top: 18px; display: grid; gap: 10px; }
+.emb .emb-card dl div { display: grid; gap: 4px; }
+.emb .emb-card dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.emb .emb-card dd { margin: 0; font-size: 13.5px; color: var(--ink); }
+.emb .emb-pill { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 500; width: fit-content; }
+.emb .emb-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.emb .emb-built { color: var(--green); background: var(--green-tint); }
+.emb .emb-bench { color: var(--amber-ink); background: var(--amber-tint); }
+.emb .emb-plan { color: var(--blue); background: var(--blue-tint); }
+
+/* Home lab */
+.emb .emb-lab { margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--border); }
+.emb .emb-lab-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; }
+.emb .emb-lab-head .emb-status { justify-self: end; }
+.emb .emb-diagram { margin-top: 32px; }
+.emb .emb-diagram-scroll { border-radius: 20px; overflow: hidden; box-shadow: var(--emb-shadow); background: #141614; }
+.emb .emb-diagram-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.emb .emb-diagram-scroll img { width: 100%; height: auto; aspect-ratio: 1600 / 1110; }
+.emb .emb-scroll-hint { display: none; margin: 10px 2px 0; font-size: 13px; color: var(--ink-3); }
+.emb .emb-diagram figcaption { margin-top: 14px; max-width: 80ch; font-size: 14.5px; }
+
+.emb .emb-flows { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.emb .emb-flows li { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--paper-2); }
+.emb .emb-key { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.emb .emb-key i { width: 28px; height: 0; border-top: 3px solid var(--k); border-radius: 2px; }
+.emb .emb-k-metric { --k: #3f9a78; } .emb .emb-k-http { --k: #c98a2e; } .emb .emb-k-probe { --k: #4a86d6; }
+.emb .emb-k-probe i { border-top-style: dashed; }
+.emb .emb-flows p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+
+.emb .emb-skills { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.emb .emb-lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-right: 6px; }
+.emb .emb-s { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); }
+
+@media (max-width: 1024px) {
+  .emb .emb-head, .emb .emb-lab-head { grid-template-columns: 1fr; align-items: start; }
+  .emb .emb-lab-head .emb-status { justify-self: start; }
+  .emb .emb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .emb .emb-shots, .emb .emb-cap-row { grid-template-columns: 1fr; }
+  .emb .emb-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .emb .emb-side .emb-shot img { aspect-ratio: 16 / 10; height: auto; }
+  .emb .emb-flows { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .emb .emb-cards { grid-template-columns: 1fr; }
+  .emb .emb-side { grid-template-columns: 1fr; }
+  .emb .emb-facts b { font-size: 26px; }
+  .emb .emb-diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .emb .emb-diagram-scroll img { width: 1040px; max-width: none; }
+  .emb .emb-scroll-hint { display: block; }
+}
+
+/* Standard look on the home page: sections are capped at 1440 with the same side padding; match it. */
+html[data-home]:not([data-design='liquid']) .theme-root .emb { max-width: 1440px; margin-inline: auto; padding-left: clamp(20px, 5vw, 72px); padding-right: clamp(20px, 5vw, 72px); }
