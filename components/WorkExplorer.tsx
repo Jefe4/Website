@@ -6,7 +6,7 @@ import WorkExplorerClient from './WorkExplorerClient';
 // grid of every project in the same section, with field and status chips, search, a grid or list view and status badges.
 // The filters and labels are rendered at build time; the cards are added on first open (WorkCards.tsx); the small client
 // part shows, hides and filters them. Without JavaScript the button
-// is a plain link to /projects/. All label copy is DRAFT (data/skills-dashboard.json).
+// is a plain link to /projects/. All label copy (data/skills-dashboard.json) was approved by Jeffrey on 2026-12-17.
 export const PILL: Record<string, string> = {
   Live: 'sw-s-live', 'Working build': 'sw-s-build', 'In progress': 'sw-s-prog', Prototype: 'sw-s-prog', 'Early stage': 'sw-s-early', Paused: 'sw-s-paused',
 };

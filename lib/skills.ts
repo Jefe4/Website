@@ -1,6 +1,6 @@
 // Skills dashboard and Selected Work explorer (17 Dec 2026). Everything here is read from data, so a finished project or a
 // new proof is a data change only: data/portfolio-data.json (projects), data/planned-projects.json (planned, not built),
-// data/skills-dashboard.json (skills, proofs, labels). All label copy in that file is DRAFT until Jeffrey approves it.
+// data/skills-dashboard.json (skills, proofs, labels). All label copy in that file was approved by Jeffrey on 2026-12-17.
 import dash from '@/data/skills-dashboard.json';
 import plannedData from '@/data/planned-projects.json';
 import { PROJECTS, linkLabel, slash, type Project } from '@/lib/portfolio';

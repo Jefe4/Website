@@ -1,5 +1,5 @@
 {
- "_about": "Engineering's five planned data center projects (17 Dec 2026). None is built. Descriptions are DRAFT. When one is finished, move it into data/portfolio-data.json with its real status, skills, page and cover.",
+ "_about": "Engineering's five planned data center projects (17 Dec 2026). None is built. Descriptions were approved by Jeffrey on 2026-12-17. When one is finished, move it into data/portfolio-data.json with its real status, skills, page and cover.",
  "projects": [
   {
    "name": "Monitored Linux server",

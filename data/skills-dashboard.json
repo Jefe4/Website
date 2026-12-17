@@ -1,7 +1,7 @@
 {
  "_about": "Skills dashboard and Selected Work explorer (17 Dec 2026). Data-driven: a project is one entry in data/portfolio-data.json (or data/planned-projects.json while planned); a proof is one entry in a skill's evidence list. When a planned project is finished, move it into portfolio-data.json and move its name from the skill's planned list into evidence.",
  "copy": {
-  "_status": "DRAFT. None of these strings is approved. Jeffrey must approve before any push.",
+  "_status": "Approved by Jeffrey on 2026-12-17 (13:53 ET, Resume chat).",
   "workIntroAll": "All 40 projects are below. Filter by field or status, or switch to the list view.",
   "seeAll": "See all 40 projects",
   "showTop": "Today's top 8 only",

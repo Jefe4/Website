@@ -3,8 +3,8 @@ import { DASH_COPY as C, SKILL_DASH, DASH_JOBS, PLANNED, workItem, type Skill } 
 import { StatusBadge } from './WorkExplorer';
 import SkillsDashboardClient from './SkillsDashboardClient';
 
-// Experience skills dashboard (17 Dec 2026), under the job list. Each skill: where it was used, a DRAFT "what I learned"
-// line, and the proof to check it, read from data/skills-dashboard.json. The underlined skill name opens a popover (a bottom
+// Experience skills dashboard (17 Dec 2026), under the job list. Each skill: where it was used, a "what I learned"
+// line (copy approved by Jeffrey on 2026-12-17), and the proof to check it, read from data/skills-dashboard.json. The underlined skill name opens a popover (a bottom
 // sheet on phones) listing the projects that show it; the client part builds it from the proof list already on the page.
 // Folded, a skill shows where, what I learned and the proof names; Details opens the full proof lines and the planned items.
 // On phones a folded skill shows only its name. This view is mounted by SkillsDashboardLoader.tsx after the page has
