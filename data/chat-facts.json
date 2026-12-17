@@ -350,7 +350,7 @@
     "iot",
     "c++ experience"
    ],
-   "answer": "Embedded is the work he is returning to. He built underwater robots and took engineering courses through middle school and high school, chose software for college, and is now working with hardware again. Today that shows up as ESP32 dispenser firmware in C++ and a tested safety state machine for Dog Watchdog, a simulation-first drone project, and a control kit for a Roku TV. All of it is in progress: no board he designed is shown on this site yet, and nothing flies or dispenses unsupervised. His day job is hands-on hardware too: rack builds and fiber and ethernet cabling in a datacenter.",
+   "answer": "Embedded is the work he is returning to. He built underwater robots and took engineering courses through middle school and high school, chose software for college, and is now working with hardware again. Today that shows up as ESP32 dispenser firmware in C++ and a tested safety state machine for Dog Watchdog, a simulation-first drone project, and a control kit for a Roku TV. All of it is in progress: no board he designed is shown on this site yet, and nothing flies or dispenses unsupervised. His day job is hands-on hardware too: server component replacement, ticket-driven troubleshooting, equipment deployment and decommissioning, secure media handling, preventative maintenance, rack builds, fiber and ethernet cabling, and non-standard shifts in a datacenter.",
    "links": [
     {
      "label": "Embedded projects",

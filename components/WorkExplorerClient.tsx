@@ -10,9 +10,6 @@ export default function WorkExplorerClient() {
     const see = document.querySelector<HTMLAnchorElement>('[data-sw-see]');
     const work = document.getElementById('work');
     if (!box || !see || !work) return;
-    const cards = [...box.querySelectorAll<HTMLElement>('.sw-card')];
-    // search text is the card's own words (name, field, status, line), read once
-    const q8 = new Map(cards.map((c) => [c, (c.textContent ?? '').toLowerCase()] as const));
     const grid = box.querySelector<HTMLElement>('.sw-grid')!;
     const count = box.querySelector<HTMLElement>('.sw-count')!;
     const empty = box.querySelector<HTMLElement>('.sw-empty')!;
@@ -20,6 +17,24 @@ export default function WorkExplorerClient() {
     const total = box.dataset.total ?? '';
     const st = { field: '', status: '', q: '', top: false };
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // The cards arrive the first time the list is opened (components/WorkCards.tsx).
+    let cards: HTMLElement[] = [];
+    let q8 = new Map<HTMLElement, string>();
+    let loading: Promise<void> | null = null;
+    const ensureCards = () => {
+      if (!loading) {
+        loading = import('./WorkCards')
+          .then(async (m) => {
+            await m.mountCards(grid);
+            cards = [...grid.querySelectorAll<HTMLElement>('.sw-card')];
+            // search text is the card's own words (name, field, status, line), read once
+            q8 = new Map(cards.map((c) => [c, (c.textContent ?? '').toLowerCase()] as const));
+          })
+          .catch(() => { loading = null; });
+      }
+      return loading;
+    };
 
     see.setAttribute('role', 'button');
     const apply = () => {
@@ -40,6 +55,7 @@ export default function WorkExplorerClient() {
       empty.hidden = n + p > 0;
     };
     const open = (focus: boolean) => {
+      void ensureCards();
       box.hidden = false; work.classList.add('sw-open'); see.setAttribute('aria-expanded', 'true');
       if (focus) box.querySelector<HTMLElement>('.sw-chip')?.focus();
     };
@@ -48,7 +64,11 @@ export default function WorkExplorerClient() {
       work.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' });
       see.focus({ preventScroll: true });
     };
-    const onSee = (e: Event) => { e.preventDefault(); if (box.hidden) open(true); else close(); };
+    const onSee = (e: Event) => {
+      e.preventDefault();
+      if (!box.hidden) { close(); return; }
+      void ensureCards().then(() => { open(true); apply(); });
+    };
     const onSeeKey = (e: KeyboardEvent) => { if (e.key === ' ') { e.preventDefault(); onSee(e); } };
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
@@ -64,6 +84,9 @@ export default function WorkExplorerClient() {
     const onInput = () => { st.q = q.value.trim().toLowerCase(); st.top = false; apply(); };
     const onShow = (e: Event) => {
       const name = (e as CustomEvent<string>).detail;
+      void ensureCards().then(() => showWhenReady(name));
+    };
+    const showWhenReady = (name: string) => {
       st.field = ''; st.status = ''; st.q = ''; st.top = false; q.value = '';
       open(false); apply();
       const c = cards.find((x) => x.dataset.name === name);

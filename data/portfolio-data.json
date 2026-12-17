@@ -931,7 +931,7 @@
    "status": "Working build",
    "plain": "Surveyor is a security testing tool I built to check software I own.",
    "tech": "",
-   "skills": [],
+   "skills": ["Python", "Security testing", "Testing"],
    "features": [],
    "page": "/work/surveyor",
    "live": null,

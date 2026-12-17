@@ -130,3 +130,15 @@ test('home: hero line, About, More projects, skills groups, Now strip', async ({
   for (const g of portfolio.skills) expect(sheet).toContain(g.group);
   expect(sheet).not.toMatch(/custom circuit boards|Firestore/);
 });
+
+// 17 Dec 2026: Surveyor's skills were filled in (Jeffrey: "Yes, fill them in"), so the skill filter finds it.
+test('/projects: the skill filter finds Surveyor for Python, Security testing and Testing', async ({ page }) => {
+  const surveyor = portfolio.projects.find((p) => p.name === 'Surveyor')!;
+  expect(surveyor.skills).toEqual(['Python', 'Security testing', 'Testing']);
+  for (const skill of ['Python', 'Security testing', 'Testing']) {
+    await page.goto('/projects/?skill=' + encodeURIComponent(skill));
+    const n = portfolio.projects.filter((p) => p.skills.includes(skill)).length;
+    await expect(page.getByText('Showing ' + n + ' of 40')).toBeVisible();
+    await expect(page.locator('article').filter({ has: page.getByRole('heading', { name: 'Surveyor', exact: true }) })).toHaveCount(1);
+  }
+});

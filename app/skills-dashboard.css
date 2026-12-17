@@ -73,6 +73,25 @@
 .sw-empty[hidden] { display: none; }
 
 /* ---------- Experience: skills dashboard ---------- */
+/* The dashboard is mounted after load (SkillsDashboardLoader.tsx); the slot keeps its place. Heights measured at 1440, 1024 and 390 px. */
+.sd-mount { flex: 1 1 100%; width: 100%; }
+.sd-slot { margin-top: 72px; min-height: 2536px; }
+.sd-slot .sd { margin-top: 0; }
+@media (max-width: 1439px) { .sd-slot { min-height: 2774px; } }
+@media (max-width: 1279px) { .sd-slot { min-height: 3218px; } }
+@media (max-width: 1199px) { .sd-slot { min-height: 3408px; } }
+@media (max-width: 1099px) { .sd-slot { min-height: 3583px; } }
+@media (max-width: 999px) { .sd-slot { min-height: 3753px; } }
+@media (max-width: 899px) { .sd-slot { min-height: 4122px; } }
+@media (max-width: 819px) { .sd-slot { min-height: 5233px; } }
+@media (max-width: 767px) { .sd-slot { min-height: 5404px; } }
+@media (max-width: 699px) { .sd-slot { margin-top: 48px; min-height: 2702px; } }
+@media (max-width: 599px) { .sd-slot { min-height: 2879px; } }
+@media (max-width: 499px) { .sd-slot { min-height: 3010px; } }
+@media (max-width: 429px) { .sd-slot { min-height: 3116px; } }
+@media (max-width: 389px) { .sd-slot { min-height: 3294px; } }
+@media (max-width: 359px) { .sd-slot { min-height: 3674px; } }
+.sd-noscript { margin: 48px 0 0; }
 .sd { flex: 1 1 100%; width: 100%; margin-top: 72px; }
 .sd-h { margin: 0 0 12px; font: 600 clamp(22px, 2.4vw, 28px)/1.2 var(--font-sans); letter-spacing: -0.015em; color: var(--ink); }
 .sd-intro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; align-items: flex-end; margin-bottom: 28px; }
