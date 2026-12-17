@@ -1,7 +1,8 @@
 // The three openings that recede into the globe (handoff package, 15 Dec 2026). All three are in the page; CSS shows the
 // one the inline script picked (html[data-ge-opening]). Without script or WebGL only the plain résumé shows.
-// The résumé is the real one (data/resume/resume.html, word for word). The Terminal and Boarding pass wording is the
-// prototype's and is DRAFT, waiting for Jeffrey's approval.
+// The résumé is the real one (data/resume/resume.html, word for word; 17 Dec 2026 Google DCT III version).
+// "Selected Projects" is the opening's own block of project links, not part of the résumé.
+// The Terminal and Boarding pass wording is the prototype's and is DRAFT, waiting for Jeffrey's approval.
 // Project links: with the globe they fly to that stop (data-go); without it they open the case study.
 
 const PDF = '/Jeffrey-Gomez-resume.pdf';
@@ -17,39 +18,55 @@ export function ResumeOpening() {
         <a className="ge-pdf" href={PDF}>Download résumé (PDF)</a>
       </div>
 
-      <h2>Work Experience</h2>
+      <h2>Summary</h2>
+      <p>Datacenter Technician with Akkodis on a Google data center assignment in Leesburg, Virginia, since September 2025. Hands-on with server component replacement, ticket-driven troubleshooting, equipment deployment and decommissioning, secure media handling and preventative maintenance, working non-standard shifts. Computer Science student at Frostburg State University, building hardware, networking and security projects.</p>
+
+      <h2>Skills</h2>
+      <ul>
+        <li><b>Data center:</b> Server component replacement; troubleshooting from tickets and site procedures; equipment deployment and testing; decommissioning; preventative maintenance; rack assembly; ethernet and fiber optic cabling</li>
+        <li><b>Data security:</b> Handling drives and media under data security rules; download checks (approved sources, checksum and signature checks); secret scanning; security testing</li>
+        <li><b>Hardware and embedded:</b> Printed circuit board (PCB) layout design; ESP32 firmware (C++)</li>
+        <li><b>Networking:</b> Ethernet and fiber optic cabling; DNS; TCP (coursework)</li>
+        <li><b>Monitoring:</b> Equipment usage and maintenance schedules; disk, snapshot and backup tracking; service status feeds</li>
+        <li><b>Tools and languages:</b> Python, C++, Java, SQL, Excel. Spoken: English, Spanish</li>
+      </ul>
+
+      <h2>Experience</h2>
       <div className="row"><span><b>Akkodis (On Google Assignment)</b> — <i>Datacenter Technician</i></span><span>Leesburg, Virginia · <i>Sep 2025 - Present</i></span></div>
       <ul>
+        <li>Perform component-level replacement of server parts, following site repair procedures.</li>
+        <li>Troubleshoot equipment issues from tickets by following site procedures.</li>
+        <li>Install and test equipment during deployments.</li>
+        <li>Handle drives and other media under site data security rules.</li>
+        <li>Decommission and disassemble end-of-life equipment, and perform preventative maintenance.</li>
         <li>Provide support for ongoing operations by assembling, disassembling, populating, and depopulating equipment racks.</li>
         <li>Work collaboratively within a large, coordinated team or other domains to transfer tools, parts, and heavy materials (up to 50 lbs), executing frequent oral and written instructions.</li>
         <li>Install and run ethernet and fiber optic cabling while maintaining stringent cleanliness and organizational standards in the working environment.</li>
+        <li>Work non-standard shifts as operations require.</li>
       </ul>
       <div className="row"><span><b>DMV Iron Gym</b> — <i>Team Member and Systems Administrator</i></span><span>Falls Church, Virginia · <i>Jul 2024 - Present</i></span></div>
       <ul>
         <li>Maintain and update member databases using Excel and gym management software.</li>
         <li>Utilize software tools to monitor equipment usage and maintenance schedules, optimizing resource allocation.</li>
         <li>Assist members with account setup, payment processing, and troubleshooting.</li>
-        <li>Built a local web prototype of a machine guide with QR links, using example data.</li>
       </ul>
       <div className="row"><span><b>Westat</b> — <i>Technical Data Entry Clerk</i></span><span>Rockville, Maryland · <i>Jun 2023 - Oct 2023</i></span></div>
       <ul>
         <li>Formatted data, verified accuracy, and troubleshot technical problems across text, numbers, and image formats.</li>
-        <li>Applied strong attention to detail and organizational skills to work effectively under pressure.</li>
       </ul>
 
-      <h2>Projects in Development</h2>
-      <div className="row"><span><b>Major Projects</b></span><span>Arlington, Virginia</span></div>
-      <p><i><a href="/work/perspective/" data-go="0.20">Real Time Event Tracker</a></i></p>
+      <h2>Projects</h2>
+      <p><b>Hardware and networking projects</b></p>
       <ul>
-        <li>Developing an application designed to visualize global events and information correlations on an interactive 3D model of Earth.</li>
-        <li>Engineering real-time news aggregation features to plot geographical data points where specific global events are occurring.</li>
-        <li>Integrating AI to analyze information filtering and social media algorithms, aiming to provide users with broader, unbiased perspectives on world news.</li>
+        <li>Dog Watchdog: wrote ESP32 dispenser firmware in C++ with a safety state machine, and designed a circuit-board layout for the dispenser.</li>
+        <li>Roku cleanup kit and Supply: a Python tool that checks over the network whether a TV is reachable and checks DNS blocklists, and a read-only Python tool that tracks disk space, snapshots and backups and alerts before space runs out.</li>
+        <li>AI Hardware &amp; Spatial Mapping Systems: designing custom printed circuit board (PCB) layouts for automated devices.</li>
+        <li>Coursework: C++ multi-client TCP chat, and a MySQL database schema.</li>
       </ul>
-      <p><i>AI Hardware &amp; Spatial Mapping Systems</i></p>
+      <p><b>Surveyor</b>, security testing tool (working build)</p>
       <ul>
-        <li>Designing and assembling custom printed circuit boards (PCBs) and automated devices.</li>
-        <li>Integrating machine learning models to enhance physical hardware capabilities.</li>
-        <li>Building systems focused on spatial mapping like LiDAR 3D scanning or photogrammetry and AI core concepts.</li>
+        <li>Built a security testing tool in plain Python with no outside libraries to check software I own. It finds and reports problems and never exploits anything.</li>
+        <li>Checks downloads before anything gets installed: approved sources only, checksum and signature checks, and archives inspected without running them. 239 automated tests.</li>
       </ul>
 
       <h2>Selected Projects</h2>

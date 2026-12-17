@@ -225,7 +225,7 @@
    "id": "hardware",
    "label": "Datacenter and hardware work",
    "status": "shown",
-   "evidence": "Datacenter Technician on assignment at Google: rack builds, fiber and ethernet cabling",
+   "evidence": "Datacenter Technician on assignment at Google: server component replacement, ticket-driven troubleshooting, equipment deployment and decommissioning, secure media handling, preventative maintenance, rack builds, fiber and ethernet cabling, and non-standard shifts",
    "href": "/#experience",
    "keywords": [
     "datacenter",

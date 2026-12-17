@@ -56,6 +56,7 @@ export const PROMPT_BUILDER_SHA256 = 'a9de70600ed2aa7fe2084443eb1252b02838d3a8bc
 
 // Addendum 6: the public résumé, from public/. Phone number removed 2026-12-01 at Jeffrey's request; gym title changed from '&' to 'and' 2026-12-08 (RES-12) to match the site.
 // 2026-12-13: regenerated from data/resume/resume.html by scripts/resume-pdf.mjs with the new contact address jeffgomez4010@gmail.com (wording otherwise unchanged).
+// 2026-12-17: Google Data Center Technician III version, regenerated from data/resume/resume.html (Approved: Jeffrey 2026-12-17 10:12 ET Resume chat).
 export const RESUME_PATH = '/Jeffrey-Gomez-resume.pdf';
-export const RESUME_SHA256 = '768fceed940753581446bcc22aebe2c786ab5d479bf205caf5d6b752274259b7';
-export const RESUME_BYTES = 120149;
+export const RESUME_SHA256 = '6d07e683746b0299d569df8096d853e47236ae2a2a0c8ef38f660ea65b0013da';
+export const RESUME_BYTES = 109246;
