@@ -39,7 +39,7 @@ test.describe('Quantum lab refresh', () => {
     await page.goto('/projects/');
     const card = page.locator('article[data-project="Quantum lab"]');
     await expect(card.locator('img.sc-thumb')).toHaveAttribute('src', /quantum-lab-circuit-640/);
-    await expect(card.locator('img.sc-thumb')).toHaveAttribute('alt', /lab 2 of 82.*CNOT/i);
+    await expect(card.locator('img.sc-thumb')).toHaveAttribute('alt', /Superposition with H/i);
     await page.goto('/');
     // 17 Dec 2026: the See all grid in #work also has a (decorative) Quantum lab thumbnail, so look at the featured tile
     await expect(page.locator('#work article img[src*="quantum-lab-circuit"]')).toHaveAttribute('alt', /lab 2 of 82.*CNOT/i);

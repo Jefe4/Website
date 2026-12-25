@@ -7,6 +7,7 @@ import { ROUTES } from './routes';
 for (const route of ['/projects/', '/control-room/']) {
   test(`${route} matches projects.json (44 names, plain and technical lines)`, async ({ page }) => {
     await page.goto(route);
+    if (route === '/projects/') await page.getByRole('button', { name: 'Details', exact: true }).click();
     const text = (await page.locator('body').textContent())!.replace(/\s+/g, ' ');
     const missing: string[] = [];
     expect(data.projects.length).toBe(44);
@@ -58,6 +59,7 @@ test('the eight changed rows carry their new status on /projects and /control-ro
   await page.goto('/control-room/');
   for (const p of rows) await expect(page.getByRole('button', { name: `${p.name}, ${p.status}. Open or close details` }).or(page.getByRole('button', { name: new RegExp(`^U\\d+ ${p.name} ${p.status}`) }))).toHaveCount(1);
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   for (const p of rows) await expect(page.locator(`article[data-project="${p.name}"]`).first()).toContainText(p.status);
 });
 

@@ -133,7 +133,7 @@ test.describe('Ask about Jeffrey: the page', () => {
       const log = (k: string) => () => { w.__net.push(k); };
       const f = window.fetch.bind(window);
       // Globe home (15 Dec 2026): the globe's reads of Watchtower's public feeds are not Ask's.
-      window.fetch = ((...a: Parameters<typeof fetch>) => { if (!String(a[0]).startsWith('https://watchtower-web-rust.vercel.app/api/')) log('fetch')(); return f(...a); }) as typeof fetch;
+      window.fetch = ((...a: Parameters<typeof fetch>) => { if (!String(a[0]).startsWith('https://watchtower-web-rust.vercel.app/api/') && !String(a[0]).startsWith('/globe/')) log('fetch')(); return f(...a); }) as typeof fetch;
       const open = XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open = function (...a: unknown[]) { log('xhr')(); return (open as (...x: unknown[]) => void).apply(this, a); };
       navigator.sendBeacon = () => { log('beacon')(); return true; };

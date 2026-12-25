@@ -8,6 +8,7 @@ const MORE_NAMES = ['Dog Watchdog', 'Drone', 'Grid Down', 'Gamecast', '6StarsWan
 const MORE_PROJECTS = MORE_NAMES.map((n) => PROJECTS.find((p) => p.name === n)!);
 import MainAsk from './MainAsk';
 import SpaceHero from '@/components/space/SpaceHero';
+import ResonanceShowcase from '@/components/ResonanceShowcase';
 import StdBar from '@/components/StdBar';
 import { COPY } from '@/lib/space/copy';
 import SkillMarquee from '@/components/SkillMarquee';
@@ -60,7 +61,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
       <StdBar />{' '}
       <main id="top">
         {' '}
-        {hero ? <SpaceHero /> : null}{' '}
+        {hero ? <SpaceHero /> : <ResonanceShowcase />}{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" id="who" aria-label="The one-minute version">
           {' '}

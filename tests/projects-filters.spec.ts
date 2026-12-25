@@ -92,17 +92,19 @@ test('card: dots with text states, stage box, skill links, legend once, covers o
   await page.goto('/projects/');
   await expect(page.getByLabel('What the dots on a card mean')).toHaveCount(1);
   const dog = page.locator('article[data-project="Dog Watchdog"]');
-  await expect(dog.locator('.pf-feature')).toHaveCount(7);
-  await expect(dog.locator('.pf-feature').first()).toContainText('(done)');
-  await expect(dog.locator('.pf-feature').last()).toContainText('(planned)');
-  await expect(dog.locator('.pf-stage-row')).toHaveCount(3);
-  await expect(dog).toContainText('Under the hood:');
-  expect(await dog.locator('.pf-skill').count()).toBeLessThanOrEqual(5);
   expect(await dog.locator('img').count()).toBe(0);
+  await dog.getByRole('button', { name: /Details/ }).click();
+  const drawer = page.locator('[data-drawer-for="Dog Watchdog"]');
+  await expect(drawer.locator('.pf-feature')).toHaveCount(7);
+  await expect(drawer.locator('.pf-feature').first()).toContainText('(done)');
+  await expect(drawer.locator('.pf-feature').last()).toContainText('(planned)');
+  await expect(drawer.locator('.pf-stage-row')).toHaveCount(3);
+  await expect(drawer).toContainText('Under the hood:');
+  expect(await drawer.locator('.pf-skill').count()).toBeLessThanOrEqual(5);
   await expect(page.locator('article[data-project="Perspective"] img')).toHaveCount(1);
   await expect(page.locator('article[data-project="Decompiler Desk"] img')).toHaveCount(1);
-  // a skill chip on a card sets the skill filter
-  await dog.getByRole('link', { name: 'Python projects' }).click();
+  // a skill chip in the details drawer sets the skill filter
+  await drawer.getByRole('link', { name: 'Python projects' }).click();
   await expect(page.getByRole('group', { name: 'Skill' }).getByRole('button', { name: /^Python/ })).toHaveAttribute('aria-pressed', 'true');
 });
 

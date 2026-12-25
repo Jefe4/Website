@@ -1,22 +1,34 @@
 'use client';
-// Selected Work cards, loaded only when the full list is first opened (17 Dec 2026). The 45 cards used to be rendered into
-// the home page at build time, which roughly tripled the page HTML (and its inline data) on every first load. Now the page
-// ships an empty grid, and this module, with the project data, is fetched on the first "See all 40 projects" click or
-// "Show in Selected work". The markup is the same as the build-time cards were.
+// Selected Work cards, loaded only when the full list is first opened (17 Dec 2026).
 import { DASH_COPY as C, WORK_ITEMS, slug, type WorkItem } from '@/lib/skills';
 import { PILL } from './WorkExplorer';
 
+const PLATE_SUB: Record<string, string> = {
+  "Grid Down": "Offline · no internet",
+  "Dog Watchdog": "Camera + ESP32 dispenser",
+  "Roku cleanup kit": "Local device control",
+  "DMV Iron Desk": "Floor maps + work orders",
+  "iOS Health app": "On-device iOS companion",
+  "System Check": "Machine health checks",
+};
+
+function initials(name: string) {
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
+
 function StatusBadge({ planned, status }: { planned?: boolean; status: string }) {
   if (planned) return <span className="sw-badge sw-badge-planned">{C.plannedBadge}</span>;
-  return <span className={'sw-badge ' + (PILL[status] ?? 'sw-s-early')}>{status}</span>;
+  return <span className={"sw-badge " + (PILL[status] ?? "sw-s-early")}>{status}</span>;
 }
 
 function Card({ p }: { p: WorkItem }) {
   const field = p.planned ? C.plannedField : p.field;
   return (
     <li
-      className={'sw-card' + (p.planned ? ' sw-planned' : '')}
-      id={'sw-' + slug(p.name)}
+      className={"sw-card" + (p.planned ? " sw-planned" : "")}
+      id={"sw-" + slug(p.name)}
       data-name={p.name}
       data-field={field}
       data-status={p.status}
@@ -26,17 +38,30 @@ function Card({ p }: { p: WorkItem }) {
     >
       <div className="sw-thumb" aria-hidden="true">
         {p.cover ? (
-          <img src={'/assets/' + p.cover + '-640.webp'} width={640} height={400} loading="lazy" decoding="async" alt="" />
+          <img
+            src={'/assets/' + p.cover + '-640.webp'}
+            srcSet={'/assets/' + p.cover + '-640.webp 640w, /assets/' + p.cover + '-1024.webp 1024w'}
+            sizes="(max-width: 719px) calc(100vw - 48px), 340px"
+            width={640}
+            height={400}
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
         ) : p.planned ? (
           <span className="sw-ph"><b>{C.plannedThumb}</b>{C.plannedThumbSub}</span>
         ) : (
-          <span className="sw-ph"><b>{p.name}</b>{p.field}</span>
+          <span className="sw-ph sw-plate" data-mono={initials(p.name)}>
+            <span className="sw-plate-k">{p.field}</span>
+            <b>{p.name}</b>
+            <span className="sw-plate-s">{PLATE_SUB[p.name] ?? p.status}</span>
+          </span>
         )}
       </div>
       <div className="sw-body">
         <p className="sw-field">
           {field}
-          {p.top ? <span className="sw-top">{' · ' + C.topBadge}</span> : null}
+          {p.top ? <span className="sw-top">{" · " + C.topBadge}</span> : null}
         </p>
         <h3 className="sw-name">{p.name}</h3>
         <StatusBadge planned={p.planned} status={p.status} />
@@ -48,7 +73,7 @@ function Card({ p }: { p: WorkItem }) {
             p.links.map((l) => (
               <a key={l.href} href={l.href}>
                 {l.label + ' →'}
-                <span className="pf-sr">{': ' + p.name}</span>
+                <span className="pf-sr">{": " + p.name}</span>
               </a>
             ))
           ) : (

@@ -19,9 +19,10 @@ const NEW = [
 test('data: the four new projects, Anchor and Human OS live links, ashline Prototype; 44 projects', async () => {
   expect(P).toHaveLength(44);
   expect(projects.projects).toHaveLength(44);
+  const EXPECTED_COVER: Record<string, string | null> = { Quotes: 'resonance-quotes', Podcasts: 'podcasts', 'System Check': null, 'iOS Health app': null };
   for (const [name, field, status, plain, live] of NEW) {
     const p = by(name);
-    expect([p.field, p.status, p.live, p.cover, p.page], name).toEqual([field, status, live, null, null]);
+    expect([p.field, p.status, p.live, p.cover, p.page], name).toEqual([field, status, live, EXPECTED_COVER[name], null]);
     if (plain) expect(p.plain, name).toBe(plain);
     const q = projects.projects.find((x) => x.name === name)!;
     expect([q.status, q.plain], name).toEqual([p.status, p.plain]);

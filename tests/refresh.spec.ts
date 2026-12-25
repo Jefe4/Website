@@ -53,6 +53,7 @@ test('Automation: states the unit counts with their date and that nothing posts'
 
 test('/projects: Swarm and Automation link to their pages, tech line no longer has the quarantine path', async ({ page }) => {
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   for (const [name, href] of [['Swarm', '/work/swarm/'], ['Automation', '/work/automation/'], ['Anchor', '/work/anchor/'], ['Human OS', '/work/human-os/'], ['Grid Down', '/work/grid-down/'], ['Gym Master Pro', '/work/gym-master-pro/'], ['Supply', '/work/supply/'], ['Decompiler Desk', '/work/decompiler-desk/'], ['Radar', '/work/radar/'], ['Drone', '/work/drone/'], ['Dog Watchdog', '/work/dog-watchdog/']]) {
     await expect(page.locator(`article[data-project="${name}"] a[href="${href}"]`).first()).toBeVisible();
   }
@@ -141,6 +142,7 @@ test('batch 4: Gamecast, PenTesting and Perspective carry their checked facts an
   await page.goto('/prompt-builder/');
   await expect(page.locator('body')).toContainText('Prompt Builder');
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   await expect(page.locator('main')).toContainText('Thirteen guided questions in three levels');
 });
 
@@ -157,6 +159,7 @@ test('batch 5: Publish Kit and Iron Brief pages, and the four entry-only project
   await expect(m).toContainText('Paused since 24 October 2026');
   expect(await m.innerText()).not.toMatch(/Local Ops Router|Kalshi|Polymarket/i);
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   const main = page.locator('main');
   for (const t of ['A script that writes a digest of new AI models, datasets and research papers', 'a blank quiz for me to fill in']) await expect(main).toContainText(t);
   const all = await main.innerText();
@@ -165,6 +168,7 @@ test('batch 5: Publish Kit and Iron Brief pages, and the four entry-only project
 
 test('batch 6: the seven older entries carry their checked facts, text only', async ({ page }) => {
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   const main = page.locator('main');
   await expect(main).toContainText('launched on 19 November 2026');
   const all = await main.innerText();
@@ -234,10 +238,12 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   expect(foreign).toEqual([]);
 
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   const card = page.locator('article[data-project="Board Lab"]');
+  const drawer = page.locator('[data-drawer-for="Board Lab"]');
   await expect(card).toHaveCount(1);
-  await expect(card).toContainText('Nine boards and a breadboard, modelled in code');
-  await expect(card).toContainText('Version 1.3.');
+  await expect(drawer).toContainText('Nine boards and a breadboard, modelled in code');
+  await expect(drawer).toContainText('Version 1.3.');
   await expect(card.locator('a[href="/work/board-lab/"]')).toHaveCount(1);
   const cover = card.locator('img.sc-thumb');
   await expect(cover).toHaveCount(1);
@@ -310,6 +316,7 @@ test('Cell Explorer: case study page has its sections, six pictures, the educati
   expect(foreign).toEqual([]);
 
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   const card = page.locator('article[data-project="Cell Explorer"]');
   await expect(card).toHaveCount(1);
   await expect(card).toContainText('Prototype');

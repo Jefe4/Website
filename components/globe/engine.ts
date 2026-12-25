@@ -59,10 +59,10 @@ function isLand(lat,lon){var x=Math.floor(lon+180),y=Math.floor(90-lat);if(x<0)x
 function ll(lat,lon,r){var p=(90-lat)*Math.PI/180,t=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))}
 
 /* shared uniforms */
-var U={uTime:{value:0},uL:{value:0},uA:{value:0},uPR:{value:PR}};
+var U={uTime:{value:0},uL:{value:0},uA:{value:0},uPR:{value:PR},uSun:{value:new THREE.Vector3(.75,.32,.58).normalize()}};
 
 /* dotted land */
-var pos=[],N=((devicePixelRatio||1)>=2&&innerWidth<800)?12000:26000,ga=Math.PI*(3-Math.sqrt(5));
+var isMob=innerWidth<800;var pos=[],N=isMob?12000:72000,ga=Math.PI*(3-Math.sqrt(5));
 for(var i=0;i<N;i++){var y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i;var x=Math.cos(th)*r,z=Math.sin(th)*r;
   var lat=Math.asin(y)*180/Math.PI,lon=Math.atan2(z,-x)*180/Math.PI-180;if(lon<-180)lon+=360;
   /* match ll(): x=-sinP cosT, z=sinP sinT -> t=atan2(z,-x) */
@@ -70,19 +70,19 @@ for(var i=0;i<N;i++){var y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=ga*i;var x=Math.co
   if(isLand(lat,lon))pos.push(x,y,z)}
 var dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
 var dotMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:U,
-vertexShader:"uniform float uTime,uL,uA,uPR;varying float vF;varying float vG;\
+vertexShader:"uniform float uTime,uL,uA,uPR;uniform vec3 uSun;varying float vF;varying float vG;varying float vD;\
 void main(){vec4 w=modelMatrix*vec4(position,1.);vec3 n=normalize(mat3(modelMatrix)*position);vec3 v=normalize(cameraPosition-w.xyz);\
-float f=dot(n,v);vF=smoothstep(-.15,.25,f);float lon=atan(w.z,w.x);float d=fract((lon-uTime*.9)/6.2831853);vG=pow(1.-d,5.)*uL;\
-vec4 mv=viewMatrix*w;gl_PointSize=(1.5+vG*3.)*uPR*(3.3/-mv.z)*1.15;gl_Position=projectionMatrix*mv;}",
-fragmentShader:"uniform float uL,uA;varying float vF;varying float vG;\
-void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.15,d);vec3 cp=vec3(.38,.84,.93),cw=vec3(1.,.36,.28);vec3 c=mix(cp,cw,uL);c=mix(c,vec3(1.),vG*.7);\
-float al=(.1+.8*vF)*a*uA+vG*.5*a*uA;gl_FragColor=vec4(c,al);}"});
+float f=dot(n,v);vF=smoothstep(-.15,.25,f);vD=smoothstep(-.22,.30,dot(n,uSun));float lon=atan(w.z,w.x);float d=fract((lon-uTime*.9)/6.2831853);vG=pow(1.-d,5.)*uL;\
+vec4 mv=viewMatrix*w;gl_PointSize=("+(isMob?"1.5":"1.28")+"+vG*2.8)*uPR*(3.3/-mv.z)*1.12;gl_Position=projectionMatrix*mv;}",
+fragmentShader:"uniform float uL,uA;varying float vF;varying float vG;varying float vD;\
+void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.48,.22,d);vec3 cp=vec3(.42,.87,.95),cw=vec3(1.,.38,.30);vec3 c=mix(cp,cw,uL);c*=mix(.66,1.16,vD);c=mix(c,vec3(1.),vG*.7);\
+float al=(.1+.82*vF)*a*uA+vG*.5*a*uA;gl_FragColor=vec4(c,al);}"});
 var dots=new THREE.Points(dg,dotMat);dots.renderOrder=2;spin.add(dots);
 
 /* ocean + atmosphere */
 var seaMat=new THREE.ShaderMaterial({transparent:true,depthWrite:true,uniforms:U,
 vertexShader:"varying vec3 vN;varying vec3 vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*position);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}",
-fragmentShader:"uniform float uL,uA;varying vec3 vN;varying vec3 vV;void main(){float f=1.-max(dot(vN,vV),0.);vec3 cp=vec3(.05,.12,.2),cw=vec3(.16,.05,.06);vec3 c=mix(cp,cw,uL);vec3 rim=mix(vec3(.2,.7,.85),vec3(1.,.3,.2),uL);c+=rim*pow(f,3.)*.55;gl_FragColor=vec4(c,uA*.96);}"});
+fragmentShader:"uniform float uL,uA;uniform vec3 uSun;varying vec3 vN;varying vec3 vV;void main(){float f=1.-max(dot(vN,vV),0.);float day=smoothstep(-.22,.28,dot(vN,uSun));vec3 cp=vec3(.045,.115,.195),cw=vec3(.16,.05,.06);vec3 c=mix(cp,cw,uL);c*=mix(.58,1.20,day);c+=mix(vec3(.02,.05,.085),vec3(.06,.02,.02),uL)*day;vec3 rim=mix(vec3(.25,.75,.9),vec3(1.,.3,.25),uL);c+=rim*pow(f,3.2)*.55;gl_FragColor=vec4(c,uA*.96);}"});
 var sea=new THREE.Mesh(new THREE.SphereGeometry(.992,64,48),seaMat);sea.renderOrder=1;spin.add(sea);
 var atmMat=new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false,uniforms:U,
 vertexShader:"varying vec3 vN;varying vec3 vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*position);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}",
@@ -93,6 +93,62 @@ var atm=new THREE.Mesh(new THREE.SphereGeometry(1.16,48,36),atmMat);atm.renderOr
 var gratMat=new THREE.LineBasicMaterial({color:0x6fb8d8,transparent:true,opacity:0});
 for(var la=-60;la<=60;la+=30){var pts=[];for(var lo=0;lo<=360;lo+=6)pts.push(ll(la,lo-180,1.002));spin.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),gratMat))}
 for(var lo2=0;lo2<180;lo2+=30){var p2=[];for(var a=-90;a<=90;a+=6)p2.push(ll(a,lo2-180,1.002));spin.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p2),gratMat))}
+
+/* coastlines + faint country borders (110m self-hosted TopoJSON, loaded lazily after initial paint) */
+var coastMat=new THREE.LineBasicMaterial({color:0x8be4f6,transparent:true,opacity:0,depthWrite:false});
+var borderMat=new THREE.LineBasicMaterial({color:0x62b4cc,transparent:true,opacity:0,depthWrite:false});
+var coastColP=new THREE.Color(0x8be4f6),coastColW=new THREE.Color(0xff8070);
+var borderColP=new THREE.Color(0x62b4cc),borderColW=new THREE.Color(0xc4584c);
+function decodeTopoArcs(topo){
+  var sc=topo.transform.scale,tr=topo.transform.translate;
+  return topo.arcs.map(function(arc){
+    var x=0,y=0,out=[];
+    for(var j=0;j<arc.length;j++){x+=arc[j][0];y+=arc[j][1];out.push([x*sc[0]+tr[0],y*sc[1]+tr[1]])}
+    return out;
+  });
+}
+function addArcSegments(arcList,r,mat,order){
+  var seg=[];
+  for(var j=0;j<arcList.length;j++){
+    var a=arcList[j];
+    for(var k=0;k<a.length-1;k++){
+      var p1=ll(a[k][1],a[k][0],r),p2=ll(a[k+1][1],a[k+1][0],r);
+      seg.push(p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);
+    }
+  }
+  if(!seg.length)return;
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
+  var ls=new THREE.LineSegments(g,mat);
+  ls.renderOrder=order;
+  spin.add(ls);
+}
+function loadTopoBorders(){
+  if(dead)return;
+  Promise.all([
+    fetch('/globe/land-110m.json').then(function(r){return r.ok?r.json():null}),
+    fetch('/globe/countries-110m.json').then(function(r){return r.ok?r.json():null})
+  ]).then(function(res){
+    if(dead)return;
+    var land=res[0],countries=res[1];
+    if(land&&land.arcs){addArcSegments(decodeTopoArcs(land),1.003,coastMat,3)}
+    if(countries&&countries.arcs&&countries.objects&&countries.objects.countries){
+      var cArcs=decodeTopoArcs(countries);
+      var counts={};
+      function walkRing(r){for(var j=0;j<r.length;j++){var idx=r[j]<0?~r[j]:r[j];counts[idx]=(counts[idx]||0)+1}}
+      (countries.objects.countries.geometries||[]).forEach(function(geo){
+        if(geo.type==='Polygon')(geo.arcs||[]).forEach(walkRing);
+        else if(geo.type==='MultiPolygon')(geo.arcs||[]).forEach(function(poly){poly.forEach(walkRing)});
+      });
+      var interior=[];
+      for(var idx in counts){if(counts[idx]>1&&cArcs[idx])interior.push(cArcs[idx])}
+      addArcSegments(interior,1.0025,borderMat,2);
+    }
+    root.dataset.geDetail='1';
+  }).catch(function(){});
+}
+requestAnimationFrame(function(){if(!dead)loadTopoBorders()});
+root.dataset.geDots=String(pos.length/3);
 
 /* stars */
 var sp3=[];for(var s=0;s<1600;s++){var u=Math.random()*2-1,tt=Math.random()*6.283,rr=Math.sqrt(1-u*u),R=30+Math.random()*20;sp3.push(rr*Math.cos(tt)*R,u*R,rr*Math.sin(tt)*R)}
@@ -267,7 +323,7 @@ function frame(){
  stage.style.background=sp>.16?'#05070d':'var(--desk)';
  badge.style.color=sp>.08?'#8d9bb5':'#555';badge.style.background=sp>.08?'rgba(255,255,255,.08)':'rgba(255,255,255,.7)';
  rail.style.opacity=String(sstep(.1,.2,sp));cue.style.display=sp>.04?'none':'';openEl.style.opacity=sp>.03?'0':'1';openEl.style.pointerEvents=sp>.03?'none':'auto';
- var gA=sstep(.03,.17,sp);U.uA.value=gA;starMat.opacity=gA*.8;gratMat.opacity=gA*.1*(1-sstep(.86,.95,sp));
+ var gA=sstep(.03,.17,sp);U.uA.value=gA;starMat.opacity=gA*.8;var lFade=gA*(1-sstep(.86,.95,sp));gratMat.opacity=lFade*.07;coastMat.opacity=lFade*.42;borderMat.opacity=lFade*.16;coastMat.color.lerpColors(coastColP,coastColW,Lcur);borderMat.color.lerpColors(borderColP,borderColW,Lcur);
 
  /* globe pose */
  var grow=sstep(.03,.24,sp),dock=sstep(.84,.97,sp);

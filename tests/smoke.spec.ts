@@ -85,6 +85,7 @@ test('control room: filter dims to 22% and units open one at a time', async ({ p
 
 test('projects: plain/technical switch, default Both', async ({ page }) => {
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   const plainLine = page.getByText('A calm way to follow world news: a 3D globe', { exact: false }).first();
   const techLine = page.getByText('Electron and React desktop app with a web build on Vercel', { exact: false }).first();
   const both = page.getByRole('button', { name: 'Both' });

@@ -64,10 +64,11 @@ test('project pages: Technical notes open by default on wide screens, closed on 
 
 test('/projects: cards with notes but no page get an expandable row; cards with a page do not', async ({ page }) => {
   await page.goto('/projects/');
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
   for (const p of WITH_NOTES) {
     const card = page.locator(`article[data-project="${p.name}"]`);
     await expect(card, p.name).toHaveCount(1);
-    await expect(card.locator('details.pf-notes'), p.name).toHaveCount(p.page ? 0 : 1);
+    await expect(page.locator(`[data-drawer-for="${p.name}"] details.pf-notes`), p.name).toHaveCount(p.page ? 0 : 1);
   }
   // Publish Kit has had its own page since batch 5, so its excerpt now lives there instead of in a card row.
   await page.goto('/work/publish-kit/');
