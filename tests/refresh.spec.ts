@@ -170,7 +170,7 @@ test('batch 6: the seven older entries carry their checked facts, text only', as
   const all = await main.innerText();
   expect(all).not.toMatch(/upcoming game/i);
   // ashline was put back to its pre-batch-6 text (Jeffrey, 8 December 2026)
-  await expect(main).toContainText('Rust with the Bevy engine. 286 tests.');
+  await expect(main).toContainText('Rust with the Bevy engine. 292 tests.');
   expect(all).not.toMatch(/fleet card/i);
   await expect(main).toContainText('83 tests passed in the recorded 30 October 2026 run');
   await expect(main).toContainText('90 tests passed in the recorded 30 October 2026 run');
@@ -321,7 +321,7 @@ test('Cell Explorer: case study page has its sections, six pictures, the educati
   await expect.poll(() => cover.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
 
   await page.goto('/control-room/');
-  await expect(page.getByText('BAY 04 · 6 UNITS')).toBeVisible();
+  await expect(page.getByText('BAY 04 · 7 UNITS')).toBeVisible();
   const unit = page.locator('button[aria-expanded]').filter({ hasText: 'Cell Explorer' });
   await expect(unit).toHaveCount(1);
   await expect(unit).toContainText('U38');

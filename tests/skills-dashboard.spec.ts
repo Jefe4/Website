@@ -8,7 +8,7 @@ const serious = async (page: import('@playwright/test').Page, sel: string) => {
   return r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id + ' ' + v.nodes[0]?.target.join(' '));
 };
 
-test.describe('Selected work: See all 40', () => {
+test.describe('Selected work: See all 44', () => {
   test('top 8 by default; See all opens every project with filters, list view and planned items', async ({ page }) => {
     await page.goto('/');
     const all = page.locator('#sw-all');
@@ -18,11 +18,11 @@ test.describe('Selected work: See all 40', () => {
     await see.click();
     await expect(all).toBeVisible();
     await expect(see).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('.sw-card:visible')).toHaveCount(45);
+    await expect(page.locator('.sw-card:visible')).toHaveCount(49);
     await expect(page.locator('.sw-card.sw-planned')).toHaveCount(5);
     await expect(page.locator('.sw-card.sw-planned .sw-badge-planned').first()).toHaveText(/In progress · planned/);
     await expect(page.locator('.sw-card[data-top="1"]')).toHaveCount(8);
-    await expect(page.locator('.sw-count')).toContainText('40 of 40');
+    await expect(page.locator('.sw-count')).toContainText('44 of 44');
     await page.locator('.sw-chip[data-kind="status"][data-value="Live"]').click();
     const live = await page.locator('.sw-card:visible').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.status));
     expect(live.length).toBeGreaterThan(0);

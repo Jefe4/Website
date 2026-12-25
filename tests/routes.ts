@@ -18,6 +18,11 @@ export const EXTERNAL_ALLOW = [
   /^https:\/\/watchtower-web-rust\.vercel\.app\/?$/,
   /^https:\/\/commute-dmv\.vercel\.app\/?$/,
   /^https:\/\/quantum-lab-phi\.vercel\.app\/?$/,
+  // New projects, Dec 23: public web previews for Anchor, Human OS, Quotes and Podcasts (exact URLs only).
+  /^https:\/\/anchor-preview\.vercel\.app\/?$/,
+  /^https:\/\/human-os-preview\.vercel\.app\/?$/,
+  /^https:\/\/quotes-preview\.vercel\.app\/?$/,
+  /^https:\/\/podcasts-preview\.vercel\.app\/?$/, 
   /^https:\/\/6starswanted\.com\/?$/,
   /^https:\/\/github\.com\/jefe4\/?$/,
   /^https:\/\/www\.linkedin\.com\/in\/jeffrey-gomez-961520169\/?$/, // Addendum 4

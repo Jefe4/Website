@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'40'}</span>
+            <span className="de8abef0">{'44'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -42,7 +42,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d3dbd9f1" aria-hidden="true"></span>
             {'Working '}
-            <span className="de8abef0">{'17'}</span>
+            <span className="de8abef0">{'20'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'13'}</span>
+            <span className="de8abef0">{'14'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -64,7 +64,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="db6e5fd6" aria-hidden="true"></span>
             {'Early or idea '}
-            <span className="de8abef0">{'2'}</span>
+            <span className="de8abef0">{'3'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -75,7 +75,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="dead369a" aria-hidden="true"></span>
             {'Paused '}
-            <span className="de8abef0">{'3'}</span>
+            <span className="de8abef0">{'2'}</span>
           </button>
         </div>{' '}
         <p className="d147cb80" role="status">
@@ -232,7 +232,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.'
+                    'Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. The installed Mac app adds a read-only Plan mode, a confined terminal and a beginner mode where I approve every change, plus a Design board, an app dock and a local training and benchmarks bench. Paid cloud models are optional, off by default, and no key is stored.'
                   }
                 </p>{' '}
                 <div className="d192902f">
@@ -505,7 +505,7 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {
-                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.'
+                    'Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 198 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.'
                   }
                 </p>{' '}
               </div>{' '}
@@ -668,7 +668,7 @@ export default function ControlRoomPageInteractive() {
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 02 · 11 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 02 · 12 UNITS'}</p>
               <h2 className="dc177ba4">{'AI tools and automation'}</h2>
               <p className="d68bd2b2">{'Smaller tools that keep the bigger projects running.'}</p>
             </div>{' '}
@@ -995,11 +995,35 @@ export default function ControlRoomPageInteractive() {
                 </div>
               </div>{' '}
             </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_early }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o43}
+                aria-expanded={v.x43}
+                style={{ background: v.b43 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U44'}</span>
+                <span className="db6e5fd6" aria-hidden="true"></span> <span className="db2e8cdc">{'System Check'}</span>{' '}
+                <span className="d75b6323">{'Early stage'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m43}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p43 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {"A planned local tool that maps an AI setup and checks whether its context, memory and rules are current, tested and consistent."}
+                </p>{' '}
+              </div>{' '}
+            </div>
           </section>
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 04 · 6 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 04 · 7 UNITS'}</p>
               <h2 className="dc177ba4">{'Health and gym'}</h2>
               <p className="d68bd2b2">{'Built around my own training and the gym where I work.'}</p>
             </div>{' '}
@@ -1176,11 +1200,35 @@ export default function ControlRoomPageInteractive() {
                 </div>
               </div>{' '}
             </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o42}
+                aria-expanded={v.x42}
+                style={{ background: v.b42 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U43'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'iOS Health app'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m42}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p42 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {"A personal iPhone health app that logs sleep, workouts, daily readings, lab reports and routines on the phone and shows recovery, strain and sleep scores, trends and progress. Not medical advice."}
+                </p>{' '}
+              </div>{' '}
+            </div>
           </section>
           <section className="dd3a44d5">
             {' '}
             <div className="d839b133">
-              <p className="d1c7971f">{'BAY 05 · 5 UNITS'}</p>
+              <p className="d1c7971f">{'BAY 05 · 7 UNITS'}</p>
               <h2 className="dc177ba4">{'Games, sports and media'}</h2>
               <p className="d68bd2b2">{'Things built for fun that still needed real engineering.'}</p>
             </div>{' '}
@@ -1219,7 +1267,7 @@ export default function ControlRoomPageInteractive() {
                 </div>
               </div>{' '}
             </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_rest }}>
+            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
               {' '}
               <button
                 className="dc7bf087"
@@ -1230,8 +1278,8 @@ export default function ControlRoomPageInteractive() {
               >
                 {' '}
                 <span className="d5ec0549">{'U29'}</span>
-                <span className="dead369a" aria-hidden="true"></span> <span className="db2e8cdc">{'ashline'}</span>{' '}
-                <span className="deadfbb7">{'Paused'}</span>{' '}
+                <span className="d53fd7c2" aria-hidden="true"></span> <span className="db2e8cdc">{'ashline'}</span>{' '}
+                <span className="db6e8d27">{'Prototype'}</span>{' '}
                 <span className="d4184659" aria-hidden="true">
                   {v.m28}
                 </span>{' '}
@@ -1243,7 +1291,7 @@ export default function ControlRoomPageInteractive() {
                 </p>{' '}
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
-                  {'Rust with the Bevy engine. 286 tests.'}
+                  {'Rust with the Bevy engine. 292 tests.'}
                 </p>{' '}
               </div>{' '}
             </div>
@@ -1298,7 +1346,7 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.'
+                    'A private reflection and learning app. Start from what is going on today, name a feeling, look at one event from several angles, or learn with pictures and small tools to practice. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
@@ -1307,6 +1355,14 @@ export default function ControlRoomPageInteractive() {
                     'Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.'
                   }
                 </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/anchor/">
+                    {'Case study →'}
+                  </a>
+                  <a className="df3ae3f2" href="https://anchor-preview.vercel.app">
+                    {'Open live →'}
+                  </a>
+                </div>
               </div>{' '}
             </div>
             <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
@@ -1330,7 +1386,7 @@ export default function ControlRoomPageInteractive() {
                 {' '}
                 <p className="dd74c77a">
                   {
-                    'A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.'
+                    'A private, offline-first app of short ideas from many traditions. Pick what is on your mind, read a book from a shelf of 34, meet people across time, watch moving pictures that explain an idea, or write in a private journal, in English or Spanish. Educational only, not therapy.'
                   }
                 </p>{' '}
                 <p className="df2fed54">
@@ -1339,6 +1395,72 @@ export default function ControlRoomPageInteractive() {
                     'Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.'
                   }
                 </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="/work/human-os/">
+                    {'Case study →'}
+                  </a>
+                  <a className="df3ae3f2" href="https://human-os-preview.vercel.app">
+                    {'Open live →'}
+                  </a>
+                </div>
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o40}
+                aria-expanded={v.x40}
+                style={{ background: v.b40 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U41'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Quotes'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m40}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p40 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {"A local Mac app for collecting, browsing and revisiting quotes, with a daily quote, search, movie quote search and labels showing how well each quote is sourced, plus a phone web version, now called Resonance, with a swipe feed, video clips, pictures and Spanish."}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="https://quotes-preview.vercel.app">
+                    {'Open live →'}
+                  </a>
+                </div>
+              </div>{' '}
+            </div>
+            <div className="dd9bbbbd" style={{ opacity: v.f_work }}>
+              {' '}
+              <button
+                className="dc7bf087"
+                type="button"
+                onClick={v.o41}
+                aria-expanded={v.x41}
+                style={{ background: v.b41 }}
+              >
+                {' '}
+                <span className="d5ec0549">{'U42'}</span>
+                <span className="d3dbd9f1" aria-hidden="true"></span> <span className="db2e8cdc">{'Podcasts'}</span>{' '}
+                <span className="d9eb18b0">{'Working build'}</span>{' '}
+                <span className="d4184659" aria-hidden="true">
+                  {v.m41}
+                </span>{' '}
+              </button>{' '}
+              <div className="da2019a0" style={{ display: v.p41 }}>
+                {' '}
+                <p className="dd74c77a">
+                  {"A local-first Mac app that shows podcast breakdowns as cards and opens each one with its key points, project takeaways, diagrams and video clips, plus a phone web version with 38 episodes, search by section, saved episodes, a notebook and Spanish."}
+                </p>{' '}
+                <div className="d192902f">
+                  <a className="df3ae3f2" href="https://podcasts-preview.vercel.app">
+                    {'Open live →'}
+                  </a>
+                </div>{' '}
               </div>{' '}
             </div>
           </section>

@@ -78,7 +78,7 @@
    "name": "Novum",
    "status": "Working build",
    "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
-   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. The installed Mac app adds a read-only Plan mode, a confined terminal and a beginner mode where I approve every change, plus a Design board, an app dock and a local training and benchmarks bench. Paid cloud models are optional, off by default, and no key is stored.",
    "links": [
     {
      "label": "Case study",
@@ -300,7 +300,7 @@
    "name": "Grid Down",
    "status": "In progress",
    "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
-   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 198 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
    "links": [
     {
      "label": "Case study",
@@ -461,9 +461,9 @@
    "n": 29,
    "group": "Games, sports and media",
    "name": "ashline",
-   "status": "Paused",
+   "status": "Prototype",
    "plain": "An original stealth-action game prototype with its own maps and code.",
-   "tech": "Rust with the Bevy engine. 286 tests.",
+   "tech": "Rust with the Bevy engine. 292 tests.",
    "links": []
   },
   {
@@ -485,7 +485,7 @@
    "group": "Games, sports and media",
    "name": "Anchor",
    "status": "Working build",
-   "plain": "A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "plain": "A private reflection and learning app. Start from what is going on today, name a feeling, look at one event from several angles, or learn with pictures and small tools to practice. Educational only, not therapy.",
    "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
    "links": [
     {
@@ -499,7 +499,7 @@
    "group": "Games, sports and media",
    "name": "Human OS",
    "status": "Working build",
-   "plain": "A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.",
+   "plain": "A private, offline-first app of short ideas from many traditions. Pick what is on your mind, read a book from a shelf of 34, meet people across time, watch moving pictures that explain an idea, or write in a private journal, in English or Spanish. Educational only, not therapy.",
    "tech": "Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.",
    "links": [
     {
@@ -542,6 +542,52 @@
    "status": "Working build",
    "plain": "University work in Java, Python, C++ and SQL.",
    "tech": "University and personal work in Java, Python, C++ and SQL. A Java room-graph labyrinth with a depth-first search that prefers the most expensive door and a cheapest-fuel path; a Java hash map with linear probing, tombstones and collision statistics, used as a movie catalogue; a Java linked list and a file-backed book list; a C++ multi-client TCP chat; a Python knowledge graph where every edge remembers its source; and a MySQL game-library schema of 10 tables with two views and a small Flask viewer.",
+   "links": []
+  },
+  {
+   "n": 41,
+   "group": "Games, sports and media",
+   "name": "Quotes",
+   "status": "Working build",
+   "plain": "A local Mac app for collecting, browsing and revisiting quotes, with a daily quote, search, movie quote search and labels showing how well each quote is sourced, plus a phone web version, now called Resonance, with a swipe feed, video clips, pictures and Spanish.",
+   "tech": "",
+   "links": [
+    {
+     "label": "Open live",
+     "href": "https://quotes-preview.vercel.app"
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "group": "Games, sports and media",
+   "name": "Podcasts",
+   "status": "Working build",
+   "plain": "A local-first Mac app that shows podcast breakdowns as cards and opens each one with its key points, project takeaways, diagrams and video clips, plus a phone web version with 38 episodes, search by section, saved episodes, a notebook and Spanish.",
+   "tech": "",
+   "links": [
+    {
+     "label": "Open live",
+     "href": "https://podcasts-preview.vercel.app"
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "group": "Health and gym",
+   "name": "iOS Health app",
+   "status": "Working build",
+   "plain": "A personal iPhone health app that logs sleep, workouts, daily readings, lab reports and routines on the phone and shows recovery, strain and sleep scores, trends and progress. Not medical advice.",
+   "tech": "",
+   "links": []
+  },
+  {
+   "n": 44,
+   "group": "AI tools and automation",
+   "name": "System Check",
+   "status": "Early stage",
+   "plain": "A planned local tool that maps an AI setup and checks whether its context, memory and rules are current, tested and consistent.",
+   "tech": "",
    "links": []
   }
  ]

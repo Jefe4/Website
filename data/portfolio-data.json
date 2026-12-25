@@ -235,7 +235,7 @@
    "field": "Embedded engineering",
    "status": "In progress",
    "plain": "An emergency helper for one household that works with no internet: maps, guides and answers to questions.",
-   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 195 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
+   "tech": "Node core with a plain HTML and JavaScript screen and zero dependencies. A local model answers and each answer is checked against its source. 198 tests, with 1 skipped, run on weekday mornings. Maps, checklists, a readiness score and a printable go binder are built. The big offline library is checked but not downloaded. A portable device version is on paper only.",
    "skills": [
     "JavaScript",
     "Node.js",
@@ -404,7 +404,7 @@
    "field": "AI and machine learning",
    "status": "Working build",
    "plain": "A desk on your Mac for working with AI models that run on your own computer, so everyday work does not depend on a paid cloud service.",
-   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. Newer local builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Paid cloud models are optional, off by default, and no key is stored.",
+   "tech": "Electron app. A small local model plans and a larger one does the work, through Ollama or MLX, with a turn cap and a rewind for every step. The installed Mac app adds a read-only Plan mode, a confined terminal and a beginner mode where I approve every change, plus a Design board, an app dock and a local training and benchmarks bench. Paid cloud models are optional, off by default, and no key is stored.",
    "skills": [
     "Electron",
     "JavaScript",
@@ -931,7 +931,11 @@
    "status": "Working build",
    "plain": "Surveyor is a security testing tool I built to check software I own.",
    "tech": "",
-   "skills": ["Python", "Security testing", "Testing"],
+   "skills": [
+    "Python",
+    "Security testing",
+    "Testing"
+   ],
    "features": [],
    "page": "/work/surveyor",
    "live": null,
@@ -1685,9 +1689,9 @@
   {
    "name": "ashline",
    "field": "Games, sports and media",
-   "status": "Paused",
+   "status": "Prototype",
    "plain": "An original stealth-action game prototype with its own maps and code.",
-   "tech": "Rust with the Bevy engine. 286 tests.",
+   "tech": "Rust with the Bevy engine. 292 tests.",
    "skills": [
     "Rust",
     "Game development",
@@ -1755,7 +1759,7 @@
    "name": "Anchor",
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private reflection and learning app. A few quiet minutes: settle, name a mood, look at one event from several angles, or read one short cited passage on a ruled journal page. Educational only, not therapy.",
+   "plain": "A private reflection and learning app. Start from what is going on today, name a feeling, look at one event from several angles, or learn with pictures and small tools to practice. Educational only, not therapy.",
    "tech": "Local-first app built with Expo SDK 57 (React Native 0.86) and TypeScript, with an Electron 44 shell for the Mac. No account, no server, no analytics and no AI calls. 20 lessons, 57 lenses, 46 web routes. A crisis check with 52 cases and 64 tests on the lenses engine.",
    "skills": [
     "TypeScript",
@@ -1789,7 +1793,7 @@
     }
    ],
    "page": "/work/anchor",
-   "live": null,
+   "live": "https://anchor-preview.vercel.app",
    "cover": null,
    "stage": null,
    "aliases": [],
@@ -1804,7 +1808,7 @@
    "name": "Human OS",
    "field": "Games, sports and media",
    "status": "Working build",
-   "plain": "A private, offline-first app for reading real thinkers through their own lens. Lessons from philosophy and psychology, every quote sourced, and a Field Journal that sets two ways of living side by side. Educational only, not therapy.",
+   "plain": "A private, offline-first app of short ideas from many traditions. Pick what is on your mind, read a book from a shelf of 34, meet people across time, watch moving pictures that explain an idea, or write in a private journal, in English or Spanish. Educational only, not therapy.",
    "tech": "Expo SDK 57 with React Native 0.86 and TypeScript, file-based routes, zustand for on-device state and a small Electron shell for the Mac. Content is authored JSON, and checks block invented quotes and score or streak words. 23 advisors and 57 unit tests.",
    "skills": [
     "JavaScript",
@@ -1833,7 +1837,7 @@
     }
    ],
    "page": "/work/human-os",
-   "live": null,
+   "live": "https://human-os-preview.vercel.app",
    "cover": null,
    "stage": null,
    "aliases": [],
@@ -2001,6 +2005,82 @@
      "state": "done"
     }
    ],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Quotes",
+   "field": "Games, sports and media",
+   "status": "Working build",
+   "plain": "A local Mac app for collecting, browsing and revisiting quotes, with a daily quote, search, movie quote search and labels showing how well each quote is sourced, plus a phone web version, now called Resonance, with a swipe feed, video clips, pictures and Spanish.",
+   "tech": "",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "Offline-first",
+    "Testing"
+   ],
+   "features": [],
+   "page": null,
+   "live": "https://quotes-preview.vercel.app",
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "Podcasts",
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "A local-first Mac app that shows podcast breakdowns as cards and opens each one with its key points, project takeaways, diagrams and video clips, plus a phone web version with 38 episodes, search by section, saved episodes, a notebook and Spanish.",
+   "tech": "",
+   "skills": [
+    "Electron",
+    "JavaScript",
+    "Offline-first",
+    "Testing"
+   ],
+   "features": [],
+   "page": null,
+   "live": "https://podcasts-preview.vercel.app",
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "iOS Health app",
+   "field": "Apps and tools",
+   "status": "Working build",
+   "plain": "A personal iPhone health app that logs sleep, workouts, daily readings, lab reports and routines on the phone and shows recovery, strain and sleep scores, trends and progress. Not medical advice.",
+   "tech": "",
+   "skills": [
+    "Expo",
+    "TypeScript",
+    "React",
+    "iOS",
+    "Offline-first"
+   ],
+   "features": [],
+   "page": null,
+   "live": null,
+   "cover": null,
+   "stage": null,
+   "aliases": [],
+   "notes": null
+  },
+  {
+   "name": "System Check",
+   "field": "AI and machine learning",
+   "status": "Early stage",
+   "plain": "A planned local tool that maps an AI setup and checks whether its context, memory and rules are current, tested and consistent.",
+   "tech": "",
+   "skills": [],
+   "features": [],
    "page": null,
    "live": null,
    "cover": null,

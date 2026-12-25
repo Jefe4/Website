@@ -2,8 +2,8 @@
  "_about": "Skills dashboard and Selected Work explorer (17 Dec 2026). Data-driven: a project is one entry in data/portfolio-data.json (or data/planned-projects.json while planned); a proof is one entry in a skill's evidence list. When a planned project is finished, move it into portfolio-data.json and move its name from the skill's planned list into evidence.",
  "copy": {
   "_status": "Approved by Jeffrey on 2026-12-17 (13:53 ET, Resume chat).",
-  "workIntroAll": "All 40 projects are below. Filter by field or status, or switch to the list view.",
-  "seeAll": "See all 40 projects",
+  "workIntroAll": "All 44 projects are below. Filter by field or status, or switch to the list view.",
+  "seeAll": "See all 44 projects",
   "showTop": "Today's top 8 only",
   "topBadge": "TOP 8",
   "plannedField": "Engineering (planned)",
@@ -602,7 +602,9 @@
       "Watchtower",
       "Novum",
       "Mission Control",
-      "Commute"
+      "Commute",
+      "Quotes",
+      "Podcasts"
      ],
      "learned": "The same app can run as a desktop app and, for some projects, on the web.",
      "evidence": [
@@ -630,6 +632,16 @@
        "src": "Commute",
        "kind": "project",
        "proof": "Electron and TypeScript"
+      },
+      {
+       "src": "Quotes",
+       "kind": "project",
+       "proof": "Electron Mac app; phone web version, now called Resonance"
+      },
+      {
+       "src": "Podcasts",
+       "kind": "project",
+       "proof": "Local-first Electron Mac app; phone web version with 38 episodes"
       }
      ],
      "planned": []
@@ -642,14 +654,16 @@
       "Board Lab",
       "Cell Explorer",
       "Human OS",
-      "Health"
+      "Health",
+      "Podcasts",
+      "iOS Health app"
      ],
      "learned": "Apps can keep working, and keep their data, on my own machine.",
      "evidence": [
       {
        "src": "Grid Down",
        "kind": "project",
-       "proof": "Works with no internet; zero dependencies; 195 tests pass, 1 skipped"
+       "proof": "Works with no internet; zero dependencies; 198 tests pass, 1 skipped"
       },
       {
        "src": "Board Lab",
@@ -670,6 +684,16 @@
        "src": "Health",
        "kind": "project",
        "proof": "Local-first Mac app"
+      },
+      {
+       "src": "Podcasts",
+       "kind": "project",
+       "proof": "Local-first Mac app"
+      },
+      {
+       "src": "iOS Health app",
+       "kind": "project",
+       "proof": "Data stays on the phone; no accounts, no cloud"
       }
      ],
      "planned": []
