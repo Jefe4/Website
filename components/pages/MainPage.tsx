@@ -598,7 +598,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
               </p>{' '}
               <p className="d3f1bf2f">
                 {
-                  'I also run the systems at DMV Iron Gym in Falls Church, where I built the desk the staff use for floor maps and work orders.'
+                  'I also run the systems at DMV Iron Gym in Falls Church.'
                 }
               </p>{' '}
               <a className="d4bc5054" href="/how-i-work/">

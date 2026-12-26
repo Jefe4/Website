@@ -934,22 +934,6 @@
       }
      ],
      "planned": []
-    },
-    {
-     "id": "ops",
-     "name": "Operations tooling",
-     "where": [
-      "DMV Iron Gym"
-     ],
-     "learned": "A simple desk for floor maps and work orders supports day-to-day operations.",
-     "evidence": [
-      {
-       "src": "DMV Iron Gym",
-       "kind": "job",
-       "proof": "Built the desk the staff use for floor maps and work orders"
-      }
-     ],
-     "planned": []
     }
    ]
   }

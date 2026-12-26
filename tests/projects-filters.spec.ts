@@ -113,7 +113,7 @@ test('home: hero line, About, More projects, skills groups, Now strip', async ({
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   expect(body).toContain('Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks');
   expect(body).toContain('I built underwater robots and took engineering courses through middle school and high school, chose software for college, and am now working with hardware again.');
-  expect(body).toContain('I also run the systems at DMV Iron Gym in Falls Church, where I built the desk the staff use for floor maps and work orders.');
+  expect(body).toContain('I also run the systems at DMV Iron Gym in Falls Church.');
   expect(body).toContain('Back to hardware');
   expect(body).toContain('Firmware and a safety state machine for a treat dispenser, a drone project in simulation, and Board Lab, my offline workbench for learning the hardware first.');
   expect(body).not.toMatch(/custom circuit boards|Firestore/);
