@@ -278,16 +278,6 @@ export default function EsPage() {
                   <strong className="d21a1be8">{'Iron Brief.'}</strong>{' '}
                   <span className="d291b3e9">{'Un resumen breve de lunes a viernes para el gimnasio.'}</span>
                 </p>
-                <p className="d2a0ca83">
-                  <strong className="d21a1be8">{'DMV Iron Desk.'}</strong>{' '}
-                  <span className="d291b3e9">{'Planos y órdenes de trabajo para el día a día del gimnasio.'}</span>
-                </p>
-                <p className="d2a0ca83">
-                  <strong className="d21a1be8">{'Gym Master Pro.'}</strong>{' '}
-                  <span className="d291b3e9">
-                    {'Idea de app: escanea un código en una máquina para ver cómo usarla.'}
-                  </span>
-                </p>
               </div>
             </div>
             <div className="d5179719">
@@ -328,7 +318,7 @@ export default function EsPage() {
             </div>
           </div>
           <a className="d4bc5054" href="/projects/">
-            {'Ver los 44 proyectos con detalle técnico (en inglés) →'}
+            {'Ver los 42 proyectos con detalle técnico (en inglés) →'}
           </a>
         </section>{' '}
         <section className="dd5f4ca6">

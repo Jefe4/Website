@@ -407,29 +407,6 @@
    "page": "/work/iron-brief"
   },
   {
-   "n": 26,
-   "group": "Health and gym",
-   "name": "DMV Iron Desk",
-   "status": "In progress",
-   "plain": "Floor maps and work orders for the gym's day-to-day operations.",
-   "tech": "2D desk view with floor maps and maintenance work orders.",
-   "links": []
-  },
-  {
-   "n": 27,
-   "group": "Health and gym",
-   "name": "Gym Master Pro",
-   "status": "Early stage",
-   "plain": "A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.",
-   "tech": "A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.",
-   "links": [
-    {
-     "label": "Case study",
-     "href": "/work/gym-master-pro"
-    }
-   ]
-  },
-  {
    "n": 38,
    "group": "Health and gym",
    "name": "Cell Explorer",

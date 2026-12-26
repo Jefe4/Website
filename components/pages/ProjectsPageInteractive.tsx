@@ -45,8 +45,6 @@ const PLATE_SUBTITLE: Record<string, string> = {
   "Datasets and Models Watch": "Model release tracker",
   "Teaching Factory": "Structured study builder",
   "Swarm Scan": "Local host checks",
-  "DMV Iron Desk": "Floor maps + work orders",
-  "Gym Master Pro": "Gym operations desk",
   "Hype Check": "Claim verification",
   "Iron Brief": "Daily training brief",
   "Supply": "Inventory tracking",

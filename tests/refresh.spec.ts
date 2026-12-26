@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { RESUME_PATH } from './routes';
 
 // RES-12 batch 1: Swarm, Automation, Novum, Commute and Watchtower refreshed; the résumé gym title uses "and".
-const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/gym-master-pro/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/', '/work/board-lab/', '/work/cell-explorer/'];
+const PAGES = ['/work/swarm/', '/work/automation/', '/work/novum/', '/work/commute/', '/work/watchtower/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/mission-control/', '/work/supply/', '/work/decompiler-desk/', '/work/dog-watchdog/', '/work/drone/', '/work/gamecast/', '/work/pentesting/', '/work/perspective/', '/work/publish-kit/', '/work/iron-brief/', '/work/board-lab/', '/work/cell-explorer/'];
 
 for (const route of PAGES) {
   test(`${route}: loads, same-origin only, no stray paths, no source link`, async ({ page }) => {
@@ -54,7 +54,7 @@ test('Automation: states the unit counts with their date and that nothing posts'
 test('/projects: Swarm and Automation link to their pages, tech line no longer has the quarantine path', async ({ page }) => {
   await page.goto('/projects/');
   await page.getByRole('button', { name: 'Details', exact: true }).click();
-  for (const [name, href] of [['Swarm', '/work/swarm/'], ['Automation', '/work/automation/'], ['Anchor', '/work/anchor/'], ['Human OS', '/work/human-os/'], ['Grid Down', '/work/grid-down/'], ['Gym Master Pro', '/work/gym-master-pro/'], ['Supply', '/work/supply/'], ['Decompiler Desk', '/work/decompiler-desk/'], ['Radar', '/work/radar/'], ['Drone', '/work/drone/'], ['Dog Watchdog', '/work/dog-watchdog/']]) {
+  for (const [name, href] of [['Swarm', '/work/swarm/'], ['Automation', '/work/automation/'], ['Anchor', '/work/anchor/'], ['Human OS', '/work/human-os/'], ['Grid Down', '/work/grid-down/'], ['Supply', '/work/supply/'], ['Decompiler Desk', '/work/decompiler-desk/'], ['Radar', '/work/radar/'], ['Drone', '/work/drone/'], ['Dog Watchdog', '/work/dog-watchdog/']]) {
     await expect(page.locator(`article[data-project="${name}"] a[href="${href}"]`).first()).toBeVisible();
   }
   expect(await page.locator('body').innerText()).not.toMatch(/trashclute/);
@@ -67,14 +67,12 @@ test('résumé: gym title says "and" like the site, file is the pinned one', asy
   expect(createHash('sha256').update(body).digest('hex')).toBe(createHash('sha256').update(readFileSync('public/Jeffrey-Gomez-resume.pdf')).digest('hex'));
 });
 
-test('batch 2 pages: Anchor and Human OS stay text only; Gym Master Pro says its machines are examples; Novum no longer says "training local AI models"', async ({ page }) => {
+test('batch 2 pages: Anchor and Human OS stay text only; Novum no longer says "training local AI models"', async ({ page }) => {
   for (const r of ['/work/anchor/', '/work/human-os/']) {
     await page.goto(r);
     await expect(page.locator('main img')).toHaveCount(0);
     await expect(page.locator('main')).toContainText('Educational only');
   }
-  await page.goto('/work/gym-master-pro/');
-  await expect(page.locator('main')).toContainText('examples, not the gym');
   await page.goto('/work/grid-down/');
   await expect(page.locator('main')).toContainText('195');
   await page.goto('/work/novum/');

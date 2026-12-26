@@ -17,8 +17,8 @@ const NEW = [
 ] as const;
 
 test('data: the four new projects, Anchor and Human OS live links, ashline Prototype; 44 projects', async () => {
-  expect(P).toHaveLength(44);
-  expect(projects.projects).toHaveLength(44);
+  expect(P).toHaveLength(42);
+  expect(projects.projects).toHaveLength(42);
   const EXPECTED_COVER: Record<string, string | null> = { Quotes: 'resonance-quotes', Podcasts: 'podcasts', 'System Check': null, 'iOS Health app': null };
   for (const [name, field, status, plain, live] of NEW) {
     const p = by(name);
@@ -36,13 +36,13 @@ test('data: the four new projects, Anchor and Human OS live links, ashline Proto
   expect(by('Human OS').status).toBe('Working build');
   expect(by('ashline').status).toBe('Prototype');
   expect(projects.projects.find((x) => x.name === 'ashline')!.status).toBe('Prototype');
-  expect(dash.copy.seeAll).toBe('See all 44 projects');
+  expect(dash.copy.seeAll).toBe('See all 42 projects');
 });
 
 test('home: See all 44 lists the new projects; Quotes, Anchor and Human OS link their phone test sites', async ({ page }) => {
   await page.goto('/');
   const see = page.locator('[data-sw-see]');
-  await expect(see).toHaveText('See all 44 projects');
+  await expect(see).toHaveText('See all 42 projects');
   await see.click();
   await expect(page.locator('#sw-all')).toBeVisible();
   for (const [name, , status] of NEW) {
@@ -79,8 +79,8 @@ test('/projects: the new projects render, with live links for Quotes, Anchor and
 
 test('control room: 44 units including the four new ones; ashline Prototype; live links on Quotes, Anchor and Human OS', async ({ page }) => {
   await page.goto('/control-room/');
-  await expect(page.locator('h1')).toContainText('44 projects in one rack.');
-  await expect(page.locator('button[aria-expanded]')).toHaveCount(44);
+  await expect(page.locator('h1')).toContainText('42 projects in one rack.');
+  await expect(page.locator('button[aria-expanded]')).toHaveCount(42);
   for (const [name, , status] of NEW) {
     await expect(page.getByRole('button', { name: new RegExp('^U\\d+ ' + name + ' ' + status) }), name).toHaveCount(1);
   }

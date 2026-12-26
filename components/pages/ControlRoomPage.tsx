@@ -27,7 +27,7 @@ export default function ControlRoomPage() {
               {'DATACENTER TECHNICIAN BY DAY · BUILDER AT NIGHT'}
             </p>{' '}
             <h1 className="d6a128c6">
-              {'44 projects in one rack. '}
+              {'42 projects in one rack. '}
               <em className="d5a8d8fc">{'Every light tells the truth.'}</em>
             </h1>{' '}
             <p className="da0acc9d">

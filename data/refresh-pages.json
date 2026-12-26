@@ -629,67 +629,6 @@
    ]
   }
  },
- "gym-master-pro": {
-  "note": {
-   "heading": "A prototype with example data",
-   "text": "Gym Master Pro is a web prototype for the DMV Iron Gym floor. The three machines in it are examples, not the gym's real equipment, and there are no real floor scans.",
-   "status": "There is no iOS project yet. It does not touch the gym's own desk system."
-  },
-  "evidence": {
-   "items": [
-    [
-     "3",
-     "example machines in the catalogue"
-    ],
-    [
-     "4",
-     "prototype stages built: cards, QR links, a 3D placeholder and a printable QR sheet"
-    ],
-    [
-     "4–6",
-     "steps on each how-to card, with a safety line"
-    ],
-    [
-     "0",
-     "real machines or gym scans in it"
-    ]
-   ],
-   "asOf": "From the project notes of 24 October 2026."
-  },
-  "does": {
-   "heading": "What it does",
-   "items": [
-    {
-     "title": "Machine cards",
-     "text": "Each card shows the machine, its muscles, its status and a how-to with four to six steps and a safety line."
-    },
-    {
-     "title": "QR links",
-     "text": "Every machine has a link you can open directly or share as an offline QR code."
-    },
-    {
-     "title": "Printable QR sheet",
-     "text": "A sheet of example QR codes is made from the catalogue as plain SVG, with no network."
-    },
-    {
-     "title": "Filters",
-     "text": "A client-side list filters by status and by muscle group."
-    },
-    {
-     "title": "An honest 3D placeholder",
-     "text": "The 3D page says plainly that no real model exists yet."
-    }
-   ]
-  },
-  "outcomes": {
-   "heading": "Where it stands",
-   "items": [
-    "A local checker confirms the catalogue is valid and that the web copy matches it.",
-    "Next would be real equipment and an iOS app, only with the gym's agreement.",
-    "Paused; the last work was on 24 October 2026."
-   ]
-  }
- },
  "mission-control": {
   "updates": {
    "heading": "Where it stands now",

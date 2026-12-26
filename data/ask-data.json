@@ -309,7 +309,7 @@
    "id": "mobile",
    "label": "Mobile apps",
    "status": "partial",
-   "evidence": "Gym Master Pro is an iOS concept; nothing is in an app store",
+   "evidence": "iOS Health app is a working build for iPhone; nothing is in an app store",
    "href": "/projects/",
    "keywords": [
     "ios",

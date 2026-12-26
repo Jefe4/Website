@@ -5,12 +5,12 @@ import { ROUTES } from './routes';
 
 // The page copy comes verbatim from the design files; this keeps it in step with projects.json.
 for (const route of ['/projects/', '/control-room/']) {
-  test(`${route} matches projects.json (44 names, plain and technical lines)`, async ({ page }) => {
+  test(`${route} matches projects.json (42 names, plain and technical lines)`, async ({ page }) => {
     await page.goto(route);
     if (route === '/projects/') await page.getByRole('button', { name: 'Details', exact: true }).click();
     const text = (await page.locator('body').textContent())!.replace(/\s+/g, ' ');
     const missing: string[] = [];
-    expect(data.projects.length).toBe(44);
+    expect(data.projects.length).toBe(42);
     for (const p of data.projects) {
       for (const [k, s] of [['name', p.name], ['plain', p.plain], ['tech', p.tech]] as const) {
         if (!text.includes(s.replace(/\s+/g, ' '))) missing.push(`${p.n} ${p.name} ${k}`);
@@ -32,17 +32,17 @@ const GROUP: Record<string, string> = {
   Live: 'live', 'Working build': 'work', 'In progress': 'prog', Prototype: 'prog',
   'Early stage': 'early', Idea: 'early', Paused: 'rest', 'Not working yet': 'rest',
 };
-test('control room: rack counts, filter buttons and "showing N of 44" match projects.json (5 / 20 / 14 / 3 / 2)', async ({ page }) => {
+test('control room: rack counts, filter buttons and "showing N of 42" match projects.json (5 / 20 / 13 / 2 / 2)', async ({ page }) => {
   const want: Record<string, number> = { live: 0, work: 0, prog: 0, early: 0, rest: 0 };
   for (const p of data.projects) want[GROUP[p.status]]++;
-  expect(want).toEqual({ live: 5, work: 20, prog: 14, early: 3, rest: 2 });
+  expect(want).toEqual({ live: 5, work: 20, prog: 13, early: 2, rest: 2 });
   await page.goto('/control-room/');
   const status = page.getByRole('status');
   for (const [label, key] of [['Live', 'live'], ['Working', 'work'], ['In progress', 'prog'], ['Early or idea', 'early'], ['Paused', 'rest']] as const) {
     const btn = page.getByRole('button', { name: new RegExp(`^${label}\\s*${want[key]}$`) });
     await expect(btn, label).toHaveCount(1);
     await btn.click();
-    await expect(status).toHaveText(`showing ${want[key]} of 44 units`);
+    await expect(status).toHaveText(`showing ${want[key]} of 42 units`);
     // every unit in the group is at full opacity, every other unit is dimmed
     await expect.poll(() => page.locator('button[aria-expanded]').evaluateAll((bs) =>
       bs.filter((b) => getComputedStyle(b.parentElement as HTMLElement).opacity === '1').length), { message: label }).toBe(want[key]);
@@ -65,7 +65,7 @@ test('the eight changed rows carry their new status on /projects and /control-ro
 
 // Release 2: the projects page is generated from data/portfolio-data.json, and projects.json (control room, search) agrees with it.
 test('portfolio-data.json and projects.json agree on names, status, plain and technical lines', async () => {
-  expect(portfolio.projects.length).toBe(44);
+  expect(portfolio.projects.length).toBe(42);
   const by = new Map(data.projects.map((p) => [p.name, p]));
   for (const p of portfolio.projects) {
     const q = by.get(p.name)!;

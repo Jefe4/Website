@@ -5,15 +5,15 @@ import { useState } from 'react';
 const KEYS = ['all', 'live', 'work', 'prog', 'early', 'rest'] as const;
 type K = (typeof KEYS)[number];
 // From the design (2026-12-02 projects update); tests check these against data/projects.json.
-export const COUNTS: Record<K, number> = { all: 44, live: 5, work: 20, prog: 14, early: 3, rest: 2 };
-export const UNIT_COUNT = 44;
+export const COUNTS: Record<K, number> = { all: 42, live: 5, work: 20, prog: 13, early: 2, rest: 2 };
+export const UNIT_COUNT = 44; // highest unit index is 43 (U44); indices are ids, not a count
 
 type Chip = { fg: string; bg: string; bd: string; on: boolean };
 
 export function useVals() {
   const [filter, setFilter] = useState<K>('all');
   const [open, setOpen] = useState(0);
-  const out: Record<string, unknown> = { showing: `showing ${COUNTS[filter]} of 44 units` };
+  const out: Record<string, unknown> = { showing: `showing ${COUNTS[filter]} of 42 units` };
   for (const k of KEYS) {
     const on = filter === k;
     out['c_' + k] = { fg: on ? 'var(--room-bg)' : 'var(--room-ink)', bg: on ? 'var(--room-ink)' : 'transparent', bd: on ? 'var(--room-ink)' : 'var(--room-line)', on } as Chip;

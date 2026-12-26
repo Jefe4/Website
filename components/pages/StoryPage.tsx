@@ -97,7 +97,6 @@ export default function StoryPage() {
                 <span className="d64e5cfa">{'Local Ops Router'}</span>
                 <span className="d64e5cfa">{'PenTesting'}</span>
                 <span className="d64e5cfa">{'Radar'}</span>
-                <span className="d64e5cfa">{'Gym Master Pro'}</span>
                 <span className="d64e5cfa">{'Mission Control'}</span>
                 <span className="d64e5cfa">{'Publish Kit'}</span>
                 <span className="d64e5cfa">{'Bitácora, Llave and Puerta'}</span>

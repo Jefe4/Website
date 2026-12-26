@@ -20,7 +20,7 @@ export default function ControlRoomPageInteractive() {
             style={{ color: v.c_all.fg, background: v.c_all.bg, border: `1px solid ${v.c_all.bd}` }}
           >
             {'All '}
-            <span className="de8abef0">{'44'}</span>
+            <span className="de8abef0">{'42'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -53,7 +53,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="d53fd7c2" aria-hidden="true"></span>
             {'In progress '}
-            <span className="de8abef0">{'14'}</span>
+            <span className="de8abef0">{'13'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -64,7 +64,7 @@ export default function ControlRoomPageInteractive() {
           >
             <span className="db6e5fd6" aria-hidden="true"></span>
             {'Early or idea '}
-            <span className="de8abef0">{'3'}</span>
+            <span className="de8abef0">{'2'}</span>
           </button>
           <button
             className="ddf3b9ea"
@@ -1110,60 +1110,6 @@ export default function ControlRoomPageInteractive() {
                 <p className="df2fed54">
                   <span className="dd77edda">{'under the hood › '}</span>
                   {'Python standard library scripts, not installed anywhere. At most eight items a day, each with its source and a KEEP, DEBUNK or MIXED verdict on claims. Dedupe against 33 earlier briefs, a ledger of 159 items, a claim desk, weekly roll-up and an offline fallback. 145 tests (not re-run since October). Paused since 24 October 2026; the work sits on 13 local branches, none merged.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_prog }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o25}
-                aria-expanded={v.x25}
-                style={{ background: v.b25 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U26'}</span>
-                <span className="d53fd7c2" aria-hidden="true"></span>{' '}
-                <span className="db2e8cdc">{'DMV Iron Desk'}</span> <span className="db6e8d27">{'In progress'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m25}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p25 }}>
-                {' '}
-                <p className="dd74c77a">{"Floor maps and work orders for the gym's day-to-day operations."}</p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'2D desk view with floor maps and maintenance work orders.'}
-                </p>{' '}
-              </div>{' '}
-            </div>
-            <div className="dd9bbbbd" style={{ opacity: v.f_early }}>
-              {' '}
-              <button
-                className="dc7bf087"
-                type="button"
-                onClick={v.o26}
-                aria-expanded={v.x26}
-                style={{ background: v.b26 }}
-              >
-                {' '}
-                <span className="d5ec0549">{'U27'}</span>
-                <span className="db6e5fd6" aria-hidden="true"></span>{' '}
-                <span className="db2e8cdc">{'Gym Master Pro'}</span> <span className="d75b6323">{'Early stage'}</span>{' '}
-                <span className="d4184659" aria-hidden="true">
-                  {v.m26}
-                </span>{' '}
-              </button>{' '}
-              <div className="da2019a0" style={{ display: v.p26 }}>
-                {' '}
-                <p className="dd74c77a">
-                  {'A prototype for DMV Iron Gym: scan a code on a machine to see how to use it. It runs as a local web page with example machines. There is no phone app yet.'}
-                </p>{' '}
-                <p className="df2fed54">
-                  <span className="dd77edda">{'under the hood › '}</span>
-                  {'A local web prototype in plain JavaScript with three example machine cards, QR deep links, a printable QR sheet, list filters and a placeholder for a future 3D view. An iOS app is planned. No real gym data or scans are in it.'}
                 </p>{' '}
               </div>{' '}
             </div>

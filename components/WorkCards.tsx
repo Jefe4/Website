@@ -7,7 +7,6 @@ const PLATE_SUB: Record<string, string> = {
   "Grid Down": "Offline · no internet",
   "Dog Watchdog": "Camera + ESP32 dispenser",
   "Roku cleanup kit": "Local device control",
-  "DMV Iron Desk": "Floor maps + work orders",
   "iOS Health app": "On-device iOS companion",
   "System Check": "Machine health checks",
 };

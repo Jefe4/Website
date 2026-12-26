@@ -21,7 +21,7 @@ type Item = {
 
 const PAGES: [string, string, string][] = [
   ['Home', '/', 'Start here'],
-  ['All projects', '/projects/', '44 projects in one list'],
+  ['All projects', '/projects/', '42 projects in one list'],
   ['How I work with AI', '/how-i-work/', 'Method'],
   ['The bigger picture', '/story/', 'Story'],
   ['Perspective', '/work/perspective/', 'Case study'],
@@ -42,7 +42,6 @@ const PAGES: [string, string, string][] = [
   ['Anchor', '/work/anchor/', 'Project page'],
   ['Human OS', '/work/human-os/', 'Project page'],
   ['Grid Down', '/work/grid-down/', 'Project page'],
-  ['Gym Master Pro', '/work/gym-master-pro/', 'Project page'],
   ['Supply', '/work/supply/', 'Project page'],
   ['Publish Kit', '/work/publish-kit/', 'Project page'],
   ['Iron Brief', '/work/iron-brief/', 'Project page'],
