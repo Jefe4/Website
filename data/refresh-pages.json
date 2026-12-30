@@ -103,8 +103,8 @@
   "evidence": {
    "items": [
     [
-     "0.11",
-     "version I have installed; 0.12 is built on local branches"
+     "1.0.0-dev",
+     "version installed on 28 December 2026"
     ],
     [
      "64",
@@ -119,11 +119,11 @@
      "new dependencies added in the 0.12.6 and 0.12.7 work"
     ]
    ],
-   "asOf": "From the 7 December 2026 build report. None of this is in the installed app yet."
+   "asOf": "The check counts are from the 7 December 2026 build report. The installed Novum Mac app is 1.0.0-dev, installed on 28 December 2026."
   },
   "updates": {
    "heading": "Since this page was written",
-   "sub": "Built on local 0.12 branches. Select a row to read it.",
+   "sub": "Built since this page was written. Select a row to read it.",
    "items": [
     {
      "title": "Plan first, then act",
@@ -1638,7 +1638,7 @@
   "note": {
    "heading": "A workbench for learning hardware",
    "text": "Board Lab is an offline app for learning embedded hardware before touching the real thing. It shows boards in 3D, lets me practise soldering on screen, and walks through wiring lessons that refuse an unsafe circuit. I built it for my own return to hardware: the lessons are the ones my dispenser and drone projects need.",
-   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed to a board. Version 1.3 is installed on my Mac; there is no public repository and no live site."
+   "status": "Simulation only. Nothing connects to real hardware, and no code is flashed to a board. Version 1.4.0 is installed on my Mac; there is no public repository and no live site."
   },
   "evidence": {
    "items": [

@@ -189,7 +189,7 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   const m = page.locator('main');
   for (const t of [
     'A workbench for learning hardware',
-    'Version 1.3 is installed on my Mac; there is no public repository and no live site.',
+    'Version 1.4.0 is installed on my Mac; there is no public repository and no live site.',
     'Version 1.2, 9 December 2026',
     'Version 1.3, 9 December 2026',
     'boards and a breadboard, modelled in code, each board with a clickable pin map',
@@ -241,7 +241,7 @@ test('Board Lab: case study page has the Addendum 11 sections, six pictures, the
   const drawer = page.locator('[data-drawer-for="Board Lab"]');
   await expect(card).toHaveCount(1);
   await expect(drawer).toContainText('Nine boards and a breadboard, modelled in code');
-  await expect(drawer).toContainText('Version 1.3.');
+  await expect(drawer).toContainText('Version 1.4.0 is installed on my Mac.');
   await expect(card.locator('a[href="/work/board-lab/"]')).toHaveCount(1);
   const cover = card.locator('img.sc-thumb');
   await expect(cover).toHaveCount(1);

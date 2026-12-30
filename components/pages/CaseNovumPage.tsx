@@ -67,7 +67,7 @@ export default function CaseNovumPage() {
             </div>
             <div className="d8a10a8f">
               <span className="d01402e7">{'Status'}</span>
-              <span className="d7da4e82">{'Version 0.11 installed, 0.12 in development'}</span>
+              <span className="d7da4e82">{'Version 1.0.0-dev installed on 28 December 2026'}</span>
             </div>{' '}
           </div>{' '}
         </section>
@@ -84,7 +84,7 @@ export default function CaseNovumPage() {
             {' '}
             <p className="d2a0ca83">
               {
-                'Novum is a personal desk for working with AI models that run on my own Mac. Its centre is a coding harness: a small model plans and a larger one edits files inside one folder I choose, with a turn cap and a rewind for every step. The local 0.12 builds add a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Around it sit a task queue for helper bots that run on local models while the app is open, and screens for seeing how models work. I built it to break AI down into parts I could understand.'
+                'Novum is a personal desk for working with AI models that run on my own Mac. Its centre is a coding harness: a small model plans and a larger one edits files inside one folder I choose, with a turn cap and a rewind for every step. Features built since this page was written include a read-only Plan mode, a confined terminal and a beginner mode where I approve every change. Around it sit a task queue for helper bots that run on local models while the app is open, and screens for seeing how models work. I built it to break AI down into parts I could understand.'
               }
             </p>{' '}
           </div>{' '}
@@ -230,7 +230,7 @@ export default function CaseNovumPage() {
             <h2 className="d6d396ee">{'Evidence'}</h2>
             <ul className="d5d1b84b">
               <li className="d9784fbe">
-                {'Eight verification suites with more than 700 checks pass on the 0.12 branch.'}
+                {'Eight verification suites with more than 700 checks passed on the earlier 0.12 branch.'}
               </li>
               <li className="d9784fbe">{'A nightly run has the app test itself.'}</li>
               <li className="d9784fbe">
@@ -241,8 +241,7 @@ export default function CaseNovumPage() {
           <div className="d2d0b1d3">
             <h2 className="d6d396ee">{'What is not done'}</h2>
             <ul className="d5d1b84b">
-              <li className="d9784fbe">{'Version 0.12 is not installed yet.'}</li>
-              <li className="d9784fbe">{'There is no benchmark against a cloud model yet.'}</li>
+                            <li className="d9784fbe">{'There is no benchmark against a cloud model yet.'}</li>
               <li className="d9784fbe">{'The training screen explains fine-tuning but does not run it.'}</li>
               <li className="d9784fbe">{'The long-term direction is still being written down.'}</li>
             </ul>
