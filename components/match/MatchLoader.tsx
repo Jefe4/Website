@@ -2,7 +2,7 @@
 // Home short box loader: the interactive part loads only on interaction (focus, pointer or tap), so the home page's first load does not carry it.
 import { useEffect, useRef, useState } from 'react';
 
-type Props = { mode: 'home' | 'page' | 'field'; initialField?: string; samples?: { label: string; text: string }[] };
+type Props = { mode: 'home' | 'page' | 'field'; initialField?: string };
 
 export default function MatchLoader(props: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ export default function MatchLoader(props: Props) {
       {MatchView ? <MatchView {...props} /> : (
         <div className="rm-card">
           <label className="rm-label" htmlFor="rm-jd-static">Paste the job description</label>
-          <textarea className="rm-ta" id="rm-jd-static" rows={3} placeholder="Paste the job description here, or try a sample below." readOnly />
+          <textarea className="rm-ta" id="rm-jd-static" rows={3} placeholder="Paste the job description here, or choose a field view." readOnly />
           <p className="rm-privacy">🔒 Your text stays in your browser. Nothing is sent or saved.</p>
           <noscript><p className="rm-note">The job match needs JavaScript. You can still <a href="/Jeffrey-Gomez-resume.pdf">download the résumé (PDF)</a>.</p></noscript>
         </div>

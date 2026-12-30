@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Recruiter job match (Dec 30, 2026). The 16 worked examples from the design report, plus the known false positives.
@@ -196,3 +196,35 @@ test('home short result shows the full adaptability card', async ({ page }) => {
   await expect(page.locator('#job-match #adaptability')).toContainText('Board Lab went from version 1.0.0');
 });
 
+
+test('built site contains no worked-example job postings, and field views replace the sample buttons', async ({ page }) => {
+  const root = join(__dirname, '..', 'out');
+  const all = (dir: string): string[] => readdirSync(dir).flatMap((n) => {
+    const f = join(dir, n);
+    return statSync(f).isDirectory() ? all(f) : [f];
+  });
+  const words = (s: string) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const grams = new Map<string, string>();
+  for (const [file] of EXAMPLES) {
+    for (const line of jd(file).split('\n')) {
+      const w = words(line);
+      for (let i = 0; i + 10 <= w.length; i++) grams.set(w.slice(i, i + 10).join(' '), file);
+    }
+  }
+  const hits: string[] = [];
+  for (const f of all(root).filter((x) => /\.(html|js|json|txt|css|xml)$/.test(x))) {
+    const raw = readFileSync(f, 'utf8');
+    if (/partnering with teams|preferred qualifications|try a sample: (?:data center|junior)/i.test(raw)) hits.push(f + ': removed sample or phrase');
+    const w = words(raw.replace(/\\[nrt]/g, ' '));
+    for (let i = 0; i + 10 <= w.length; i++) {
+      const g = w.slice(i, i + 10).join(' ');
+      if (grams.has(g)) { hits.push(f + ': ' + grams.get(g) + ': ' + g); break; }
+    }
+  }
+  expect(hits).toEqual([]);
+  await page.goto('/match/');
+  await page.locator('#rm-jd-page').waitFor();
+  await expect(page.getByRole('button', { name: /try a sample/i })).toHaveCount(0);
+  await page.getByRole('group', { name: 'Field views' }).getByRole('link', { name: 'Software' }).click();
+  await expect(page).toHaveURL(/\/for\/software\/$/);
+});

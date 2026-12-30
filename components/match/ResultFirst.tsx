@@ -24,7 +24,7 @@ export default function ResultFirst({ name, drawer = false, dPlain, dTech }: { n
   if (p.plain) rows.push(['Problem', p.plain]);
   if (MY_PART[name]) rows.push(['My part', MY_PART[name]]);
   else rows.push(['My part', 'I decide what gets built and I approve anything that ships.']);
-  if (p.tech) rows.push(['Tools', p.tech.replace(/\s*The hosted version is called Slate\.?/, '')]);
+  if (p.tech) rows.push(['Tools', p.tech.replace(/\s*The hosted version is called [^.\n]*\.?/, '')]);
   if (done) rows.push(['Result', done.text]);
   if (p.status) rows.push(['Status', p.status]);
   return (

@@ -5,16 +5,14 @@
 import { useEffect, useRef, useState } from 'react';
 import MatchResults, { AdaptabilityCard, FieldButtons, QABlock } from './MatchResults';
 import type { MatchResult } from '@/lib/job-match';
-import sampleData from '@/data/match-samples.json';
 
 type Engine = typeof import('@/lib/job-match');
 
 export default function MatchApp({
-  mode, initialField, samples = sampleData,
+  mode, initialField,
 }: {
   mode: 'home' | 'page' | 'field';
   initialField?: string;
-  samples?: { label: string; text: string }[];
 }) {
   const [text, setText] = useState('');
   const [engine, setEngine] = useState<Engine | null>(null);
@@ -65,7 +63,7 @@ export default function MatchApp({
               id={id}
               rows={mode === 'home' ? 4 : 12}
               value={text}
-              placeholder="Paste the job description here, or try a sample below."
+              placeholder="Paste the job description here, or choose a field view."
               onFocus={() => { void load(); }}
               onChange={(e) => setText(e.target.value)}
             />
@@ -74,13 +72,6 @@ export default function MatchApp({
               <button type="button" className="rm-btn" onClick={() => { setOverride(null); void run(text, null); }}>Match this job</button>
               <button type="button" className="rm-btn-2" onClick={() => { setText(''); setResult(null); setOverride(null); setDetected(null); }}>Clear</button>
             </div>
-            {samples.length ? (
-              <div className="rm-samples" aria-label="Sample job descriptions">
-                {samples.map((s) => (
-                  <button key={s.label} type="button" className="rm-chip" onClick={() => { setText(s.text); setOverride(null); void run(s.text, null); }}>{s.label}</button>
-                ))}
-              </div>
-            ) : null}
           </div>
           {mode === 'home' ? (
             <div className="rm-side">

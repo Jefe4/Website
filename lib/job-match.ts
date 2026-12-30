@@ -8,7 +8,7 @@ export type Level = 'shown' | 'partial' | 'check' | 'info';
 export type Proof = { kind: string; text: string; href: string };
 export type Concept = {
   id: string; label: string; level: Level; skill: string; kw: string[]; proofs: Proof[]; projects: string[];
-  note?: string; only?: RegExp; not?: RegExp;
+  note?: string; only?: RegExp; not?: RegExp; also?: RegExp;
 };
 export type Bucket = 'required' | 'preferred' | 'other';
 export type Verdict = 'direct' | 'related' | 'notshown' | 'info' | 'check';
@@ -127,7 +127,7 @@ export const CONCEPTS: Concept[] = [
     kw: ['lift', 'lifting', '50lb', '50 lb', '50 lbs', '25 lbs', 'physically demanding', 'physically', 'pushing/pulling', 'physically fit'],
     proofs: [RB.team50, Q('I can carry 50+ lbs.', '/match/#qa-physical')], projects: [] },
   { id: 'team', label: 'Working within a coordinated team', level: 'shown', skill: 'Data center operations',
-    kw: ['large, coordinated team', 'within a team', 'team environment', 'teamwork', 'partnering with teams'], proofs: [RB.team50], projects: [] },
+    kw: ['large, coordinated team', 'within a team', 'team environment', 'teamwork'], also: /\bpartner(?:ing|ed|s)?\s+(?:with|across)\s+(?:(?:other|different|cross-functional)\s+)?teams?\b/, proofs: [RB.team50], projects: [] },
   { id: 'linux', label: 'Linux', level: 'partial', skill: 'Linux exposure in a personal project',
     kw: ['linux', 'unix', 'ubuntu', 'debian'],
     proofs: [P('Swarm', 'built and tested on a Linux machine with sample scans (prototype). Some Linux exposure in a personal project; not claimed as data center Linux work.', '/work/swarm/')], projects: ['Swarm'] },
@@ -311,8 +311,8 @@ const norm = (s: string) => ' ' + String(s || '').toLowerCase().replace(/[\u2018
 
 // Sections that are not requirements: pay, benefits, legal boilerplate.
 const SKIP_HEAD = /^(compensation|benefits|compensation and benefits|pay|pay range|salary|equal opportunity|eeo)\b/;
-const SKIP_LINE = /(compensation|annual salary|salary|\$\d|visa sponsorship|we do sponsor|for roles performing work|qualified applicants|encourage you to apply|not all strong candidates|your safety matters|scams|anthropic\.com|confirmed position openings|how we.re different|we believe that|easiest way to understand|come work with us|public benefit corporation|guidance on candidates|application process|minimum education|minimum years|years of experience required|field relevant to the role|currently, we expect|@|\\$|equal opportunity employer|affirmative action|reasonable accommodation|pay range|base salary|total rewards|401\(k\)|paid holidays per year|paid sick leave|was founded|actively developing the technologies|learn more about the itar|^here$|eoecompliance)/;
-const PREF_HEAD = /(preferred|nice to have|nice-to-have|bonus|a plus|desired|strong candidates may also have)/;
+const SKIP_LINE = /(compensation|annual salary|salary|\$\d|visa sponsorship|we (?:do )?sponsor|for roles performing work|qualified applicants|encourage you to apply|not all strong candidates|your safety matters|scams|position openings|how we(?:.re| are) differ(?:ent)?|we believe(?: that)?|easiest way to (?:understand|learn)|come work with us|public benefit corporation|guidance on candidates|application process|minimum education|minimum years|years of experience required|field (?:relevant|related) to (?:the|this) role|currently, we expect|@|\\$|equal opportunity employer|affirmative action|reasonable accommodation|pay range|base salary|total rewards|401\(k\)|paid holidays per year|paid sick leave|was founded|learn more about (?:the )?itar|^here$|eoecompliance)/;
+const PREF_HEAD = /(preferred|nice to have|nice-to-have|bonus|a plus|desired|(?:strong )?candidates (?:may|might) also have)/;
 const REQ_HEAD = /(minimum qualifications|basic qualifications|requirements|required|qualifications|responsibilities|what you.ll do|what you will do|what you bring|must have|additional requirements|duties)/;
 
 export function splitLines(input: string): { text: string; bucket: Bucket }[] {
@@ -352,6 +352,10 @@ function conceptHits(c: Concept, text: string): string[] {
       break;
     }
   }
+  if (c.also && !found.length) {
+    const m = c.also.exec(text);
+    if (m) found.push(m[0]);
+  }
   return found;
 }
 
@@ -386,7 +390,7 @@ function guessTitle(input: string): { title: string; company: string } {
   let company = '';
   for (const l of lines.slice(0, 8)) {
     const low = l.toLowerCase();
-    if (/founded under the belief|actively developing/.test(low)) continue;
+    if (/founded (?:under|on) the belief|actively developing/.test(low)) continue;
     if (/^[-*•]/.test(l)) continue;
     if (/^(you|we|our|the|this)\b/i.test(l) || l.length > 140) continue;
     if (/^(responsibilities|about|roles and responsibilities|what you|requirements|qualifications|minimum|basic|preferred|job description|overview)/.test(low)) continue;
