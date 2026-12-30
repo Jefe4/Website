@@ -2,6 +2,7 @@ import TechNotes from '@/components/TechNotes';
 import RefreshSections from '@/components/pages/RefreshSections';
 import CaseQuantumPageInteractive from './CaseQuantumPageInteractive';
 import { QuantumWhatItDoes, QuantumPictures } from './QuantumLabSections';
+import ResultFirst from '@/components/match/ResultFirst';
 
 // Generated from design/CaseQuantum.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseQuantumPage() {
@@ -69,7 +70,9 @@ export default function CaseQuantumPage() {
               <span className="d7da4e82">{'Live on the web'}</span>
             </div>{' '}
           </div>{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Quantum lab'} />
+{' '}
         <section className="d4106be3" id="try">
           {' '}
           <CaseQuantumPageInteractive />{' '}

@@ -1,4 +1,5 @@
 // Surveyor project page (16 Dec 2026). Same layout classes as the other /work/ case studies.
+import ResultFirst from '@/components/match/ResultFirst';
 // The body is the approved copy, word for word, split into paragraphs and nothing more.
 // Approved: Jeffrey 2026-12-16 08:33 ET PenTesting chat (relayed word for word). Copy "Yes, use it as written"; screenshots "Yes, use all four"; ship "Later today".
 
@@ -79,7 +80,9 @@ export default function CaseSurveyorPage() {
             }
           </p>{' '}
           <Shot s={SHOTS[0]} hero />{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Surveyor'} />
+{' '}
         <section className="d767a2c8">
           {' '}
           <div className="de47b9af">

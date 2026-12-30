@@ -6,6 +6,7 @@ import NumberedShot from '@/components/showcase/NumberedShot';
 import HowItWorks from '@/components/showcase/HowItWorks';
 import ContactSheet from '@/components/showcase/ContactSheet';
 import { showcase } from '@/lib/showcase';
+import ResultFirst from '@/components/match/ResultFirst';
 
 const d = showcase.watchtower;
 
@@ -81,7 +82,9 @@ export default function CaseWatchtowerPage() {
               <span className="d7da4e82">{'Pre-release of version 1.0, installed on my Mac'}</span>
             </div>{' '}
           </div>{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Watchtower'} />
+{' '}
         <EvidenceStrip data={d.evidence} label="Watchtower in numbers" />{' '}
         <section className="sc-section" id="run" aria-labelledby="run-h">
           <div className="sc-head">

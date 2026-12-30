@@ -477,7 +477,7 @@ test.describe('Standard r3: the menu bar', () => {
     const bar = page.locator('.std-bar');
     await expect(bar.locator('.std-name')).toHaveText('Jeffrey Gomez');
     const links = bar.getByRole('navigation', { name: 'Main' }).getByRole('link');
-    expect(await links.evaluateAll((a) => a.map((e) => e.textContent + ' ' + e.getAttribute('href')))).toEqual(['Work #work', 'Experience #experience', 'About #who', 'Get in touch #contact']);
+    expect(await links.evaluateAll((a) => a.map((e) => e.textContent + ' ' + e.getAttribute('href')))).toEqual(['Work #work', 'Experience #experience', 'About #who', 'Résumé /Jeffrey-Gomez-resume.pdf', 'Get in touch #contact']);
     await expect(MENU(page)).toHaveAttribute('aria-expanded', 'false');
     const tops = await bar.locator('.std-name, .std-link, .std-menu-btn').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
     expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(2);
@@ -556,7 +556,7 @@ test.describe('Standard r3: the menu bar', () => {
     await expect(page.locator('.std-links')).toBeHidden();
     await MENU(page).click();
     const panel = page.locator('.std-panel');
-    for (const name of ['Work', 'Experience', 'About', 'Get in touch']) await expect(panel.getByRole('link', { name, exact: true })).toBeInViewport();
+    for (const name of ['Work', 'Experience', 'About', 'Résumé', 'Get in touch']) await expect(panel.getByRole('link', { name, exact: true })).toBeInViewport();
     const pb = (await panel.boundingBox())!; expect(pb.x).toBeGreaterThanOrEqual(0); expect(pb.x + pb.width).toBeLessThanOrEqual(390);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await panel.getByRole('link', { name: 'Get in touch' }).click();

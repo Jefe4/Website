@@ -1,5 +1,6 @@
 import CasePerspectivePageInteractive from './CasePerspectivePageInteractive';
 import RefreshSections from '@/components/pages/RefreshSections';
+import ResultFirst from '@/components/match/ResultFirst';
 
 // Generated from design/CasePerspective.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CasePerspectivePage() {
@@ -73,7 +74,9 @@ export default function CasePerspectivePage() {
               <span className="d7da4e82">{'Installed and in use on my Mac'}</span>
             </div>{' '}
           </div>{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Perspective'} />
+{' '}
         <section className="d4106be3" id="tour">
           {' '}
           <CasePerspectivePageInteractive />{' '}

@@ -10,6 +10,8 @@ import MainAsk from './MainAsk';
 import SpaceHero from '@/components/space/SpaceHero';
 import ResonanceShowcase from '@/components/ResonanceShowcase';
 import StdBar from '@/components/StdBar';
+import RecruiterBar from '@/components/match/RecruiterBar';
+import HomeJobMatch from '@/components/match/HomeJobMatch';
 import { COPY } from '@/lib/space/copy';
 import SkillMarquee from '@/components/SkillMarquee';
 import MainPageInteractive from './MainPageInteractive';
@@ -19,7 +21,7 @@ import { ContactForm, MailtoButton } from '@/components/Contact';
 
 // Generated from design/Main.dc.html by the box-side converter. Copy is verbatim from the design.
 // hero=false: the new home (globe experience above it) drops the space hero and marks this page as #after-globe.
-export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
+export default function MainPage({ hero = true, recruiter = true }: { hero?: boolean; recruiter?: boolean } = {}) {
   return (
     <div className="da4e2742 theme-root" id={hero ? undefined : 'after-globe'}>
       <a className="skip-link" href="#top">
@@ -47,6 +49,9 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
           <a className="d7db103e" href="#about">
             {'About'}
           </a>{' '}
+          <a className="d7db103e" href="/Jeffrey-Gomez-resume.pdf">
+            {'Résumé'}
+          </a>{' '}
           <a className="d7db103e" href="/es/" lang="es">
             {'Español'}
           </a>
@@ -62,6 +67,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
       <main id="top">
         {' '}
         {hero ? <SpaceHero /> : <ResonanceShowcase />}{' '}
+        {recruiter ? <RecruiterBar /> : null}{' '}
         <SkillMarquee />{' '}
         <section className="d37e7acc" id="who" aria-label="The one-minute version">
           {' '}
@@ -630,6 +636,7 @@ export default function MainPage({ hero = true }: { hero?: boolean } = {}) {
             </div>{' '}
           </div>{' '}
         </section>{' '}
+        {recruiter ? <HomeJobMatch /> : null}{' '}
         <section className="dfb63ef7" id="contact">
           {' '}
           <div className="d01bef50">

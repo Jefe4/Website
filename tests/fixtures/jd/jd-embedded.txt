@@ -1,0 +1,15 @@
+Embedded Firmware Engineer, Hardware Bring-up (typical posting, adapted from a public Built In listing)
+
+What You'll Do
+- Implement control algorithms in real-time embedded C++.
+- Write the drivers and firmware structure each new board needs.
+- Bring up each new board: read the schematic and datasheets, probe signals, debug SPI, I2C, UART, and make small SMT reworks.
+- Prove it works: build the test setups and Python analysis that show each driver meets its requirements on hardware.
+
+What We're Looking For
+- BS in computer engineering, computer science or a related field, with 2+ years of embedded software experience.
+- C or C++ on microcontrollers (ARM Cortex-M, STM32 or similar), bare-metal or RTOS.
+- Working control theory: PID, loop shaping and stability margins, state machines.
+- Board bring-up from the firmware side: schematics, datasheets, scopes and logic analyzers, soldering and small reworks.
+- PCB layout familiarity is a plus.
+- Python for test automation and data analysis.

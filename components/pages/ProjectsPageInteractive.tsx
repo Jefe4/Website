@@ -3,6 +3,7 @@ import '@/app/projects-layout-a.css';
 import { NotesBody, Excerpts } from '@/components/TechNotes';
 import { Fragment, useEffect, useState } from 'react';
 import { useVals } from '@/lib/vals/Projects';
+import ResultFirst from '@/components/match/ResultFirst';
 import {
   FIELDS, FIELD_NOTES, FIELD_SLUG, PROJECTS, SKILL_COUNTS, STATUSES, STATUS_MEANING,
   isFilterableSkill, linkLabel, skillHref, slash, type Project,
@@ -143,6 +144,7 @@ function Drawer({
         </button>
       </div>
       <p className="la-drawer-plain" style={{ display: dPlain }}>{p.plain}</p>
+      <ResultFirst name={p.name} drawer dPlain={dPlain} dTech={dTech} />
       <div className="la-drawer-cols">
         <div className="la-drawer-block">
           <p className="la-drawer-label">Features</p>

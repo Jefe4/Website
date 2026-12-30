@@ -1,0 +1,21 @@
+Junior Full-Stack Software Engineer (typical posting, adapted from a public Built In listing)
+
+Roles and Responsibilities
+- Build, test, and deliver full-stack features, working across back-end services and APIs and Node.js, React, and Next.js front ends
+- Write clean, maintainable, well-tested code, including unit and integration tests
+- Work with a relational database: write SQL queries, design tables
+- Use AI coding assistants and agentic workflows daily, and review and verify AI-generated code with care
+- Contribute to automated testing and release practices so changes move to production safely
+- Investigate and resolve defects, tracing issues across the front end, services, and database
+- Write and maintain technical documentation
+- Partner with Product, QA, and senior engineers
+
+Requirements
+- Bachelor's degree in Computer Science or a related technical field, or equivalent practical experience
+- 0-3 years of professional software development experience; strong personal or academic projects count
+- Working knowledge of C# and .NET, and willingness to work in legacy C++ Windows desktop code
+- Working knowledge of JavaScript or TypeScript, HTML, and CSS, with hands-on experience building applications in React
+- Experience or coursework with Node.js and Next.js
+- Working knowledge of relational databases and SQL
+- Familiarity with building and consuming REST APIs
+- Experience with Git and a pull-request-based workflow

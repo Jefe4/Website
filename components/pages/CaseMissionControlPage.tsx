@@ -7,6 +7,7 @@ import HowItWorks from '@/components/showcase/HowItWorks';
 import BeforeAfter from '@/components/showcase/BeforeAfter';
 import McOfficeTeaser from '@/components/showcase/McOfficeTeaser';
 import { showcase } from '@/lib/showcase';
+import ResultFirst from '@/components/match/ResultFirst';
 
 const d = showcase.missionControl;
 
@@ -75,7 +76,9 @@ export default function CaseMissionControlPage() {
               <span className="d7da4e82">{'Installed on my Mac'}</span>
             </div>{' '}
           </div>{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Mission Control'} />
+{' '}
         <EvidenceStrip data={d.evidence} label="Mission Control in numbers" />{' '}
         <section className="sc-section" id="run" aria-labelledby="run-h">
           <div className="sc-head">

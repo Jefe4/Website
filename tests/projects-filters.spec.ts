@@ -111,7 +111,7 @@ test('card: dots with text states, stage box, skill links, legend once, covers o
 test('home: hero line, About, More projects, skills groups, Now strip', async ({ page }) => {
   await page.goto('/previous-home/?design=liquid'); // Standard r3: these bands are on Liquid's home; Standard shows the roles line in its three columns
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  expect(body).toContain('Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks');
+  expect(body).toContain('Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Open to onsite, hybrid and remote · can start within a few weeks');
   expect(body).toContain('I built underwater robots and took engineering courses through middle school and high school, chose software for college, and am now working with hardware again.');
   expect(body).toContain('I also run the systems at DMV Iron Gym in Falls Church.');
   expect(body).toContain('Back to hardware');

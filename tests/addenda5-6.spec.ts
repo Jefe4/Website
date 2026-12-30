@@ -54,7 +54,7 @@ for (const [route, text] of Object.entries(WHY)) {
 test('home and one-page carry the answered values (hybrid, reply time, LinkedIn, domain) and no empty code/demo rows', async ({ page }) => {
   await page.goto('/');
   const t = await page.locator('body').innerText();
-  expect(t).toContain('Hybrid preferred · can start within a few weeks');
+  expect(t).toContain('Open to onsite, hybrid and remote · can start within a few weeks');
   expect(t).toContain('within 24 to 48 hours');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', 'https://www.linkedin.com/in/jeffrey-gomez-961520169/');
   // Space home (11 Dec 2026, r3): the hero shows no sample or live data, so it is in the bracket test with no exceptions at all.

@@ -1,6 +1,7 @@
 import TechNotes from '@/components/TechNotes';
 import RefreshSections from '@/components/pages/RefreshSections';
 import CaseNovumPageInteractive from './CaseNovumPageInteractive';
+import ResultFirst from '@/components/match/ResultFirst';
 
 // Generated from design/CaseNovum.dc.html by the box-side converter. Copy is verbatim from the design.
 export default function CaseNovumPage() {
@@ -69,7 +70,9 @@ export default function CaseNovumPage() {
               <span className="d7da4e82">{'Version 0.11 installed, 0.12 in development'}</span>
             </div>{' '}
           </div>{' '}
-        </section>{' '}
+        </section>
+        <ResultFirst name={'Novum'} />
+{' '}
         <section className="d4106be3" id="tour">
           {' '}
           <CaseNovumPageInteractive />{' '}

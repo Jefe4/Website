@@ -104,7 +104,7 @@ test('chat: asking shows the answer with its links, suggestions change, the fiel
   expect((await field.inputValue()).length).toBe(200);
   await field.fill('When can he start?');
   await a.getByRole('button', { name: 'Ask', exact: true }).click();
-  await expect(log(a)).toContainText('He can start within a few weeks.');
+  await expect(log(a)).toContainText('I can start within a few weeks, or sooner.');
   await expect(log(a).getByRole('link', { name: 'Email Jeffrey →' })).toHaveAttribute('href', /^mailto:/);
   await expect(field).toHaveValue('');
   // a project answer links to its page, with a trailing slash like the rest of the site

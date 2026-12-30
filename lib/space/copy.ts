@@ -13,7 +13,7 @@ export const COPY = {
   scenesGen: 'Background scenes are generated.',
   scenesTrue: 'The globe is drawn in code. Every app screen is a real capture.',
   // The roles line (live home wording). Liquid shows it under the hero; Standard r3 shows it in the "What I am open to" column.
-  roles: 'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks',
+  roles: 'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Open to onsite, hybrid and remote · can start within a few weeks',
   // DRAFT (Standard r3, 13 Dec 2026, Claude's review r2 wording): the caption on Standard's hero recording. Not approved yet.
   videoCaption: 'Screen recording of Perspective, an app I built.',
 } as const;

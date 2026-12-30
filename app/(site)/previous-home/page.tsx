@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       {SAME_CLIENT_MODULES_AS_HOME ? <GlobeBoot /> : null}
-      <MainPage />
+      <MainPage recruiter={false} />
     </>
   );
 }

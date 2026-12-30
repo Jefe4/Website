@@ -1,0 +1,191 @@
+{
+  "_about": "Design draft for the recruiter job-match page (Dec 30, 2026). NOT site code. Each line reframes facts already in the repo (portfolio-data.json, projects.json, skills-dashboard.json, résumé HTML). Draft copy: needs Jeffrey's approval. Fields: datacenter, govcon-it, software, security, embedded, network-field, healthtech, aerospace, biotech-equip, manufacturing, facilities, highered-it, logistics, customer. Clinical postings get no angles.",
+  "_fields": {
+    "datacenter": "Data center / IT operations (Loudoun, Ashburn)",
+    "govcon-it": "Federal / government contracting IT (help desk, sysadmin, field tech)",
+    "software": "Software engineering",
+    "security": "Cybersecurity / security testing",
+    "embedded": "Embedded / hardware",
+    "network-field": "Telecom / network field tech",
+    "healthtech": "Healthcare technology (clinical IT support, health IT, biomedical equipment, health-tech software)",
+    "aerospace": "Aerospace / aviation / defense contractors (tech, test, assembly)",
+    "biotech-equip": "Biotech / life-science labs, equipment and IT side (Rockville / I-270)",
+    "manufacturing": "Manufacturing / technician",
+    "facilities": "Facilities / building systems, utilities and transit tech",
+    "highered-it": "University / higher-ed IT",
+    "logistics": "Logistics / warehouse tech operations",
+    "customer": "Customer-facing roles",
+    "frontier": "Frontier AI company (labs and AI infrastructure: data center ops, hardware labs, AI software)"
+  },
+  "angles": {
+    "Board Lab": {
+      "datacenter": "Nine boards and a breadboard modelled in code, each with a clickable pin map: learning hardware one connection at a time.",
+      "govcon-it": "Eighteen lessons across six tracks, the wiring ones with simplified circuit simulation, for learning hardware step by step.",
+      "software": "JavaScript, Three.js and Electron, packaged for Apple Silicon macOS, with 97 Vitest unit tests and Playwright browser tests.",
+      "embedded": "An offline 3D electronics workbench with a virtual soldering exercise and guided wiring lessons.",
+      "network-field": "Clickable pin maps and wiring lessons on ESP32, ESP32-CAM, Raspberry Pi Pico 2 and Arduino boards.",
+      "healthtech": "Turns boards and wiring into step-by-step lessons, the way training on a new piece of equipment works.",
+      "aerospace": "Pin maps, wiring lessons and 97 automated tests: the same careful, step-by-step checking that wiring and checkout need.",
+      "biotech-equip": "Guided wiring lessons with simplified circuit simulation, for learning how equipment is connected.",
+      "manufacturing": "A step-by-step virtual soldering exercise, so each joint is practised in order.",
+      "facilities": "Wiring lessons with simplified circuit simulation, for learning how circuits behave before touching hardware.",
+      "highered-it": "A teaching app: eighteen lessons across six tracks on an interactive workbench.",
+      "frontier": "Nine boards modelled in code with clickable pin maps and 97 Vitest unit tests: careful hardware learning, checked by tests."
+    },
+    "Drone": {
+      "software": "Reinforcement learning (PPO) in Python, with each policy scored over 50 randomized starts per difficulty level.",
+      "embedded": "A simulated 27 g Crazyflie in a physics simulator, with a replay viewer that shows what the network sensed and commanded.",
+      "aerospace": "A small neural network learns to hover in simulation, and a replay viewer shows every recorded flight and why a run crashed. Nothing flies for real yet.",
+      "manufacturing": "Each policy is scored over 50 randomized starts per level, so results are measured, not guessed.",
+      "frontier": "A small neural network learns to hover in a physics simulator; each policy is scored over 50 randomized starts per difficulty level."
+    },
+    "Dog Watchdog": {
+      "software": "Python with a MobileNetV3-Small image classifier on the Mac, plus a safety state machine with tests.",
+      "embedded": "ESP32 dispenser firmware in C++ (PlatformIO) and a circuit-board layout for the dispenser. Firmware written, not yet run on a built dispenser.",
+      "healthtech": "A safety state machine with tests decides when a treat may be released: sit held 3 seconds, confidence 0.6, a person present.",
+      "aerospace": "Firmware built around safety rules: it refuses without a person present, one at a time, with an hourly limit.",
+      "manufacturing": "Safety rules enforced in firmware: one at a time, with an hourly limit.",
+      "frontier": "Python with a MobileNetV3-Small image classifier on the Mac, and a safety state machine with tests."
+    },
+    "Surveyor": {
+      "datacenter": "Checks downloads before anything gets installed: approved sources only, checksum and signature checks, and archives inspected without running them.",
+      "govcon-it": "Every run passes a scope check and an authorization check before it does anything.",
+      "software": "A security testing tool in plain Python with no outside libraries, with 239 automated tests.",
+      "security": "Finds and reports problems and never exploits anything; 239 automated tests, with a scope check and an authorization check on every run.",
+      "healthtech": "Checks downloads before anything gets installed, with checksum and signature checks: careful handling of what goes onto a system.",
+      "frontier": "Every run passes a scope check and an authorization check, and it finds and reports problems without exploiting anything."
+    },
+    "PenTesting": {
+      "security": "Checks my own apps for weak spots and writes up what it finds. It reports problems and never attacks anything; 105 tests, all against local fixture servers.",
+      "software": "Scope check in code: exact host and port, GET/HEAD/OPTIONS only, rate limits, a stop file, and secret redaction before anything is saved."
+    },
+    "Bitácora": {
+      "datacenter": "A small database that does not lose data if the power cuts out, with crash tests at 10 named crash points.",
+      "software": "A Python LSM key-value store, standard library only, with a CRC-checked write-ahead log, SSTables and bloom filters. 83 tests.",
+      "healthtech": "Crash tests check that every acknowledged write survives, so records are not lost when something stops.",
+      "logistics": "Checks that every acknowledged write survives a crash: records you can rely on.",
+      "frontier": "Crash tests kill a real writer process at 10 named crash points and check that every acknowledged write survives."
+    },
+    "Puerta": {
+      "software": "An HTTP/1.1 web server from raw Java sockets, with no frameworks, including request-smuggling checks.",
+      "network-field": "HTTP/1.1 from raw sockets, with keep-alive, pipelined requests and chunked request bodies.",
+      "security": "Static files with directory traversal blocked, and a request with conflicting length headers gets a 400."
+    },
+    "Novum": {
+      "software": "An Electron app with a plan-and-act loop, a turn cap and a rewind for every step.",
+      "govcon-it": "A confined terminal and a beginner mode where every change is approved first (local build, not installed).",
+      "healthtech": "Runs local models on the computer, so everyday work does not depend on a paid cloud service.",
+      "frontier": "A desk on your Mac for working with AI models that run on your own computer, through Ollama or MLX: a small local model plans and a larger one does the work, with a turn cap and a rewind for every step.",
+      "datacenter": "Runs on your own computer, so everyday work does not depend on a paid cloud service."
+    },
+    "Mission Control": {
+      "software": "Electron, React 18, TypeScript and PixiJS 8, with 161 automated tests.",
+      "govcon-it": "A pixel-art office where each AI helper shows what it is really doing right now, built from plain-text status cards.",
+      "logistics": "One shared rule decides who is waiting, so the header, the chat list and the activity list agree.",
+      "facilities": "A read-only view of status cards, so the state of each helper can be checked at a glance.",
+      "frontier": "A pixel-art office where each of my AI helpers sits at a desk and shows what it is really doing right now; 161 automated tests."
+    },
+    "Local Ops Router": {
+      "datacenter": "Read-only health checks, and a switch to a backup when one model is unavailable.",
+      "software": "Python standard library only: chooses which local AI model handles a job, with a fallback chain by role.",
+      "healthtech": "Switches to a backup when one is unavailable, so a single failure does not stop the work.",
+      "facilities": "Read-only health checks and a one-shot status report.",
+      "frontier": "Chooses which AI model on my computer should handle a job, and switches to a backup when one is unavailable: read-only health checks and a fallback chain by role."
+    },
+    "Health (Health Bot)": {
+      "software": "Tauri 2 with React and TypeScript, a Rust and SQLite layer, and a Python pipeline that pulls Europe PMC. 237 front-end tests and 34 Rust tests.",
+      "healthtech": "Click a part of the body and see related studies, with claim checks against published studies. For learning only, not medical advice.",
+      "biotech-equip": "A Python pipeline that pulls Europe PMC into local SQLite, plus a weekday discovery digest.",
+      "frontier": "A Python pipeline that pulls Europe PMC into local SQLite, with claim checks against published studies."
+    },
+    "iOS Health app": {
+      "software": "A personal iPhone app built with Expo, TypeScript and React, offline-first.",
+      "healthtech": "Logs sleep, workouts, daily readings, lab reports and routines on the phone and shows trends and progress. Not medical advice."
+    },
+    "Quantum lab": {
+      "software": "Vanilla JavaScript with hand-written simulators, 763 Node tests and Playwright. Live on the web.",
+      "highered-it": "82 guided labs in small steps, from Bell states through fault tolerance.",
+      "customer": "82 guided labs in small steps, made for learning.",
+      "frontier": "Hand-written statevector and stabilizer simulators with 763 Node tests, plus an optional local tutor through Ollama."
+    },
+    "Grid Down": {
+      "software": "Node core with a plain HTML and JavaScript screen and zero dependencies; 198 tests, with 1 skipped.",
+      "healthtech": "A local model answers and each answer is checked against its source.",
+      "logistics": "A supplies plan, checklists and a printable go binder for one household.",
+      "facilities": "Works with no internet: maps, guides and checklists, including a 19-item water list."
+    },
+    "Roku cleanup kit": {
+      "datacenter": "A read-only check reports whether the TV is reachable and prints the fix for each problem.",
+      "govcon-it": "Dry-run by default: every request is printed instead of sent until a read-only or live flag allows it.",
+      "network-field": "A Python tool that checks over the network whether a TV is reachable and checks DNS blocklists.",
+      "customer": "A read-only check that prints the fix for each problem, in plain steps.",
+      "highered-it": "30 tests against a fake TV, and an offline checklist of settings."
+    },
+    "Coursework": {
+      "software": "University work in Java, Python, C++ and SQL, including a Java hash map with linear probing and a MySQL game-library schema of 10 tables.",
+      "network-field": "A C++ multi-client TCP chat (the résumé lists TCP as coursework).",
+      "highered-it": "Computer science coursework at Frostburg State University, in Java, Python, C++ and SQL.",
+      "datacenter": "Coursework: C++ multi-client TCP chat, and a MySQL database schema."
+    }
+  },
+  "_frontier_highlights": {
+    "_note": "Shown only when the frontier AI field is detected. One line each, true facts only. Draft copy for Jeffrey.",
+    "items": [
+      {
+        "name": "Novum",
+        "line": "A desk on your Mac for AI models that run on your own computer, through Ollama or MLX; the installed Mac app adds a Design board, an app dock and a local training and benchmarks bench.",
+        "href": "/work/novum/"
+      },
+      {
+        "name": "Local Ops Router",
+        "line": "Chooses which local AI model handles a job and switches to a backup when one is unavailable.",
+        "href": "/projects/"
+      },
+      {
+        "name": "Mission Control",
+        "line": "Shows what each of my AI helpers is doing right now; 161 automated tests.",
+        "href": "/work/mission-control/"
+      },
+      {
+        "name": "How I work with AI",
+        "line": "Rules, approvals and review for AI-assisted work: every agent shows a written plan and waits for approval.",
+        "href": "/how-i-work/"
+      },
+      {
+        "name": "Quantum lab",
+        "line": "82 guided labs, hand-written simulators, 763 Node tests; live on the web.",
+        "href": "/work/quantum-lab/"
+      },
+      {
+        "name": "Board Lab",
+        "line": "Offline 3D electronics workbench with a virtual soldering exercise; 97 Vitest unit tests.",
+        "href": "/work/board-lab/"
+      },
+      {
+        "name": "Drone",
+        "line": "A neural network learns to hover in simulation, scored over 50 randomized starts per level. Nothing flies for real yet.",
+        "href": "/work/drone/"
+      },
+      {
+        "name": "Surveyor",
+        "line": "Security testing tool in plain Python that reports and never exploits; 239 automated tests.",
+        "href": "/work/surveyor/"
+      },
+      {
+        "name": "Bitácora, Llave, Puerta",
+        "line": "Systems built from scratch: a database that survives a power cut, a Redis-compatible server, and an HTTP/1.1 server with no frameworks.",
+        "href": "/projects/"
+      },
+      {
+        "name": "Health (Health Bot)",
+        "line": "Local-first Mac app linking a body map to research studies. For learning only, not medical advice.",
+        "href": "/work/health/"
+      },
+      {
+        "name": "Data center job",
+        "line": "Datacenter Technician with Akkodis, on assignment at Google, since September 2025: component replacement, rack builds, fiber and ethernet cabling, non-standard shifts.",
+        "href": "/Jeffrey-Gomez-resume.pdf"
+      }
+    ]
+  }
+}

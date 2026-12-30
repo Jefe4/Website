@@ -126,7 +126,7 @@ export function ImmersiveHero() {
       <div className="ih-under">
         <div className="ih-under-copy">
           <p className="ih-intro">{'A live news globe, an outage and security watchtower, a pixel-art office where my software helpers work, and firmware for real hardware. Every screen on this page is a real capture of something I built, with a demo and an honest account of what is finished.'}</p>
-          <p className="ih-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Hybrid preferred · can start within a few weeks'}</p>
+          <p className="ih-roles">{'Open to roles in embedded and hardware, AI and software engineering, security and infrastructure · Arlington, Virginia · Open to onsite, hybrid and remote · can start within a few weeks'}</p>
         </div>
         <div className="ih-under-side">
           <div className="ih-ctas">

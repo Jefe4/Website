@@ -85,6 +85,7 @@ export default function StdBar() {
       <a className="std-name" href="#top">{'Jeffrey Gomez'}</a>
       <nav className="std-links" aria-label="Main">
         {LINKS.map(([label, href]) => <a key={href} className="std-link" href={href}>{label}</a>)}
+        <a className="std-link" href="/Jeffrey-Gomez-resume.pdf">{'Résumé'}</a>
         <a className="std-link std-cta" href="#contact">{'Get in touch'}</a>
       </nav>
       <button ref={btn} type="button" className="std-menu-btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
@@ -98,6 +99,7 @@ export default function StdBar() {
           </ul>
           <ul className="std-list">
             <li><button type="button" className="std-item" onClick={ask}>{'Ask'}</button></li>
+            <li><a className="std-item" href="/Jeffrey-Gomez-resume.pdf">{'Résumé'}</a></li>
             <li><a className="std-item" href="/es/" lang="es">{'Español'}</a></li>
             <li><button type="button" className="std-item" onClick={search}>{'Search'}</button></li>
             <li><ThemeToggle className="std-item" /></li>

@@ -3,6 +3,7 @@
 import TechNotes from '@/components/TechNotes';
 import { projectByName } from '@/lib/portfolio';
 import type { ReactNode } from 'react';
+import ResultFirst from '@/components/match/ResultFirst';
 
 const MARK: Record<string, string> = { done: 'Works', progress: 'In progress', planned: 'Not started' };
 
@@ -32,6 +33,7 @@ export default function ProjectFieldPage({ name, afterHero, beforeNotes }: { nam
             <div className="d8a10a8f"><span className="d01402e7">{'Status'}</span><span className="d7da4e82">{p.status}</span></div>
           </div>
         </section>
+        <ResultFirst name={name} />
         {afterHero}
         {p.stage ? (
           <section className="d767a2c8" aria-label="Where it stands">

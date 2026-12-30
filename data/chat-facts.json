@@ -135,7 +135,7 @@
     "hire for",
     "what role"
    ],
-   "answer": "He is open to roles in embedded and hardware, AI and software engineering, security and infrastructure, where the work is building real systems and measuring whether they hold up. Hybrid is preferred, and he can start within a few weeks.",
+   "answer": "He is open to roles in embedded and hardware, AI and software engineering, security and infrastructure, where the work is building real systems and measuring whether they hold up. He is open to onsite, hybrid and remote work, and he can start within a few weeks.",
    "links": [
     {
      "label": "Email Jeffrey",
@@ -170,7 +170,7 @@
     "hybrid",
     "commute to"
    ],
-   "answer": "He is based in Arlington, Virginia, in the Washington DC area. Hybrid work is preferred. Relocation is not something this fact sheet covers, so ask him directly.",
+   "answer": "I am based in Arlington, Virginia. I am open to relocation depending on the job and the state, and willing to travel within the DMV area and somewhat beyond. I am open to onsite, hybrid and remote work. Note: I have a dog and my Arlington lease runs through late summer 2027, but I'm willing to move sooner for the right role.",
    "links": [
     {
      "label": "Email Jeffrey",
@@ -192,7 +192,7 @@
     "begin",
     "join"
    ],
-   "answer": "He can start within a few weeks.",
+   "answer": "I can start within a few weeks, or sooner.",
    "links": [
     {
      "label": "Email Jeffrey",
@@ -705,7 +705,7 @@
     "security clearance",
     "green card"
    ],
-   "answer": "Work authorization and clearance are not covered on this fact sheet. Please ask him directly.",
+   "answer": "Yes. I am a US citizen and authorized to work in the US, so I do not need sponsorship. I do not have a security clearance at any level.",
    "links": [
     {
      "label": "Email Jeffrey",
@@ -990,6 +990,63 @@
     "Tell me about Health",
     "What is the status of Health?"
    ]
+  },
+  {
+   "id": "clearance",
+   "keys": [
+    "clearance",
+    "security clearance",
+    "do you have a clearance",
+    "cleared"
+   ],
+   "answer": "No. I do not have a security clearance at any level.",
+   "links": [
+    {
+     "label": "Job match",
+     "href": "/match/"
+    }
+   ],
+   "follow": [
+    "Are you authorized to work in the US?"
+   ]
+  },
+  {
+   "id": "shifts",
+   "keys": [
+    "shift",
+    "shifts",
+    "nights",
+    "weekends",
+    "lift",
+    "lifting",
+    "stand for",
+    "physical"
+   ],
+   "answer": "Yes. I am OK with any shift times. I can carry 50+ lbs and stand for long periods.",
+   "links": [
+    {
+     "label": "Job match",
+     "href": "/match/"
+    }
+   ],
+   "follow": []
+  },
+  {
+   "id": "job-match",
+   "keys": [
+    "job match",
+    "match a job",
+    "job description",
+    "paste a job"
+   ],
+   "answer": "You can paste a job description on the job match page. It stays in your browser and is checked against my resume, skills and projects, with links to the proof.",
+   "links": [
+    {
+     "label": "Job match",
+     "href": "/match/"
+    }
+   ],
+   "follow": []
   }
  ],
  "fallback": "I do not have a written answer for that yet. Try one of the questions below, or ask Jeffrey himself: jeffgomez4010@gmail.com. He replies within 24 to 48 hours.",

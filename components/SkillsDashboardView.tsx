@@ -1,4 +1,6 @@
 'use client';
+import { ADAPTABILITY } from '@/lib/job-match';
+import '@/app/recruiter-match.css';
 import { DASH_COPY as C, SKILL_DASH, DASH_JOBS, PLANNED, workItem, type Skill } from '@/lib/skills';
 import { StatusBadge } from './WorkExplorer';
 import SkillsDashboardClient from './SkillsDashboardClient';
@@ -110,6 +112,21 @@ export default function SkillsDashboardView() {
           <li className="sd-stat-planned"><b>{PLANNED.length}</b>{C.statPlanned}</li>
         </ul>
       </div>
+      <section className="rm-card rm-adapt sd-headline" id="adaptability" aria-labelledby="sd-adapt-h">
+        <div>
+          <p className="rm-kicker">{ADAPTABILITY.kicker}</p>
+          <h4 className="rm-h3" id="sd-adapt-h">{ADAPTABILITY.title}</h4>
+          <p className="rm-adapt-line">{ADAPTABILITY.line}</p>
+        </div>
+        <ul className="rm-mini">
+          {ADAPTABILITY.points.map((pt) => (
+            <li key={pt.text}>
+              <span className="rm-tick" aria-hidden="true">✓</span>
+              <div>{pt.text}<span className="rm-p">{pt.sub}</span></div>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="sd-groups">
         {SKILL_DASH.map((g, i) => (
           <section className="sd-group" key={g.group} aria-labelledby={'sd-g' + i}>

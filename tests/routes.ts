@@ -2,7 +2,7 @@ export const ROUTES = [
   '/', '/control-room/', '/board/', '/zoom/', '/projects/', '/how-i-work/',
   '/work/perspective/', '/work/watchtower/', '/work/novum/', '/work/mission-control/', '/work/mission-control/office/',
   '/work/pentesting/', '/work/surveyor/', '/work/quantum-lab/', '/work/commute/', '/work/dog-watchdog/', '/work/drone/', '/work/radar/', '/work/gamecast/', '/work/health/', '/work/swarm/', '/work/automation/', '/work/anchor/', '/work/human-os/', '/work/grid-down/', '/work/supply/', '/work/publish-kit/', '/work/iron-brief/', '/work/decompiler-desk/', '/work/board-lab/', '/work/cell-explorer/',
-  '/story/', '/es/', '/one-page/',
+  '/story/', '/es/', '/one-page/', '/match/', '/for/data-center-it/', '/for/software/', '/for/embedded-hardware/', '/for/aerospace/', '/for/healthcare-tech/', '/for/frontier-ai/',
 ];
 // Dark mode applies everywhere except the control room (already dark) and the print sheet.
 export const THEMED = ROUTES.filter((r) => r !== '/control-room/' && r !== '/one-page/');
